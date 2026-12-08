@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040711">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://browndavidlee.github.io/ESL/logo.jpeg">
+<title>Brown American Academy — Class 5: Weekend Replay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.pexels.com">
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#040711;--night2:#091024;--night3:#131f3b;
+  --text-main:#f8fafc;--text-muted:#94a3b8;--ink:#050914;
+  --gold:#f59e0b;--gold2:#fbbf24;--amethyst:#a855f7;--amethyst2:#c084fc;
+  --emerald:#10b981;--emerald2:#34d399;--sky:#38bdf8;--sky2:#7dd3fc;--rose:#fb7185;
+  --teal:#14b8a6;--teal2:#2dd4bf;--indigo:#6366f1;--crimson:#e11d48;
+  --glass:rgba(9,16,36,.88);--glass-b:rgba(192,132,252,.38);
+  --shadow:0 16px 40px rgba(0,0,0,.7);
+  --hud-h:4.45rem;--cue-h:3.75rem;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{font-size:clamp(15px,1.22vw,20px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;color:var(--text-main);overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
+  background:
+    radial-gradient(ellipse 75% 55% at 8% 0%,rgba(168,85,247,.25),transparent 70%),
+    radial-gradient(ellipse 65% 50% at 92% 10%,rgba(56,189,248,.24),transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 100%,rgba(16,185,129,.18),transparent 75%),
+    linear-gradient(180deg,#040711 0%,#091024 50%,#040711 100%) fixed;
+}
+button{font:inherit;color:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:.5rem}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;color:#fff;letter-spacing:.01em}
+
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+body.calm #fx{display:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  #fx{display:none}
+}
+body.typing #cue{display:none}
+
+/* Self-Quiz Blur */
+.blind-mode .tc-word,
+.blind-mode .syl-hint,
+.blind-mode .l1-tag{filter:blur(7px);user-select:none;transition:filter .2s}
+.blind-mode .tcard.open .tc-word,
+.blind-mode .tcard.open .syl-hint,
+.blind-mode .tcard.open .l1-tag{filter:none}
+
+/* ===== HUD ===== */
+#hud{
+  position:fixed;top:0;left:0;right:0;height:var(--hud-h);display:flex;align-items:center;justify-content:space-between;
+  gap:.5rem;padding:0 1rem;padding-top:env(safe-area-inset-top,0px);z-index:35;color:#fff;
+  background:linear-gradient(180deg,rgba(4,7,17,.98),rgba(9,16,36,.95));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:3px solid var(--amethyst);box-shadow:0 6px 24px rgba(0,0,0,.65);
+}
+.brand-wrap{display:flex;align-items:center;gap:.5rem;min-width:0;flex-shrink:0}
+.logo{width:2.3rem;height:2.3rem;border-radius:.6rem;overflow:hidden;border:2px solid var(--amethyst2);background:#0f172a;display:grid;place-items:center;font:800 .78rem Fredoka,sans-serif;color:var(--gold2);flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+#hud .brand{font:800 1.05rem/1.05 "Barlow Condensed",Fredoka,sans-serif;color:#fff;letter-spacing:.02em;white-space:nowrap}
+#hud .brand small{display:block;color:var(--amethyst2);font-size:.66rem;font-weight:800;letter-spacing:.06em}
+.sbwrap{flex:1;display:flex;justify-content:center;min-width:0}
+.board{
+  display:flex;align-items:center;gap:.7rem;padding:.24rem .85rem;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  border:1px solid rgba(192,132,252,.45);border-radius:.65rem;
+  box-shadow:0 0 18px rgba(168,85,247,.22);max-width:100%;
+}
+.board .cell{text-align:center;line-height:1.05;flex-shrink:0}
+.board .lab{font-size:.55rem;letter-spacing:.12em;color:var(--text-muted);font-weight:900}
+.board .val{font:700 1.2rem "Barlow Condensed",Fredoka,sans-serif;color:var(--amethyst2)}
+.board .zn{font:700 .72rem Fredoka,sans-serif;color:#fde047;white-space:nowrap;max-width:13rem;overflow:hidden;text-overflow:ellipsis}
+.pips{display:flex;gap:.2rem;justify-content:center;margin-bottom:.14rem}
+.pip{font:700 .66rem Fredoka,sans-serif;padding:.08rem .38rem;border-radius:.28rem;background:#1e1b4b;color:#e2e8f0;border:1px solid #4338ca;cursor:pointer;min-height:22px}
+.pip.done{background:#047857;color:#fff;border-color:#34d399}
+.pip.on{background:var(--gold2);color:var(--ink);border-color:#fff;box-shadow:0 0 10px rgba(251,191,36,.85)}
+
+.hbtns{display:flex;gap:.35rem;align-items:center;flex-shrink:0;position:relative}
+.lpill{
+  display:inline-flex;align-items:center;gap:.32rem;padding:.25rem .62rem;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.28);font-size:.76rem;font-weight:900;min-height:36px;
+}
+.lpill .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.lpill.a{border-color:rgba(192,132,252,.6);color:#f3e8ff}.lpill.a .dot{background:var(--amethyst2)}
+.lpill.b{border-color:rgba(56,189,248,.6);color:#e0f2fe}.lpill.b .dot{background:var(--sky)}
+.nav-btn{
+  background:linear-gradient(180deg,#c084fc,#9333ea);color:#fff;border:2px solid #fff;border-radius:.6rem;
+  padding:.32rem .75rem;font-weight:900;font-size:.84rem;min-height:40px;box-shadow:0 3px 0 #581c87;
+  transition:transform .12s,box-shadow .12s;
+}
+.nav-btn:hover{transform:translateY(-2px)}
+.nav-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #581c87}
+.nav-btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.dock-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#e2e8f0;padding:.28rem .58rem;border-radius:.55rem;font-weight:800;font-size:.78rem;min-height:38px;white-space:nowrap}
+.dock-btn:hover{background:rgba(255,255,255,.16);color:#fff}
+.dock-btn.on{background:var(--gold2);color:var(--ink);border-color:#fff}
+
+/* Settings Popover & Mobile Drawer */
+.pop{
+  position:absolute;top:calc(100% + .6rem);right:0;z-index:55;width:min(380px,calc(100vw - 24px));
+  background:rgba(9,16,36,.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:2px solid var(--amethyst2);border-radius:1rem;box-shadow:var(--shadow);padding:.85rem 1rem;
+}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+.prow:last-child{border-bottom:0;padding-bottom:.1rem}
+.sgrp{display:inline-flex;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.16);padding:3px;border-radius:.55rem;gap:2px}
+.sgrp button{border:0;background:transparent;color:var(--text-muted);font-size:.76rem;font-weight:900;padding:.28rem .6rem;border-radius:.4rem;min-height:32px}
+.sgrp button.on{background:var(--amethyst);color:#fff}
+
+#bar{position:fixed;top:var(--hud-h);left:0;height:.32rem;background:linear-gradient(90deg,var(--sky),var(--amethyst),var(--gold2));box-shadow:0 0 10px var(--amethyst2);z-index:34;transition:width .35s}
+#deck{position:relative;margin-top:calc(var(--hud-h) + .5rem);margin-bottom:calc(var(--cue-h) + 1rem);min-height:calc(100vh - 9.5rem)}
+#cue{
+  position:fixed;bottom:0;left:0;right:0;min-height:var(--cue-h);color:#fff;border-top:3px solid var(--amethyst);
+  background:linear-gradient(0deg,rgba(4,7,17,.99),rgba(9,16,36,.96));backdrop-filter:blur(12px);
+  font-size:.9rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:.55rem;
+  padding:.38rem .95rem calc(.38rem + env(safe-area-inset-bottom,0px));z-index:35;
+}
+#cueText{flex:1;text-align:center;line-height:1.28}
+.cue-nav{display:none;flex-shrink:0}
+.cue-pill{display:none;font:800 .78rem "JetBrains Mono",monospace;background:rgba(168,85,247,.25);border:1px solid var(--amethyst2);border-radius:.4rem;padding:.15rem .4rem;color:var(--gold2);flex-shrink:0}
+
+/* ===== SLIDE LAYOUT ===== */
+.sd{display:none;padding:1rem 1.3rem 4.6rem;max-width:1360px;margin:0 auto}
+.sd.on{display:block;animation:fadeIn .22s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.body{display:flex;flex-direction:column;gap:.85rem;font-size:1.05rem;line-height:1.48;min-width:0}
+
+.has-hero{padding-right:calc(27% + 1.5rem)!important;min-height:10.5rem}
+.has-hero>.ph{position:absolute;top:.85rem;right:.85rem;width:27%;height:min(calc(100% - 1.7rem),14.5rem);margin:0}
+.ph .img-card{position:relative;height:100%;border:2px solid var(--glass-b);border-radius:.95rem;overflow:hidden;cursor:zoom-in;background:linear-gradient(135deg,#312e81,#4c1d95);box-shadow:0 0 20px rgba(168,85,247,.28)}
+.ph .img-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph .badge-tag{position:absolute;top:.5rem;left:.5rem;z-index:2;background:rgba(4,7,17,.86);border:1px solid rgba(192,132,252,.55);color:var(--gold2);font:800 .72rem "Barlow Condensed",sans-serif;letter-spacing:.08em;padding:.18rem .52rem;border-radius:.38rem}
+.ph figcaption{position:absolute;left:.35rem;bottom:.35rem;right:.35rem;font-size:.58rem;color:#cbd5e1;font-weight:700;background:rgba(4,7,17,.74);border-radius:.28rem;padding:.05rem .35rem;pointer-events:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ph figcaption a{color:var(--sky2);pointer-events:auto}
+
+/* Typography & Cards */
+.k{font-size:.9rem;font-weight:800;color:var(--amethyst2);font-family:Fredoka,sans-serif;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.kdot{width:.68rem;height:.68rem;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px var(--gold2);display:inline-block;flex-shrink:0}
+.scaf-pill{font-size:.7rem;font-weight:900;padding:.12rem .5rem;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+.scaf-high{background:rgba(56,189,248,.22);border:1px solid var(--sky);color:var(--sky2)}
+.scaf-med{background:rgba(251,191,36,.22);border:1px solid var(--gold2);color:#fde68a}
+.scaf-low{background:rgba(16,185,129,.22);border:1px solid var(--emerald2);color:#a7f3d0}
+.student-pill{font-size:.75rem;font-weight:900;padding:.15rem .58rem;border-radius:999px;display:inline-flex;align-items:center;gap:.3rem}
+.sp-a{background:rgba(192,132,252,.22);border:1px solid var(--amethyst2);color:#f3e8ff}
+.sp-b{background:rgba(56,189,248,.22);border:1px solid var(--sky);color:#e0f2fe}
+
+h1{font-size:clamp(1.55rem,2.9vw,2.25rem);line-height:1.12;text-shadow:0 2px 16px rgba(168,85,247,.4)}
+h2{font-size:clamp(1.28rem,2.3vw,1.78rem);line-height:1.16}
+h3{font-size:clamp(1.04rem,1.7vw,1.28rem);line-height:1.2}
+.mu{color:var(--text-muted)}.c{text-align:center}
+.row{display:flex;gap:.85rem;align-items:stretch}.row>*{flex:1;min-width:0}
+.gl{font-style:italic;color:#fde68a;font-size:.86em;font-weight:700}
+.stt-prompt{border:2px dashed var(--emerald2);background:rgba(16,185,129,.12);border-radius:.8rem;padding:.55rem .85rem;font-size:.94rem;color:#d1fae5;font-weight:800}
+.trap-hl{background:rgba(251,113,133,.28);color:#fecdd3;border-bottom:2px solid var(--rose);padding:0 .16rem;border-radius:.22rem;font-weight:900}
+.syl-hint{font-family:"JetBrains Mono",monospace;font-size:.82em;color:var(--sky2);background:rgba(56,189,248,.12);padding:.14rem .45rem;border-radius:.38rem;display:inline-block}
+.l1-tag{display:inline-block;font-size:.78rem;font-weight:800;background:rgba(245,158,11,.18);border:1px solid rgba(251,191,36,.5);color:#fde68a;padding:.14rem .48rem;border-radius:.4rem;margin-top:.2rem}
+.box{background:rgba(0,0,0,.35);padding:.65rem .85rem;border-radius:.65rem;margin-top:.45rem;font-size:.95rem}
+.stack{display:flex;flex-direction:column;gap:.55rem;margin-top:.65rem}
+.wrapbtns{display:flex;gap:.5rem;margin-top:.65rem;flex-wrap:wrap;align-items:center}
+.fb{margin-top:.55rem;font-weight:800;min-height:1.25em;font-size:.95rem}
+.fb.ok{color:var(--emerald2)}.fb.bad{color:var(--rose)}
+
+.card{
+  position:relative;background:var(--glass);border:1px solid rgba(255,255,255,.16);border-radius:1.05rem;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.18);padding:1rem 1.2rem;color:var(--text-main);
+}
+.amethyst{background:linear-gradient(135deg,rgba(168,85,247,.22),rgba(9,16,36,.82));border-color:rgba(192,132,252,.58)}
+.emerald{background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(9,16,36,.82));border-color:rgba(52,211,153,.55)}
+.blue{background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(9,16,36,.82));border-color:rgba(125,211,252,.55)}
+.gold{background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(9,16,36,.82));border-color:rgba(251,191,36,.58)}
+.rose{background:linear-gradient(135deg,rgba(251,113,133,.2),rgba(9,16,36,.82));border-color:rgba(253,164,175,.55)}
+.teal{background:linear-gradient(135deg,rgba(45,212,191,.18),rgba(9,16,36,.82));border-color:rgba(94,234,212,.55)}
+
+/* Buttons & TTS Wave */
+.btn{
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));color:#fff;
+  border:2px solid rgba(255,255,255,.45);border-radius:.8rem;padding:.52rem .92rem;font-weight:800;font-size:.94rem;text-align:left;
+  min-height:46px;display:inline-flex;align-items:center;gap:.42rem;box-shadow:0 4px 0 rgba(0,0,0,.45);
+  transition:transform .12s,box-shadow .12s,background .15s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn.sm{min-height:40px;padding:.34rem .7rem;font-size:.85rem;border-radius:.62rem}
+.btn.gold{background:linear-gradient(180deg,#fde68a,#fbbf24);border-color:#fff;color:var(--ink)}
+.btn.amethyst{background:linear-gradient(180deg,#e9d5ff,#c084fc);border-color:#fff;color:#3b0764}
+.btn.emerald{background:linear-gradient(180deg,#6ee7b7,#10b981);border-color:#fff;color:#022c22}
+.btn.blue{background:linear-gradient(180deg,#bae6fd,#38bdf8);border-color:#fff;color:#082f49}
+.btn.rose{background:linear-gradient(180deg,#fecdd3,#fb7185);border-color:#fff;color:#4c0519}
+.btn.hit,.btn.hit:disabled{opacity:1;background:linear-gradient(180deg,#86efac,#22c55e);border-color:#fff;color:#022c22;animation:pop .4s}
+.btn.miss,.btn.miss:disabled{opacity:.88;background:linear-gradient(180deg,#fde68a,#f59e0b);border-color:#fff;color:#451a03;animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.op{display:flex;gap:.65rem;flex-wrap:wrap}.op .btn{flex:1;min-width:11rem;justify-content:center;text-align:center}
+
+.wave{display:none;align-items:flex-end;gap:2px;height:13px;width:13px;flex-shrink:0}
+.is-spk .wave{display:inline-flex}
+.wave i{display:block;width:3px;border-radius:2px;background:currentColor;height:4px;animation:eq .7s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.18s}.wave i:nth-child(3){animation-delay:.34s}
+@keyframes eq{0%,100%{height:4px}50%{height:13px}}
+.is-spk{box-shadow:0 0 0 3px rgba(251,191,36,.65)!important}
+
+/* Inputs (16px minimum prevents iOS auto-zoom) */
+.spell-input,.mission-area{
+  width:100%;background:#030612;color:#fff;border:2px solid rgba(192,132,252,.55);border-radius:.7rem;
+  padding:.58rem .8rem;font-size:16px;font-family:"JetBrains Mono",Nunito,sans-serif;font-weight:700;
+  min-height:46px;outline:none;transition:border-color .15s,box-shadow .15s;scroll-margin-bottom:130px;
+}
+.spell-input:focus,.mission-area:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(251,191,36,.28)}
+.spell-input.ok{border-color:var(--emerald2);background:rgba(16,185,129,.12);color:#a7f3d0}
+.spell-input.bad{border-color:var(--rose);background:rgba(251,113,133,.12);color:#fecdd3}
+.mission-area{min-height:6rem;resize:vertical;font-family:Nunito,sans-serif;line-height:1.5}
+
+.diag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:.8rem;margin-top:.65rem}
+.diag-card{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);border-radius:.85rem;padding:.85rem;display:flex;flex-direction:column;gap:.55rem}
+
+.surgeon-row{
+  display:grid;grid-template-columns:1.35fr auto 1.1fr auto;gap:.6rem;align-items:center;
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);border-radius:.85rem;padding:.75rem;
+}
+.bug-word{font-family:Nunito,sans-serif;font-size:1rem;color:#fecdd3;font-weight:800}
+.bug-clue{font-size:.84rem;color:var(--text-muted);display:block;font-weight:700;margin-top:.2rem}
+
+/* Illustrated Cards */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14.2rem),1fr));gap:.85rem}
+.tcard{padding:0!important;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.tcard:hover{transform:translateY(-3px);border-color:var(--gold2)}
+.tcard.open{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(251,191,36,.5),var(--shadow)}
+.tc-img{position:relative;height:clamp(8.3rem,12.5vw,10.4rem);flex:none;background:linear-gradient(135deg,#312e81,#0f172a);display:grid;place-items:center;overflow:hidden}
+.tc-emoji{font-size:2.85rem}
+.tc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.tc-img img.ok{opacity:1}
+.tc-img .credit{position:absolute;left:.35rem;bottom:.3rem;font-size:.55rem;background:rgba(4,7,17,.78);padding:.06rem .35rem;border-radius:.28rem;max-width:74%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tc-img .credit a{color:#bae6fd;text-decoration:none}
+.tc-num{position:absolute;top:.4rem;left:.4rem;background:rgba(4,7,17,.84);border:1px solid var(--gold2);color:var(--gold2);font:800 .72rem "JetBrains Mono",monospace;padding:.1rem .4rem;border-radius:.38rem}
+.tc-actbar{position:absolute;top:.38rem;right:.38rem;display:flex;gap:.28rem}
+.tc-icon{width:2.35rem;height:2.35rem;border-radius:50%;border:2px solid #fff;background:rgba(4,7,17,.86);font-size:.9rem;display:grid;place-items:center;padding:0}
+.tc-body{padding:.75rem .9rem .9rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.tc-word{font-family:Fredoka,sans-serif;font-size:1.22rem;color:#fff;letter-spacing:.01em}
+.tc-more{display:none;margin-top:.38rem;padding:.52rem .68rem;border-radius:.62rem;background:rgba(0,0,0,.42);border:1px dashed var(--gold2);font-size:.89rem;line-height:1.45}
+.tcard.open .tc-more{display:block}
+.tc-hint{margin-top:auto;padding-top:.28rem;font-size:.74rem;font-weight:900;color:var(--gold2)}
+.tcard.open .tc-hint{display:none}
+
+/* Chat Bubbles */
+.chat-wrap{display:flex;flex-direction:column;gap:.65rem;margin-top:.6rem}
+.chat-bub{max-width:92%;padding:.75rem 1rem;border-radius:1.05rem;border:1.5px solid rgba(255,255,255,.18);box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;gap:.65rem}
+.chat-bub.stu-a{align-self:flex-start;background:linear-gradient(135deg,rgba(168,85,247,.25),rgba(19,31,59,.9));border-color:rgba(192,132,252,.5);border-bottom-left-radius:.3rem}
+.chat-bub.stu-b{align-self:flex-end;background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(19,31,59,.9));border-color:rgba(125,211,252,.5);border-bottom-right-radius:.3rem;flex-direction:row-reverse;text-align:right}
+.chat-who{font:800 .75rem Fredoka,sans-serif;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.15rem}
+.chat-bub.stu-a .chat-who{color:var(--amethyst2)}
+.chat-bub.stu-b .chat-who{color:var(--sky2)}
+
+/* Tense Tokens & Sentence Lab */
+.tok-bar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;background:rgba(0,0,0,.42);border:1.5px solid rgba(255,255,255,.18);border-radius:.85rem;padding:.75rem;margin:.6rem 0}
+.tok{padding:.38rem .72rem;border-radius:.55rem;font-weight:900;font-size:.98rem;border:1.5px solid transparent;display:inline-flex;align-items:center;gap:.35rem}
+.tok.subj{background:rgba(148,163,184,.2);border-color:rgba(148,163,184,.5);color:#f8fafc}
+.tok.habit{background:rgba(99,102,241,.28);border-color:#818cf8;color:#e0e7ff}
+.tok.past{background:rgba(16,185,129,.26);border-color:#34d399;color:#d1fae5;box-shadow:0 0 12px rgba(16,185,129,.28)}
+.tok.obj{background:rgba(251,113,133,.22);border-color:#fb7185;color:#ffe4e6}
+.tok.sig{background:rgba(251,191,36,.24);border-color:#fbbf24;color:#fef3c7}
+
+/* Word Tiles */
+.tile-tray{min-height:3.6rem;background:rgba(0,0,0,.45);border:2px dashed rgba(56,189,248,.55);border-radius:.8rem;padding:.6rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.55rem 0}
+.wtile{background:linear-gradient(180deg,#bae6fd,#38bdf8);color:#082f49;border:2px solid #fff;border-radius:.62rem;padding:.4rem .8rem;min-height:42px;font-weight:900;font-size:.95rem;box-shadow:0 3px 0 #0369a1;transition:transform .1s,opacity .15s}
+.wtile:hover:not(:disabled){transform:translateY(-2px)}
+.wtile.used{opacity:.25;pointer-events:none;box-shadow:none}
+
+/* 3D Spy Flip Card */
+.flip-scene{perspective:1100px;width:100%}
+.flip-card{position:relative;width:100%;min-height:19.5rem;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.34,1.56,.64,1)}
+.flip-card.flipped{transform:rotateY(180deg)}
+.flip-face{position:relative;width:100%;min-height:19.5rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:1rem;padding:1.1rem;display:flex;flex-direction:column;justify-content:space-between}
+.flip-front{background:linear-gradient(145deg,rgba(168,85,247,.26),rgba(9,16,36,.95));border:2px dashed var(--amethyst2)}
+.flip-back{position:absolute;inset:0;transform:rotateY(180deg);background:linear-gradient(145deg,rgba(16,185,129,.22),rgba(9,16,36,.98));border:2px solid var(--emerald2);overflow-y:auto}
+
+/* Live Tracker Chips */
+.word-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.55rem 0}
+.wchip{padding:.32rem .68rem;border-radius:999px;font-weight:800;font-size:.84rem;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.3);color:#e2e8f0;transition:all .2s}
+.wchip.used{background:linear-gradient(180deg,#6ee7b7,#10b981);border-color:#fff;color:#022c22;box-shadow:0 0 12px rgba(52,211,153,.5)}
+
+/* Boss Exit Ticket */
+.hpbar{display:flex;gap:.3rem;margin:.5rem 0}
+.hpbar i{flex:1;height:1.05rem;border-radius:.28rem;background:linear-gradient(180deg,#fb7185,#e11d48);border:1px solid #fff;transition:opacity .35s,transform .35s}
+.hpbar i.gone{opacity:.15;transform:scaleY(.45)}
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.75rem;margin-top:.75rem}
+.exam-item{background:rgba(4,7,17,.65);border:1.5px solid rgba(255,255,255,.18);border-radius:.85rem;padding:.85rem;display:flex;flex-direction:column;gap:.5rem}
+.exam-fb{font-size:.88rem;font-weight:800;min-height:1.15em}
+
+/* SVG Countdown Ring */
+.ring-svg-wrap{position:relative;width:8rem;height:8rem;margin:.3rem auto;display:grid;place-items:center}
+.ring-svg-wrap svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.14);stroke-width:8}
+.ring-fg{fill:none;stroke:var(--sky);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .35s linear,stroke .25s ease}
+.ring-num{position:relative;font:700 2rem "Barlow Condensed",Fredoka,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+
+/* Overlay, Toast, Tutor Console, Lightbox */
+#ov{position:fixed;top:var(--hud-h);bottom:var(--cue-h);left:0;right:0;background:rgba(4,7,17,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:45;padding:.8rem}
+.ovbox{background:#fff;color:var(--ink);border:4px solid var(--amethyst);border-radius:1.2rem;padding:1.2rem;max-width:min(54rem,96vw);max-height:88vh;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.cert{background:#faf5ff;color:var(--ink);border:7px double #7e22ce;border-radius:1.1rem;padding:1.2rem;text-align:center;width:100%}
+.cert h2{color:#7e22ce}.cert *{color:var(--ink)}
+.seal{margin:.9rem auto 0;width:7rem;height:7rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9d5ff,#c084fc 60%,#7e22ce);border:4px solid #581c87;display:flex;align-items:center;justify-content:center;text-align:center;font:800 .78rem/1.1 Fredoka,sans-serif;color:#fff!important;transform:rotate(-6deg)}
+#toast{position:fixed;bottom:calc(var(--cue-h) + .75rem);left:50%;transform:translateX(-50%);z-index:100;background:rgba(4,7,17,.96);color:#fff;border:2.5px solid var(--amethyst);border-radius:.9rem;padding:.6rem 1.2rem;font-size:.94rem;font-weight:800;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:99}
+#tp{position:fixed;top:var(--hud-h);right:0;bottom:var(--cue-h);width:27.5rem;max-width:94vw;background:#fff;color:var(--ink);border-left:4px solid var(--amethyst);padding:1rem;overflow-y:auto;font-size:.9rem;z-index:42;box-shadow:-6px 0 22px rgba(0,0,0,.45)}
+#tp h3{color:var(--ink)}
+.t-badge-ahead{display:inline-block;background:#dcfce7;color:#166534;padding:.12rem .5rem;border-radius:999px;font-weight:900;font-size:.78rem}
+.t-badge-behind{display:inline-block;background:#fee2e2;color:#991b1b;padding:.12rem .5rem;border-radius:999px;font-weight:900;font-size:.78rem}
+.tnr{display:flex;justify-content:space-between;align-items:center;gap:.4rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:.45rem;padding:.32rem .5rem;font-size:.8rem;margin-top:.3rem;color:#0f172a}
+
+#lb{position:fixed;inset:0;z-index:60;background:rgba(4,7,17,.96);display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}
+.lb-in{display:grid;grid-template-columns:1.1fr 1fr;gap:1.4rem;width:min(100%,86rem);max-height:100%;align-items:center}
+.lb-img{position:relative;height:min(62vh,32rem);border-radius:1.1rem;overflow:hidden;border:3px solid var(--amethyst2);background:linear-gradient(135deg,#312e81,#0f172a);display:grid;place-items:center}
+.lb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lb-emoji{font-size:6.5rem}
+#lbCredit{position:absolute;left:.5rem;bottom:.45rem;font-size:.68rem;background:rgba(4,7,17,.82);padding:.1rem .45rem;border-radius:.38rem}
+#lbCredit a{color:#bae6fd}
+.lb-txt{display:flex;flex-direction:column;gap:.6rem}
+.lb-txt h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.05;color:var(--gold2)}
+#lbSyl{font-family:"JetBrains Mono",monospace;font-size:1.06rem;color:var(--sky2);font-weight:800}
+#lbEs{font-size:1.02rem;color:#fde68a;font-style:italic;font-weight:800}
+#lbDef{font-size:1.14rem;line-height:1.4}
+#lbEx{font-size:1.02rem;padding:.7rem .9rem;border-radius:.75rem;background:#030612;border:2px solid var(--amethyst2);color:var(--gold2);font-style:italic}
+.lb-btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem}
+
+@media(pointer:coarse){
+  .btn,.dock-btn,.lpill,.wtile,.tc-icon{min-height:44px}
+}
+@media(max-width:1180px){
+  #hud .brand{display:none}
+  .board .cell:nth-child(4){display:none}
+}
+@media(max-width:900px){
+  .has-hero{padding-right:1.2rem!important}
+  .has-hero>.ph{position:relative;top:auto;right:auto;width:100%;height:11rem;margin-top:.75rem}
+  .lb-in{grid-template-columns:1fr;padding:.5rem 0}
+  .lb-img{height:30vh}
+  .surgeon-row{grid-template-columns:1fr;gap:.45rem}
+  .surgeon-arrow{display:none}
+}
+@media(max-width:768px){
+  :root{--hud-h:3.9rem;--cue-h:3.85rem}
+  #hud{padding:0 .5rem;gap:.3rem}
+  .board{gap:.45rem;padding:.2rem .55rem}
+  .board .cell:nth-child(3),.board .cell:nth-child(5),.board .zn{display:none}
+  .board .val{font-size:1.15rem}
+  .lpill{display:none}
+  #hud .nav-btn{display:none}
+  .cue-nav,.cue-pill{display:inline-flex;align-items:center;justify-content:center}
+  #cue{padding:.36rem .5rem calc(.36rem + env(safe-area-inset-bottom,0px));font-size:.82rem}
+  .sd{padding:.75rem .65rem 4.9rem}
+  .row{flex-direction:column}
+  .card{padding:.9rem .95rem}
+  .op .btn{min-width:100%}
+  .body{font-size:1rem}
+}
+@media print{
+  body>*:not(#ov){display:none!important}
+  #ov{position:static;background:none;backdrop-filter:none}
+  .ovbox{box-shadow:none;border:none;max-height:none}
+  .no-print{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header id="hud">
+  <div class="brand-wrap">
+    <div class="logo"><img src="https://browndavidlee.github.io/ESL/logo.jpeg" alt="BAA" onerror="this.style.display='none';this.nextSibling.style.display='grid'"><span style="display:none">BAA</span></div>
+    <div class="brand">BAA · CLASS 5<small id="hdrSub">STUDENT A &amp; STUDENT B</small></div>
+  </div>
+  <div class="sbwrap">
+    <div class="board" aria-label="Progress Scoreboard">
+      <div class="cell"><div class="lab">XP</div><div class="val" id="goals">★ 0</div></div>
+      <div class="cell">
+        <div class="pips" id="pips"></div>
+        <div class="zn" id="zoneName">1. Retrieval &amp; Pulse</div>
+      </div>
+      <div class="cell"><div class="lab">CLOCK</div><div class="val" id="clock">00:00</div></div>
+      <div class="cell"><div class="lab">SLIDE</div><div class="val" id="slideNum">1 / 10</div></div>
+      <div class="cell"><div class="lab">CARDS</div><div class="val" id="termCount">0 / 12</div></div>
+    </div>
+  </div>
+  <div class="hbtns">
+    <button type="button" class="lpill a" id="pillA" onclick="toggleSettingsPop()"><span class="dot"></span><span id="pillATxt">Student A · L1</span></button>
+    <button type="button" class="lpill b" id="pillB" onclick="toggleSettingsPop()"><span class="dot"></span><span id="pillBTxt">Student B · L2</span></button>
+    <button type="button" class="nav-btn" id="backBtn" onclick="go(-1)" aria-label="Previous slide">◀ Back</button>
+    <button type="button" class="nav-btn" id="nextBtn" onclick="go(1)" aria-label="Next slide">Next ▶</button>
+    <button type="button" class="dock-btn" id="gearBtn" onclick="toggleSettingsPop()" aria-expanded="false" aria-controls="settingsPop">⚙️ Tools</button>
+
+    <div class="pop" id="settingsPop" hidden role="region" aria-label="Lesson Settings">
+      <div class="prow">
+        <strong style="font-size:.82rem;color:#f3e8ff" id="popLblA">Student A</strong>
+        <div class="row" style="gap:.35rem;flex:0 0 auto">
+          <input type="text" class="spell-input" id="nameAIn" style="width:6.2rem;min-height:34px;padding:.2rem .45rem;font-size:14px" maxlength="18" value="Student A" placeholder="Student A" oninput="setLearnerName('a',this.value)" aria-label="Student A name">
+          <div class="sgrp">
+            <button type="button" id="la1" onclick="setLevel('a',1)">L1</button>
+            <button type="button" id="la2" onclick="setLevel('a',2)">L2</button>
+            <button type="button" id="la3" onclick="setLevel('a',3)">L3</button>
+          </div>
+        </div>
+      </div>
+      <div class="prow">
+        <strong style="font-size:.82rem;color:#e0f2fe" id="popLblB">Student B</strong>
+        <div class="row" style="gap:.35rem;flex:0 0 auto">
+          <input type="text" class="spell-input" id="nameBIn" style="width:6.2rem;min-height:34px;padding:.2rem .45rem;font-size:14px" maxlength="18" value="Student B" placeholder="Student B" oninput="setLearnerName('b',this.value)" aria-label="Student B name">
+          <div class="sgrp">
+            <button type="button" id="lb1" onclick="setLevel('b',1)">L1</button>
+            <button type="button" id="lb2" onclick="setLevel('b',2)">L2</button>
+            <button type="button" id="lb3" onclick="setLevel('b',3)">L3</button>
+          </div>
+        </div>
+      </div>
+      <div class="prow">
+        <strong style="font-size:.8rem">Audio &amp; Visual</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="slowBtn" onclick="toggleSlow()">🐢 Slow: Off</button>
+          <button type="button" class="dock-btn" id="sfxBtn" onclick="toggleSfx()">🔔 SFX: On</button>
+          <button type="button" class="dock-btn" id="calmBtn" onclick="toggleCalm()">🌿 Motion</button>
+        </div>
+      </div>
+      <div class="prow">
+        <strong style="font-size:.8rem">Support &amp; Teacher</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="esBtn" onclick="toggleEs()">🇲🇽 Español: Off</button>
+          <button type="button" class="dock-btn" onclick="revealAll();toggleSettingsPop()">🃏 Reveal</button>
+          <button type="button" class="dock-btn" onclick="toggleTutorPanel();toggleSettingsPop()">👨‍🏫 Teacher</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="bar"></div>
+<main id="deck"></main>
+
+<footer id="cue" aria-live="polite">
+  <button type="button" class="nav-btn cue-nav" id="mBackBtn" onclick="go(-1)" aria-label="Previous slide">◀</button>
+  <span class="cue-pill" id="mSlideNum">1/10</span>
+  <span id="cueText"></span>
+  <button type="button" class="nav-btn cue-nav" id="mNextBtn" onclick="go(1)" aria-label="Next slide">▶</button>
+</footer>
+
+<aside id="tp" hidden aria-label="Teacher Console"></aside>
+<div id="ov" hidden><div class="ovbox" id="ovbox" tabindex="-1" role="dialog" aria-modal="true"></div></div>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Concept Spotlight">
+  <div class="lb-in">
+    <div class="lb-img">
+      <span class="lb-emoji" id="lbEmoji" aria-hidden="true">📷</span>
+      <img id="lbImg" alt="">
+      <span id="lbCredit"></span>
+    </div>
+    <div class="lb-txt">
+      <h2 id="lbTerm"></h2>
+      <div id="lbSyl"></div>
+      <div id="lbEs"></div>
+      <div id="lbDef"></div>
+      <div id="lbEx"></div>
+      <div class="lb-btns">
+        <button type="button" class="btn sm gold" id="lbSayBtn" onclick="speakLb()">🔊 Listen</button>
+        <span id="lbNav" style="display:contents">
+          <button type="button" class="btn sm blue" onclick="lbStep(-1)">◀ Prev</button>
+          <button type="button" class="btn sm blue" onclick="lbStep(1)">Next ▶</button>
+        </span>
+        <button type="button" class="btn sm rose" onclick="closeLb()">✕ Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+
+/* ================= PEXELS API & CLASS 5 CONFIG ================= */
+const PEXELS_KEYS = [
+  "aRt9wdxpc76Ermz7SgTz6Elm6okhs12NLX2lIYptDtGbkv9S1y37Zxag",
+  "g3VqTyF72Ubuvp7Thl4tAemP85JH0fsl6A96Q7rmi1NKiv42YUjS7QVw"
+];
+const TEACHER = "Teacher David";
+const DELIVER_DEFAULT = "Send to Teacher David on WhatsApp before Class 6";
+const STORE = "baa_c5_weekend_replay_clean_v1";
+const STAGE_END_MIN = [5, 15, 25, 33, 42, 53, 60];
+const PEXELS_TIMEOUT = 8000;
+const PEXELS_TTL = 7 * 24 * 60 * 60 * 1000;
+const STATE_TTL = 12 * 60 * 60 * 1000;
+
+const ZONES = [
+  { n: "1. Retrieval & Pulse", p: "S1", slide: 0 },
+  { n: "2. Voice Notes & Rules", p: "S2", slide: 2 },
+  { n: "3. Time-Machine Lab", p: "S3", slide: 4 },
+  { n: "4. Traps & Word Tiles", p: "S4", slide: 6 },
+  { n: "5. Weekend Alibi Spy", p: "S5", slide: 7 },
+  { n: "6. Replay Podcast", p: "S6", slide: 8 },
+  { n: "7. DEC, Boss & Mission", p: "S7", slide: 9 }
+];
+
+/* ================= 12 CORE IN-CLASS CARDS (TAB 1) + 4 HOME BONUS CARDS (TAB 2) ================= */
+const CARDS = [
+  /* 4 Regular Core Verbs */
+  {
+    id:"watched", num:1, tab:"core", type:"reg", v1:"watch", v2:"watched", ed:"/t/", emoji:"🎬",
+    word:"watched a movie", syl:"WAHCHT (1 beat · /t/)", es:"vi una película",
+    trap:"NO extra beat! Never say 'watch-ED' — say crisp /t/: wahcht!",
+    def:"Looked at a movie, series, or video from start to finish in the past.",
+    ex:"{P1} watched a funny comedy movie on Saturday night because it was relaxing.",
+    query:"watching movie popcorn cozy living room night", alt:["cinema screen popcorn dark","cozy movie night"], color:"amethyst"
+  },
+  {
+    id:"played", num:2, tab:"core", type:"reg", v1:"play", v2:"played", ed:"/d/", emoji:"⚽",
+    word:"played soccer / games", syl:"PLAYD (1 beat · /d/)", es:"jugué fútbol / videojuegos",
+    trap:"Keep the 'y' (played) and use 1 smooth /d/ beat — never 'play-ED'!",
+    def:"Did a sport, board game, or video game for fun in the past.",
+    ex:"{P2} played soccer in the park on Sunday afternoon with friends.",
+    query:"soccer ball green field sunny park", alt:["video game controller neon","kids playing soccer"], color:"emerald"
+  },
+  {
+    id:"stayed", num:3, tab:"core", type:"reg", v1:"stay", v2:"stayed", ed:"/d/", emoji:"🛋️",
+    word:"stayed home", syl:"STAYD (1 beat · /d/ · no 'e-')", es:"me quedé en casa",
+    trap:"Snake /s/ start ('sss-stayed', no 'e-') + keep 'y' + 1 smooth /d/ beat!",
+    def:"Remained inside your house instead of going out.",
+    ex:"It rained on Saturday, so {P1} stayed home in a cozy hoodie.",
+    query:"cozy living room sofa blanket rainy window", alt:["cozy home blanket","relaxing living room"], color:"blue"
+  },
+  {
+    id:"visited", num:4, tab:"core", type:"reg", v1:"visit", v2:"visited", ed:"/ɪd/", emoji:"🏡",
+    word:"visited family", syl:"VIH-zih-tid (3 beats · +/ɪd/)", es:"visité a mi familia",
+    trap:"ENDS IN /t/ → earns +1 extra beat! Say VIH-zih-tid clearly.",
+    def:"Went to see relatives, grandparents, or friends at their house.",
+    ex:"{P2} visited family yesterday afternoon and drank hot chocolate.",
+    query:"happy family laughing home living room", alt:["grandma family dinner","family together smiling"], color:"teal"
+  },
+
+  /* 4 Irregular Core Verbs */
+  {
+    id:"went", num:5, tab:"core", type:"irreg", v1:"go", v2:"went", ed:null, emoji:"🛍️",
+    word:"went (go → went)", syl:"WENT (irregular V2!)", es:"fui / fue",
+    trap:"PAST MAGNET: 'She went' (+), but 'Did she go?' / 'She didn't go' (never 'didn't went')!",
+    def:"Past form of GO — traveled or walked to a place.",
+    ex:"{P2} went to the mall on Saturday, and {P1} went to the park.",
+    query:"friends walking shopping mall bright modern", alt:["teenagers shopping mall","park walking sunny"], color:"gold"
+  },
+  {
+    id:"ate", num:6, tab:"core", type:"irreg", v1:"eat", v2:"ate", ed:null, emoji:"🌮",
+    word:"ate (eat → ate)", syl:"AYT (sounds like 'eight'!)", es:"comí / comió",
+    trap:"Pronounced AYT! And after DID/DIDN'T, snap back to EAT ('Did you eat tacos?').",
+    def:"Past form of EAT — had a meal or snack.",
+    ex:"We ate spicy tacos and ice cream last night because they were delicious!",
+    query:"delicious street tacos lime plate", alt:["eating tacos restaurant","ice cream dessert"], color:"rose"
+  },
+  {
+    id:"saw", num:7, tab:"core", type:"irreg", v1:"see", v2:"saw", ed:null, emoji:"🎟️",
+    word:"saw (see → saw)", syl:"SAW (open 'aw' vowel)", es:"vi / vio",
+    trap:"Irregular past of SEE! Negative: 'I didn't see' (never 'didn't saw').",
+    def:"Past form of SEE — noticed something or watched a show/event.",
+    ex:"{P1} saw a cool animated show, and {P2} saw a best friend at the cafe.",
+    query:"movie theater friends laughing tickets", alt:["friends meeting cafe","concert stage lights"], color:"amethyst"
+  },
+  {
+    id:"had", num:8, tab:"core", type:"irreg", v1:"have", v2:"had", ed:null, emoji:"🎉",
+    word:"had (have → had)", syl:"HAD (same for I/she/they!)", es:"tuve / pasé",
+    trap:"Easy past: HAD for ALL subjects! Negative: 'didn't have' (never 'didn't had').",
+    def:"Past form of HAVE — owned, ate/drank, or experienced fun/a party.",
+    ex:"They had a great weekend and had chocolate ice cream after lunch!",
+    query:"friends laughing ice cream party celebration", alt:["birthday party snacks","iced dessert cafe"], color:"gold"
+  },
+
+  /* 4 Time & Reaction Signals */
+  {
+    id:"yesterday", num:9, tab:"core", type:"signal", v1:null, v2:null, ed:null, emoji:"📆",
+    word:"yesterday", syl:"YES-ter-day (3 beats)", es:"ayer",
+    trap:"Finished past day! Always triggers Past Simple (watched / went / did).",
+    def:"The day right before today.",
+    ex:"Yesterday {P1} stayed home and studied for twenty minutes.",
+    query:"calendar planner desk pen morning", alt:["notebook desk morning","daily planner"], color:"blue"
+  },
+  {
+    id:"last_weekend", num:10, tab:"core", type:"signal", v1:null, v2:null, ed:null, emoji:"⏪",
+    word:"last weekend", syl:"last WEEK-end (no 'the'!)", es:"el fin de semana pasado",
+    trap:"NO 'the' in English! Say 'last weekend / last night' (never 'the last weekend').",
+    def:"The most recent Saturday and Sunday before today.",
+    ex:"Last weekend {P2} went to the mall and bought new sneakers.",
+    query:"sunset weekend relaxing beach park", alt:["weekend coffee cafe","sunny weekend park"], color:"teal"
+  },
+  {
+    id:"last_night", num:11, tab:"core", type:"signal", v1:null, v2:null, ed:null, emoji:"🌙",
+    word:"last night", syl:"last NITE (silent 'gh')", es:"anoche",
+    trap:"Time marker for yesterday evening/night — NOT 'yesterday night'!",
+    def:"Yesterday evening before you went to sleep.",
+    ex:"Did you watch a movie or go to bed early last night?",
+    query:"cozy bedroom lamp night stars window", alt:["night sky moon stars","evening lamp desk"], color:"amethyst"
+  },
+  {
+    id:"it_was", num:12, tab:"core", type:"signal", v1:null, v2:null, ed:null, emoji:"⭐",
+    word:"it was awesome!", syl:"bi-KUZ it wuz AW-sum", es:"¡estuvo increíble!",
+    trap:"PRO-DROP FIREWALL: Never say 'because was awesome' — ALWAYS include IT!",
+    def:"Fixed reaction chunk to tell how a movie, food, trip, or weekend felt.",
+    ex:"I stayed in my pajamas all morning because it was super relaxing!",
+    query:"happy teenager smiling thumbs up celebration", alt:["fireworks gold star","happy friends laughing"], color:"emerald"
+  },
+
+  /* 4 Bonus Home / Fast-Finisher Cards (Tab 2) */
+  {
+    id:"baked", num:13, tab:"home", type:"reg", v1:"bake", v2:"baked", ed:"/t/", emoji:"🍪",
+    word:"baked cookies", syl:"BAYKT (1 beat · /t/)", es:"horneé galletas",
+    trap:"Just add -d after silent -e (baked), pronounced with crisp /t/ (1 beat)!",
+    def:"Cooked cookies, brownies, or cake in the oven.",
+    ex:"{P2} baked chocolate chip cookies at home on Sunday.",
+    query:"baking chocolate chip cookies kitchen happy", alt:["fresh cookies tray","baking kitchen"], color:"gold"
+  },
+  {
+    id:"chatted", num:14, tab:"home", type:"reg", v1:"chat", v2:"chatted", ed:"/ɪd/", emoji:"💬",
+    word:"chatted online", syl:"CHA-tid (double 't' + /ɪd/)", es:"platiqué en línea",
+    trap:"Double 't' (chat → chatted) AND +1 beat (/ɪd/) because 'chat' ends in /t/!",
+    def:"Talked in a relaxed way with friends in person or by text/voice note.",
+    ex:"We chatted on WhatsApp for thirty minutes after school yesterday.",
+    query:"person texting smartphone smiling", alt:["friends chatting cafe","smartphone messages"], color:"blue"
+  },
+  {
+    id:"bought", num:15, tab:"home", type:"irreg", v1:"buy", v2:"bought", ed:null, emoji:"🧋",
+    word:"bought (buy → bought)", syl:"BAWT (silent 'gh'!)", es:"compré / compró",
+    trap:"Spelled B-O-U-G-H-T, pronounced BAWT! Negative: 'didn't buy'.",
+    def:"Past form of BUY — paid money for snacks, clothes, or a drink.",
+    ex:"{P2} bought iced boba tea at the mall because it was hot outside.",
+    query:"iced boba bubble tea drink cafe", alt:["shopping bags cafe","bubble tea cup"], color:"amethyst"
+  },
+  {
+    id:"made", num:16, tab:"home", type:"irreg", v1:"make", v2:"made", ed:null, emoji:"🍿",
+    word:"made (make → made)", syl:"MAYD (long 'a')", es:"hice / preparó",
+    trap:"Irregular past of MAKE! Negative: 'didn't make' (never 'didn't made').",
+    def:"Past form of MAKE — created art, snacks, or a plan.",
+    ex:"{P1} made popcorn and drew an anime poster on Saturday afternoon!",
+    query:"delicious snacks bowl popcorn movie night", alt:["sketchbook drawing art","popcorn bowl"], color:"rose"
+  }
+];
+const CARD_BY_ID = Object.fromEntries(CARDS.map(c => [c.id, c]));
+
+/* ================= LESSON DATA ================= */
+const RETRIEVAL = [
+  { id:"r0", q:'1. Stative Verb Firewall: "Right now, {P1} is wanting boba tea."', ans:"wants", disp:"{P1} wants boba tea.", hint:"Feelings/desires (want, like, love) NEVER take -ing! Use Present Simple (wants)." },
+  { id:"r1", q:'2. Class 4 Habit vs. Live: "Usually {P2} wears jeans, but today {P2} wearing a hoodie."', ans:"is wearing", disp:"today {P2} is wearing a hoodie.", hint:"Live Camera needs 2 partners: BE (is) + verb-ING!" }
+];
+
+const POLL_SETS = {
+  y: [
+    { id:"stayed", title:"Cozy Home vs. Going Out", q:"Did you stay home or go out last weekend?", optA:"Stayed home (cozy!)", optB:"Went out!", reasons:["it was super relaxing","I went to the park","I stayed in pajamas"] },
+    { id:"watched", title:"Movie or Series Marathon", q:"Did you watch a movie or show yesterday?", optA:"Yes, I watched one!", optB:"No, I didn't", reasons:["it was hilarious","I had homework","I played games instead"] }
+  ],
+  t: [
+    { id:"last_weekend", title:"Sleeping In vs. Early Alarm", q:"Did you sleep in past 9:30 AM last Saturday?", optA:"Yes, I slept in!", optB:"No, early bird!", reasons:["I was exhausted from exams","I had morning plans","it was awesome"] },
+    { id:"went", title:"Mall, Cafe, or Family Visit", q:"Did you go to a cafe, mall, or visit family last weekend?", optA:"Yes, I went out!", optB:"No, I stayed home", reasons:["I bought a cool snack","we ate together","I needed rest"] }
+  ]
+};
+
+const CHAT_LINES = [
+  { who:"a", tag:"{P1}", line:"Hey {P2}! What did you do last weekend? Did you stay home?", say:"Hey {P2}! What did you do last weekend? Did you stay home?", pitch:1.12 },
+  { who:"b", tag:"{P2}", line:"On Saturday I went to the mall with my cousin! We bought iced boba and ate spicy tacos.", say:"On Saturday I went to the mall with my cousin! We bought iced boba and ate spicy tacos.", pitch:0.88 },
+  { who:"a", tag:"{P1}", line:"Yum! Did you watch a movie at the theater too?", say:"Yum! Did you watch a movie at the theater too?", pitch:1.12 },
+  { who:"b", tag:"{P2}", line:"No, I didn't! We didn't see a movie because it was super crowded. What about you? Did you play soccer?", say:"No, I didn't! We didn't see a movie because it was super crowded. What about you? Did you play soccer?", pitch:0.88 },
+  { who:"a", tag:"{P1}", line:"Yes, I played soccer on Saturday morning! Then on Sunday I stayed home, visited my grandma, and watched cartoons!", say:"Yes, I played soccer on Saturday morning! Then on Sunday I stayed home, visited my grandma, and watched cartoons!", pitch:1.12 },
+  { who:"b", tag:"{P2}", line:"Awesome! Yesterday evening I finally stayed home too—I had ice cream and it was so relaxing!", say:"Awesome! Yesterday evening I finally stayed home too. I had ice cream and it was so relaxing!", pitch:0.88 }
+];
+
+const DETAIL_QS = [
+  { id:0, q:"1. Where did {P2} go on Saturday?", opts:["To the mall with a cousin","To soccer practice","To school"], ans:0 },
+  { id:1, q:"2. Did {P2} see a movie at the theater?", opts:["Yes, watched two movies","No, didn't (it was crowded!)","Yes, on Sunday night"], ans:1 },
+  { id:2, q:"3. What did {P1} do on Sunday?", opts:["Went to the mall","Stayed home, visited grandma & watched cartoons","Studied for exams all day"], ans:1 }
+];
+
+const READING_QS = [
+  { id:0, q:"1. Why did Mateo stay inside on Saturday?", opts:["He was sick","It rained all morning","He had a big test"], ans:1 },
+  { id:1, q:"2. What did Valeria do BEFORE she visited her aunt?", opts:["She finished her essay and ate lunch","She went to the mall","She played soccer"], ans:0 }
+];
+
+const DISCOVERY = [
+  { q:'Compare "watched / played / visited" vs. "went / ate / saw / had". How does English show past actions?', ico:"went",
+    opts:["Regular verbs add -ed (watched); Irregular verbs change shape completely (go → went, eat → ate)!","Add -s for she/he: 'She wents' and 'She watcheds'.","Every verb in English ends in -ed."],
+    ans:0, hint:"Look at the dialogue: 'I went', 'We ate', 'I played', 'I visited'. Do any of them add -s for she?",
+    why:"Two past families! Regular verbs add -ed (no -s for he/she!), and irregular verbs use their special V2 word (went, ate, saw, had).",
+    es:"¡Dos familias en pasado! Los regulares agregan -ed (sin -s para she/he) y los irregulares cambian su forma (went, ate, saw, had)." },
+  { q:'Look at "Did you watch?" and "We didn\'t see" — Where did the past form go?!', ico:"watched",
+    opts:["Keep past twice: 'Did you watched?' and 'didn't saw'.","Past Magnet Rule! DID and DIDN'T catch the past tag, so the main verb snaps back to base V1!","Use 'Do' for I/you and 'Did' only for she/he."],
+    ans:1, hint:"Look right after 'Did you...' and 'We didn't...' in the dialogue — is it 'saw' or 'see'?",
+    why:"Just like DOES in Present Simple, DID / DIDN'T acts like a magnet! Once 'did / didn't' is there, the main verb ALWAYS returns to base V1.",
+    es:"¡Regla del Imán en Pasado! DID y DIDN'T atrapan el tiempo pasado, así que el verbo principal queda en forma base (go, eat, see)." },
+  { q:'Look at "last weekend", "yesterday", and "on Saturday". Which rule is true?', ico:"last_weekend",
+    opts:["Never put 'the' before last/yesterday ('last weekend', NOT 'the last weekend')!","Always say 'yesterday night' instead of 'last night'.","Say 'the last Saturday' every time."],
+    ans:0, hint:"Check lines 1 and 6: did they say 'the last weekend' or 'last weekend'?",
+    why:"English drops 'the' before yesterday / last night / last weekend — and uses ON for specific days (on Saturday)!",
+    es:"En inglés NUNCA digas 'the last weekend' ni 'yesterday night': di 'last weekend', 'last night' y 'on Saturday'." },
+  { q:'Look at "because it was super crowded" and "it was so relaxing!" — Why is "it" mandatory?', ico:"it_was",
+    opts:["Because 'it' can be dropped like Spanish 'porque estuvo'.","English ALWAYS needs a subject before 'was' ('because IT was...').","'It was' means 'usually'."],
+    ans:1, hint:"Remember Classes 2–4: can an English verb start without a subject?",
+    why:"Spanish drops the subject ('estuvo increíble'), but English NEVER does! Always say 'because it was + adjective'.",
+    es:"En español omitimos el sujeto ('porque estuvo...'), pero en inglés SIEMPRE di 'because IT was...'." }
+];
+
+const MIX_VERBS = [
+  { id:"watched", phr:"watch a movie", v1:"watch", vs:"watches", v2:"watched", obj:"a movie", beat:"WAHCHT (1 beat · /t/)", tip:"Crisp /t/, zero extra syllable!",
+    whP:{ What:"What {aux} {s} {vb}?", When:"When {aux} {s} {vb}?", Why:"Why {aux} {s} {vb}?" } },
+  { id:"played", phr:"play soccer", v1:"play", vs:"plays", v2:"played", obj:"soccer", beat:"PLAYD (1 beat · /d/)", tip:"Keep 'y' + 1 smooth /d/ beat!",
+    whP:{ What:"What {aux} {s} {vb}?", Where:"Where {aux} {s} {vb} soccer?", When:"When {aux} {s} {vb} soccer?" } },
+  { id:"stayed", phr:"stay home", v1:"stay", vs:"stays", v2:"stayed", obj:"home", beat:"STAYD (no 'e-'!)", tip:"Snake /s/ start + 1 smooth /d/!",
+    whP:{ Why:"Why {aux} {s} {vb} home?", When:"When {aux} {s} {vb} home?" } },
+  { id:"visited", phr:"visit family", v1:"visit", vs:"visits", v2:"visited", obj:"family", beat:"VIH-zih-tid (+1 beat!)", tip:"Ends in /t/ → +1 beat /ɪd/!",
+    whP:{ Who:"Who {aux} {s} {vb}?", When:"When {aux} {s} {vb} family?" } },
+  { id:"went", phr:"go to the mall", v1:"go", vs:"goes", v2:"went", obj:"to the mall", beat:"WENT (irreg V2)", tip:"Magnet: Did she GO? / didn't GO!",
+    whP:{ Where:"Where {aux} {s} {vb}?", Who:"Who {aux} {s} {vb} with?", When:"When {aux} {s} {vb} to the mall?" } },
+  { id:"ate", phr:"eat tacos", v1:"eat", vs:"eats", v2:"ate", obj:"tacos", beat:"AYT (sounds like 8!)", tip:"Magnet: Did you EAT? / didn't EAT!",
+    whP:{ What:"What {aux} {s} {vb}?", Where:"Where {aux} {s} {vb} tacos?", Why:"Why {aux} {s} {vb} tacos?" } },
+  { id:"saw", phr:"see a cool show", v1:"see", vs:"sees", v2:"saw", obj:"a cool show", beat:"SAW (open vowel)", tip:"Magnet: Did you SEE? / didn't SEE!",
+    whP:{ What:"What {aux} {s} {vb}?", Where:"Where {aux} {s} {vb} a show?" } },
+  { id:"had", phr:"have ice cream", v1:"have", vs:"has", v2:"had", obj:"ice cream", beat:"HAD (no 'hads'!)", tip:"Same HAD for everyone! Magnet: didn't HAVE.",
+    whP:{ What:"What {aux} {s} {vb}?", When:"When {aux} {s} {vb} ice cream?" } }
+];
+const SIG_HABIT = ["usually", "every weekend", "on Saturdays"];
+const SIG_PAST = ["last weekend", "yesterday", "last night"];
+const WH_LIST = ["What", "Where", "Why", "Who", "When"];
+
+const ED_SORT_CORE = [
+  { id:"watched", w:"watched", snd:"/t/", h:"1 clap: crisp /t/ after /ch/ ('wahcht')" },
+  { id:"played", w:"played", snd:"/d/", h:"1 clap: smooth /d/ after vowel ('playd')" },
+  { id:"stayed", w:"stayed", snd:"/d/", h:"1 clap: smooth /d/ after vowel ('stayd')" },
+  { id:"visited", w:"visited", snd:"/ɪd/", h:"3 claps! Ends in /t/ → +1 beat ('VIH-zih-tid')" }
+];
+const ED_SORT_BONUS = [
+  { id:"baked", w:"baked", snd:"/t/", h:"1 clap: crisp /t/ after /k/ ('baykt')" },
+  { id:"chatted", w:"chatted", snd:"/ɪd/", h:"2 claps! Ends in /t/ → +1 beat ('CHA-tid')" }
+];
+
+const TRAPS = [
+  { id:"t0", who:"a", bad:"Did you <span class='trap-hl'>went</span> to the park yesterday?", fix:"go", full:"Did you go to the park yesterday?", clue:"Past Magnet Rule: DID already caught the past! Snap 'went' back to base V1:" },
+  { id:"t1", who:"b", bad:"{P2} didn't <span class='trap-hl'>ate</span> spicy tacos.", fix:"eat", full:"{P2} didn't eat spicy tacos.", clue:"Past Magnet Rule: DIDN'T catches the past! Main verb stays simple:" },
+  { id:"t2", who:"a", bad:"Yesterday {P1} <span class='trap-hl'>watch</span> a funny movie.", fix:"watched", full:"Yesterday {P1} watched a funny movie.", clue:"'Yesterday' = finished past time! Add regular -ed:" },
+  { id:"t3", who:"b", bad:"We stayed home because <span class='trap-hl'>was</span> super rainy.", fix:"it was", full:"We stayed home because it was super rainy.", clue:"Pro-Drop Firewall: Never drop 'it' before 'was' after because!" },
+  { id:"t4", who:"a", bad:"Last night I <span class='trap-hl'>play</span> video games with my brother.", fix:"played", full:"Last night I played video games with my brother.", clue:"'Last night' = finished past time! Add -ed to play:" },
+  { id:"t5", who:"b", bad:"Right now I <span class='trap-hl'>am loving</span> this new song!", fix:"love", full:"Right now I love this new song!", clue:"Class 4 Stative Firewall: 'love / like / want' NEVER take -ing!" }
+];
+
+const SCRAMBLES = [
+  { who:"a", words:["What","did","you","eat","yesterday?"], shuf:[3,0,4,1,2], ans:"What did you eat yesterday?", rep:"Reply aloud: Yesterday I ate ___ because it was ___!" },
+  { who:"b", words:["{P2}","didn't","go","to school","last","Saturday."], shuf:[4,1,0,5,2,3], ans:"{P2} didn't go to school last Saturday.", rep:"Follow-up (Wh-): Where did {P2} go instead?" },
+  { who:"a", words:["Did","{P1}","stay","home","last","night?"], shuf:[3,0,4,1,5,2], ans:"Did {P1} stay home last night?", rep:"Reply aloud: Yes, {P1} did! / No, {P1} didn't!" },
+  { who:"b", words:["Usually","I study,","but","last weekend","I went","to the mall!"], shuf:[4,1,5,0,3,2], ans:"Usually I study, but last weekend I went to the mall!", rep:"Stretch: Ask a follow-up with 'Who did you go with?'" }
+];
+
+const SPY_CARDS = [
+  { name:"Rainy Cozy", title:"Cozy Rainy Weekend", emoji:"🌧️", ico:"stayed",
+    facts:[{ k:"Stayed", v:"Stayed home in pajamas" }, { k:"Watched", v:"Watched 2 funny movies" }, { k:"Ate", v:"Ate hot soup & popcorn" }, { k:"Didn't", v:"Didn't go to the park (rainy!)" }],
+    clues:["I stayed home in my pajamas!","I watched two funny movies because it was rainy.","I didn't go to the park!"] },
+  { name:"Beach & Tacos", title:"Beach & Tacos Trip", emoji:"🌮", ico:"ate",
+    facts:[{ k:"Went", v:"Went to the beach on Saturday" }, { k:"Ate", v:"Ate spicy tacos & lime" }, { k:"Played", v:"Played volleyball on the sand" }, { k:"Didn't", v:"Didn't stay home or watch TV" }],
+    clues:["I went to the beach on Saturday!","We ate spicy tacos because they were delicious!","I didn't stay home!"] },
+  { name:"Mall & Boba", title:"Mall Movie & Boba Night", emoji:"🧋", ico:"went",
+    facts:[{ k:"Went", v:"Went to the mall with friends" }, { k:"Saw", v:"Saw an action movie" }, { k:"Had", v:"Had iced boba tea" }, { k:"Didn't", v:"Didn't study for exams" }],
+    clues:["I went to the mall with my friends!","We saw a cool movie and had boba tea.","I didn't study on Saturday night!"] },
+  { name:"Family Party", title:"Big Family Party", emoji:"🏡", ico:"visited",
+    facts:[{ k:"Visited", v:"Visited grandma & cousins" }, { k:"Ate", v:"Ate cake & grilled food" }, { k:"Had", v:"Had a huge birthday party" }, { k:"Didn't", v:"Didn't play video games" }],
+    clues:["I visited my grandma and cousins!","We had a big party and ate cake!","I didn't play video games—it was noisy and fun!"] },
+  { name:"Soccer Cup", title:"Weekend Soccer Cup", emoji:"⚽", ico:"played",
+    facts:[{ k:"Played", v:"Played 2 soccer games on Sunday" }, { k:"Went", v:"Went to the big stadium field" }, { k:"Had", v:"Had cold water & fruit" }, { k:"Didn't", v:"Didn't sleep in (woke up at 7!)" }],
+    clues:["I played two soccer games on Sunday!","I went to the stadium field early.","I didn't sleep in because it was a tournament!"] },
+  { name:"Exam Prep", title:"Quiz-Ready Study Weekend", emoji:"📚", ico:"yesterday",
+    facts:[{ k:"Stayed", v:"Stayed at the desk on Sunday" }, { k:"Had", v:"Had iced coffee & snacks" }, { k:"Chatted", v:"Chatted briefly with classmates" }, { k:"Didn't", v:"Didn't go to the mall or movies" }],
+    clues:["I stayed home and studied for Monday's quiz.","I had iced coffee to stay awake!","I didn't go to the mall or watch a movie!"] }
+];
+
+const SPY_ICON_VERBS = [
+  { id:"stayed", w:"stay home" }, { id:"went", w:"go out" }, { id:"watched", w:"watch a movie" },
+  { id:"ate", w:"eat / have food" }, { id:"played", w:"play sports" }, { id:"visited", w:"visit family" }
+];
+
+const POD_KWS = [
+  { id:"stayed", w:"stayed home" }, { id:"went", w:"went out / mall" }, { id:"watched", w:"watched a show" },
+  { id:"ate", w:"ate snacks / tacos" }, { id:"played", w:"played games / sport" }, { id:"visited", w:"visited family" },
+  { id:"had", w:"had fun / ice cream" }, { id:"it_was", w:"because it was..." }
+];
+
+const BOSS_QS = [
+  { id:"b0", area:"Past Magnet (?)", q:"Choose the right question: '___ to the mall last Saturday?'", opts:["Did you went","Did you go","Do you went","Went you"], ok:1, why:"DID catches the past like a magnet, so 'go' stays in base V1!" },
+  { id:"b1", area:"Past Magnet (-)", q:"Fix the negative: '{P1} ___ horror movies last night.'", opts:["didn't watched","not watched","didn't watch","wasn't watch"], ok:2, why:"DIDN'T + base V1: 'didn't watch' (never double past!)." },
+  { id:"b2", area:"-ed Sound Beat", q:"Which -ed verb adds an EXTRA syllable (+1 beat /ɪd/)?", opts:["watched","played","stayed","visited"], ok:3, why:"'visit' ends in /t/, so 'visited' has 3 beats (VIH-zih-tid). The others stay 1 beat!" },
+  { id:"b3", area:"Subject Firewall", q:"Complete naturally: 'We stayed home because ___ awesome and relaxing!'", opts:["was","it was","is","they was"], ok:1, why:"Never drop 'it' before 'was'! Always say 'because it was...'." }
+];
+
+const CANDOS = [
+  "Use 4 regular (-ed) & 4 irregular (went/ate/saw/had) past verbs",
+  "Use Past Magnet (Did you + V1? / didn't + V1) without double past",
+  "Pronounce watched (/t/), played (/d/), and visited (/ɪd/) cleanly",
+  "React with 'because it was...' and report what my partner did"
+];
+
+/* ================= STATE ================= */
+function freshState(){
+  return {
+    slide:0, xp:0, lvlA:1, lvlB:2, nameA:"Student A", nameB:"Student B",
+    slow:false, sfx:true, calm:false, es:false,
+    retIn:["",""], retOk:{},
+    pollSet:"y", pollIdx:0, pollVotes:{},
+    chatShown:false, tScript:false, gist:"", det:{}, rdAns:{}, disc:{},
+    mixSp:"a", mixTense:"past", mixSubj:"{P1}", mixPol:"+", mixSig:"last weekend", mixWh:"What", mixVerb:4, revMix:false,
+    sortAns:{}, cardTab:"core", collected:{},
+    trapIn:{}, trapRev:{}, trapOk:{}, scrIdx:0, scrPick:{}, scrDone:{},
+    spyRound:1, spyCard:0, spyHidden:true, spyPeekEnd:0, spyQCount:0, spyLog:[], spyQ:"", spyEv:"", spyResult:"", spyWins:0,
+    podStage:"prep", podTurn:1, podKwA:[], podKwB:[], podNote:"", podTextA:"", podTextB:"", podAwarded:false, podVerA:"", podVerB:"",
+    timerLeft:150, timerEnd:0, timerRun:false,
+    stars:["",""], upgrades:[{bad:"",fixed:"",done:false},{bad:"",fixed:"",done:false},{bad:"",fixed:"",done:false}],
+    bossPick:{}, bossDone:false, bossBest:0,
+    exitA:"", exitB:"", rateA:0, rateB:0, canA:[], canB:[],
+    deliverTo:DELIVER_DEFAULT, hwCopied:false, hwFail:false,
+    tTab:"clock", notes:{stars:[],ups:[]}, clkAcc:0, clkT0:Date.now()
+  };
+}
+
+function loadState(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORE) || "null");
+    if(!raw || !raw._t || (Date.now() - raw._t) > STATE_TTL) return null;
+    const base = freshState();
+    for(const k in base){
+      if(raw[k] !== undefined && typeof raw[k] === typeof base[k] && Array.isArray(raw[k]) === Array.isArray(base[k])){
+        if(k === "notes" && (!raw[k] || !Array.isArray(raw[k].stars) || !Array.isArray(raw[k].ups))) continue;
+        base[k] = raw[k];
+      }
+    }
+    return base;
+  }catch(e){ return null; }
+}
+function save(){ try{ S._t = Date.now(); localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+
+let S = loadState() || freshState();
+if(S.timerRun && !(S.slide === 8 && S.podStage === "interview")){
+  S.timerLeft = Math.max(0, Math.ceil((S.timerEnd - Date.now())/1000));
+  S.timerRun = false; S.timerEnd = 0;
+}
+if(!S.spyHidden && S.spyPeekEnd && Date.now() >= S.spyPeekEnd){ S.spyHidden = true; S.spyPeekEnd = 0; }
+
+const p1 = () => (S.nameA || "").trim() || "Student A";
+const p2 = () => (S.nameB || "").trim() || "Student B";
+const lvl = w => w === "b" ? S.lvlB : S.lvlA;
+const subP = s => String(s == null ? "" : s).replace(/\{P1\}/g, p1()).replace(/\{P2\}/g, p2());
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const clean = s => String(s || "").trim().toLowerCase().replace(/[’‘]/g, "'");
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmtT = sec => { const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };
+
+/* ================= AUDIO (WEBAUDIO SFX + IOS-HARDENED TTS + CONFETTI) ================= */
+let audioCtx = null;
+function chime(kind){
+  if(!S.sfx) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    if(!audioCtx) audioCtx = new AC(); if(audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const seq = kind==="done" ? [523.25,659.25,783.99,1046.5] : (kind==="match" ? [587.33,880] : (kind==="err" ? [329.63,277.18] : [523.25,659.25]));
+    seq.forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, now + i*0.075);
+      g.gain.setValueAtTime(0.001, now + i*0.075);
+      g.gain.exponentialRampToValueAtTime(0.075, now + i*0.075 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i*0.075 + 0.22);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + i*0.075); o.stop(now + i*0.075 + 0.24);
+    });
+  }catch(e){}
+}
+
+const audioOK = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+let voices = [], actSpk = "", spkTm = null, spkDeb = null, seqIdx = -1, seqTm = null;
+function loadV(){ if(audioOK){ try{ voices = window.speechSynthesis.getVoices() || []; }catch(e){ voices = []; } } }
+if(audioOK){ loadV(); try{ window.speechSynthesis.addEventListener("voiceschanged", loadV); }catch(e){ window.speechSynthesis.onvoiceschanged = loadV; } }
+function pickV(){
+  const pref = /Samantha|Ava|Allison|Aria|Jenny|Google US English/i;
+  const en = voices.filter(v => (v.lang||"").toLowerCase().indexOf("en") === 0);
+  return en.filter(v => pref.test(v.name))[0] || en[0] || null;
+}
+function clrSpk(){ actSpk = ""; clearTimeout(spkTm); document.querySelectorAll(".is-spk").forEach(e => e.classList.remove("is-spk")); }
+function mkSpk(id, ms){
+  clrSpk(); if(!id) return; actSpk = id;
+  document.querySelectorAll(`[data-spkid="${id}"]`).forEach(e => e.classList.add("is-spk"));
+  spkTm = setTimeout(clrSpk, ms || 5200);
+}
+function stopSeq(){ clearTimeout(seqTm); seqIdx = -1; const b = document.getElementById("playAllBtn"); if(b) b.textContent = "🔊 Play 2-Voice Audio"; }
+function speak(txt, id, cb, pitch){
+  if(!txt) return;
+  if(!audioOK){ showToast("Audio unavailable on this browser — read aloud together!"); if(cb) cb(); return; }
+  const ss = window.speechSynthesis; if(!voices.length) loadV();
+  const u = new SpeechSynthesisUtterance(subP(txt));
+  u.lang = "en-US"; const v = pickV(); if(v) u.voice = v;
+  u.rate = S.slow ? 0.72 : 0.94; u.pitch = pitch || 1;
+  mkSpk(id, Math.max(2400, txt.length * (S.slow ? 120 : 85)));
+  let done = false; const fin = () => { if(done) return; done = true; clrSpk(); if(cb) cb(); };
+  u.onend = fin;
+  u.onerror = ev => { fin(); if(ev && ev.error && ev.error !== "interrupted" && ev.error !== "canceled") showToast("No sound? Turn off silent switch & check volume."); };
+  clearTimeout(spkDeb); try{ if(ss.paused) ss.resume(); }catch(e){}
+  if(ss.speaking || ss.pending){ ss.cancel(); spkDeb = setTimeout(()=>{ try{ ss.speak(u); }catch(e){ fin(); } }, 75); }
+  else { try{ ss.speak(u); }catch(e){ fin(); } }
+}
+function playChatNext(){
+  if(seqIdx < 0 || seqIdx >= CHAT_LINES.length || S.slide !== 2){ stopSeq(); return; }
+  const c = CHAT_LINES[seqIdx], b = document.getElementById("playAllBtn");
+  if(b) b.textContent = `⏹️ Stop (${seqIdx+1}/${CHAT_LINES.length})`;
+  speak(c.say, "chat_" + seqIdx, () => {
+    if(seqIdx < 0 || S.slide !== 2) return;
+    seqIdx++; seqTm = setTimeout(playChatNext, 340);
+  }, c.pitch);
+}
+const wave = () => '<span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+const FX = {
+  c:null, x:null, p:[], on:false, last:0,
+  init(){ this.c = document.getElementById("fx"); this.x = this.c.getContext ? this.c.getContext("2d") : null; this.size(); window.addEventListener("resize", () => this.size()); },
+  size(){ if(!this.x) return; const d = window.devicePixelRatio || 1; this.c.width = window.innerWidth*d; this.c.height = window.innerHeight*d; this.x.setTransform(d,0,0,d,0,0); },
+  confetti(n=36){
+    if(!this.x || S.calm || (window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches)) return;
+    const cols = ["#a855f7","#38bdf8","#fbbf24","#34d399","#fb7185","#ffffff"];
+    for(let i=0;i<n;i++) this.p.push({ x:Math.random()*window.innerWidth, y:-15, vx:(Math.random()-.5)*150, vy:130+Math.random()*180, w:7+Math.random()*6, h:9+Math.random()*7, col:cols[i%cols.length], rot:Math.random()*6, life:0, max:2.2+Math.random() });
+    if(!this.on){ this.on = true; this.last = performance.now(); requestAnimationFrame(t => this.loop(t)); }
+  },
+  loop(t){
+    const dt = Math.min(0.05, (t - this.last)/1000); this.last = t;
+    this.x.clearRect(0,0,window.innerWidth,window.innerHeight);
+    this.p = this.p.filter(p => p.life < p.max);
+    this.p.forEach(p => { p.life += dt; p.y += p.vy*dt; p.x += p.vx*dt; p.rot += 3.2*dt; this.x.save(); this.x.translate(p.x,p.y); this.x.rotate(p.rot); this.x.fillStyle = p.col; this.x.fillRect(-p.w/2,-p.h/2,p.w,p.h); this.x.restore(); });
+    if(this.p.length) requestAnimationFrame(tt => this.loop(tt));
+    else { this.on = false; this.x.clearRect(0,0,window.innerWidth,window.innerHeight); }
+  }
+};
+
+/* ================= PEXELS API ENGINE (HARDCODED KEYS + ROTATION + 7D CACHE) ================= */
+const photoCache = {}, inflight = {};
+let pxKeyIdx = 0;
+
+function xmlEsc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c])); }
+function makeSvgPoster(label){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c1d95"/><stop offset=".6" stop-color="#0f172a"/><stop offset="1" stop-color="#040711"/></linearGradient></defs><rect width="360" height="220" fill="url(#g)"/><circle cx="180" cy="95" r="38" fill="none" stroke="#c084fc" stroke-width="3"/><text x="180" y="102" fill="#fbbf24" font-family="sans-serif" font-weight="900" font-size="18" text-anchor="middle">★</text><text x="180" y="176" fill="#fde68a" font-family="sans-serif" font-weight="900" font-size="13" text-anchor="middle">${xmlEsc(String(label).toUpperCase())}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+async function pexelsFetch(q){
+  const url = "https://api.pexels.com/v1/search?query=" + encodeURIComponent(q) + "&per_page=4&orientation=landscape&locale=en-US";
+  for(let attempt=0; attempt<2; attempt++){
+    const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = setTimeout(() => { if(ctl) ctl.abort(); }, PEXELS_TIMEOUT);
+    try{
+      const res = await fetch(url, { headers: { Authorization: PEXELS_KEYS[pxKeyIdx % PEXELS_KEYS.length] }, signal: ctl ? ctl.signal : undefined });
+      clearTimeout(timer);
+      if(res.status === 429 && attempt === 0){ pxKeyIdx++; continue; }
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      return Array.isArray(data.photos) ? data.photos : [];
+    }catch(e){
+      clearTimeout(timer);
+      if(attempt === 1) throw e;
+      await sleep(350);
+    }
+  }
+  return [];
+}
+
+async function resolvePhoto(primaryQuery, altQueries=[]){
+  const key = "pexels_baac5_v1:" + primaryQuery;
+  if(photoCache[key]) return photoCache[key];
+  try{
+    const saved = JSON.parse(localStorage.getItem(key) || "null");
+    if(saved && saved._t && (Date.now() - saved._t) < PEXELS_TTL && Array.isArray(saved.c) && saved.c.length){
+      photoCache[key] = saved.c; return saved.c;
+    }
+  }catch(e){}
+  if(inflight[key]) return inflight[key];
+  inflight[key] = (async () => {
+    const list = [primaryQuery, ...altQueries].filter((q,i,a) => q && a.indexOf(q) === i);
+    for(const q of list){
+      try{
+        const photos = await pexelsFetch(q);
+        const cands = [];
+        photos.slice(0,3).forEach(p => {
+          const s = p.src || {};
+          [s.medium, s.large, s.landscape].filter(Boolean).forEach(src => {
+            cands.push({ src, photographer: p.photographer || "Pexels", photographerUrl: p.photographer_url || "https://www.pexels.com" });
+          });
+        });
+        if(cands.length){
+          photoCache[key] = cands;
+          try{ localStorage.setItem(key, JSON.stringify({ _t: Date.now(), c: cands })); }catch(e){}
+          return cands;
+        }
+      }catch(e){ return null; }
+    }
+    return null;
+  })();
+  const out = await inflight[key];
+  delete inflight[key];
+  return out;
+}
+
+function paintCardImg(img, cands){
+  let k = 0;
+  const cr = img.parentElement ? img.parentElement.querySelector(".credit") : null;
+  img.onload = () => {
+    img.classList.add("ok");
+    if(cr){ const p = cands[k]; cr.innerHTML = `📷 <a href="${esc(p.photographerUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.photographer)}</a> · Pexels`; }
+  };
+  img.onerror = () => { k++; if(k < cands.length) img.src = cands[k].src; };
+  img.referrerPolicy = "no-referrer";
+  img.src = cands[0].src;
+}
+
+function loadHeroPhoto(idx){
+  const s = SLIDES[idx];
+  const img = document.getElementById("hero-img-" + idx);
+  const cap = document.getElementById("hero-cap-" + idx);
+  if(!s || !s.query || !img) return;
+  if(!img.getAttribute("src")) img.src = makeSvgPoster(s.tag || "Class 5");
+  resolvePhoto(s.query, s.alt || []).then(cands => {
+    if(!cands){ if(cap) cap.textContent = "Brown American Academy · Class 5"; return; }
+    let k = 0;
+    img.onload = () => { const p = cands[k]; if(cap) cap.innerHTML = `Photo by <a href="${esc(p.photographerUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.photographer)}</a> on Pexels`; };
+    img.onerror = () => { k++; if(k < cands.length) img.src = cands[k].src; else img.src = makeSvgPoster(s.tag); };
+    img.referrerPolicy = "no-referrer";
+    img.src = cands[0].src;
+  });
+}
+
+async function loadSlideCardImages(idx){
+  const el = slideEls[idx]; if(!el) return;
+  const imgs = [...el.querySelectorAll("img[data-card]")].filter(i => !i.classList.contains("ok") && !i.dataset.loading);
+  let cursor = 0;
+  const worker = async () => {
+    while(cursor < imgs.length){
+      const img = imgs[cursor++];
+      const item = CARD_BY_ID[img.dataset.card]; if(!item) continue;
+      img.dataset.loading = "1";
+      const cands = await resolvePhoto(item.query, item.alt);
+      if(cands) paintCardImg(img, cands);
+      await sleep(80);
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+}
+
+/* ================= SHARED UI HELPERS ================= */
+function renderVocabCard(v){
+  const exTxt = subP(v.ex);
+  return `
+    <article class="card ${v.color} tcard ${S.collected[v.id]?"open":""}" data-cid="${v.id}" tabindex="0" role="button" aria-label="${esc(v.word)} card">
+      <div class="tc-img">
+        <span class="tc-emoji" aria-hidden="true">${v.emoji}</span>
+        <img data-card="${v.id}" alt="Photo for ${esc(v.word)}" decoding="async">
+        <span class="tc-num">#${v.num}</span>
+        <div class="tc-actbar">
+          <button type="button" class="tc-icon" data-act="saycard" title="Listen" aria-label="Listen to ${esc(v.word)}">🔊</button>
+          <button type="button" class="tc-icon" data-act="zoom" title="Spotlight view" aria-label="Spotlight ${esc(v.word)}">🔍</button>
+        </div>
+        <span class="credit"></span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-word">${esc(v.word)}</div>
+        <div><span class="syl-hint">${esc(v.syl)}</span></div>
+        <p style="font-size:.92rem">${esc(v.def)}</p>
+        <div class="l1-tag">🛡️ ${esc(v.trap)}</div>
+        <div class="tc-more">
+          <div><b>Example:</b> <i>"${esc(exTxt)}"</i></div>
+          <div class="gl" style="margin-top:.28rem"><b>Spanish bridge:</b> ${esc(v.es)}</div>
+          <div style="margin-top:.32rem;color:var(--emerald2);font-weight:800">🗣️ Say your own past sentence aloud!</div>
+        </div>
+        <div class="tc-hint">👆 Tap card to reveal example &amp; collect</div>
+      </div>
+    </article>`;
+}
+
+/* ================= 10 SLIDES / 7 ZONES ================= */
+const SLIDES = [
+  /* 0: Stage 1A — Retrieval & Welcome */
+  {
+    z:0, tag:"STAGE 1A · RETRIEVAL", query:"two smiling teenage friends cozy cafe weekend", alt:["friends laughing cafe","smiling students notebook"],
+    cue:"Stage 1 (0–5 min): Test sound, seal the Stative Verb Firewall from Class 4, and jump to the Weekend Pulse Poll!",
+    render(){
+      return `
+        <div class="card amethyst">
+          <div class="k"><span class="kdot"></span>BROWN AMERICAN ACADEMY · CLASS 5 <span class="scaf-pill scaf-high">High Support · Lead-In</span> <span class="student-pill sp-a">${esc(p1())} · L${S.lvlA}</span> <span class="student-pill sp-b">${esc(p2())} · L${S.lvlB}</span></div>
+          <h1>Weekend Replay: What Did You Do?</h1>
+          <p style="color:var(--sky2);font-size:1.03rem;margin-top:.28rem">Past Simple Part 1 · 12 Core Photo Cards · 2-Voice Blind Listening · Time-Machine Lab · Alibi Spy</p>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm blue" data-spkid="test_snd" onclick="speak('Welcome back '+p1()+' and '+p2()+'! Ready for Weekend Replay?','test_snd')">🔊 Test Sound ${wave()}</button>
+            <span style="font-size:.82rem;color:var(--text-muted)">iPhone/iPad? Turn silent mode off &amp; volume up.</span>
+          </div>
+        </div>
+        <div class="card blue">
+          <h3>⚡ 2-Minute Class 4 Retrieval (Stative Firewall &amp; Live Camera)</h3>
+          <p style="font-size:.92rem;color:var(--text-muted)">Say your fix aloud first, then type ONLY the corrected word(s) to unlock:</p>
+          <div class="diag-grid">${RETRIEVAL.map(r => {
+            const ok = !!S.retOk[r.id];
+            return `
+              <div class="diag-card">
+                <div style="font-weight:800;font-size:.94rem">${esc(subP(r.q))}</div>
+                <div style="display:flex;gap:.4rem">
+                  <input type="text" class="spell-input ${ok?"ok":""}" value="${esc(ok?subP(r.ans):(S.retIn[r.id]||""))}" ${ok?"disabled":""}
+                    placeholder="Say aloud or type fix..." oninput="S.retIn['${r.id}']=this.value;save()" onkeydown="if(event.key==='Enter') checkRet('${r.id}')">
+                  <button type="button" class="btn sm ${ok?"hit":"gold"}" ${ok?"disabled":""} onclick="checkRet('${r.id}')">${ok?"✓":"Check"}</button>
+                </div>
+                <div class="fb ${ok?"ok":""}" id="fb_ret_${r.id}" style="margin-top:.15rem;font-size:.86rem">${ok?"✓ "+esc(subP(r.disp)):""}</div>
+              </div>`;
+          }).join("")}</div>
+        </div>
+        <div class="stt-prompt">🗣️ Quick Warm-Up: Tell ${esc(TEACHER)} 1 thing you <b>did last weekend</b> (even in 1 sentence!) before we open the Live Poll!</div>
+        <div class="op"><button type="button" class="btn gold" onclick="go(1)">🚀 Go to Weekend Pulse Poll</button></div>`;
+    }
+  },
+
+  /* 1: Stage 1B — Weekend Pulse Poll */
+  {
+    z:0, tag:"STAGE 1B · WEEKEND PULSE", query:"cozy weekend pajamas coffee movie", alt:["friends talking weekend park","happy weekend brunch"],
+    cue:"Stage 1 (0–5 min): Predict if {P1} & {P2} match, cast your Weekend Pulse votes, and contrast aloud!",
+    render(){
+      const list = POLL_SETS[S.pollSet] || POLL_SETS.y;
+      const item = list[S.pollIdx] || list[0];
+      const kb = `${S.pollSet}_${S.pollIdx}`;
+      const vPred = S.pollVotes[kb+"_pred"], vA = S.pollVotes[kb+"_a"], vB = S.pollVotes[kb+"_b"];
+      let banner = "";
+      if(vA && vB){
+        if(vA === "a" && vB === "a") banner = `<div class="card emerald" style="margin-top:.7rem"><b>🎉 SAME VIBE!</b> Say aloud: <i>"Me too! We both did that!"</i> <button type="button" class="btn sm gold" data-spkid="pm" onclick="speak('Me too! We both did that!','pm')">🔊 Listen ${wave()}</button></div>`;
+        else if(vA === "b" && vB === "b") banner = `<div class="card amethyst" style="margin-top:.7rem"><b>🎉 SAME VIBE (NEGATIVE)!</b> Say aloud: <i>"Me neither! I didn't do that!"</i> <button type="button" class="btn sm gold" data-spkid="pm" onclick="speak('Me neither! I did not do that!','pm')">🔊 Listen ${wave()}</button></div>`;
+        else banner = `<div class="card gold" style="margin-top:.7rem"><b>⚡ OPPOSITES!</b> Contrast aloud: <i>"${esc(p1())}..., BUT ${esc(p2())}..."</i> <button type="button" class="btn sm blue" data-spkid="pm" onclick="speak(p1()+' and '+p2()+' had different weekends!','pm')">🔊 Listen ${wave()}</button></div>`;
+      }
+      return `
+        <div class="card emerald">
+          <div class="k"><span class="kdot"></span>STAGE 1 · LIVE WEEKEND PULSE <span class="scaf-pill scaf-high">High Support · Pair Check-In</span></div>
+          <h2>Did ${esc(p1())} &amp; ${esc(p2())} Have the Same Weekend?</h2>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm ${S.pollSet==="y"?"amethyst":""}" onclick="S.pollSet='y';S.pollIdx=0;renderSlide(1)">Set 1 (${esc(p1())})</button>
+            <button type="button" class="btn sm ${S.pollSet==="t"?"blue":""}" onclick="S.pollSet='t';S.pollIdx=0;renderSlide(1)">Set 2 (${esc(p2())})</button>
+            <button type="button" class="btn sm gold" onclick="S.pollIdx=(S.pollIdx===0?1:0);renderSlide(1)">Switch Poll (${S.pollIdx+1} / 2)</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="card amethyst">
+            <div class="k"><span class="kdot"></span>POLL ${S.pollIdx+1}: ${esc(item.title.toUpperCase())}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.35rem">
+              <h3>${esc(item.q)}</h3>
+              <button type="button" class="btn sm blue" data-spkid="pq" onclick="speak('${esc(item.q)}','pq')">🔊 ${wave()}</button>
+            </div>
+            <div style="margin-top:.6rem;font-size:.84rem;font-weight:800;color:var(--gold2)">1. Predict Match BEFORE Answering:</div>
+            <div class="wrapbtns">
+              <button type="button" class="btn sm ${vPred==="same"?"emerald":""}" onclick="votePoll('${kb}_pred','same')">Same Vibe!</button>
+              <button type="button" class="btn sm ${vPred==="diff"?"rose":""}" onclick="votePoll('${kb}_pred','diff')">Opposites!</button>
+            </div>
+            <div style="margin-top:.7rem;font-size:.84rem;font-weight:800;color:var(--amethyst2)">2. ${esc(p1())} (L${S.lvlA}):</div>
+            <div class="wrapbtns">
+              <button type="button" class="btn sm ${vA==="a"?"hit":""}" onclick="votePoll('${kb}_a','a')">${esc(item.optA)}</button>
+              <button type="button" class="btn sm ${vA==="b"?"miss":""}" onclick="votePoll('${kb}_a','b')">${esc(item.optB)}</button>
+            </div>
+            <div style="margin-top:.7rem;font-size:.84rem;font-weight:800;color:var(--sky2)">3. ${esc(p2())} (L${S.lvlB}):</div>
+            <div class="wrapbtns">
+              <button type="button" class="btn sm ${vB==="a"?"hit":""}" onclick="votePoll('${kb}_b','a')">${esc(item.optA)}</button>
+              <button type="button" class="btn sm ${vB==="b"?"miss":""}" onclick="votePoll('${kb}_b','b')">${esc(item.optB)}</button>
+            </div>
+          </div>
+          <div class="card blue">
+            <h3>🗣️ Differentiated Speaking Frames</h3>
+            <div class="box" style="border-left:4px solid var(--amethyst2)">
+              <b style="color:var(--amethyst2)">${esc(p1())} (L${S.lvlA}):</b><br>
+              ${S.lvlA === 1 ? `<i>"Last weekend I ... because <b>it was</b> ${esc(item.reasons[0])}!"</i>
+              <div class="wrapbtns">${item.reasons.map(r => `<button type="button" class="btn sm" onclick="speak('because it was ${esc(r)}','')">🔊 because ${esc(r)}</button>`).join("")}</div>`
+              : `<i>"Say your past sentence + <b>because it was...</b>"</i>`}
+            </div>
+            <div class="box" style="border-left:4px solid var(--sky2)">
+              <b style="color:var(--sky2)">${esc(p2())} (L${S.lvlB}):</b><br>
+              <i>"Usually on Saturdays I ..., <b>but last weekend</b> I ... because it was .... What about you, ${esc(p1())}?"</i>
+            </div>
+            ${banner}
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 2: Stage 2A — Blind Listening & Short Reading */
+  {
+    z:1, tag:"STAGE 2A · BLIND LISTENING", query:"two friends listening voice message headphones smiling", alt:["teen texting smartphone headphones","two friends cafe talking"],
+    cue:"Stage 2 (5–15 min): Listen BLIND first to answer the Gist Check, then reveal the dialogue & read Mateo and Valeria's recaps!",
+    render(){
+      const rdTxt = "On Saturday morning, Mateo didn't play soccer because it rained, so he stayed home and played video games. In the afternoon, he visited his grandpa and ate warm bread. Valeria had a busy Saturday! First, she finished an essay. Then, she went to the mall with friends, saw a hilarious movie, and had iced boba tea!";
+      return `
+        <div class="card blue">
+          <div class="k"><span class="kdot"></span>STAGE 2 · BLIND LISTENING &amp; READING <span class="scaf-pill scaf-med">Medium Support · Reception</span></div>
+          <h2>"Sunday Night Voice Notes"</h2>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm gold" id="playAllBtn" onclick="togglePlayAll()">${seqIdx>=0?"⏹️ Stop ("+(seqIdx+1)+"/"+CHAT_LINES.length+")":"🔊 Play 2-Voice Audio"}</button>
+            <button type="button" class="btn sm amethyst" onclick="S.chatShown=!S.chatShown;renderSlide(2)">${S.chatShown?"🙈 Hide Dialogue":"👁️ Reveal Dialogue & Details"}</button>
+            <button type="button" class="btn sm ${S.tScript?"emerald":""}" onclick="S.tScript=!S.tScript;renderSlide(2)">👨‍🏫 Teacher Reads Live</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="card amethyst">
+            <h3>📱 ${S.chatShown ? "Tap Any Bubble to Hear It" : "Blind Listening Challenge (Text Hidden!)"}</h3>
+            ${!S.chatShown ? `
+              <div class="box" style="border:1.5px dashed var(--sky2)">
+                <b>Listen first!</b> Tap <i>Play 2-Voice Audio</i> (or listen to ${esc(TEACHER)} read live) and answer the Gist Check before revealing the script.
+              </div>
+              ${S.tScript ? `<div class="box" style="margin-top:.6rem;font-size:.86rem"><b style="color:var(--gold2)">Teacher Live Script:</b>${CHAT_LINES.map(c => `<div style="margin-top:.25rem"><b>${esc(subP(c.tag))}:</b> ${esc(subP(c.line))}</div>`).join("")}</div>` : ""}`
+            : `<div class="chat-wrap">${CHAT_LINES.map((c, ci) => `
+                <div class="chat-bub ${c.who==="a"?"stu-a":"stu-b"} ${actSpk==="chat_"+ci?"is-spk":""}" data-spkid="chat_${ci}" role="button" tabindex="0" onclick="stopSeq();speak('${esc(c.say)}','chat_${ci}',null,${c.pitch})">
+                  <div style="flex:1;min-width:0">
+                    <div class="chat-who">${esc(subP(c.tag))}</div>
+                    <div style="font-size:.96rem;font-weight:700">${esc(subP(c.line))}</div>
+                  </div>
+                  ${wave()}
+                </div>`).join("")}</div>`}
+          </div>
+          <div class="stack" style="margin-top:0">
+            <div class="card gold">
+              <b>1. Listening Gist Check:</b> Who stayed home on Sunday and who went to the mall on Saturday?
+              <div class="wrapbtns">
+                <button type="button" class="btn sm ${S.gist==="ok"?"hit":""}" onclick="pickGist('ok')">${esc(p1())} played soccer &amp; visited grandma; ${esc(p2())} went to the mall!</button>
+                <button type="button" class="btn sm ${S.gist==="bad"?"miss":""}" onclick="pickGist('bad')">Both friends went to the movie theater together!</button>
+              </div>
+              <div class="fb ${S.gist==="ok"?"ok":(S.gist==="bad"?"bad":"")}">${S.gist==="ok"?"✓ Spot on! Now tap Reveal Dialogue to scan the details!":(S.gist==="bad"?"Listen again — did "+esc(p2())+" go into the movie theater?":"")}</div>
+            </div>
+            ${S.chatShown ? `<div class="card emerald"><b>2. Dialogue Detail Scan:</b><div class="stack">${DETAIL_QS.map(d => {
+              const ch = S.det[d.id], ok = ch === d.ans;
+              return `<div class="box" style="margin-top:0;border:1px solid ${ok?"var(--emerald2)":"rgba(255,255,255,.15)"}"><div style="font-weight:800;font-size:.88rem">${esc(subP(d.q))}</div><div class="wrapbtns">${d.opts.map((o, oi) => `<button type="button" class="btn sm ${ch===oi?(oi===d.ans?"hit":"miss"):""}" onclick="S.det[${d.id}]=${oi};chime(${oi===d.ans}?'good':'err');renderSlide(2)">${esc(subP(o))}</button>`).join("")}</div></div>`;
+            }).join("")}</div></div>` : ""}
+            <div class="card blue">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+                <h3>📖 Short Reading: Mateo &amp; Valeria</h3>
+                <button type="button" class="btn sm gold" data-spkid="rd5" onclick="speak('${esc(rdTxt)}','rd5')">🔊 Read ${wave()}</button>
+              </div>
+              <div class="box" style="line-height:1.6;font-size:.93rem">${esc(rdTxt)}</div>
+              <div class="stack">${READING_QS.map(rq => {
+                const ch = S.rdAns[rq.id], ok = ch === rq.ans;
+                return `<div class="box" style="margin-top:0;border:1px solid ${ok?"var(--emerald2)":"rgba(255,255,255,.15)"}"><div style="font-weight:800;font-size:.88rem">${esc(rq.q)}</div><div class="wrapbtns">${rq.opts.map((o, oi) => `<button type="button" class="btn sm ${ch===oi?(oi===rq.ans?"hit":"miss"):""}" onclick="S.rdAns[${rq.id}]=${oi};chime(${oi===rq.ans}?'good':'err');renderSlide(2)">${esc(o)}</button>`).join("")}</div></div>`;
+              }).join("")}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 3: Stage 2B — Guided Discovery Puzzles */
+  {
+    z:1, tag:"STAGE 2B · RULE PUZZLES", query:"magnifying glass colorful puzzle detective", alt:["detective clues board","colorful puzzle"],
+    cue:"Stage 2 (5–15 min): Crack the 4 Past Simple Detective Rules together (Regular/Irregular, Past Magnet, Time Markers, 'it was')!",
+    render(){
+      const autoHint = Math.min(S.lvlA, S.lvlB) === 1;
+      return `
+        <div class="card gold">
+          <div class="k"><span class="kdot"></span>STAGE 2 · DETECTIVE RULE PUZZLES (GUIDED DISCOVERY) <span class="scaf-pill scaf-med">Medium Support · MFP</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h2>Crack the 4 Past Simple Rules Yourself!</h2>
+            <button type="button" class="btn sm ${S.es?"amethyst":""}" onclick="toggleEs()">🇲🇽 Español Hints: ${S.es?"On":"Off"}</button>
+          </div>
+        </div>
+        <div class="diag-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))">
+          ${DISCOVERY.map((d, idx) => {
+            const ch = S.disc[idx], ok = ch === d.ans;
+            return `
+              <div class="card ${ok?"emerald":"blue"}">
+                <h3>🔎 Puzzle ${idx+1}: ${esc(d.q)}</h3>
+                <div class="stack">${d.opts.map((o, oi) => `<button type="button" class="btn sm ${ch===oi?(oi===d.ans?"hit":"miss"):""}" ${ok?"disabled":""} onclick="pickDisc(${idx},${oi})">${esc(o)}</button>`).join("")}</div>
+                ${(ch !== undefined && !ok) || (autoHint && !ok) ? `<div class="box" style="color:var(--gold2);font-weight:700">💡 Clue: ${esc(d.hint)}</div>` : ""}
+                ${ok ? `<div class="fb ok">✓ ${esc(d.why)}</div>${S.es ? `<div class="box gl" lang="es">${esc(d.es)}</div>` : ""}` : ""}
+              </div>`;
+          }).join("")}
+        </div>`;
+    }
+  },
+
+  /* 4: Stage 3A — Time-Machine Contrast Mixer + -ed Sound Sort */
+  {
+    z:2, tag:"STAGE 3A · TIME MACHINE", query:"aesthetic desk clock headphones neon study", alt:["studio clock notebook","neon camera desk"],
+    cue:"Stage 3 (15–25 min): Flip Habit Loop ↔ Time Machine to build 3 past swaps aloud, then clap & sort the 4 -ed sounds!",
+    render(){
+      const sent = buildMix();
+      const v = MIX_VERBS[S.mixVerb] || MIX_VERBS[0];
+      const spkLvl = lvl(S.mixSp);
+      const hideOut = (spkLvl === 3 && !S.revMix);
+      const dTxt = subP(sent.text);
+      const magnetOn = (S.mixTense === "past" && S.mixPol !== "+");
+      const sigs = S.mixTense === "habit" ? SIG_HABIT : SIG_PAST;
+      const vwh = validMixWh();
+
+      return `
+        <div class="card amethyst">
+          <div class="k"><span class="kdot"></span>STAGE 3 · TIME-MACHINE CONTRAST LAB <span class="scaf-pill scaf-high">High Support · Clarification</span></div>
+          <h2>Habit Loop (Usually) ↔ Time Machine (Past!)</h2>
+          <div class="wrapbtns">
+            <span style="font-size:.82rem;font-weight:800;color:var(--text-muted)">Speaker:</span>
+            <button type="button" class="btn sm ${S.mixSp==="a"?"amethyst":""}" onclick="S.mixSp='a';S.revMix=false;renderSlide(4)">${esc(p1())} (L${S.lvlA})</button>
+            <button type="button" class="btn sm ${S.mixSp==="b"?"blue":""}" onclick="S.mixSp='b';S.revMix=false;renderSlide(4)">${esc(p2())} (L${S.lvlB})</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="card ${S.mixTense==="habit"?"gold":"blue"}" style="cursor:pointer" onclick="setMix('tense','habit')">
+            <b style="color:#818cf8">🔁 MODE 1: HABIT LOOP (PRESENT SIMPLE)</b>
+            <p style="font-size:.88rem;margin-top:.2rem">Routines: <i>usually · every weekend · on Saturdays</i></p>
+          </div>
+          <div class="card ${S.mixTense==="past"?"emerald":"blue"}" style="cursor:pointer" onclick="setMix('tense','past')">
+            <b style="color:var(--emerald2)">⏪ MODE 2: TIME MACHINE (PAST SIMPLE)</b>
+            <p style="font-size:.88rem;margin-top:.2rem">Finished past: <i>last weekend · yesterday · last night</i></p>
+          </div>
+        </div>
+
+        <div class="card blue">
+          <div style="font-size:.8rem;font-weight:800;color:var(--sky2)">1. Subject (Notice: Past V2 stays the SAME for I, She, &amp; They!):</div>
+          <div class="wrapbtns">${["I","You","{P1}","{P2}","She","He","We","They"].map(sb => `<button type="button" class="btn sm ${S.mixSubj===sb?"gold":""}" onclick="setMix('subj','${sb}')">${esc(subP(sb))}</button>`).join("")}</div>
+
+          <div style="font-size:.8rem;font-weight:800;color:var(--sky2);margin-top:.6rem">2. Form &amp; Time Clue:</div>
+          <div class="wrapbtns">
+            ${[["+","+ Positive"],["-","- Negative"],["?","? Yes/No"],["wh","? Wh-"]].map(p => `<button type="button" class="btn sm ${S.mixPol===p[0]?"amethyst":""}" onclick="setMix('pol','${p[0]}')">${p[1]}</button>`).join("")}
+            ${S.mixPol !== "wh"
+              ? sigs.map(g => `<button type="button" class="btn sm ${S.mixSig===g?"emerald":""}" onclick="setMix('sig','${g}')">${esc(g)}</button>`).join("")
+              : WH_LIST.map(w => `<button type="button" class="btn sm ${S.mixWh===w?"emerald":""}" ${vwh.includes(w)?"":"disabled"} onclick="setMix('wh','${w}')">${w}</button>`).join("")}
+          </div>
+
+          <div style="font-size:.8rem;font-weight:800;color:var(--sky2);margin-top:.6rem">3. Choose Action (4 Regular + 4 Irregular):</div>
+          <div class="wrapbtns">${MIX_VERBS.map((vb, i) => `<button type="button" class="btn sm ${S.mixVerb===i?"gold":""}" onclick="setMix('verb',${i})">${esc(vb.phr)}</button>`).join("")}</div>
+
+          <div class="tok-bar">
+            ${hideOut ? `<span class="tok sig">L3 Challenge: Say the sentence aloud first!</span><button type="button" class="btn sm gold" onclick="S.revMix=true;renderSlide(4)">Reveal</button>`
+              : sent.tokens.map(tk => `<span class="tok ${tk.c}">${esc(subP(tk.t))}</span>`).join("")}
+            <button type="button" class="btn sm emerald" style="margin-left:auto" data-spkid="mix_s" onclick="speak('${esc(dTxt)}','mix_s')">🔊 Listen ${wave()}</button>
+          </div>
+          <div class="box" style="border:1px solid ${magnetOn?"var(--amethyst2)":"rgba(56,189,248,.4)"}">
+            ${magnetOn ? `<b style="color:var(--amethyst2)">🧲 PAST MAGNET ACTIVE:</b> <i>did / didn't</i> caught the past tag, so <b>${esc(v.v1)}</b> snapped back to base form!`
+              : `<b style="color:var(--gold2)">🎵 Sound &amp; Spelling Tip:</b> ${esc(v.beat)} — ${esc(v.tip)}`}
+          </div>
+        </div>
+
+        <div class="card teal">
+          <h3>👏 1-Clap vs. +1-Beat "-ed" Sound Sort (Tap Verb to Hear, Then Tap Sound!)</h3>
+          <div class="diag-grid">${ED_SORT_CORE.map((it, idx) => {
+            const ans = S.sortAns["c_"+idx], ok = ans === it.snd;
+            return `
+              <div class="diag-card" style="border-color:${ok?"var(--emerald2)":"rgba(255,255,255,.18)"}">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <button type="button" class="btn sm gold" data-spkid="ed_${idx}" onclick="speak('${esc(it.w)}','ed_${idx}')">🔊 ${esc(it.w)} ${wave()}</button>
+                  <div class="wrapbtns" style="margin-top:0">${["/t/","/d/","/ɪd/"].map(sd => `<button type="button" class="btn sm ${ans===sd?(sd===it.snd?"hit":"miss"):""}" onclick="pickSort('c_${idx}','${sd}','${it.snd}')">${sd}</button>`).join("")}</div>
+                </div>
+                ${ok ? `<div class="fb ok" style="font-size:.82rem;margin-top:0">✓ ${esc(it.h)}</div>` : ""}
+              </div>`;
+          }).join("")}</div>
+        </div>`;
+    }
+  },
+
+  /* 5: Stage 3B — 12 Core Photo Cards (Tab 1) + 4 Bonus Cards (Tab 2) */
+  {
+    z:2, tag:"STAGE 3B · 12 PHOTO CARDS", query:"friends laughing ice cream party", alt:["tacos street food","soccer ball grass"],
+    cue:"Stage 3 (15–25 min): Explore the 12 Core Past Cards (Tab 1). Tab 2 holds 4 Bonus Verbs for Home or Fast Finishers!",
+    render(){
+      const visCards = CARDS.filter(c => c.tab === S.cardTab);
+      return `
+        <div class="card blue">
+          <div class="k"><span class="kdot"></span>STAGE 3 · ILLUSTRATED PAST REPLAY GALLERY <span class="scaf-pill scaf-high">High Support · Visual Anchor</span></div>
+          <h2>${S.cardTab==="core" ? "12 Core Past Cards (In-Class Must-Do)" : "4 Bonus Past Cards &amp; Extra -ed Sort (Home / Fast Finisher)"}</h2>
+          <p style="font-size:.93rem">Tap any card for pronunciation beat, L1 trap firewall, Spanish bridge &amp; example. Tap 🔊 to hear or 🔍 for Spotlight!</p>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm ${S.cardTab==="core"?"amethyst":""}" onclick="S.cardTab='core';renderSlide(5)">1. Core 12 Cards (In-Class)</button>
+            <button type="button" class="btn sm ${S.cardTab==="home"?"blue":""}" onclick="S.cardTab='home';renderSlide(5)">2. Home Bonus (4 Cards + Sort)</button>
+            <button type="button" class="btn sm gold" onclick="toggleBlind('galClass5', this)">🙈 Self-Quiz Blur: OFF</button>
+          </div>
+        </div>
+        <div class="tgrid" id="galClass5">${visCards.map(renderVocabCard).join("")}</div>
+        ${S.cardTab === "home" ? `
+          <div class="card teal">
+            <h3>👏 Bonus -ed Sound Sort (baked &amp; chatted)</h3>
+            <div class="row">${ED_SORT_BONUS.map((it, idx) => {
+              const ans = S.sortAns["b_"+idx], ok = ans === it.snd;
+              return `
+                <div class="box" style="border:1px solid ${ok?"var(--emerald2)":"rgba(255,255,255,.16)"}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+                    <button type="button" class="btn sm gold" data-spkid="edb_${idx}" onclick="speak('${esc(it.w)}','edb_${idx}')">🔊 ${esc(it.w)} ${wave()}</button>
+                    <div class="wrapbtns" style="margin-top:0">${["/t/","/d/","/ɪd/"].map(sd => `<button type="button" class="btn sm ${ans===sd?(sd===it.snd?"hit":"miss"):""}" onclick="pickSort('b_${idx}','${sd}','${it.snd}')">${sd}</button>`).join("")}</div>
+                  </div>
+                  ${ok ? `<div class="fb ok" style="font-size:.82rem">✓ ${esc(it.h)}</div>` : ""}
+                </div>`;
+            }).join("")}</div>
+          </div>` : ""}`;
+    }
+  },
+
+  /* 6: Stage 4 — 6-Trap Surgery & Word-Tile Architect */
+  {
+    z:3, tag:"STAGE 4 · TRAPS & TILES", query:"magnifying glass detective desk puzzle", alt:["wooden letter tiles","colorful puzzle desk"],
+    cue:"Stage 4 (25–33 min): Say/type the fix first on all 6 Past & Stative Traps, then build all 4 Word-Tile sentences!",
+    render(){
+      const solvedN = Object.keys(S.trapOk).length;
+      const sc = SCRAMBLES[S.scrIdx] || SCRAMBLES[0];
+      const arr = S.scrPick[S.scrIdx] || [];
+      const done = !!S.scrDone[S.scrIdx];
+      const sWho = sc.who, sName = sWho==="a" ? p1() : p2(), sLvl = lvl(sWho);
+      const builtWords = arr.map(p => subP(sc.words[sc.shuf[p]]));
+      const ansStr = subP(sc.ans);
+
+      return `
+        <div class="card rose">
+          <div class="k"><span class="kdot"></span>STAGE 4 · PART A: 6-TRAP SURGERY CLINIC (${solvedN} / 6) <span class="scaf-pill scaf-med">Medium Support · Recall First</span></div>
+          <h2>Heal All 6 Past Magnet, -ed &amp; Stative Traps!</h2>
+          <p style="font-size:.92rem">Say the fix aloud first, then type ONLY the fixed word(s) for each red highlight (press Enter or Fix).</p>
+          <div class="stack">${TRAPS.map((t, i) => {
+            const ok = !!S.trapOk[t.id], pName = t.who==="a" ? p1() : p2();
+            return `
+              <div class="surgeon-row">
+                <div>
+                  <span class="student-pill ${t.who==="a"?"sp-a":"sp-b"}" style="margin-bottom:.25rem">#${i+1} · ${esc(pName)}'s Turn</span>
+                  <div class="bug-word">${subP(t.bad)}</div>
+                  ${S.trapRev[t.id] || ok ? `<span class="bug-clue">💡 ${esc(t.clue)}</span>` : `<span class="bug-clue">Recall-first: say or type your fix before revealing clue!</span>`}
+                </div>
+                <span class="surgeon-arrow" style="font-size:1.3rem;color:var(--gold2)">➜</span>
+                <input type="text" class="spell-input ${ok?"ok":""}" value="${esc(ok?t.fix:(S.trapIn[t.id]||""))}" ${ok?"disabled":""}
+                  placeholder="Type fixed word(s)..." oninput="S.trapIn['${t.id}']=this.value;save()" onkeydown="if(event.key==='Enter') checkTrap('${t.id}')">
+                <div style="display:flex;gap:.35rem">
+                  <button type="button" class="btn sm ${ok?"hit":"emerald"}" ${ok?"disabled":""} onclick="checkTrap('${t.id}')">${ok?"✓ Fixed":"🩹 Fix"}</button>
+                  ${ok ? `<button type="button" class="btn sm blue" data-spkid="tf_${i}" onclick="speak('${esc(subP(t.full))}','tf_${i}')">🔊 ${wave()}</button>` : ""}
+                </div>
+              </div>`;
+          }).join("")}</div>
+          ${solvedN === TRAPS.length ? `<div class="fb ok">🎉 All 6 Traps Healed! Now build the 4 Word-Tile sentences below!</div>` : ""}
+        </div>
+
+        <div class="card blue">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <div>
+              <h3 style="margin:0">Part B: Word-Tile Architect (${S.scrIdx+1} / ${SCRAMBLES.length})</h3>
+              <span class="student-pill ${sWho==="a"?"sp-a":"sp-b"}" style="margin-top:.3rem">Builder: ${esc(sName)} (L${sLvl})</span>
+            </div>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm" ${S.scrIdx===0?"disabled":""} onclick="S.scrIdx--;renderSlide(6)">◀ Prev</button>
+              <button type="button" class="btn sm gold" ${S.scrIdx===SCRAMBLES.length-1?"disabled":""} onclick="S.scrIdx++;renderSlide(6)">Next Card ▶</button>
+            </div>
+          </div>
+          <div class="tile-tray">${builtWords.length ? builtWords.map(w => `<span class="tok past">${esc(w)}</span>`).join("") : `<span class="mu">Tap tiles below in the right order...</span>`}</div>
+          <div class="wrapbtns">${sc.shuf.map((oi, pos) => `<button type="button" class="wtile ${arr.includes(pos)?"used":""}" ${done?"disabled":""} onclick="scrAdd(${pos})">${esc(subP(sc.words[oi]))}</button>`).join("")}</div>
+          ${sLvl === 1 && !done ? `<div class="box" style="color:var(--sky2)">💡 L1 Hint: First word is <b>"${esc(subP(sc.words[0]))}"</b></div>` : ""}
+          <div class="wrapbtns">
+            <button type="button" class="btn sm" ${arr.length===0||done?"disabled":""} onclick="scrUndo()">Undo</button>
+            <button type="button" class="btn sm" ${arr.length===0||done?"disabled":""} onclick="scrClear()">Clear</button>
+            <button type="button" class="btn sm emerald" ${arr.length<sc.words.length||done?"disabled":""} onclick="scrCheck()">✓ Check Sentence</button>
+          </div>
+          ${done ? `<div class="box" style="border:1.5px solid var(--emerald2);color:var(--emerald2)"><b>🎉 Built!</b> ${esc(ansStr)} <button type="button" class="btn sm blue" data-spkid="scr_s" onclick="speak('${esc(ansStr)}','scr_s')">🔊 Listen ${wave()}</button><br><span style="color:#fde68a">🗣️ ${esc(subP(sc.rep))}</span></div>` : ""}
+        </div>`;
+    }
+  },
+
+  /* 7: Stage 5 — Weekend Alibi Spy (3D Flip Shield + 8s Peek + Evidence Gate) */
+  {
+    z:4, tag:"STAGE 5 · ALIBI SPY", query:"vintage camera lens neon mystery", alt:["mystery gift box purple","detective clues spotlight"],
+    cue:"Stage 5 (33–42 min): Witness peeks for 8 seconds and gives 1 past action + 1 didn't + it was...; Detective proves the weekend with an Evidence Sentence!",
+    render(){
+      const sc = SPY_CARDS[S.spyCard] || SPY_CARDS[0];
+      const detW = S.spyRound === 1 ? "a" : "b", witW = S.spyRound === 1 ? "b" : "a";
+      const det = detW==="a" ? p1() : p2(), wit = witW==="a" ? p1() : p2();
+      const dLv = lvl(detW), flipped = !S.spyHidden || !!S.spyResult;
+      const rem = peekRem(), canGuess = (S.spyEv || "").trim().length >= 8 && !S.spyResult;
+      const logDis = S.spyQCount >= 4 || !!S.spyResult;
+
+      return `
+        <div class="card amethyst">
+          <div class="k"><span class="kdot"></span>STAGE 5 · WEEKEND ALIBI SPY (INFO-GAP) <span class="scaf-pill scaf-low">Low Support · Interaction</span></div>
+          <h2>Crack the 6 Secret Weekend Cards!</h2>
+          <p style="font-size:.92rem"><b>Witness (${esc(wit)}):</b> Answer with <b>1 Past Action + 1 Negative (didn't) + because it was...</b></p>
+          <div class="wrapbtns">
+            <span class="student-pill ${detW==="a"?"sp-a":"sp-b"}">Round ${S.spyRound}/2 · Detective: ${esc(det)} (L${dLv})</span>
+            <span class="student-pill ${witW==="a"?"sp-a":"sp-b"}">Witness: ${esc(wit)}</span>
+            <span class="student-pill" style="background:rgba(16,185,129,.2);border:1px solid var(--emerald2);color:#a7f3d0">Solved: ${S.spyWins} / 2</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="card blue">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem;margin-bottom:.65rem">
+              <button type="button" class="btn sm" onclick="spyDeal()">🔄 New Secret Card</button>
+              <div style="display:flex;align-items:center;gap:.45rem">
+                ${!S.spyHidden && !S.spyResult ? `<span style="display:inline-flex;align-items:center;gap:.35rem;font-weight:900;font-size:.86rem;color:var(--gold2)"><svg width="32" height="32" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3.5"/><circle id="peekRing" cx="17" cy="17" r="14" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-dasharray="87.96" stroke-dashoffset="${(87.96*(1-rem/8)).toFixed(2)}" stroke-linecap="round" transform="rotate(-90 17 17)"/></svg><span id="peekSec">${rem}s</span></span>` : ""}
+                <button type="button" class="btn sm amethyst" ${S.spyResult?"disabled":""} onclick="spyTogglePeek()">${S.spyHidden?"👁️ Peek (8s)":"🙈 Hide Now"}</button>
+              </div>
+            </div>
+            <div class="flip-scene">
+              <div class="flip-card ${flipped?"flipped":""}" id="spyFlip">
+                <div class="flip-face flip-front">
+                  <div class="c" style="margin:auto 0">
+                    <div style="font:800 2.5rem Fredoka,sans-serif;color:var(--amethyst2)">WEEKEND ?</div>
+                    <h3 style="margin-top:.35rem">Secret Alibi Shield (6 Weekends)</h3>
+                    <p style="font-size:.9rem;color:var(--text-muted);margin-top:.35rem">Only <b>${esc(wit)}</b> taps <i>Peek (8s)</i>!<br>Rainy Cozy · Beach &amp; Tacos · Mall &amp; Boba · Family Party · Soccer Cup · Exam Prep</p>
+                  </div>
+                </div>
+                <div class="flip-face flip-back">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div><span style="font-size:.74rem;font-weight:900;color:var(--emerald2)">SECRET WEEKEND</span><h3>${esc(sc.title)}</h3></div>
+                    <span style="font-size:2.3rem">${sc.emoji}</span>
+                  </div>
+                  <div class="stack">${sc.facts.map(f => `<div class="box" style="margin-top:0;display:flex;justify-content:space-between;gap:.5rem"><b>${esc(f.k)}:</b><span>${esc(f.v)}</span></div>`).join("")}</div>
+                  <div class="wrapbtns">${sc.clues.map((cl, ci) => `<button type="button" class="btn sm" data-spkid="scl_${ci}" onclick="speak('${esc(cl)}','scl_${ci}')">🔊 ${esc(cl)} ${wave()}</button>`).join("")}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card emerald">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3>🕵️ Clue Log (${S.spyQCount} / 4)</h3>
+              <button type="button" class="btn sm" onclick="S.spyQCount=0;S.spyLog=[];S.spyEv='';S.spyResult='';renderSlide(7)">Reset</button>
+            </div>
+            ${dLv === 1 && S.spyQCount < 2 ? `
+              <div class="tok-bar" style="padding:.55rem">
+                <span class="tok past">Did you...</span><span class="tok obj">stay home / go out?</span><span class="tok sig">What did you eat?</span>
+              </div>`
+            : `<div class="box" style="border:1px solid var(--amethyst2);font-size:.86rem"><b>${dLv>=2?"Stretch (No Frames):":"Scaffold Faded (Q"+(S.spyQCount+1)+"):"}</b> Ask from memory (e.g., <i>Where did you go? Did you...?</i>)</div>`}
+            <div class="wrapbtns">${SPY_ICON_VERBS.map((iv, idx) => `<button type="button" class="btn sm" data-spkid="siv_${idx}" onclick="speak('${esc(iv.w)}','siv_${idx}')">🔊 ${esc(iv.w)} ${wave()}</button>`).join("")}</div>
+            <input type="text" class="spell-input" id="spyQIn" value="${esc(S.spyQ)}" oninput="S.spyQ=this.value;save()" placeholder="Optional: type clue note (e.g., Eat tacos? -> Yes!)..." style="margin-top:.55rem">
+            <div class="wrapbtns">
+              <button type="button" class="btn sm emerald" ${logDis?"disabled":""} onclick="spyLogClue('Yes, I did!')">Log (+) Clue</button>
+              <button type="button" class="btn sm rose" ${logDis?"disabled":""} onclick="spyLogClue('No, I didn\\'t!')">Log (-) Clue</button>
+            </div>
+            ${S.spyLog.length ? `<div class="stack">${S.spyLog.map(l => `<div class="box" style="margin-top:0;display:flex;justify-content:space-between"><span>${esc(l.q)}</span><b style="color:${l.a.startsWith("Yes")?"var(--emerald2)":"var(--rose)"}">${esc(l.a)}</b></div>`).join("")}</div>` : ""}
+            ${!S.spyResult ? `
+              <div class="box" style="border:1.5px solid var(--amethyst2);margin-top:.65rem">
+                <label style="font-size:.82rem;font-weight:800;color:var(--gold2)">Required Evidence Sentence Before Guessing:</label>
+                <input type="text" class="spell-input" id="spyEvIn" value="${esc(S.spyEv)}" placeholder="I think it's ___ because you went/played... and didn't..." style="margin-top:.3rem"
+                  oninput="S.spyEv=this.value;document.querySelectorAll('.spy-gbtn').forEach(b=>b.disabled=S.spyEv.trim().length<8);save()">
+                <div class="wrapbtns">${SPY_CARDS.map(c => `<button type="button" class="btn sm blue spy-gbtn" ${canGuess?"":"disabled"} onclick="spyGuess('${esc(c.name)}')">${esc(c.name)}</button>`).join("")}</div>
+              </div>`
+            : `<div class="box" style="border:2px solid ${S.spyResult==="right"?"var(--emerald2)":"var(--gold2)"};margin-top:.65rem">
+                <b>${S.spyResult==="right"?"🎉 Alibi Cracked!":"Plot twist!"} It was ${esc(sc.title)}!</b><br>
+                <i style="color:#fde68a">Evidence: ${esc(S.spyEv)}</i>
+                <div class="wrapbtns">${S.spyRound===1 ? `<button type="button" class="btn sm gold" onclick="S.spyRound=2;spyDeal()">▶ Round 2 (${esc(p2())} is Detective)</button>` : `<button type="button" class="btn sm emerald" onclick="go(1)">Go to Replay Podcast ▶</button>`}</div>
+              </div>`}
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 8: Stage 6 — Weekend Replay Podcast, Differentiated Writing + Regex Badges & Mediation */
+  {
+    z:5, tag:"STAGE 6 · PODCAST STUDIO", query:"podcast microphone recording studio headphones", alt:["studio microphone neon","teenager podcast desk"],
+    cue:"Stage 6 (42–53 min): Pick 4 keywords, run the 2:30 Podcast Interview, write your Weekend Recap, and mediate to Teacher David!",
+    render(){
+      const iv = S.podTurn === 1 ? p1() : p2(), gs = S.podTurn === 1 ? p2() : p1();
+      const cues = S.podTurn === 1 ? S.podKwA : S.podKwB;
+      const rem = timerRem(), off = (276.46 * (1 - rem/150)).toFixed(2);
+      const tLbl = S.timerRun ? "⏸️ Pause" : (rem <= 0 ? "🔄 Restart 2:30" : (rem === 150 ? "▶ Start 2:30" : "▶ Resume"));
+
+      return `
+        <div class="card gold">
+          <div class="k"><span class="kdot"></span>STAGE 6 · WEEKEND REPLAY PODCAST &amp; WRITING STUDIO <span class="scaf-pill scaf-low">Low Support · Production</span></div>
+          <h2>Interview, Write &amp; Mediate (${esc(p1())} &amp; ${esc(p2())})</h2>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm ${S.podStage==="prep"?"amethyst":""}" onclick="setPodStage('prep')">1. Pick 4 Keywords (1m)</button>
+            <button type="button" class="btn sm ${S.podStage==="interview"?"emerald":""}" onclick="setPodStage('interview')">2. Live Podcast (4m)</button>
+            <button type="button" class="btn sm ${S.podStage==="write"?"blue":""}" onclick="setPodStage('write')">3. Writing &amp; Report Back (6m)</button>
+          </div>
+        </div>
+
+        ${S.podStage === "prep" ? `
+          <div class="row">
+            <div class="card amethyst">
+              <h3>${esc(p1())} — Pick 4 Keywords (${S.podKwA.length}/4)</h3>
+              <div class="wrapbtns">${POD_KWS.map(k => `<button type="button" class="btn sm ${S.podKwA.includes(k.w)?"amethyst":""}" onclick="togglePodKw('a','${esc(k.w)}')">${esc(k.w)}</button>`).join("")}</div>
+            </div>
+            <div class="card blue">
+              <h3>${esc(p2())} — Pick 4 Keywords (${S.podKwB.length}/4)</h3>
+              <div class="wrapbtns">${POD_KWS.map(k => `<button type="button" class="btn sm ${S.podKwB.includes(k.w)?"blue":""}" onclick="togglePodKw('b','${esc(k.w)}')">${esc(k.w)}</button>`).join("")}</div>
+            </div>
+          </div>`
+        : S.podStage === "interview" ? `
+          <div class="row">
+            <div class="card blue c">
+              <h3>🎙️ Live Interview — ${esc(TEACHER)} Listens Silently</h3>
+              <div class="ring-svg-wrap">
+                <svg viewBox="0 0 104 104"><circle class="ring-bg" cx="52" cy="52" r="44"/><circle class="ring-fg" id="podRing" cx="52" cy="52" r="44" stroke-dasharray="276.46" stroke-dashoffset="${off}" style="stroke:${rem<=20?"#f59e0b":"#38bdf8"}"/></svg>
+                <span class="ring-num" id="podClock">${fmtT(rem)}</span>
+              </div>
+              <div style="font-weight:900;color:var(--gold2);font-size:1.08rem">${esc(iv)} interviews ${esc(gs)}</div>
+              <p style="font-size:.86rem;color:var(--text-muted);margin:.25rem 0">Ask: <i>What did you do...? Did you...? Why? Because it was...</i></p>
+              <div class="wrapbtns" style="justify-content:center">
+                <button type="button" class="btn sm emerald" onclick="toggleTimer()">${tLbl}</button>
+                <button type="button" class="btn sm" onclick="stopTimer();S.timerLeft=150;renderSlide(8)">Reset</button>
+                <button type="button" class="btn sm gold" onclick="stopTimer();S.timerLeft=150;S.podTurn=(S.podTurn===1?2:1);renderSlide(8)">🔄 Swap Turn</button>
+              </div>
+            </div>
+            <div class="card amethyst">
+              <h3>${esc(iv)}'s Keyword Prompts</h3>
+              <div class="wrapbtns">${cues.length ? cues.map(c => `<span class="tok sig">${esc(c)}</span>`).join("") : `<span class="mu">Ask any 4 weekend questions!</span>`}</div>
+              <label style="display:block;font-size:.82rem;font-weight:800;color:var(--sky2);margin-top:.75rem">1-Word Listener Notes about ${esc(gs)}:</label>
+              <textarea class="mission-area" style="min-height:4.5rem;margin-top:.3rem" placeholder="Keywords only (tacos, mall, didn't watch movie, relaxing)..." oninput="S.podNote=this.value;save()">${esc(S.podNote)}</textarea>
+            </div>
+          </div>`
+        : `
+          <div class="card emerald">
+            <h3>✍️ Differentiated Weekend Writing + Live Grammar Badges</h3>
+            <div class="word-chips" id="podBadges"></div>
+            <div class="row" style="margin-top:.45rem">
+              <div>
+                <label style="font-size:.84rem;font-weight:800;color:var(--amethyst2)">${esc(p1())} (L${S.lvlA}) — 3-Sentence Weekend Snapshot Card:</label>
+                <textarea class="mission-area" style="min-height:5.4rem;margin-top:.25rem" placeholder="Last weekend I ... because it was ... I didn't ... ${esc(p2())} ..."
+                  oninput="S.podTextA=this.value;updatePodBadges();save()">${esc(S.podTextA)}</textarea>
+              </div>
+              <div>
+                <label style="font-size:.84rem;font-weight:800;color:var(--sky2)">${esc(p2())} (L${S.lvlB}) — 5-Sentence Weekend Vlog (Use First, Then, After that, Finally!):</label>
+                <textarea class="mission-area" style="min-height:5.4rem;margin-top:.25rem" placeholder="Usually on weekends I..., but last weekend... First, I went... Then, we ate... because it was... Finally, I didn't..."
+                  oninput="S.podTextB=this.value;updatePodBadges();save()">${esc(S.podTextB)}</textarea>
+              </div>
+            </div>
+            <div class="wrapbtns"><button type="button" class="btn gold" onclick="approveWriting()">⭐ Check Badges &amp; Approve (+75 XP)</button></div>
+            <div class="fb" id="fb-pod"></div>
+          </div>
+
+          <div class="row">
+            <div class="card amethyst">
+              <h3>🗣️ ${esc(p1())} Reports on ${esc(p2())}</h3>
+              <div class="box" style="font-size:.88rem">Tell ${esc(TEACHER)} 2 things ${esc(p2())} <b>did</b> or <b>didn't do</b>!<br><b>Notes:</b> ${esc(S.podNote || "(Speak from your interview!)")}</div>
+              <div class="wrapbtns">
+                <button type="button" class="btn sm ${S.podVerA==="true"?"hit":""}" onclick="S.podVerA='true';chime('good');renderSlide(8)">✓ ${esc(p2())}: Exact Match!</button>
+                <button type="button" class="btn sm ${S.podVerA==="fix"?"miss":""}" onclick="S.podVerA='fix';renderSlide(8)">✎ Actually, I...</button>
+              </div>
+            </div>
+            <div class="card blue">
+              <h3>🗣️ ${esc(p2())} Reports on ${esc(p1())}</h3>
+              <div class="box" style="font-size:.88rem">Tell ${esc(TEACHER)} 2 things ${esc(p1())} <b>did</b> + 1 contrast with <b>but</b>!</div>
+              <div class="wrapbtns">
+                <button type="button" class="btn sm ${S.podVerB==="true"?"hit":""}" onclick="S.podVerB='true';chime('good');renderSlide(8)">✓ ${esc(p1())}: Exact Match!</button>
+                <button type="button" class="btn sm ${S.podVerB==="fix"?"miss":""}" onclick="S.podVerB='fix';renderSlide(8)">✎ Actually, I...</button>
+              </div>
+            </div>
+          </div>`}`;
+    }
+  },
+
+  /* 9: Stage 7 — 2 Stars + 3 Upgrades DEC, 4-Item Boss Check, Per-Student Exit & Independent Mission */
+  {
+    z:6, tag:"STAGE 7 · DEC & MISSION", query:"gold trophy star celebration confetti", alt:["gold award star","graduation celebration"],
+    cue:"Stage 7 (53–60 min): Complete 2 Stars & 3 Upgrades, defeat the 4-Item Boss Check, log individual check-outs, and copy your WhatsApp Mission!",
+    render(){
+      const pickedN = Object.keys(S.bossPick).length;
+      return `
+        <div class="card amethyst">
+          <div class="k"><span class="kdot"></span>STAGE 7 · DELAYED ERROR CORRECTION (2 STARS &amp; 3 UPGRADES) <span class="scaf-pill scaf-low">Low Support · Reflection</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h2>2 Stars &amp; 3 Upgrades (Fix Together!)</h2>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm blue" onclick="fillFromNotes()">📋 Fill from Teacher Notes</button>
+              <button type="button" class="btn sm" onclick="loadSampleDec()">✨ Sample DEC</button>
+            </div>
+          </div>
+          <div class="row" style="margin-top:.65rem">
+            <div class="box" style="border:1.5px solid var(--emerald2);margin-top:0">
+              <b style="color:var(--emerald2)">★ 2 Stars (Great Sentences Today!)</b>
+              ${S.stars.map((st, i) => `
+                <div style="display:flex;gap:.35rem;margin-top:.45rem">
+                  <input type="text" class="spell-input" value="${esc(st)}" placeholder="Star sentence from ${esc(i===0?p1():p2())}..." oninput="S.stars[${i}]=this.value;save()">
+                  <button type="button" class="btn sm emerald" data-spkid="st_${i}" onclick="speak(S.stars[${i}],'st_${i}')">🔊 ${wave()}</button>
+                </div>`).join("")}
+            </div>
+            <div class="box" style="border:1.5px solid var(--gold2);margin-top:0">
+              <b style="color:var(--gold2)">⬆️ 3 Upgrades (Fix Together!)</b>
+              ${S.upgrades.map((u, i) => `
+                <div style="margin-top:.45rem;padding:.45rem;border-radius:.55rem;background:rgba(255,255,255,.04);border:1px solid ${u.done?"var(--emerald2)":"rgba(255,255,255,.12)"}">
+                  <input type="text" class="spell-input" style="min-height:36px;padding:.3rem .55rem;font-size:14px" value="${esc(u.bad)}" placeholder="Sentence to upgrade..." oninput="S.upgrades[${i}].bad=this.value;save()">
+                  <div style="display:flex;gap:.35rem;margin-top:.3rem">
+                    <input type="text" class="spell-input ${u.done?"ok":""}" style="min-height:36px;padding:.3rem .55rem;font-size:14px" value="${esc(u.fixed)}" placeholder="Type clean upgraded sentence..." oninput="S.upgrades[${i}].fixed=this.value;save()">
+                    <button type="button" class="btn sm ${u.done?"hit":"gold"}" onclick="toggleUpg(${i})">${u.done?"✓":"Fix"}</button>
+                    ${u.fixed.trim() ? `<button type="button" class="btn sm blue" data-spkid="up_${i}" onclick="speak(S.upgrades[${i}].fixed,'up_${i}')">🔊 ${wave()}</button>` : ""}
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="card gold">
+          <h3>⚔️ Quick 4-Item Boss Check (${pickedN} / 4 Answered · Best: ${S.bossBest}/4)</h3>
+          <div class="hpbar" id="bossHp">${BOSS_QS.map((q, i) => {
+            const hit = S.bossDone && S.bossPick[q.id] === q.ok;
+            return `<i class="${hit?"gone":""}"></i>`;
+          }).join("")}</div>
+          <div class="exam-grid">${BOSS_QS.map((q, idx) => `
+            <div class="exam-item">
+              <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--sky2);font-weight:900"><span>Q${idx+1} of 4</span><span>${esc(q.area)}</span></div>
+              <div style="font-weight:800;font-size:.94rem">${esc(subP(q.q))}</div>
+              <div class="stack" style="margin-top:.15rem">${q.opts.map((o, oi) => {
+                const pick = S.bossPick[q.id] === oi;
+                const cls = S.bossDone ? (oi===q.ok ? "hit" : (pick ? "miss" : "")) : (pick ? "gold" : "");
+                return `<button type="button" class="btn sm ${cls}" ${S.bossDone?"disabled":""} onclick="S.bossPick['${q.id}']=${oi};renderSlide(9)">${esc(o)}</button>`;
+              }).join("")}</div>
+              ${S.bossDone ? `<div class="exam-fb" style="color:${S.bossPick[q.id]===q.ok?"var(--emerald2)":"var(--rose)"}">${S.bossPick[q.id]===q.ok?"✓ ":"✗ "}${esc(q.why)}</div>` : ""}
+            </div>`).join("")}</div>
+          <div class="op" style="margin-top:.65rem">
+            <button type="button" class="btn emerald" ${S.bossDone?"disabled":""} onclick="gradeBoss()">⚔️ Grade 4-Item Boss Check</button>
+            <button type="button" class="btn blue" onclick="S.bossPick={};S.bossDone=false;renderSlide(9)">🔄 Reset Boss Check</button>
+          </div>
+        </div>
+
+        <div class="row">
+          ${[{k:"a",nm:p1(),cls:"amethyst",ex:S.exitA,rt:S.rateA,can:S.canA},
+             {k:"b",nm:p2(),cls:"blue",ex:S.exitB,rt:S.rateB,can:S.canB}].map(st => `
+            <div class="card ${st.cls}">
+              <h3>🎓 ${esc(st.nm)} (L${lvl(st.k)}) Check-Out</h3>
+              <label style="font-size:.8rem;font-weight:800;color:var(--gold2)">Exit Sentence (1 thing you did + because it was...):</label>
+              <input type="text" class="spell-input" value="${esc(st.ex)}" placeholder="${esc(st.nm)}'s exit sentence..." oninput="${st.k==="a"?"S.exitA":"S.exitB"}=this.value;save()" style="margin-top:.25rem">
+              <div style="font-size:.8rem;font-weight:800;color:var(--text-muted);margin-top:.55rem">How did Class 5 feel? (1 Easy → 5 Hard):</div>
+              <div class="wrapbtns">${[1,2,3,4,5].map(n => `<button type="button" class="btn sm ${st.rt===n?"gold":""}" onclick="setRate('${st.k}',${n})">${n}</button>`).join("")}</div>
+              <div style="font-size:.8rem;font-weight:800;color:var(--emerald2);margin-top:.55rem">Today I Can:</div>
+              <div class="wrapbtns">${CANDOS.map((c, ci) => {
+                const on = st.can.includes(ci);
+                return `<button type="button" class="btn sm ${on?"hit":""}" style="font-size:.78rem" onclick="toggleCan('${st.k}',${ci})">${on?"✓ ":""}${esc(c)}</button>`;
+              }).join("")}</div>
+            </div>`).join("")}
+        </div>
+
+        <div class="card blue">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h3>📋 Independent WhatsApp &amp; Notebook Mission (Before Class 6)</h3>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm gold" onclick="copyMission()">${S.hwCopied?"✓ Copied!":"📋 Copy Mission"}</button>
+              ${navigator.share ? `<button type="button" class="btn sm emerald" onclick="shareMission()">📤 Share</button>` : ""}
+              <button type="button" class="btn sm amethyst" onclick="claimCert()">🏆 Certificate</button>
+            </div>
+          </div>
+          <div class="box" style="line-height:1.65">
+            <b>Delivery:</b> ${esc(S.deliverTo)}<br><br>
+            <b>1. Notebook Work (100% Independent — No Partner Needed):</b><br>
+            • <b>${esc(p1())} (Track A):</b> Write 2 sentences: <i>"Last weekend I _________ because it was _________. I didn't _________."</i><br>
+            • <b>${esc(p2())} (Track B · Extended Diary):</b> Write a 5-sentence <i>"Best vs. Worst Weekend Moment"</i> using <i>First, Then, Finally, didn't,</i> and <i>because it was...</i><br><br>
+            <b>2. 1-Minute Voice Note on WhatsApp:</b><br>
+            • Say 2 things you did last weekend + 1 thing you <b>didn't do</b>.<br>
+            • Ask ${esc(TEACHER)} 1 <i>"Did you...?"</i> or <i>"What did you...?"</i> question!
+          </div>
+          ${S.hwFail ? `<div class="box" style="user-select:text;white-space:pre-line;font-size:.84rem">${esc(missionTxt())}</div>` : ""}
+        </div>`;
+    }
+  }
+];
+
+/* ================= BUILD DECK & RENDER ================= */
+const deck = document.getElementById("deck");
+const slideEls = SLIDES.map((s, i) => {
+  const sec = document.createElement("section");
+  sec.className = "sd";
+  sec.id = "slide-" + i;
+  deck.appendChild(sec);
+  return sec;
+});
+
+function renderSlide(idx){
+  idx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  if(idx !== 8) stopTimer();
+  if(idx !== 7) stopPeek();
+  if(idx !== 2) stopSeq();
+  S.slide = idx;
+  const s = SLIDES[idx];
+  const el = slideEls[idx];
+  el.innerHTML = `<div class="body">${s.render()}</div>`;
+  const first = el.querySelector(".body > .card");
+  if(s.tag && first){
+    first.classList.add("has-hero");
+    const fig = document.createElement("figure");
+    fig.className = "ph";
+    fig.innerHTML = `<div class="img-card" onclick="openHeroLightbox(${idx})" role="button" tabindex="0" aria-label="Enlarge banner photo"><span class="badge-tag">${esc(s.tag)}</span><img id="hero-img-${idx}" alt="${esc(s.tag)}" decoding="async"></div><figcaption id="hero-cap-${idx}">Loading photo...</figcaption>`;
+    first.appendChild(fig);
+  }
+  slideEls.forEach((sl, i) => sl.classList.toggle("on", i === idx));
+  document.getElementById("cueText").textContent = subP(s.cue);
+  updateHUD();
+  loadHeroPhoto(idx);
+  loadSlideCardImages(idx);
+  if(idx === 8 && S.podStage === "write") updatePodBadges();
+  if(idx === 8 && S.podStage === "interview" && S.timerRun && !timerId) timerId = setInterval(tickTimer, 350);
+  if(idx === 7 && !S.spyHidden && !peekId) peekId = setInterval(tickPeek, 250);
+  save();
+}
+
+function go(dir){
+  if(!document.getElementById("ov").hidden || !document.getElementById("lb").hidden) return;
+  const next = Math.max(0, Math.min(SLIDES.length - 1, S.slide + dir));
+  if(next !== S.slide){
+    if(audioOK) try{ window.speechSynthesis.cancel(); }catch(e){}
+    clrSpk();
+    renderSlide(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+/* ================= INTERACTIVE HANDLERS ================= */
+window.checkRet = function(id){
+  const r = RETRIEVAL.find(x => x.id === id); if(!r || S.retOk[id]) return;
+  const v = clean(S.retIn[id]).replace(/[.!?]+$/,"");
+  const ok = !v || v.includes(r.ans);
+  const fb = document.getElementById("fb_ret_" + id);
+  if(ok){ S.retOk[id] = true; S.xp += 35; chime("good"); renderSlide(0); }
+  else { chime("err"); if(fb){ fb.className = "fb bad"; fb.textContent = "Hint: " + r.hint; } }
+};
+
+window.votePoll = function(k, val){
+  S.pollVotes[k] = val; S.xp += 15; chime("good");
+  renderSlide(1);
+};
+
+window.togglePlayAll = function(){
+  if(seqIdx >= 0){ stopSeq(); if(audioOK) try{ window.speechSynthesis.cancel(); }catch(e){} clrSpk(); }
+  else { seqIdx = 0; playChatNext(); }
+};
+window.pickGist = function(ans){ S.gist = ans; chime(ans==="ok" ? "good" : "err"); if(ans==="ok") S.xp += 30; renderSlide(2); };
+window.pickDisc = function(idx, oi){
+  S.disc[idx] = oi;
+  const ok = DISCOVERY[idx].ans === oi;
+  chime(ok ? "good" : "err");
+  if(ok) S.xp += 40;
+  renderSlide(3);
+};
+
+/* Time-Machine Mixer */
+function validMixWh(){
+  const v = MIX_VERBS[S.mixVerb] || MIX_VERBS[0];
+  return WH_LIST.filter(w => !!v.whP[w]);
+}
+function ensureMix(){
+  const sigs = S.mixTense === "habit" ? SIG_HABIT : SIG_PAST;
+  if(!sigs.includes(S.mixSig)) S.mixSig = sigs[0];
+  const vwh = validMixWh();
+  if(!vwh.includes(S.mixWh)) S.mixWh = vwh[0] || "What";
+}
+window.setMix = function(k, val){
+  if(k === "tense"){ S.mixTense = val; S.mixSig = val==="habit" ? "usually" : "last weekend"; }
+  else if(k === "subj") S.mixSubj = val;
+  else if(k === "pol") S.mixPol = val;
+  else if(k === "sig") S.mixSig = val;
+  else if(k === "wh") S.mixWh = val;
+  else if(k === "verb") S.mixVerb = Number(val);
+  S.revMix = false; ensureMix(); renderSlide(4);
+};
+function buildMix(){
+  ensureMix();
+  const v = MIX_VERBS[S.mixVerb] || MIX_VERBS[0], sub = S.mixSubj;
+  const s = (sub === "I" || sub === "{P1}" || sub === "{P2}") ? sub : sub.toLowerCase();
+  const is3p = (sub === "{P1}" || sub === "{P2}" || sub === "She" || sub === "He");
+  let T = [];
+  if(S.mixTense === "habit"){
+    const aux = is3p ? "does" : "do", neg = is3p ? "doesn't" : "don't", vb = is3p ? v.vs : v.v1;
+    if(S.mixPol === "+"){
+      T.push({c:"subj",t:sub});
+      if(S.mixSig === "usually") T.push({c:"sig",t:"usually"});
+      T.push({c:"habit",t:vb}, {c:"obj",t:v.obj + (S.mixSig==="usually" ? "." : "")});
+      if(S.mixSig !== "usually") T.push({c:"sig",t:S.mixSig + "."});
+    }else if(S.mixPol === "-"){
+      T.push({c:"subj",t:sub}, {c:"habit",t:neg}, {c:"habit",t:v.v1}, {c:"obj",t:v.obj + (S.mixSig==="usually" ? "." : "")});
+      if(S.mixSig !== "usually") T.push({c:"sig",t:S.mixSig + "."});
+    }else if(S.mixPol === "?"){
+      T.push({c:"habit",t:aux.charAt(0).toUpperCase()+aux.slice(1)}, {c:"subj",t:s}, {c:"habit",t:v.v1}, {c:"obj",t:v.obj + "?"});
+    }else{
+      const tp = v.whP[S.mixWh].replace("{aux}", aux).replace("{s}", s).replace("{vb}", v.v1);
+      return { tokens: tp.split(" ").map((w, i) => ({ c: i===0?"sig":(i===1?"habit":(i===2?"subj":"obj")), t:w })), text: tp };
+    }
+  }else{
+    if(S.mixPol === "+"){
+      T.push({c:"subj",t:sub}, {c:"past",t:v.v2}, {c:"obj",t:v.obj}, {c:"sig",t:S.mixSig + "."});
+    }else if(S.mixPol === "-"){
+      T.push({c:"subj",t:sub}, {c:"past",t:"didn't"}, {c:"past",t:v.v1}, {c:"obj",t:v.obj}, {c:"sig",t:S.mixSig + "."});
+    }else if(S.mixPol === "?"){
+      T.push({c:"past",t:"Did"}, {c:"subj",t:s}, {c:"past",t:v.v1}, {c:"obj",t:v.obj}, {c:"sig",t:S.mixSig + "?"});
+    }else{
+      const tp = v.whP[S.mixWh].replace("{aux}", "did").replace("{s}", s).replace("{vb}", v.v1);
+      return { tokens: tp.split(" ").map((w, i) => ({ c: i===0?"sig":(i===1?"past":(i===2?"subj":"obj")), t:w })), text: tp };
+    }
+  }
+  return { tokens: T, text: T.map(x => x.t).join(" ") };
+}
+
+window.pickSort = function(k, picked, target){
+  S.sortAns[k] = picked;
+  const ok = picked === target;
+  chime(ok ? "good" : "err");
+  if(ok) S.xp += 20;
+  renderSlide(S.slide);
+};
+
+window.toggleBlind = function(id, btn){
+  const el = document.getElementById(id); if(!el) return;
+  const on = el.classList.toggle("blind-mode");
+  btn.textContent = on ? "👁️ Self-Quiz Blur: ON" : "🙈 Self-Quiz Blur: OFF";
+};
+
+/* Stage 4: Traps & Word Tiles */
+window.checkTrap = function(id){
+  const t = TRAPS.find(x => x.id === id); if(!t || S.trapOk[id]) return;
+  const v = clean(S.trapIn[id]).replace(/[.!?]+$/,"");
+  if(!v){ S.trapRev[id] = true; showToast("Say your fix aloud first, then type the fixed word(s)!"); renderSlide(6); return; }
+  if(v === clean(t.fix) || clean(subP(t.full)).replace(/[.!?]+$/,"") === v){
+    S.trapOk[id] = true; S.xp += 35; chime("done");
+    if(Object.keys(S.trapOk).length === TRAPS.length) FX.confetti(35);
+    renderSlide(6);
+  }else{
+    S.trapRev[id] = true; chime("err");
+    showToast("Not quite — check the clue and try again!");
+    renderSlide(6);
+  }
+};
+window.scrAdd = function(pos){
+  if(S.scrDone[S.scrIdx]) return;
+  const arr = S.scrPick[S.scrIdx] || (S.scrPick[S.scrIdx] = []);
+  if(!arr.includes(pos)){ arr.push(pos); renderSlide(6); }
+};
+window.scrUndo = function(){ if(!S.scrDone[S.scrIdx] && S.scrPick[S.scrIdx]){ S.scrPick[S.scrIdx].pop(); renderSlide(6); } };
+window.scrClear = function(){ if(!S.scrDone[S.scrIdx]){ S.scrPick[S.scrIdx] = []; renderSlide(6); } };
+window.scrCheck = function(){
+  const sc = SCRAMBLES[S.scrIdx], arr = S.scrPick[S.scrIdx] || [];
+  const built = arr.map(p => subP(sc.words[sc.shuf[p]])).join(" ");
+  if(built === subP(sc.ans)){ S.scrDone[S.scrIdx] = true; S.xp += 45; chime("done"); FX.confetti(28); renderSlide(6); }
+  else { chime("err"); showToast("Check Past word order (Did + Subj + V1?)!"); }
+};
+
+/* Stage 5: Alibi Spy + 8s Peek Ring */
+let peekId = null;
+function stopPeek(){ if(peekId){ clearInterval(peekId); peekId = null; } }
+function peekRem(){ return (!S.spyHidden && S.spyPeekEnd) ? Math.max(0, Math.ceil((S.spyPeekEnd - Date.now())/1000)) : 0; }
+function tickPeek(){
+  const r = peekRem(), t = document.getElementById("peekSec"), rg = document.getElementById("peekRing");
+  if(t) t.textContent = r + "s";
+  if(rg) rg.style.strokeDashoffset = (87.96 * (1 - r/8)).toFixed(2);
+  if(r <= 0){ S.spyHidden = true; S.spyPeekEnd = 0; stopPeek(); if(S.slide === 7) renderSlide(7); else save(); }
+}
+window.spyDeal = function(){
+  S.spyCard = (S.spyCard + 1) % SPY_CARDS.length;
+  S.spyHidden = true; S.spyPeekEnd = 0; stopPeek();
+  S.spyQCount = 0; S.spyLog = []; S.spyQ = ""; S.spyEv = ""; S.spyResult = "";
+  renderSlide(7);
+};
+window.spyTogglePeek = function(){
+  if(S.spyResult) return;
+  if(S.spyHidden){ S.spyHidden = false; S.spyPeekEnd = Date.now() + 8000; stopPeek(); peekId = setInterval(tickPeek, 250); }
+  else { S.spyHidden = true; S.spyPeekEnd = 0; stopPeek(); }
+  renderSlide(7);
+};
+window.spyLogClue = function(ans){
+  if(S.spyQCount >= 4 || S.spyResult) return;
+  const q = (S.spyQ || "").trim() ? S.spyQ.trim() : `Clue Question #${S.spyQCount+1}`;
+  S.spyQCount++; S.spyLog.unshift({ q, a: ans }); S.spyQ = ""; chime("good");
+  renderSlide(7);
+};
+window.spyGuess = function(name){
+  if(S.spyResult) return;
+  const sc = SPY_CARDS[S.spyCard] || SPY_CARDS[0], ok = name === sc.name;
+  S.spyResult = ok ? "right" : "wrong"; S.spyHidden = false; S.spyPeekEnd = 0; stopPeek();
+  if(ok){ S.spyWins = Math.min(2, S.spyWins + 1); S.xp += 60; chime("done"); FX.confetti(38); }
+  else chime("err");
+  renderSlide(7);
+};
+
+/* Stage 6: Podcast Timer & Regex Badges */
+let timerId = null;
+function timerRem(){ return S.timerRun ? Math.max(0, Math.ceil((S.timerEnd - Date.now())/1000)) : S.timerLeft; }
+function stopTimer(){ if(S.timerRun){ S.timerLeft = timerRem(); S.timerRun = false; S.timerEnd = 0; } if(timerId){ clearInterval(timerId); timerId = null; } }
+function tickTimer(){
+  const r = timerRem(), cl = document.getElementById("podClock"), rg = document.getElementById("podRing");
+  if(cl) cl.textContent = fmtT(r);
+  if(rg){ rg.style.strokeDashoffset = (276.46 * (1 - r/150)).toFixed(2); rg.style.stroke = r<=20 ? "#f59e0b" : "#38bdf8"; }
+  if(r <= 0){ S.timerRun = false; S.timerLeft = 0; S.timerEnd = 0; stopTimer(); chime("done"); speak("Time is up! Swap turns or start writing!", ""); renderSlide(8); }
+}
+window.toggleTimer = function(){
+  if(S.timerRun) stopTimer();
+  else { if(S.timerLeft <= 0) S.timerLeft = 150; S.timerEnd = Date.now() + S.timerLeft*1000; S.timerRun = true; timerId = setInterval(tickTimer, 350); }
+  renderSlide(8);
+};
+window.setPodStage = function(st){ if(st !== "interview") stopTimer(); S.podStage = st; renderSlide(8); };
+window.togglePodKw = function(w, kw){
+  const arr = w === "a" ? S.podKwA : S.podKwB, i = arr.indexOf(kw);
+  if(i >= 0) arr.splice(i, 1); else { if(arr.length >= 4) arr.shift(); arr.push(kw); }
+  chime("good"); renderSlide(8);
+};
+
+const POD_BADGES = [
+  { lbl:"V2 Past Verb (watched/played/went/ate/saw/had)", rx:/\b(watched|played|stayed|visited|went|ate|saw|had|baked|chatted|bought|made|finished|rained)\b/i },
+  { lbl:"Past Magnet Negative (didn't + V1)", rx:/\b(didn't|did not)\s+[a-z]+\b/i },
+  { lbl:"Past Time Marker (yesterday / last / on Sat)", rx:/\b(yesterday|last night|last weekend|last saturday|last sunday|on saturday|on sunday)\b/i },
+  { lbl:"Reaction + Subject (because it was / it was)", rx:/\b(because\s+it\s+was|it\s+was)\b/i }
+];
+window.updatePodBadges = function(){
+  const box = document.getElementById("podBadges"); if(!box) return 0;
+  const combo = (S.podTextA || "") + " " + (S.podTextB || "");
+  let hits = 0;
+  box.innerHTML = POD_BADGES.map(b => { const ok = b.rx.test(combo); if(ok) hits++; return `<span class="wchip ${ok?"used":""}">${ok?"✓ ":""}${esc(b.lbl)}</span>`; }).join("");
+  return hits;
+};
+window.approveWriting = function(){
+  const hits = updatePodBadges(), fb = document.getElementById("fb-pod");
+  if(hits < 3){ chime("err"); fb.className = "fb bad"; fb.textContent = `${hits} / 4 badges lit — include a V2 verb, didn't + V1, a past time marker, and "it was"!`; return; }
+  if(!S.podAwarded){ S.podAwarded = true; S.xp += 75; }
+  chime("done"); FX.confetti(38);
+  fb.className = "fb ok"; fb.textContent = `🌟 Weekend Recaps Approved! ${hits} / 4 grammar badges unlocked!`;
+  updateHUD(); save();
+};
+
+/* Stage 7: DEC, Boss Check, Per-Student Check-Out & WhatsApp Mission */
+window.fillFromNotes = function(){
+  S.stars[0] = S.notes.stars[0] || ""; S.stars[1] = S.notes.stars[1] || "";
+  for(let i=0;i<3;i++) S.upgrades[i] = { bad: S.notes.ups[i] || "", fixed:"", done:false };
+  renderSlide(9);
+};
+window.loadSampleDec = function(){
+  S.stars = [p1()+" stayed home and watched a funny movie because it was relaxing!", "First, "+p2()+" went to the mall, and then "+p2()+" ate spicy tacos!"];
+  S.upgrades = [
+    { bad:"Did you went to the park?", fixed:"", done:false },
+    { bad:"She didn't ate tacos.", fixed:"", done:false },
+    { bad:"We stayed home because was rainy.", fixed:"", done:false }
+  ];
+  renderSlide(9);
+};
+window.toggleUpg = function(i){
+  if(!S.upgrades[i].done && !S.upgrades[i].fixed.trim()){ showToast("Type the clean upgraded sentence first!"); return; }
+  S.upgrades[i].done = !S.upgrades[i].done;
+  if(S.upgrades[i].done){ S.xp += 20; chime("good"); }
+  renderSlide(9);
+};
+window.gradeBoss = function(){
+  if(Object.keys(S.bossPick).length < BOSS_QS.length){ showToast("Answer all 4 Boss Check items first!"); return; }
+  S.bossDone = true;
+  let sc = 0; BOSS_QS.forEach(q => { if(S.bossPick[q.id] === q.ok) sc++; });
+  if(sc > S.bossBest){ S.xp += (sc - S.bossBest) * 40; S.bossBest = sc; }
+  if(sc >= 3){ chime("done"); FX.confetti(50); } else chime("good");
+  renderSlide(9);
+};
+window.setRate = function(w, n){ if(w==="a") S.rateA = n; else S.rateB = n; chime("good"); renderSlide(9); };
+window.toggleCan = function(w, ci){ const arr = w==="a" ? S.canA : S.canB, i = arr.indexOf(ci); if(i>=0) arr.splice(i,1); else arr.push(ci); chime("good"); renderSlide(9); };
+
+function missionTxt(){
+  return `Brown American Academy — Class 5 Independent Mission (${p1()} & ${p2()}):\nDELIVERY: ${S.deliverTo}\n\n1. NOTEBOOK WORK (100% Independent — No Partner Needed):\n• ${p1()} (Track A): Write 2 sentences: "Last weekend I _______ because it was _______. I didn't _______."\n• ${p2()} (Track B · Extended Diary): Write a 5-sentence "Best vs. Worst Weekend Moment" using First, Then, Finally, didn't, and because it was...\n\n2. 1-MINUTE VOICE NOTE ON WHATSAPP:\n• Say 2 things you did last weekend + 1 thing you didn't do.\n• Ask ${TEACHER} 1 "Did you...?" or "What did you...?" question!`;
+}
+window.copyMission = function(){
+  const txt = missionTxt();
+  const done = ok => { S.hwCopied = ok; S.hwFail = !ok; if(ok){ chime("done"); showToast("Mission copied for WhatsApp!"); } renderSlide(9); };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(()=>done(true), ()=>done(false));
+  else {
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    let ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+    ta.remove(); done(ok);
+  }
+};
+window.shareMission = function(){ if(navigator.share) navigator.share({ title:"BAA Class 5 Mission", text:missionTxt() }).catch(()=>{}); };
+
+window.claimCert = function(){
+  FX.confetti(60);
+  const dt = new Date().toLocaleDateString("en-US", { year:"numeric", month:"long", day:"numeric" });
+  const cCount = CARDS.filter(c => c.tab==="core" && S.collected[c.id]).length;
+  document.getElementById("ovbox").innerHTML = `
+    <div class="cert">
+      <h2>BROWN AMERICAN ACADEMY · CLASS 5 CERTIFICATE</h2>
+      <p style="font-size:1.15rem;margin:.5rem 0">Awarded to <b>${esc(p1())} &amp; ${esc(p2())}</b></p>
+      <div style="text-align:left;line-height:1.7;margin:.8rem 0;font-size:.98rem">
+        &bull; <b>Mastered:</b> Past Simple Part 1 (4 Regular <i>-ed</i> + 4 Irregular Verbs <i>went / ate / saw / had</i>)<br>
+        &bull; <b>Grammar &amp; Pronunciation:</b> Past Magnet (<i>Did you...? / didn't + V1</i>), 1-beat <i>/t/ &amp; /d/</i> vs. +1-beat <i>/ɪd/</i>, and <i>because it was...</i><br>
+        &bull; <b>Boss Check Best:</b> <b>${S.bossBest} / 4</b> &middot; Core Cards Explored: <b>${cCount} / 12</b> &middot; Total XP: <b>★ ${S.xp}</b>
+      </div>
+      <p>Earned on ${esc(dt)} &middot; ${esc(TEACHER)}</p>
+      <div class="seal">CLASS 5<br>TIME PROS<br>★</div>
+      <div class="no-print" style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem">
+        <button type="button" class="btn sm amethyst" onclick="window.print()">🖨️ Print</button>
+        <button type="button" class="btn sm rose" onclick="closeOv()">Close</button>
+      </div>
+    </div>`;
+  document.getElementById("ov").hidden = false;
+};
+window.closeOv = function(){ document.getElementById("ov").hidden = true; };
+document.getElementById("ov").addEventListener("click", e => { if(e.target.id === "ov") closeOv(); });
+
+/* ================= LIGHTBOX, CARD CLICKS & TEACHER CONSOLE ================= */
+let lbList = [], lbI = 0, curLbWord = "";
+function collectCard(id){ if(S.collected[id]) return; S.collected[id] = 1; S.xp += 15; updateHUD(); save(); }
+function openLightbox(id){
+  const item = CARD_BY_ID[id]; if(!item) return;
+  const sec = slideEls[S.slide];
+  lbList = [...sec.querySelectorAll(".tcard[data-cid]")].map(x => x.dataset.cid);
+  lbI = Math.max(0, lbList.indexOf(id));
+  renderLb(); document.getElementById("lb").hidden = false;
+}
+window.openHeroLightbox = function(idx){
+  const s = SLIDES[idx], img = document.getElementById("hero-img-" + idx), cap = document.getElementById("hero-cap-" + idx);
+  lbList = []; curLbWord = s.tag || "Class 5";
+  document.getElementById("lbTerm").textContent = curLbWord;
+  document.getElementById("lbSyl").textContent = `Slide ${idx + 1} of ${SLIDES.length}`;
+  document.getElementById("lbEs").textContent = "";
+  document.getElementById("lbDef").textContent = subP(s.cue);
+  document.getElementById("lbEx").hidden = true;
+  document.getElementById("lbEmoji").textContent = "📷";
+  const lbImg = document.getElementById("lbImg");
+  if(img && img.src && !img.src.startsWith("data:")){ lbImg.src = img.src; lbImg.hidden = false; } else { lbImg.removeAttribute("src"); lbImg.hidden = true; }
+  document.getElementById("lbCredit").innerHTML = cap ? cap.innerHTML : "";
+  document.getElementById("lbNav").hidden = true;
+  document.getElementById("lb").hidden = false;
+};
+function renderLb(){
+  const item = CARD_BY_ID[lbList[lbI]]; if(!item) return;
+  collectCard(item.id); curLbWord = item.word;
+  document.getElementById("lbTerm").textContent = item.word;
+  document.getElementById("lbSyl").textContent = item.syl;
+  document.getElementById("lbEs").textContent = `🛡️ ${item.trap} (Spanish: ${item.es})`;
+  document.getElementById("lbDef").textContent = item.def;
+  const exEl = document.getElementById("lbEx"); exEl.textContent = `"${subP(item.ex)}"`; exEl.hidden = false;
+  document.getElementById("lbEmoji").textContent = item.emoji;
+  const cardImg = document.querySelector(`img[data-card="${item.id}"]`), lbImg = document.getElementById("lbImg"), lbCr = document.getElementById("lbCredit");
+  if(cardImg && cardImg.classList.contains("ok")){
+    lbImg.src = cardImg.currentSrc || cardImg.src; lbImg.hidden = false;
+    const cr = cardImg.parentElement.querySelector(".credit"); lbCr.innerHTML = cr ? cr.innerHTML : "";
+  } else { lbImg.removeAttribute("src"); lbImg.hidden = true; lbCr.innerHTML = ""; }
+  document.getElementById("lbNav").hidden = lbList.length < 2;
+}
+window.speakLb = function(){ speak(curLbWord, "lb_say"); };
+window.lbStep = function(d){ if(lbList.length < 2) return; lbI = (lbI + d + lbList.length) % lbList.length; renderLb(); };
+window.closeLb = function(){ document.getElementById("lb").hidden = true; };
+document.getElementById("lb").addEventListener("click", e => { if(e.target.id === "lb") closeLb(); });
+
+deck.addEventListener("click", e => {
+  const act = e.target.closest("[data-act]");
+  if(act){
+    const card = act.closest(".tcard[data-cid]"); if(!card) return;
+    const id = card.dataset.cid, item = CARD_BY_ID[id];
+    if(act.dataset.act === "saycard" && item){ speak(item.word, "c_" + id); collectCard(id); }
+    else openLightbox(id);
+    return;
+  }
+  const card = e.target.closest(".tcard[data-cid]");
+  if(card && !e.target.closest("a")){
+    const open = card.classList.toggle("open");
+    if(open) collectCard(card.dataset.cid);
+  }
+});
+
+/* Settings & Teacher Console */
+window.toggleSettingsPop = function(){
+  const p = document.getElementById("settingsPop"), b = document.getElementById("gearBtn");
+  p.hidden = !p.hidden; b.setAttribute("aria-expanded", p.hidden ? "false" : "true");
+};
+window.setLearnerName = function(w, val){
+  if(w === "a") S.nameA = val.slice(0,18); else S.nameB = val.slice(0,18);
+  renderSlide(S.slide);
+};
+window.setLevel = function(w, lv){ if(w==="a") S.lvlA = lv; else S.lvlB = lv; chime("good"); renderSlide(S.slide); };
+window.toggleSlow = function(){ S.slow = !S.slow; updateHUD(); save(); };
+window.toggleSfx = function(){ S.sfx = !S.sfx; if(S.sfx) chime("good"); updateHUD(); save(); };
+window.toggleCalm = function(){ S.calm = !S.calm; document.body.classList.toggle("calm", S.calm); updateHUD(); save(); };
+window.toggleEs = function(){ S.es = !S.es; renderSlide(S.slide); };
+window.revealAll = function(){
+  const cs = [...slideEls[S.slide].querySelectorAll(".tcard")];
+  if(!cs.length){ showToast("No photo cards on this slide."); return; }
+  const openAll = cs.some(c => !c.classList.contains("open"));
+  cs.forEach(c => { c.classList.toggle("open", openAll); if(openAll) collectCard(c.dataset.cid); });
+};
+
+let clkInterval = null;
+function clkElapsedMs(){ return S.clkAcc + (S.clkT0 ? (Date.now() - S.clkT0) : 0); }
+function clkSummary(){
+  const e = clkElapsedMs(), z = SLIDES[S.slide].z, tg = STAGE_END_MIN[z] || 60, diff = Math.round((tg*60000 - e)/1000);
+  return `<b>${fmtT(e/1000)} elapsed</b> · Stage ${z+1} target ${tg}:00 · ` +
+    (diff >= 0 ? `<span class="t-badge-ahead">Ahead ${fmtT(diff)}</span>` : `<span class="t-badge-behind">Behind ${fmtT(-diff)}</span>`);
+}
+function renderTutorPanel(){
+  const tp = document.getElementById("tp"); if(!tp || tp.hidden) return;
+  const run = !!S.clkT0, tb = S.tTab || "clock";
+  tp.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Teacher Console (60 min)</h3>
+      <button type="button" class="btn sm" style="color:#0f172a;border-color:#94a3b8" onclick="toggleTutorPanel()">Close</button>
+    </div>
+    <div class="wrapbtns" style="margin-top:.5rem">
+      <button type="button" class="btn sm ${tb==="clock"?"amethyst":""}" style="color:#0f172a;border-color:#94a3b8" onclick="S.tTab='clock';renderTutorPanel()">⏱️ Clock &amp; Cuts</button>
+      <button type="button" class="btn sm ${tb==="notes"?"amethyst":""}" style="color:#0f172a;border-color:#94a3b8" onclick="S.tTab='notes';renderTutorPanel()">★ Stars &amp; DEC</button>
+      <button type="button" class="btn sm ${tb==="rules"?"amethyst":""}" style="color:#0f172a;border-color:#94a3b8" onclick="S.tTab='rules';renderTutorPanel()">⚖️ Pair Balance</button>
+    </div>
+    ${tb === "clock" ? `
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:.65rem;padding:.65rem;margin-top:.6rem;color:#0f172a">
+        <div id="tClkLine" style="font-size:.86rem;margin-bottom:.5rem">${clkSummary()}</div>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+          <button type="button" class="btn sm emerald" onclick="tToggleClk()">${run?"⏸️ Pause":"▶ Start"}</button>
+          <button type="button" class="btn sm" style="color:#0f172a;border-color:#94a3b8" onclick="S.clkAcc=0;S.clkT0=0;save();renderTutorPanel()">Reset</button>
+          <button type="button" class="btn sm rose" onclick="resetAll()">Reset Lesson</button>
+        </div>
+      </div>
+      <div style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:.65rem;padding:.65rem;margin-top:.65rem;color:#78350f;font-size:.82rem;line-height:1.45">
+        <b>Cut Order If Running Behind:</b><br>
+        1) Stage 1: Cut Poll #2<br>
+        2) Stage 2: Keep Blind Listening + Gist + Puzzles #1–#3 (skip Puzzle #4 &amp; Reading Q2)<br>
+        3) Stage 3: Build 2 Mixer contrasts + 4-word -ed sort (leave Cards #7–#12 for home)<br>
+        4) Stage 4: Traps #1–#4 + 2 Word-Tile cards<br>
+        5) Stage 5: 1 shared Spy round (4 Qs total)<br>
+        6) Stage 6: 90s per interview + 1-fact Mediation<br>
+        <b>NEVER CUT:</b> Stage 7 3-Upgrades DEC, Per-Student Check-Out &amp; WhatsApp Mission!
+      </div>`
+    : tb === "notes" ? `
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:.65rem;padding:.65rem;margin-top:.6rem;color:#0f172a">
+        <label style="font-size:.78rem;font-weight:800">WhatsApp Delivery Note:</label>
+        <input type="text" value="${esc(S.deliverTo)}" oninput="S.deliverTo=this.value;save()" style="width:100%;padding:5px 8px;border:1.5px solid #cbd5e1;border-radius:6px;margin:.25rem 0 .5rem;color:#0f172a">
+        <label style="font-size:.78rem;font-weight:800">Capture Live Star or Upgrade:</label>
+        <input type="text" id="tNoteIn" placeholder="Type live sentence..." style="width:100%;padding:5px 8px;border:1.5px solid #cbd5e1;border-radius:6px;margin:.25rem 0;color:#0f172a">
+        <div style="display:flex;gap:.4rem;margin-top:.35rem">
+          <button type="button" class="btn sm emerald" onclick="tAddNote('star')">★ Add Star</button>
+          <button type="button" class="btn sm rose" onclick="tAddNote('up')">⬆ Add Upgrade</button>
+        </div>
+        ${S.notes.stars.map((n, i) => `<div class="tnr"><span>★ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:26px;padding:2px 7px;color:#0f172a" onclick="S.notes.stars.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+        ${S.notes.ups.map((n, i) => `<div class="tnr"><span>⬆ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:26px;padding:2px 7px;color:#0f172a" onclick="S.notes.ups.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+      </div>`
+    : `
+      <div style="background:#ecfdf5;border:1.5px solid #10b981;border-radius:.65rem;padding:.65rem;margin-top:.6rem;color:#065f46;font-size:.82rem;line-height:1.5">
+        <b>Parallel Pair Balance (${esc(p1())} vs. ${esc(p2())}):</b><br>
+        &bull; <b>No Peer-Tutoring Burden:</b> Never ask ${esc(p2())} to teach ${esc(p1())}. Challenge ${esc(p2())} via depth (sequencers, Wh- follow-ups, L3 blind reveal).<br>
+        &bull; <b>${esc(p1())} Silent?</b> Keep L1 active + use clickable word-banks / reaction chips before asking open questions.<br>
+        &bull; <b>Same Trap Twice?</b> Toggle <i>Español Hints</i> briefly in Tools and have both repeat cleanly!
+      </div>`}`;
+}
+window.toggleTutorPanel = function(){
+  const tp = document.getElementById("tp"); tp.hidden = !tp.hidden;
+  if(!tp.hidden){ renderTutorPanel(); if(!clkInterval) clkInterval = setInterval(()=>{ const el = document.getElementById("tClkLine"); if(el) el.innerHTML = clkSummary(); }, 1000); }
+  else if(clkInterval){ clearInterval(clkInterval); clkInterval = null; }
+};
+window.tToggleClk = function(){ if(S.clkT0){ S.clkAcc += (Date.now()-S.clkT0); S.clkT0 = 0; } else S.clkT0 = Date.now(); save(); renderTutorPanel(); };
+window.tAddNote = function(kind){
+  const el = document.getElementById("tNoteIn"); if(!el || !el.value.trim()) return;
+  const arr = kind==="star" ? S.notes.stars : S.notes.ups;
+  if(arr.length >= 10) arr.shift();
+  arr.push(el.value.trim()); el.value = ""; save(); renderTutorPanel();
+};
+window.resetAll = function(){ if(!confirm(`Reset all Class 5 progress for ${p1()} & ${p2()}?`)) return; localStorage.removeItem(STORE); location.reload(); };
+
+/* ================= HUD, GLOBAL EVENTS & BOOT ================= */
+function updateHUD(){
+  document.getElementById("goals").textContent = "★ " + S.xp;
+  const coreDone = CARDS.filter(c => c.tab==="core" && S.collected[c.id]).length;
+  document.getElementById("termCount").textContent = `${coreDone} / 12`;
+  document.getElementById("slideNum").textContent = `${S.slide+1} / ${SLIDES.length}`;
+  document.getElementById("mSlideNum").textContent = `${S.slide+1}/${SLIDES.length}`;
+  document.getElementById("zoneName").textContent = ZONES[SLIDES[S.slide].z].n;
+  document.getElementById("bar").style.width = ((S.slide+1)/SLIDES.length*100) + "%";
+  document.getElementById("hdrSub").textContent = `${p1().toUpperCase()} & ${p2().toUpperCase()}`;
+  document.getElementById("pillATxt").textContent = `${p1()} · L${S.lvlA}`;
+  document.getElementById("pillBTxt").textContent = `${p2()} · L${S.lvlB}`;
+  document.getElementById("popLblA").textContent = p1();
+  document.getElementById("popLblB").textContent = p2();
+  [1,2,3].forEach(n => {
+    document.getElementById("la"+n).classList.toggle("on", S.lvlA===n);
+    document.getElementById("lb"+n).classList.toggle("on", S.lvlB===n);
+  });
+  const sb = document.getElementById("slowBtn"); sb.textContent = `🐢 Slow: ${S.slow?"On":"Off"}`; sb.classList.toggle("on", S.slow);
+  const xb = document.getElementById("sfxBtn"); xb.textContent = `🔔 SFX: ${S.sfx?"On":"Off"}`; xb.classList.toggle("on", S.sfx);
+  const cb = document.getElementById("calmBtn"); cb.textContent = S.calm ? "🌿 Calm" : "🌿 Motion"; cb.classList.toggle("on", S.calm);
+  const eb = document.getElementById("esBtn"); eb.textContent = `🇲🇽 Español: ${S.es?"On":"Off"}`; eb.classList.toggle("on", S.es);
+
+  const atStart = S.slide === 0, atEnd = S.slide === SLIDES.length - 1;
+  ["backBtn","mBackBtn"].forEach(id => document.getElementById(id).disabled = atStart);
+  ["nextBtn","mNextBtn"].forEach(id => document.getElementById(id).disabled = atEnd);
+  const curZ = SLIDES[S.slide].z;
+  document.getElementById("pips").innerHTML = ZONES.map((zn, i) => `<button type="button" class="pip ${i<curZ?"done":(i===curZ?"on":"")}" onclick="renderSlide(${zn.slide})" title="${esc(zn.n)}">${zn.p}</button>`).join("");
+}
+
+let toastTm = null;
+function showToast(msg){
+  const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTm); toastTm = setTimeout(() => { t.hidden = true; }, 3200);
+}
+
+document.addEventListener("focusin", e => { if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) document.body.classList.add("typing"); });
+document.addEventListener("focusout", () => setTimeout(() => { if(!(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) document.body.classList.remove("typing"); }, 60));
+document.addEventListener("click", e => {
+  const pop = document.getElementById("settingsPop");
+  if(!pop.hidden && !e.target.closest("#settingsPop") && !e.target.closest("#gearBtn") && !e.target.closest("#pillA") && !e.target.closest("#pillB")){
+    pop.hidden = true; document.getElementById("gearBtn").setAttribute("aria-expanded", "false");
+  }
+});
+window.addEventListener("keydown", e => {
+  if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if(!document.getElementById("lb").hidden){
+    if(e.key === "Escape") closeLb();
+    else if(e.key === "ArrowRight") lbStep(1);
+    else if(e.key === "ArrowLeft") lbStep(-1);
+    return;
+  }
+  if(e.key === "Escape"){ closeOv(); const p = document.getElementById("settingsPop"); if(!p.hidden) toggleSettingsPop(); return; }
+  if(e.key === "ArrowRight" || e.key === "PageDown") go(1);
+  if(e.key === "ArrowLeft" || e.key === "PageUp") go(-1);
+});
+
+window.S = S;
+window.save = save;
+window.p1 = p1;
+window.p2 = p2;
+window.stopTimer = stopTimer;
+window.renderTutorPanel = renderTutorPanel;
+window.go = go;
+window.renderSlide = renderSlide;
+window.speak = speak;
+window.stopSeq = stopSeq;
+window.chime = chime;
+
+document.body.classList.toggle("calm", S.calm);
+document.getElementById("nameAIn").value = S.nameA;
+document.getElementById("nameBIn").value = S.nameB;
+FX.init();
+renderSlide(S.slide);
+
+setInterval(() => {
+  document.getElementById("clock").textContent = fmtT(clkElapsedMs() / 1000);
+}, 1000);
+setInterval(save, 15000);
+window.addEventListener("beforeunload", save);
+
+})();
+</script>
+</body>
+</html>
