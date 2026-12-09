@@ -1,0 +1,2769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040711">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230f172a%22/%3E%3Ctext x=%2232%22 y=%2240%22 font-family=%22Arial%22 font-size=%2220%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%23fbbf24%22%3EELA%3C/text%3E%3C/svg%3E">
+<title>English Language Academy — Class 6: Story Time · Student A &amp; Student B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.pexels.com">
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#040711;--night2:#091024;--night3:#131f3b;
+  --text-main:#f8fafc;--text-muted:#94a3b8;--ink:#050914;
+  --gold:#f59e0b;--gold2:#fbbf24;--amethyst:#a855f7;--amethyst2:#c084fc;
+  --emerald:#10b981;--emerald2:#34d399;--sky:#38bdf8;--sky2:#7dd3fc;--rose:#fb7185;
+  --teal:#14b8a6;--teal2:#2dd4bf;--indigo:#6366f1;--crimson:#e11d48;
+  --glass:rgba(9,16,36,.88);--glass-b:rgba(192,132,252,.38);
+  --shadow:0 16px 40px rgba(0,0,0,.7);
+  --hud-h:4.45rem;--cue-h:3.75rem;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{font-size:clamp(15px,1.22vw,20px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;color:var(--text-main);overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
+  background:
+    radial-gradient(ellipse 75% 55% at 8% 0%,rgba(168,85,247,.25),transparent 70%),
+    radial-gradient(ellipse 65% 50% at 92% 10%,rgba(56,189,248,.24),transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 100%,rgba(16,185,129,.18),transparent 75%),
+    linear-gradient(180deg,#040711 0%,#091024 50%,#040711 100%) fixed;
+}
+button{font:inherit;color:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:.5rem}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;color:#fff;letter-spacing:.01em}
+
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+body.calm #fx{display:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  #fx{display:none}
+}
+body.typing #cue{display:none}
+
+/* Self-Quiz Blur */
+.blind-mode .tc-word,
+.blind-mode .syl-hint,
+.blind-mode .l1-tag{filter:blur(7px);user-select:none;transition:filter .2s}
+.blind-mode .tcard.open .tc-word,
+.blind-mode .tcard.open .syl-hint,
+.blind-mode .tcard.open .l1-tag{filter:none}
+
+/* ===== HUD ===== */
+#hud{
+  position:fixed;top:0;left:0;right:0;height:var(--hud-h);display:flex;align-items:center;justify-content:space-between;
+  gap:.5rem;padding:0 1rem;padding-top:env(safe-area-inset-top,0px);z-index:35;color:#fff;
+  background:linear-gradient(180deg,rgba(4,7,17,.98),rgba(9,16,36,.95));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:3px solid var(--amethyst);box-shadow:0 6px 24px rgba(0,0,0,.65);
+}
+.brand-wrap{display:flex;align-items:center;gap:.5rem;min-width:0;flex-shrink:0}
+.logo{width:2.3rem;height:2.3rem;border-radius:.6rem;overflow:hidden;border:2px solid var(--amethyst2);background:#0f172a;display:grid;place-items:center;font:800 .78rem Fredoka,sans-serif;color:var(--gold2);flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+#hud .brand{font:800 1.05rem/1.05 "Barlow Condensed",Fredoka,sans-serif;color:#fff;letter-spacing:.02em;white-space:nowrap}
+#hud .brand small{display:block;color:var(--amethyst2);font-size:.66rem;font-weight:800;letter-spacing:.06em}
+.sbwrap{flex:1;display:flex;justify-content:center;min-width:0}
+.board{
+  display:flex;align-items:center;gap:.7rem;padding:.24rem .85rem;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  border:1px solid rgba(192,132,252,.45);border-radius:.65rem;
+  box-shadow:0 0 18px rgba(168,85,247,.22);max-width:100%;
+}
+.board .cell{text-align:center;line-height:1.05;flex-shrink:0}
+.board .lab{font-size:.55rem;letter-spacing:.12em;color:var(--text-muted);font-weight:900}
+.board .val{font:700 1.2rem "Barlow Condensed",Fredoka,sans-serif;color:var(--amethyst2)}
+.board .zn{font:700 .72rem Fredoka,sans-serif;color:#fde047;white-space:nowrap;max-width:13rem;overflow:hidden;text-overflow:ellipsis}
+.pips{display:flex;gap:.2rem;justify-content:center;margin-bottom:.14rem}
+.pip{font:700 .66rem Fredoka,sans-serif;padding:.08rem .38rem;border-radius:.28rem;background:#1e1b4b;color:#e2e8f0;border:1px solid #4338ca;cursor:pointer;min-height:22px}
+.pip.done{background:#047857;color:#fff;border-color:#34d399}
+.pip.on{background:var(--gold2);color:var(--ink);border-color:#fff;box-shadow:0 0 10px rgba(251,191,36,.85)}
+
+.hbtns{display:flex;gap:.35rem;align-items:center;flex-shrink:0;position:relative}
+.lpill{
+  display:inline-flex;align-items:center;gap:.32rem;padding:.25rem .62rem;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.28);font-size:.76rem;font-weight:900;min-height:36px;
+}
+.lpill .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.lpill.a{border-color:rgba(192,132,252,.6);color:#f3e8ff}.lpill.a .dot{background:var(--amethyst2)}
+.lpill.b{border-color:rgba(56,189,248,.6);color:#e0f2fe}.lpill.b .dot{background:var(--sky)}
+.nav-btn{
+  background:linear-gradient(180deg,#c084fc,#9333ea);color:#fff;border:2px solid #fff;border-radius:.6rem;
+  padding:.32rem .75rem;font-weight:900;font-size:.84rem;min-height:40px;box-shadow:0 3px 0 #581c87;
+  transition:transform .12s,box-shadow .12s;
+}
+.nav-btn:hover{transform:translateY(-2px)}
+.nav-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #581c87}
+.nav-btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.dock-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#e2e8f0;padding:.28rem .58rem;border-radius:.55rem;font-weight:800;font-size:.78rem;min-height:38px;white-space:nowrap}
+.dock-btn:hover{background:rgba(255,255,255,.16);color:#fff}
+.dock-btn.on{background:var(--gold2);color:var(--ink);border-color:#fff}
+
+/* Settings Popover */
+.pop{
+  position:absolute;top:calc(100% + .6rem);right:0;z-index:55;width:min(385px,calc(100vw - 24px));
+  background:rgba(9,16,36,.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:2px solid var(--amethyst2);border-radius:1rem;box-shadow:var(--shadow);padding:.85rem 1rem;
+}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+.prow:last-child{border-bottom:0;padding-bottom:.1rem}
+.sgrp{display:inline-flex;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.16);padding:3px;border-radius:.55rem;gap:2px}
+.sgrp button{border:0;background:transparent;color:var(--text-muted);font-size:.76rem;font-weight:900;padding:.28rem .6rem;border-radius:.4rem;min-height:32px}
+.sgrp button.on{background:var(--amethyst);color:#fff}
+
+#bar{position:fixed;top:var(--hud-h);left:0;height:.32rem;background:linear-gradient(90deg,var(--sky),var(--amethyst),var(--gold2));box-shadow:0 0 10px var(--amethyst2);z-index:34;transition:width .35s}
+#deck{position:relative;margin-top:calc(var(--hud-h) + .5rem);margin-bottom:calc(var(--cue-h) + 1rem);min-height:calc(100vh - 9.5rem)}
+#cue{
+  position:fixed;bottom:0;left:0;right:0;min-height:var(--cue-h);color:#fff;border-top:3px solid var(--amethyst);
+  background:linear-gradient(0deg,rgba(4,7,17,.99),rgba(9,16,36,.96));backdrop-filter:blur(12px);
+  font-size:.9rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:.55rem;
+  padding:.38rem .95rem calc(.38rem + env(safe-area-inset-bottom,0px));z-index:35;
+}
+#cueText{flex:1;text-align:center;line-height:1.28}
+.cue-nav{display:none;flex-shrink:0}
+.cue-pill{display:none;font:800 .78rem "JetBrains Mono",monospace;background:rgba(168,85,247,.25);border:1px solid var(--amethyst2);border-radius:.4rem;padding:.15rem .4rem;color:var(--gold2);flex-shrink:0}
+
+/* ===== SLIDE LAYOUT ===== */
+.sd{display:none;padding:1rem 1.3rem 4.6rem;max-width:1360px;margin:0 auto}
+.sd.on{display:block;animation:fadeIn .22s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.body{display:flex;flex-direction:column;gap:.85rem;font-size:1.05rem;line-height:1.48;min-width:0}
+
+.has-hero{padding-right:calc(27% + 1.5rem)!important;min-height:10.5rem}
+.has-hero>.ph{position:absolute;top:.85rem;right:.85rem;width:27%;height:min(calc(100% - 1.7rem),14.5rem);margin:0}
+.ph .img-card{position:relative;height:100%;border:2px solid var(--glass-b);border-radius:.95rem;overflow:hidden;cursor:zoom-in;background:linear-gradient(135deg,#312e81,#4c1d95);box-shadow:0 0 20px rgba(168,85,247,.28)}
+.ph .img-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph .badge-tag{position:absolute;top:.5rem;left:.5rem;z-index:2;background:rgba(4,7,17,.86);border:1px solid rgba(192,132,252,.55);color:var(--gold2);font:800 .72rem "Barlow Condensed",sans-serif;letter-spacing:.08em;padding:.18rem .52rem;border-radius:.38rem}
+.ph figcaption{position:absolute;left:.35rem;bottom:.35rem;right:.35rem;font-size:.58rem;color:#cbd5e1;font-weight:700;background:rgba(4,7,17,.74);border-radius:.28rem;padding:.05rem .35rem;pointer-events:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ph figcaption a{color:var(--sky2);pointer-events:auto}
+
+/* Typography, Pills & Cards */
+.k{font-size:.9rem;font-weight:800;color:var(--amethyst2);font-family:Fredoka,sans-serif;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.kdot{width:.68rem;height:.68rem;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px var(--gold2);display:inline-block;flex-shrink:0}
+.scaf-pill{font-size:.7rem;font-weight:900;padding:.12rem .5rem;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+.scaf-high{background:rgba(56,189,248,.22);border:1px solid var(--sky);color:var(--sky2)}
+.scaf-med{background:rgba(251,191,36,.22);border:1px solid var(--gold2);color:#fde68a}
+.scaf-low{background:rgba(16,185,129,.22);border:1px solid var(--emerald2);color:#a7f3d0}
+.student-pill{font-size:.75rem;font-weight:900;padding:.15rem .58rem;border-radius:999px;display:inline-flex;align-items:center;gap:.3rem}
+.sp-a{background:rgba(192,132,252,.22);border:1px solid var(--amethyst2);color:#f3e8ff}
+.sp-b{background:rgba(56,189,248,.22);border:1px solid var(--sky);color:#e0f2fe}
+
+/* Calibration & C09 Assisted Badges */
+.cal-pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.76rem;font-weight:900;padding:.18rem .6rem;border-radius:999px;letter-spacing:.03em}
+.cal-mastery{background:rgba(16,185,129,.24);border:1.5px solid var(--emerald2);color:#a7f3d0}
+.cal-illusion{background:rgba(251,113,133,.25);border:1.5px solid var(--rose);color:#fecdd3}
+.cal-under{background:rgba(56,189,248,.24);border:1.5px solid var(--sky);color:#bae6fd}
+.cal-gap{background:rgba(251,191,36,.24);border:1.5px solid var(--gold2);color:#fde68a}
+.assist-pill{display:inline-flex;align-items:center;gap:.25rem;font-size:.72rem;font-weight:900;padding:.12rem .48rem;border-radius:999px;background:rgba(245,158,11,.22);border:1px solid var(--gold2);color:#fde68a}
+.conf-bar{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;background:rgba(0,0,0,.38);border:1.5px dashed rgba(192,132,252,.5);border-radius:.75rem;padding:.55rem .75rem;margin:.45rem 0}
+.zc-mask{border:2px dashed var(--sky2);background:rgba(56,189,248,.12);border-radius:.75rem;padding:.65rem .85rem;font-size:.9rem;color:#e0f2fe;font-weight:700}
+
+h1{font-size:clamp(1.55rem,2.9vw,2.25rem);line-height:1.12;text-shadow:0 2px 16px rgba(168,85,247,.4)}
+h2{font-size:clamp(1.28rem,2.3vw,1.78rem);line-height:1.16}
+h3{font-size:clamp(1.04rem,1.7vw,1.28rem);line-height:1.2}
+.mu{color:var(--text-muted)}.c{text-align:center}
+.row{display:flex;gap:.85rem;align-items:stretch}.row>*{flex:1;min-width:0}
+.gl{font-style:italic;color:#fde68a;font-size:.86em;font-weight:700}
+.stt-prompt{border:2px dashed var(--emerald2);background:rgba(16,185,129,.12);border-radius:.8rem;padding:.55rem .85rem;font-size:.94rem;color:#d1fae5;font-weight:800}
+.trap-hl{background:rgba(251,113,133,.28);color:#fecdd3;border-bottom:2px solid var(--rose);padding:0 .16rem;border-radius:.22rem;font-weight:900}
+.syl-hint{font-family:"JetBrains Mono",monospace;font-size:.82em;color:var(--sky2);background:rgba(56,189,248,.12);padding:.14rem .45rem;border-radius:.38rem;display:inline-block}
+.l1-tag{display:inline-block;font-size:.78rem;font-weight:800;background:rgba(245,158,11,.18);border:1px solid rgba(251,191,36,.5);color:#fde68a;padding:.14rem .48rem;border-radius:.4rem;margin-top:.2rem}
+.box{background:rgba(0,0,0,.35);padding:.65rem .85rem;border-radius:.65rem;margin-top:.45rem;font-size:.95rem}
+.stack{display:flex;flex-direction:column;gap:.55rem;margin-top:.65rem}
+.wrapbtns{display:flex;gap:.5rem;margin-top:.65rem;flex-wrap:wrap;align-items:center}
+.fb{margin-top:.55rem;font-weight:800;min-height:1.25em;font-size:.95rem}
+.fb.ok{color:var(--emerald2)}.fb.bad{color:var(--rose)}
+
+.card{
+  position:relative;background:var(--glass);border:1px solid rgba(255,255,255,.16);border-radius:1.05rem;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.18);padding:1rem 1.2rem;color:var(--text-main);
+}
+.amethyst{background:linear-gradient(135deg,rgba(168,85,247,.22),rgba(9,16,36,.82));border-color:rgba(192,132,252,.58)}
+.emerald{background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(9,16,36,.82));border-color:rgba(52,211,153,.55)}
+.blue{background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(9,16,36,.82));border-color:rgba(125,211,252,.55)}
+.gold{background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(9,16,36,.82));border-color:rgba(251,191,36,.58)}
+.rose{background:linear-gradient(135deg,rgba(251,113,133,.2),rgba(9,16,36,.82));border-color:rgba(253,164,175,.55)}
+.teal{background:linear-gradient(135deg,rgba(45,212,191,.18),rgba(9,16,36,.82));border-color:rgba(94,234,212,.55)}
+
+/* Buttons & TTS Wave */
+.btn{
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));color:#fff;
+  border:2px solid rgba(255,255,255,.45);border-radius:.8rem;padding:.52rem .92rem;font-weight:800;font-size:.94rem;text-align:left;
+  min-height:46px;display:inline-flex;align-items:center;gap:.42rem;box-shadow:0 4px 0 rgba(0,0,0,.45);
+  transition:transform .12s,box-shadow .12s,background .15s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn.sm{min-height:40px;padding:.34rem .7rem;font-size:.85rem;border-radius:.62rem}
+.btn.gold{background:linear-gradient(180deg,#fde68a,#fbbf24);border-color:#fff;color:var(--ink)}
+.btn.amethyst{background:linear-gradient(180deg,#e9d5ff,#c084fc);border-color:#fff;color:#3b0764}
+.btn.emerald{background:linear-gradient(180deg,#6ee7b7,#10b981);border-color:#fff;color:#022c22}
+.btn.blue{background:linear-gradient(180deg,#bae6fd,#38bdf8);border-color:#fff;color:#082f49}
+.btn.rose{background:linear-gradient(180deg,#fecdd3,#fb7185);border-color:#fff;color:#4c0519}
+.btn.hit,.btn.hit:disabled{opacity:1;background:linear-gradient(180deg,#86efac,#22c55e);border-color:#fff;color:#022c22;animation:pop .4s}
+.btn.miss,.btn.miss:disabled{opacity:.88;background:linear-gradient(180deg,#fde68a,#f59e0b);border-color:#fff;color:#451a03;animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.op{display:flex;gap:.65rem;flex-wrap:wrap}.op .btn{flex:1;min-width:11rem;justify-content:center;text-align:center}
+
+.wave{display:none;align-items:flex-end;gap:2px;height:13px;width:13px;flex-shrink:0}
+.is-spk .wave{display:inline-flex}
+.wave i{display:block;width:3px;border-radius:2px;background:currentColor;height:4px;animation:eq .7s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.18s}.wave i:nth-child(3){animation-delay:.34s}
+@keyframes eq{0%,100%{height:4px}50%{height:13px}}
+.is-spk{box-shadow:0 0 0 3px rgba(251,191,36,.65)!important}
+
+/* Inputs (16px minimum prevents iOS auto-zoom) */
+.spell-input,.mission-area{
+  width:100%;background:#030612;color:#fff;border:2px solid rgba(192,132,252,.55);border-radius:.7rem;
+  padding:.58rem .8rem;font-size:16px;font-family:"JetBrains Mono",Nunito,sans-serif;font-weight:700;
+  min-height:46px;outline:none;transition:border-color .15s,box-shadow .15s;scroll-margin-bottom:130px;
+}
+.spell-input:focus,.mission-area:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(251,191,36,.28)}
+.spell-input.ok{border-color:var(--emerald2);background:rgba(16,185,129,.12);color:#a7f3d0}
+.spell-input.bad{border-color:var(--rose);background:rgba(251,113,133,.12);color:#fecdd3}
+.mission-area{min-height:6rem;resize:vertical;font-family:Nunito,sans-serif;line-height:1.5}
+
+.diag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16.5rem),1fr));gap:.8rem;margin-top:.65rem}
+.diag-card{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);border-radius:.85rem;padding:.85rem;display:flex;flex-direction:column;gap:.55rem}
+
+.surgeon-row{
+  display:grid;grid-template-columns:1.35fr auto 1.05fr auto;gap:.6rem;align-items:center;
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);border-radius:.85rem;padding:.75rem;
+}
+.bug-word{font-family:Nunito,sans-serif;font-size:1rem;color:#fecdd3;font-weight:800}
+.bug-clue{font-size:.84rem;color:var(--text-muted);display:block;font-weight:700;margin-top:.2rem}
+
+/* Illustrated Cards */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14.2rem),1fr));gap:.85rem}
+.tcard{padding:0!important;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.tcard:hover{transform:translateY(-3px);border-color:var(--gold2)}
+.tcard.open{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(251,191,36,.5),var(--shadow)}
+.tc-img{position:relative;height:clamp(8.3rem,12.5vw,10.4rem);flex:none;background:linear-gradient(135deg,#312e81,#0f172a);display:grid;place-items:center;overflow:hidden}
+.tc-emoji{font-size:2.85rem}
+.tc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.tc-img img.ok{opacity:1}
+.tc-img .credit{position:absolute;left:.35rem;bottom:.3rem;font-size:.55rem;background:rgba(4,7,17,.78);padding:.06rem .35rem;border-radius:.28rem;max-width:74%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tc-img .credit a{color:#bae6fd;text-decoration:none}
+.tc-num{position:absolute;top:.4rem;left:.4rem;background:rgba(4,7,17,.84);border:1px solid var(--gold2);color:var(--gold2);font:800 .72rem "JetBrains Mono",monospace;padding:.1rem .4rem;border-radius:.38rem}
+.tc-actbar{position:absolute;top:.38rem;right:.38rem;display:flex;gap:.28rem}
+.tc-icon{width:2.35rem;height:2.35rem;border-radius:50%;border:2px solid #fff;background:rgba(4,7,17,.86);font-size:.9rem;display:grid;place-items:center;padding:0}
+.tc-body{padding:.75rem .9rem .9rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.tc-word{font-family:Fredoka,sans-serif;font-size:1.22rem;color:#fff;letter-spacing:.01em}
+.tc-more{display:none;margin-top:.38rem;padding:.52rem .68rem;border-radius:.62rem;background:rgba(0,0,0,.42);border:1px dashed var(--gold2);font-size:.89rem;line-height:1.45}
+.tcard.open .tc-more{display:block}
+.tc-hint{margin-top:auto;padding-top:.28rem;font-size:.74rem;font-weight:900;color:var(--gold2)}
+.tcard.open .tc-hint{display:none}
+
+/* Chat Bubbles */
+.chat-wrap{display:flex;flex-direction:column;gap:.65rem;margin-top:.6rem}
+.chat-bub{max-width:92%;padding:.75rem 1rem;border-radius:1.05rem;border:1.5px solid rgba(255,255,255,.18);box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;gap:.65rem}
+.chat-bub.stu-a{align-self:flex-start;background:linear-gradient(135deg,rgba(168,85,247,.25),rgba(19,31,59,.9));border-color:rgba(192,132,252,.5);border-bottom-left-radius:.3rem}
+.chat-bub.stu-b{align-self:flex-end;background:linear-gradient(135deg,rgba(56,189,248,.22),rgba(19,31,59,.9));border-color:rgba(125,211,252,.5);border-bottom-right-radius:.3rem;flex-direction:row-reverse;text-align:right}
+.chat-who{font:800 .75rem Fredoka,sans-serif;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.15rem}
+.chat-bub.stu-a .chat-who{color:var(--amethyst2)}
+.chat-bub.stu-b .chat-who{color:var(--sky2)}
+
+/* Tense Tokens & Sentence Lab */
+.tok-bar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;background:rgba(0,0,0,.42);border:1.5px solid rgba(255,255,255,.18);border-radius:.85rem;padding:.75rem;margin:.6rem 0}
+.tok{padding:.38rem .72rem;border-radius:.55rem;font-weight:900;font-size:.98rem;border:1.5px solid transparent;display:inline-flex;align-items:center;gap:.35rem}
+.tok.subj{background:rgba(148,163,184,.2);border-color:rgba(148,163,184,.5);color:#f8fafc}
+.tok.act{background:rgba(16,185,129,.26);border-color:#34d399;color:#d1fae5;box-shadow:0 0 12px rgba(16,185,129,.25)}
+.tok.be{background:rgba(168,85,247,.28);border-color:#c084fc;color:#f3e8ff;box-shadow:0 0 12px rgba(168,85,247,.25)}
+.tok.obj{background:rgba(251,113,133,.22);border-color:#fb7185;color:#ffe4e6}
+.tok.sig{background:rgba(251,191,36,.24);border-color:#fbbf24;color:#fef3c7}
+
+/* Word Tiles */
+.tile-tray{min-height:3.6rem;background:rgba(0,0,0,.45);border:2px dashed rgba(56,189,248,.55);border-radius:.8rem;padding:.6rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.55rem 0}
+.wtile{background:linear-gradient(180deg,#bae6fd,#38bdf8);color:#082f49;border:2px solid #fff;border-radius:.62rem;padding:.4rem .8rem;min-height:42px;font-weight:900;font-size:.95rem;box-shadow:0 3px 0 #0369a1;transition:transform .1s,opacity .15s}
+.wtile:hover:not(:disabled){transform:translateY(-2px)}
+.wtile.used{opacity:.25;pointer-events:none;box-shadow:none}
+
+/* 3D Spy Flip Card */
+.flip-scene{perspective:1100px;width:100%}
+.flip-card{position:relative;width:100%;min-height:19.5rem;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.34,1.56,.64,1)}
+.flip-card.flipped{transform:rotateY(180deg)}
+.flip-face{position:relative;width:100%;min-height:19.5rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:1rem;padding:1.1rem;display:flex;flex-direction:column;justify-content:space-between}
+.flip-front{background:linear-gradient(145deg,rgba(168,85,247,.26),rgba(9,16,36,.95));border:2px dashed var(--amethyst2)}
+.flip-back{position:absolute;inset:0;transform:rotateY(180deg);background:linear-gradient(145deg,rgba(16,185,129,.22),rgba(9,16,36,.98));border:2px solid var(--emerald2);overflow-y:auto}
+
+/* Live Tracker Chips */
+.word-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.55rem 0}
+.wchip{padding:.32rem .68rem;border-radius:999px;font-weight:800;font-size:.84rem;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.3);color:#e2e8f0;transition:all .2s}
+.wchip.used{background:linear-gradient(180deg,#6ee7b7,#10b981);border-color:#fff;color:#022c22;box-shadow:0 0 12px rgba(52,211,153,.5)}
+
+/* Boss Exit Ticket */
+.hpbar{display:flex;gap:.3rem;margin:.5rem 0}
+.hpbar i{flex:1;height:1.05rem;border-radius:.28rem;background:linear-gradient(180deg,#fb7185,#e11d48);border:1px solid #fff;transition:opacity .35s,transform .35s}
+.hpbar i.gone{opacity:.15;transform:scaleY(.45)}
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.75rem;margin-top:.75rem}
+.exam-item{background:rgba(4,7,17,.65);border:1.5px solid rgba(255,255,255,.18);border-radius:.85rem;padding:.85rem;display:flex;flex-direction:column;gap:.5rem}
+.exam-fb{font-size:.88rem;font-weight:800;min-height:1.15em}
+
+/* SVG Countdown Ring */
+.ring-svg-wrap{position:relative;width:8rem;height:8rem;margin:.3rem auto;display:grid;place-items:center}
+.ring-svg-wrap svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.14);stroke-width:8}
+.ring-fg{fill:none;stroke:var(--sky);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .35s linear,stroke .25s ease}
+.ring-num{position:relative;font:700 2rem "Barlow Condensed",Fredoka,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+
+/* Overlay, Toast, Tutor Console, Lightbox */
+#ov{position:fixed;top:var(--hud-h);bottom:var(--cue-h);left:0;right:0;background:rgba(4,7,17,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:45;padding:.8rem}
+.ovbox{background:#fff;color:var(--ink);border:4px solid var(--amethyst);border-radius:1.2rem;padding:1.2rem;max-width:min(54rem,96vw);max-height:88vh;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.cert{background:#faf5ff;color:var(--ink);border:7px double #7e22ce;border-radius:1.1rem;padding:1.2rem;text-align:center;width:100%}
+.cert h2{color:#7e22ce}.cert *{color:var(--ink)}
+.seal{margin:.9rem auto 0;width:7rem;height:7rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9d5ff,#c084fc 60%,#7e22ce);border:4px solid #581c87;display:flex;align-items:center;justify-content:center;text-align:center;font:800 .78rem/1.1 Fredoka,sans-serif;color:#fff!important;transform:rotate(-6deg)}
+#toast{position:fixed;bottom:calc(var(--cue-h) + .75rem);left:50%;transform:translateX(-50%);z-index:100;background:rgba(4,7,17,.96);color:#fff;border:2.5px solid var(--amethyst);border-radius:.9rem;padding:.6rem 1.2rem;font-size:.94rem;font-weight:800;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:99}
+#tp{position:fixed;top:var(--hud-h);right:0;bottom:var(--cue-h);width:28rem;max-width:94vw;background:#fff;color:var(--ink);border-left:4px solid var(--amethyst);padding:1rem;overflow-y:auto;font-size:.9rem;z-index:42;box-shadow:-6px 0 22px rgba(0,0,0,.45)}
+#tp h3{color:var(--ink)}
+.t-badge-ahead{display:inline-block;background:#dcfce7;color:#166534;padding:.12rem .5rem;border-radius:999px;font-weight:900;font-size:.78rem}
+.t-badge-behind{display:inline-block;background:#fee2e2;color:#991b1b;padding:.12rem .5rem;border-radius:999px;font-weight:900;font-size:.78rem}
+.tnr{display:flex;justify-content:space-between;align-items:center;gap:.4rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:.45rem;padding:.32rem .5rem;font-size:.8rem;margin-top:.3rem;color:#0f172a}
+.t-export-box{background:#f0fdf4;border:1.5px solid #10b981;border-radius:.65rem;padding:.75rem;margin-top:.65rem;color:#065f46;font-size:.82rem;line-height:1.48}
+
+#lb{position:fixed;inset:0;z-index:60;background:rgba(4,7,17,.96);display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}
+.lb-in{display:grid;grid-template-columns:1.1fr 1fr;gap:1.4rem;width:min(100%,86rem);max-height:100%;align-items:center}
+.lb-img{position:relative;height:min(62vh,32rem);border-radius:1.1rem;overflow:hidden;border:3px solid var(--amethyst2);background:linear-gradient(135deg,#312e81,#0f172a);display:grid;place-items:center}
+.lb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lb-emoji{font-size:6.5rem}
+#lbCredit{position:absolute;left:.5rem;bottom:.45rem;font-size:.68rem;background:rgba(4,7,17,.82);padding:.1rem .45rem;border-radius:.38rem}
+#lbCredit a{color:#bae6fd}
+.lb-txt{display:flex;flex-direction:column;gap:.6rem}
+.lb-txt h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.05;color:var(--gold2)}
+#lbSyl{font-family:"JetBrains Mono",monospace;font-size:1.06rem;color:var(--sky2);font-weight:800}
+#lbEs{font-size:1.02rem;color:#fde68a;font-style:italic;font-weight:800}
+#lbDef{font-size:1.14rem;line-height:1.4}
+#lbEx{font-size:1.02rem;padding:.7rem .9rem;border-radius:.75rem;background:#030612;border:2px solid var(--amethyst2);color:var(--gold2);font-style:italic}
+.lb-btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem}
+
+@media(pointer:coarse){
+  .btn,.dock-btn,.lpill,.wtile,.tc-icon{min-height:44px}
+}
+@media(max-width:1180px){
+  #hud .brand{display:none}
+  .board .cell:nth-child(4){display:none}
+}
+@media(max-width:900px){
+  .has-hero{padding-right:1.2rem!important}
+  .has-hero>.ph{position:relative;top:auto;right:auto;width:100%;height:11rem;margin-top:.75rem}
+  .lb-in{grid-template-columns:1fr;padding:.5rem 0}
+  .lb-img{height:30vh}
+  .surgeon-row{grid-template-columns:1fr;gap:.45rem}
+  .surgeon-arrow{display:none}
+}
+@media(max-width:768px){
+  :root{--hud-h:3.9rem;--cue-h:3.85rem}
+  #hud{padding:0 .5rem;gap:.3rem}
+  .board{gap:.45rem;padding:.2rem .55rem}
+  .board .cell:nth-child(3),.board .cell:nth-child(5),.board .zn{display:none}
+  .board .val{font-size:1.15rem}
+  .lpill{display:none}
+  #hud .nav-btn{display:none}
+  .cue-nav,.cue-pill{display:inline-flex;align-items:center;justify-content:center}
+  #cue{padding:.36rem .5rem calc(.36rem + env(safe-area-inset-bottom,0px));font-size:.82rem}
+  .sd{padding:.75rem .65rem 4.9rem}
+  .row{flex-direction:column}
+  .card{padding:.9rem .95rem}
+  .op .btn{min-width:100%}
+  .body{font-size:1rem}
+}
+@media print{
+  body>*:not(#ov){display:none!important}
+  #ov{position:static;background:none;backdrop-filter:none}
+  .ovbox{box-shadow:none;border:none;max-height:none}
+  .no-print{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header id="hud">
+  <div class="brand-wrap">
+    <div class="logo"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230f172a%22/%3E%3Ctext x=%2232%22 y=%2240%22 font-family=%22Arial%22 font-size=%2220%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%23fbbf24%22%3EELA%3C/text%3E%3C/svg%3E" alt="ELA" onerror="this.style.display='none';this.nextSibling.style.display='grid'"><span style="display:none">ELA</span></div>
+    <div class="brand">ELA · CLASS 6<small id="hdrSub">STUDENT A &amp; STUDENT B</small></div>
+  </div>
+  <div class="sbwrap">
+    <div class="board" aria-label="Progress Scoreboard">
+      <div class="cell"><div class="lab">XP</div><div class="val" id="goals">★ 0</div></div>
+      <div class="cell">
+        <div class="pips" id="pips"></div>
+        <div class="zn" id="zoneName">1. Recall &amp; Pulse</div>
+      </div>
+      <div class="cell"><div class="lab">CLOCK</div><div class="val" id="clock">00:00</div></div>
+      <div class="cell"><div class="lab">SLIDE</div><div class="val" id="slideNum">1 / 10</div></div>
+      <div class="cell"><div class="lab">CARDS</div><div class="val" id="termCount">0 / 12</div></div>
+    </div>
+  </div>
+  <div class="hbtns">
+    <button type="button" class="lpill a" id="pillA" onclick="toggleSettingsPop()"><span class="dot"></span><span id="pillATxt">Student A · L1</span></button>
+    <button type="button" class="lpill b" id="pillB" onclick="toggleSettingsPop()"><span class="dot"></span><span id="pillBTxt">Student B · L2</span></button>
+    <button type="button" class="nav-btn" id="backBtn" onclick="go(-1)" aria-label="Previous slide">◀ Back</button>
+    <button type="button" class="nav-btn" id="nextBtn" onclick="go(1)" aria-label="Next slide">Next ▶</button>
+    <button type="button" class="dock-btn" id="gearBtn" onclick="toggleSettingsPop()" aria-expanded="false" aria-controls="settingsPop">⚙️ Tools</button>
+
+    <div class="pop" id="settingsPop" hidden role="region" aria-label="Lesson Settings">
+      <div class="prow">
+        <strong style="font-size:.82rem;color:#f3e8ff" id="popLblA">Student A</strong>
+        <div class="row" style="gap:.35rem;flex:0 0 auto">
+          <input type="text" class="spell-input" id="nameAIn" style="width:6.2rem;min-height:34px;padding:.2rem .45rem;font-size:16px" maxlength="18" value="Student A" oninput="setLearnerName('a',this.value)" aria-label="Learner A name">
+          <div class="sgrp">
+            <button type="button" id="la1" onclick="setLevel('a',1)">L1</button>
+            <button type="button" id="la2" onclick="setLevel('a',2)">L2</button>
+            <button type="button" id="la3" onclick="setLevel('a',3)">L3</button>
+          </div>
+        </div>
+      </div>
+      <div class="prow">
+        <strong style="font-size:.82rem;color:#e0f2fe" id="popLblB">Student B</strong>
+        <div class="row" style="gap:.35rem;flex:0 0 auto">
+          <input type="text" class="spell-input" id="nameBIn" style="width:6.2rem;min-height:34px;padding:.2rem .45rem;font-size:16px" maxlength="18" value="Student B" oninput="setLearnerName('b',this.value)" aria-label="Learner B name">
+          <div class="sgrp">
+            <button type="button" id="lb1" onclick="setLevel('b',1)">L1</button>
+            <button type="button" id="lb2" onclick="setLevel('b',2)">L2</button>
+            <button type="button" id="lb3" onclick="setLevel('b',3)">L3</button>
+          </div>
+        </div>
+      </div>
+      <div class="prow">
+        <strong style="font-size:.8rem">Audio &amp; Visual</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="slowBtn" onclick="toggleSlow()">🐢 Slow: Off</button>
+          <button type="button" class="dock-btn" id="sfxBtn" onclick="toggleSfx()">🔔 SFX: On</button>
+          <button type="button" class="dock-btn" id="calmBtn" onclick="toggleCalm()">🌿 Motion</button>
+        </div>
+      </div>
+      <div class="prow">
+        <strong style="font-size:.8rem">Support &amp; Teacher</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="esBtn" onclick="toggleEs()">🇲🇽 Español: Off</button>
+          <button type="button" class="dock-btn" onclick="revealAll();toggleSettingsPop()">🃏 Reveal</button>
+          <button type="button" class="dock-btn" onclick="toggleTutorPanel();toggleSettingsPop()">👨‍🏫 Teacher</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="bar"></div>
+<main id="deck"></main>
+
+<footer id="cue" aria-live="polite">
+  <button type="button" class="nav-btn cue-nav" id="mBackBtn" onclick="go(-1)" aria-label="Previous slide">◀</button>
+  <span class="cue-pill" id="mSlideNum">1/10</span>
+  <span id="cueText"></span>
+  <button type="button" class="nav-btn cue-nav" id="mNextBtn" onclick="go(1)" aria-label="Next slide">▶</button>
+</footer>
+
+<aside id="tp" hidden aria-label="Teacher Console"></aside>
+<div id="ov" hidden><div class="ovbox" id="ovbox" tabindex="-1" role="dialog" aria-modal="true"></div></div>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Concept Spotlight">
+  <div class="lb-in">
+    <div class="lb-img">
+      <span class="lb-emoji" id="lbEmoji" aria-hidden="true">📷</span>
+      <img id="lbImg" alt="">
+      <span id="lbCredit"></span>
+    </div>
+    <div class="lb-txt">
+      <h2 id="lbTerm"></h2>
+      <div id="lbSyl"></div>
+      <div id="lbEs"></div>
+      <div id="lbDef"></div>
+      <div id="lbEx"></div>
+      <div class="lb-btns">
+        <button type="button" class="btn sm gold" id="lbSayBtn" onclick="speakLb()">🔊 Listen</button>
+        <span id="lbNav" style="display:contents">
+          <button type="button" class="btn sm blue" onclick="lbStep(-1)">◀ Prev</button>
+          <button type="button" class="btn sm blue" onclick="lbStep(1)">Next ▶</button>
+        </span>
+        <button type="button" class="btn sm rose" onclick="closeLb()">✕ Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= PEXELS API & CLASS 6 CONFIG ================= */
+const PEXELS_KEYS = [
+  "aRt9wdxpc76Ermz7SgTz6Elm6okhs12NLX2lIYptDtGbkv9S1y37Zxag",
+  "g3VqTyF72Ubuvp7Thl4tAemP85JH0fsl6A96Q7rmi1NKiv42YUjS7QVw"
+];
+const TEACHER = "Your Teacher";
+const DELIVER_DEFAULT = "Send to Your Teacher on WhatsApp before Class 7";
+const STORE = "ela_c6_story_time_v1";
+const C5_STORE = "ela_c5_weekend_replay_v1";
+const STAGE_END_MIN = [5, 15, 25, 33, 42, 53, 60];
+const PEXELS_TIMEOUT = 8000;
+const PEXELS_TTL = 7 * 24 * 60 * 60 * 1000;
+const STATE_TTL = 12 * 60 * 60 * 1000;
+
+const ZONES = [
+  { n: "1. Recall & Pulse", p: "S1", slide: 0, phase: "Orient & Encode" },
+  { n: "2. Story Audio & Rules", p: "S2", slide: 2, phase: "Orient & Encode" },
+  { n: "3. Two-Track Past Lab", p: "S3", slide: 4, phase: "Prototype & Execute" },
+  { n: "4. Traps & Word Tiles", p: "S4", slide: 6, phase: "Prototype & Execute" },
+  { n: "5. Mystery Trip Spy", p: "S5", slide: 7, phase: "Analyze & Teach" },
+  { n: "6. Story-Time Studio", p: "S6", slide: 8, phase: "Analyze & Teach" },
+  { n: "7. DEC, Boss & Mission", p: "S7", slide: 9, phase: "Transfer & Consolidate" }
+];
+
+/* ================= 12 CORE IN-CLASS CARDS (TAB 1) + 4 BONUS CARDS (TAB 2) ================= */
+const CARDS = [
+  /* 6 New Core Irregular Verbs (Past Simple Part 2) */
+  {
+    id:"got", num:1, tab:"core", type:"irreg", v1:"get", v2:"got", emoji:"🎁",
+    word:"got (get → got)", syl:"GAHT (1 beat · irregular V2)", es:"recibí / llegué / conseguí",
+    trap:"Past Magnet: 'I got a gift' (+), but 'Did you get...?' / 'didn't get' (never 'didn't got')!",
+    def:"Past form of GET — received something, arrived home, or became a feeling.",
+    ex:"Two days ago {P1} got a cool sketchpad for her birthday and was super excited!",
+    query:"opening birthday gift box smiling happy", alt:["gift ribbon celebration","happy teen gift"], color:"gold"
+  },
+  {
+    id:"drank", num:2, tab:"core", type:"irreg", v1:"drink", v2:"drank", emoji:"☕",
+    word:"drank (drink → drank)", syl:"DRANGK (vowel shift i → a)", es:"bebí / tomé",
+    trap:"Irregular vowel shift! After DID/DIDN'T, snap back to DRINK ('didn't drink').",
+    def:"Past form of DRINK — sipped water, juice, hot chocolate, or boba tea.",
+    ex:"It was chilly after the rain, so {P2} drank warm hot chocolate at the cafe.",
+    query:"hot chocolate mug marshmallows cozy cafe", alt:["iced boba drink cafe","warm cocoa cup"], color:"amethyst"
+  },
+  {
+    id:"took", num:3, tab:"core", type:"irreg", v1:"take", v2:"took", emoji:"📸",
+    word:"took (take → took)", syl:"TUK (short 'oo' like 'book')", es:"tomé (fotos / autobús)",
+    trap:"Rhymes with 'book'! Negative: 'We didn't take photos' (never 'didn't took').",
+    def:"Past form of TAKE — snapped photos, rode transport, or brought something along.",
+    ex:"{P2} took twenty awesome sunset photos at the beach a week ago!",
+    query:"teenager taking sunset photos camera beach", alt:["vintage camera sunset","smartphone photo beach"], color:"blue"
+  },
+  {
+    id:"met", num:4, tab:"core", type:"irreg", v1:"meet", v2:"met", emoji:"🤝",
+    word:"met (meet → met)", syl:"MET (drop one 'e' · short /ɛ/)", es:"me reuní con / conocí",
+    trap:"Spelled M-E-T (one 'e', short vowel)! Negative: 'Did you meet?' / 'didn't meet'.",
+    def:"Past form of MEET — saw friends/family at a planned place or met someone new.",
+    ex:"{P1} met her cousin at the park yesterday and they played soccer.",
+    query:"two teenage friends greeting smiling park", alt:["friends meeting cafe","happy friends laughing"], color:"emerald"
+  },
+  {
+    id:"slept", num:5, tab:"core", type:"irreg", v1:"sleep", v2:"slept", emoji:"😴",
+    word:"slept (sleep → slept)", syl:"sss-SLEPT (1 beat · no 'e-')", es:"dormí / dormió",
+    trap:"SNAKE /s/ FIREWALL: Say 'sss-slept' (never 'e-slept')! Negative: 'didn't sleep'.",
+    def:"Past form of SLEEP — rested overnight or slept in late on a weekend.",
+    ex:"{P2} was exhausted after exams, so she slept until 10:00 AM on Saturday!",
+    query:"cozy bedroom white pillow morning sunlight", alt:["peaceful sleeping pillow","cozy blanket bed"], color:"teal"
+  },
+  {
+    id:"gave", num:6, tab:"core", type:"irreg", v1:"give", v2:"gave", emoji:"🎟️",
+    word:"gave (give → gave)", syl:"GAYV (long 'a' · silent 'e')", es:"di / regaló",
+    trap:"Pronounced GAYV! After DID/DIDN'T, snap back to GIVE ('What did she give you?').",
+    def:"Past form of GIVE — handed over a present, snack, advice, or high-five.",
+    ex:"Grandma gave {P1} and {P2} warm cookies before they went home.",
+    query:"handing homemade cookies plate kitchen smile", alt:["sharing snacks friends","gift hand smiling"], color:"rose"
+  },
+
+  /* 3 Core Track B Past State / Scene Cards (was / were / there was-were) */
+  {
+    id:"was_state", num:7, tab:"core", type:"be", v1:"am/is", v2:"was", emoji:"⚡",
+    word:"was excited / tired", syl:"wəz (weak) · WUH-znt (2 beats)", es:"estaba emocionada / cansada",
+    trap:"TRACK B FIREWALL: Never mix DID + WAS! Ask 'Was she tired?' (not 'Did she was?').",
+    def:"Past of AM / IS for singular subjects (I, he, she, it) describing feelings or places.",
+    ex:"{P1} was super excited on Friday, and she wasn't tired at all!",
+    query:"excited happy teenager smiling celebration", alt:["smiling teen outdoors","happy girl laughing"], color:"amethyst"
+  },
+  {
+    id:"were_state", num:8, tab:"core", type:"be", v1:"are", v2:"were", emoji:"👥",
+    word:"were crowded / amazing", syl:"wɜːr · WERNT (1 smooth beat!)", es:"estaban llenos / increíbles",
+    trap:"AGREEMENT & BEAT: Use WERE with you/we/they (never 'we was') + 1-beat 'weren't'!",
+    def:"Past of ARE for plural subjects (you, we, they) — plus 'because they were...'.",
+    ex:"We loved the street tacos because they were spicy, and the lines weren't long!",
+    query:"friends cheering laughing bright street festival", alt:["happy group friends","busy street market"], color:"blue"
+  },
+  {
+    id:"there_was", num:9, tab:"core", type:"be", v1:"there is/are", v2:"there was/were", emoji:"🌧️",
+    word:"there was / there were", syl:"thair wəz (1) · thair wɜːr (2+)", es:"había (singular / plural)",
+    trap:"Match singular vs. plural: 'There WAS a huge storm' (1) vs. 'There WERE big waves' (2+)!",
+    def:"Sets the scene at the start of a real story by telling what existed in that place.",
+    ex:"There was a sudden rainstorm at the beach, and there were dark clouds everywhere!",
+    query:"dramatic rainstorm ocean beach clouds", alt:["rainy window city lights","storm clouds beach"], color:"teal"
+  },
+
+  /* 3 Core Story-Time Signal Cards */
+  {
+    id:"ago", num:10, tab:"core", type:"signal", v1:null, v2:null, emoji:"⏳",
+    word:"... ago (two days ago)", syl:"two days_ə-GOH (AT THE END!)", es:"hace dos días",
+    trap:"WORD-ORDER FIREWALL: Put 'ago' AT THE END ('two days ago'), NEVER 'ago two days'!",
+    def:"Measures how far back in the past a finished event happened from today.",
+    ex:"{P2} met her friends at the mall three days ago and took fun photos.",
+    query:"vintage hourglass sand timer desk", alt:["calendar days planner","clock desk aesthetic"], color:"gold"
+  },
+  {
+    id:"when_was", num:11, tab:"core", type:"signal", v1:null, v2:null, emoji:"📖",
+    word:"when I was...", syl:"wen I wəz YUNG-ger", es:"cuando yo tenía / era...",
+    trap:"Use WAS for age & childhood states: 'When I was nine...' (never 'When I had nine')!",
+    def:"Opens a personal childhood or past-life memory story smoothly.",
+    ex:"When {P1} was eight, she got her first bicycle and rode it every afternoon!",
+    query:"childhood photo album scrapbook memories", alt:["bicycle sunny park","journal diary memories"], color:"emerald"
+  },
+  {
+    id:"sequencers", num:12, tab:"core", type:"signal", v1:null, v2:null, emoji:"🎬",
+    word:"First, Then, Finally", syl:"FERST · THEN · FY-nə-lee", es:"Primero, Luego, Finalmente",
+    trap:"Chain 3+ past steps smoothly instead of repeating 'and... and... and...'!",
+    def:"Story-time linkers that organize beginning, middle, and ending of a real narrative.",
+    ex:"First, it rained. Then, we drank hot cocoa inside. Finally, the sun came out!",
+    query:"movie clapperboard notebook story script", alt:["storyboard sketchbook","notebook pen coffee"], color:"rose"
+  },
+
+  /* 4 Bonus Home / Fast-Finisher Cards (Tab 2) */
+  {
+    id:"came", num:13, tab:"home", type:"irreg", v1:"come", v2:"came", emoji:"🚪",
+    word:"came (come → came)", syl:"KAYM (long 'a' · silent 'e')", es:"vine / vino / salió",
+    trap:"Irregular past of COME! Negative: 'He didn't come' (never 'didn't came').",
+    def:"Past form of COME — arrived at a place or appeared.",
+    ex:"Our cousins came over two days ago and brought board games!",
+    query:"friends arriving house door smiling", alt:["family welcoming home","friends waving"], color:"blue"
+  },
+  {
+    id:"read_past", num:14, tab:"home", type:"irreg", v1:"read", v2:"read", emoji:"📚",
+    word:"read (read → read /rɛd/)", syl:"RED (sounds like the color red!)", es:"leí / leyó",
+    trap:"SAME SPELLING, NEW SOUND: Present = /riːd/, Past = /rɛd/ (rhymes with 'bed')!",
+    def:"Past form of READ — finished a comic, chapter, or article.",
+    ex:"{P2} read two chapters of a mystery novel last night before she slept.",
+    query:"cozy book lamp reading evening", alt:["open novel coffee","teen reading book"], color:"amethyst"
+  },
+  {
+    id:"wrote", num:15, tab:"home", type:"irreg", v1:"write", v2:"wrote", emoji:"✍️",
+    word:"wrote (write → wrote)", syl:"ROHT (silent 'w' · 1 beat!)", es:"escribí / escribió",
+    trap:"Silent 'w' at the start (say ROHT)! Negative: 'I didn't write' (never 'didn't wrote').",
+    def:"Past form of WRITE — put down a story, message, or journal entry.",
+    ex:"{P1} wrote a funny short story in her notebook a week ago.",
+    query:"hand writing fountain pen journal notebook", alt:["notebook pen desk","diary writing"], color:"gold"
+  },
+  {
+    id:"found", num:16, tab:"home", type:"irreg", v1:"find", v2:"found", emoji:"🔎",
+    word:"found (find → found)", syl:"FOWND (rhymes with 'sound')", es:"encontré / encontró",
+    trap:"Irregular past of FIND! Negative: 'We didn't find it' (never 'didn't found').",
+    def:"Past form of FIND — discovered a cool place or recovered a lost item.",
+    ex:"We found an awesome hidden cafe near the park last Saturday!",
+    query:"cozy hidden cafe lights evening street", alt:["magnifying glass map","secret garden cafe"], color:"emerald"
+  }
+];
+const CARD_BY_ID = Object.fromEntries(CARDS.map(c => [c.id, c]));
+
+/* ================= LESSON DATA ================= */
+const RETRIEVAL = [
+  {
+    id:"r0",
+    q:'1. Class 5 Past Magnet: "Did {P1} went to the mall last weekend?"',
+    ans:"go",
+    alt:"did {P1} go to the mall last weekend",
+    disp:"Did {P1} go to the mall last weekend?",
+    hint:"DID catches the past like a magnet — snap 'went' back to base V1 ('go')!"
+  },
+  {
+    id:"r1",
+    q:'2. Class 5 -ed Extra Beat: Which verb adds +1 extra beat (/ɪd/) — watched, played, or visited?',
+    ans:"visited",
+    alt:"visited",
+    disp:"visited (VIH-zih-tid — ends in /t/ → +1 beat /ɪd/)",
+    hint:"Only verbs ending in /t/ or /d/ earn an extra syllable! 'watched' & 'played' stay 1 beat."
+  }
+];
+
+const POLL_SETS = {
+  y: [
+    { id:"was_state", title:"Last Monday Morning Mood", q:"Were you tired or excited last Monday morning?", optA:"I was super tired!", optB:"I was excited & ready!", reasons:["I slept late on Sunday","we had a fun class","it was too early"] },
+    { id:"slept", title:"Last Holiday Sleep-In", q:"Did you sleep in past 9:00 AM on your last day off?", optA:"Yes, I slept in!", optB:"No, I got up early!", reasons:["I was exhausted","I had morning plans","my bed was super cozy"] }
+  ],
+  t: [
+    { id:"were_state", title:"Last School Project Vibe", q:"Was your last school project stressful or actually fun?", optA:"It was stressful!", optB:"It was fun / easy!", reasons:["there were too many steps","my teammates were helpful","we finished it two days ago"] },
+    { id:"took", title:"Photos & Meetups Last Week", q:"Did you meet friends or take cool photos a few days ago?", optA:"Yes, I did!", optB:"No, I stayed home!", reasons:["the weather was amazing","we drank iced boba","I was busy studying"] }
+  ]
+};
+
+const CHAT_LINES = [
+  { who:"a", tag:"{P1}", line:"Hey {P2}! Were you at the beach two days ago? How was it?!", say:"Hey {P2}! Were you at the beach two days ago? How was it?", pitch:1.12 },
+  { who:"b", tag:"{P2}", line:"First, it was sunny and amazing! I met my cousins there and took twenty awesome photos.", say:"First, it was sunny and amazing! I met my cousins there and took twenty awesome photos.", pitch:0.88 },
+  { who:"a", tag:"{P1}", line:"Cool! Were the waves huge? Did you swim all afternoon?", say:"Cool! Were the waves huge? Did you swim all afternoon?", pitch:1.12 },
+  { who:"b", tag:"{P2}", line:"No, we didn't! Then, there was a sudden rainstorm, and the beaches were completely empty!", say:"No, we didn't! Then, there was a sudden rainstorm, and the beaches were completely empty!", pitch:0.88 },
+  { who:"a", tag:"{P1}", line:"Oh no! Were you upset? What did you do during the storm?", say:"Oh no! Were you upset? What did you do during the storm?", pitch:1.12 },
+  { who:"b", tag:"{P2}", line:"Actually, we weren't upset at all! Finally, we got warm hoodies, drank hot chocolate at a cozy cafe, and my aunt gave us cookies—they were delicious!", say:"Actually, we weren't upset at all! Finally, we got warm hoodies, drank hot chocolate at a cozy cafe, and my aunt gave us cookies. They were delicious!", pitch:0.88 }
+];
+
+const DETAIL_QS = [
+  { id:0, q:"1. When was {P2} at the beach?", opts:["Two days ago","Two months ago","Last night"], ans:0 },
+  { id:1, q:"2. Why didn't they swim all afternoon?", opts:["The water was frozen","There was a sudden rainstorm","They forgot their towels"], ans:1 },
+  { id:2, q:"3. Were {P2} and her cousins upset about the storm?", opts:["Yes, they were furious","No, they weren't—they drank hot chocolate & ate cookies!","Yes, because the cafe was closed"], ans:1 }
+];
+
+const READING_QS = [
+  { id:0, q:"1. How old was Lucas when he got his first puppy?", opts:["He was seven","He was fifteen","He was twelve"], ans:0 },
+  { id:1, q:"2. Why didn't Daniela sleep early three days ago?", opts:["She was at the beach","There was a power outage, so she read by flashlight & laughed with family","She had a soccer tournament"], ans:1 }
+];
+
+const DISCOVERY = [
+  {
+    q:'Compare "Were you at the beach?" vs. "Did you swim?" — Why are there TWO tracks in the past?',
+    ico:"was_state",
+    opts:[
+      "Track B uses WAS / WERE for states, feelings, places & weather. Track A uses DID / V2 for past actions — NEVER mix them!",
+      "Always combine both: 'Did you were at the beach?' and 'I wasn't swim.'",
+      "Use 'was' for actions and 'did' for feelings."
+    ],
+    ans:0,
+    hint:"Remember Class 1 (AM/IS/ARE vs DO/DOES)! Does 'at the beach' or 'upset' have an action verb?",
+    why:"Exact symmetry with Class 1! Track B (was/were/wasn't/weren't) handles feelings, places, age & weather; Track A (did/didn't/V2) handles actions.",
+    es:"¡Simetría exacta con la Clase 1! Track B (was/were) es para estados, lugares y clima; Track A (did/V2) es para acciones. ¡NUNCA los mezcles!"
+  },
+  {
+    q:'Look at "It was sunny" vs. "We weren\'t upset" and "They were delicious" — Which subjects take WAS vs. WERE?',
+    ico:"were_state",
+    opts:[
+      "Use WAS for everyone: 'We was happy' and 'They was delicious.'",
+      "Singular (I / he / she / it) → WAS / WASN'T · Plural & You (you / we / they) → WERE / WEREN'T!",
+      "Use WERE only for questions."
+    ],
+    ans:1,
+    hint:"Check lines 1, 4, and 6: what verb follows 'it', 'you', 'we', and 'they'?",
+    why:"I / he / she / it + WAS (wasn't); you / we / they + WERE (weren't). Never say 'we was' or 'they was'!",
+    es:"I/he/she/it usan WAS (wasn't). You/we/they usan WERE (weren't). ¡Nunca digas 'we was'!"
+  },
+  {
+    q:'Look at "two days ago" and "three days ago" — Where does AGO always stand in English?',
+    ico:"ago",
+    opts:[
+      "At the START like Spanish: 'ago two days'.",
+      "Right in the middle: 'two ago days'.",
+      "ALWAYS at the END of the time phrase: 'two days ago / a week ago'!"
+    ],
+    ans:2,
+    hint:"Check line 1 of the dialogue: did {P1} say 'ago two days' or 'two days ago'?",
+    why:"Spanish puts 'hace' first ('hace dos días'), but English ALWAYS flips it and puts AGO at the end ('two days ago')!",
+    es:"En español 'hace' va primero ('hace dos días'), pero en inglés AGO SIEMPRE va al final ('two days ago')."
+  },
+  {
+    q:'Compare "because it was awesome" (Class 5) vs. "because they were delicious!" (Class 6) — Why keep IT or THEY?',
+    ico:"were_state",
+    opts:[
+      "English NEVER drops the subject before was/were: 1 thing → 'it was', 2+ things → 'they were'!",
+      "You can say 'because were delicious' when talking about cookies.",
+      "'It were' works for cookies and tacos."
+    ],
+    ans:0,
+    hint:"Check line 6: why did {P2} say 'they were delicious' instead of just 'were delicious'?",
+    why:"Pro-Drop Firewall for singular AND plural! Cookies/tacos = plural → 'because THEY were delicious' (never 'because were').",
+    es:"¡Nunca omitas el sujeto! Singular → 'because IT was...'; Plural (cookies/tacos) → 'because THEY were...'."
+  }
+];
+
+/* Stage 3A: Two-Track Past Mixer Data */
+const MIX_ACTIONS = [
+  { id:"got", phr:"get a cool gift", v1:"get", v2:"got", obj:"a cool gift", beat:"GAHT (1 beat)", tip:"Magnet: Did she GET? / didn't GET!",
+    whP:{ What:"What {aux} {s} get?", When:"When {aux} {s} get a gift?", Who:"Who {aux} {s} get a gift from?" } },
+  { id:"drank", phr:"drink hot chocolate", v1:"drink", v2:"drank", obj:"hot chocolate", beat:"DRANGK (i → a)", tip:"Magnet: Did you DRINK? / didn't DRINK!",
+    whP:{ What:"What {aux} {s} drink?", Where:"Where {aux} {s} drink hot chocolate?", When:"When {aux} {s} drink hot chocolate?" } },
+  { id:"took", phr:"take sunset photos", v1:"take", v2:"took", obj:"sunset photos", beat:"TUK (rhymes with book)", tip:"Magnet: Did you TAKE? / didn't TAKE!",
+    whP:{ What:"What {aux} {s} take photos of?", Where:"Where {aux} {s} take photos?", When:"When {aux} {s} take photos?" } },
+  { id:"met", phr:"meet best friends", v1:"meet", v2:"met", obj:"best friends", beat:"MET (short /ɛ/)", tip:"One 'e' in MET! Magnet: didn't MEET.",
+    whP:{ Who:"Who {aux} {s} meet?", Where:"Where {aux} {s} meet friends?", When:"When {aux} {s} meet friends?" } },
+  { id:"slept", phr:"sleep in late", v1:"sleep", v2:"slept", obj:"in late", beat:"sss-SLEPT (no 'e-')", tip:"Snake /s/ start + 1 beat! Magnet: didn't SLEEP.",
+    whP:{ Why:"Why {aux} {s} sleep in late?", When:"When {aux} {s} sleep in late?" } },
+  { id:"gave", phr:"give warm cookies", v1:"give", v2:"gave", obj:"warm cookies", beat:"GAYV (long 'a')", tip:"Magnet: What did she GIVE? / didn't GIVE!",
+    whP:{ What:"What {aux} {s} give?", Who:"Who {aux} {s} give cookies to?", When:"When {aux} {s} give cookies?" } }
+];
+
+const MIX_STATES = [
+  { id:"was_state", phr:"super excited", st:"super excited", beat:"ek-SY-tid (3 beats)", tip:"NO 'did'! Use WAS (I/he/she) or WERE (you/we/they).",
+    whP:{ Why:"Why {be} {s} super excited?", When:"When {be} {s} super excited?" } },
+  { id:"were_state", phr:"tired after school", st:"tired after school", beat:"TY-erd (2 beats)", tip:"Negative: wasn't (2 beats) / weren't (1 beat)!",
+    whP:{ Why:"Why {be} {s} tired after school?", When:"When {be} {s} tired?" } },
+  { id:"there_was", phr:"at the beach", st:"at the beach", beat:"at thə BEECH", tip:"Place in the past = Track B (Were you at the beach?)!",
+    whP:{ Where:"Where {be} {s}?", When:"When {be} {s} at the beach?", Who:"Who {be} {s} at the beach with?" } },
+  { id:"when_was", phr:"happy to be home", st:"happy to be home", beat:"HAP-ee tə bee HOHM", tip:"Feeling + infinitive: 'was/were happy to be home'!",
+    whP:{ Why:"Why {be} {s} happy to be home?", When:"When {be} {s} happy to be home?" } },
+  { id:"ago", phr:"ready for the quiz", st:"ready for the quiz", beat:"RED-ee (short 'e')", tip:"Check agreement: 'We were ready' (never 'We was ready')!",
+    whP:{ Why:"Why {be} {s} ready for the quiz?", When:"When {be} {s} ready?" } }
+];
+
+const TIME_ANCHORS = [
+  { id:"two_days", lbl:"two days ago" },
+  { id:"week_ago", lbl:"a week ago" },
+  { id:"yesterday", lbl:"yesterday" },
+  { id:"last_wknd", lbl:"last weekend" },
+  { id:"younger", lbl:"when {s} {be} younger" }
+];
+const WH_LIST = ["What", "Where", "Why", "Who", "When"];
+
+const SOUND_SORT_CORE = [
+  { id:"werent", w:"weren't", say:"We weren't upset at all!", snd:"1 Beat", h:"WERNT — 1 smooth beat! Never stretch it into 'were-ent'!" },
+  { id:"wasnt", w:"wasn't", say:"She wasn't tired yesterday.", snd:"2 Beats", h:"WUH-znt — 2 crisp beats!" },
+  { id:"slept", w:"slept", say:"I slept until ten o'clock.", snd:"1 Beat", h:"sss-SLEPT — Snake /s/ start, zero 'e-', 1 clean beat!" },
+  { id:"excited", w:"excited", say:"They were super excited!", snd:"3 Beats", h:"ek-SY-tid — 3 clear beats!" }
+];
+
+const SOUND_SORT_BONUS = [
+  { id:"read_p", w:"read (past)", say:"Last night I read a mystery book.", snd:"1 Beat", h:"RED — rhymes with 'bed', 1 beat (same spelling, new vowel)!" },
+  { id:"wrote_p", w:"wrote", say:"She wrote a great story a week ago.", snd:"1 Beat", h:"ROHT — silent 'w', 1 clean beat!" }
+];
+
+const TRAPS = [
+  { id:"t0", who:"a", bad:"<span class='trap-hl'>Did you were</span> excited last Friday?", fix:"were you", full:"Were you excited last Friday?", clue:"Track Collision! 'Excited' is a feeling (Track B) — drop 'Did' and start with WERE:" },
+  { id:"t1", who:"b", bad:"{P2} <span class='trap-hl'>wasn't go</span> to the beach two days ago.", fix:"didn't go", full:"{P2} didn't go to the beach two days ago.", clue:"Track Collision! 'Go' is an action (Track A) — use DIDN'T + base V1:" },
+  { id:"t2", who:"a", bad:"Last week we <span class='trap-hl'>was</span> super tired after practice.", fix:"were", full:"Last week we were super tired after practice.", clue:"Subject Agreement: 'We' is plural — use WERE (never 'we was')!" },
+  { id:"t3", who:"b", bad:"{P1} met her best friend <span class='trap-hl'>ago two days</span>.", fix:"two days ago", full:"{P1} met her best friend two days ago.", clue:"AGO Word-Order Firewall: Put 'ago' AT THE END of the time phrase!" },
+  { id:"t4", who:"a", bad:"We loved the cookies because <span class='trap-hl'>were</span> super delicious!", fix:"they were", full:"We loved the cookies because they were super delicious!", clue:"Plural Pro-Drop Firewall: Cookies = plural → always include THEY before 'were'!" },
+  { id:"t5", who:"b", bad:"{P2} didn't <span class='trap-hl'>drank</span> iced coffee last night.", fix:"drink", full:"{P2} didn't drink iced coffee last night.", clue:"Class 5 Past Magnet Spiral: DIDN'T catches the past, so snap 'drank' back to V1:" }
+];
+
+const SCRAMBLES = [
+  { who:"a", words:["Were","you","excited","two","days","ago?"], shuf:[3,0,5,1,4,2], ans:"Were you excited two days ago?", rep:"Reply aloud: Yes, I was! / No, I wasn't, because..." },
+  { who:"b", words:["Where","did","{P2}","meet","her","cousin?"], shuf:[4,1,0,5,2,3], ans:"Where did {P2} meet her cousin?", rep:"Reply aloud: She met her cousin at ___ two days ago!" },
+  { who:"a", words:["There","was","a","storm,","so","we","drank","cocoa."], shuf:[5,0,7,2,4,1,6,3], ans:"There was a storm, so we drank cocoa.", rep:"Follow-up: Were you cold or cozy inside?" },
+  { who:"b", words:["When","I","was","nine,","I","got","my","first","bike."], shuf:[6,0,8,3,1,5,2,7,4], ans:"When I was nine, I got my first bike.", rep:"Teen Stretch: Add a 'Then, ...' sentence about that memory!" }
+];
+
+const SPY_CARDS = [
+  { name:"Mountain Cabin", title:"Chilly Mountain Cabin Trip", emoji:"🏔️", ico:"drank",
+    facts:[{ k:"Weather", v:"It was freezing & foggy outside" }, { k:"Drank", v:"Drank hot chocolate by the fire" }, { k:"Slept", v:"Slept under 3 thick blankets" }, { k:"Wasn't / Didn't", v:"There wasn't any Wi-Fi; didn't watch TV!" }],
+    clues:["It was freezing outside, so we drank hot chocolate!","We slept under three blankets!","There wasn't any Wi-Fi, so I didn't watch TV."] },
+  { name:"Rainy Theme Park", title:"Rainy Theme Park Adventure", emoji:"🎢", ico:"took",
+    facts:[{ k:"Place", v:"There were huge roller coasters" }, { k:"Took", v:"Took funny wet selfies" }, { k:"Got", v:"Got bright yellow rain ponchos" }, { k:"Weren't", v:"The lines weren't long because of the rain!" }],
+    clues:["There were huge roller coasters and it started to rain!","We got yellow ponchos and took funny photos!","The lines weren't long at all!"] },
+  { name:"Grandma's Kitchen", title:"Grandma's Birthday Bake-Off", emoji:"🍪", ico:"gave",
+    facts:[{ k:"Mood", v:"Everyone was super happy & noisy" }, { k:"Gave", v:"Grandma gave us warm cookies & aprons" }, { k:"Met", v:"Met all our cousins in the kitchen" }, { k:"Didn't", v:"Didn't buy a store cake — we made one!" }],
+    clues:["Everyone was super happy in the kitchen!","I met all my cousins and Grandma gave us warm cookies!","We didn't buy a store cake!"] },
+  { name:"Beach Sunset", title:"Golden Beach Sunset Walk", emoji:"🌅", ico:"were_state",
+    facts:[{ k:"Scene", v:"The sunset colors were incredible" }, { k:"Took", v:"Took 30 photos by the ocean" }, { k:"Drank", v:"Drank cold mango smoothies" }, { k:"Weren't", v:"We weren't tired; didn't go home early!" }],
+    clues:["The sunset colors were incredible a week ago!","I took thirty photos and drank a mango smoothie!","We weren't tired, so we didn't leave early."] },
+  { name:"Comic Expo", title:"City Comic & Art Expo", emoji:"🎨", ico:"met",
+    facts:[{ k:"Crowd", v:"The hall was super crowded!" }, { k:"Met", v:"Met a famous comic artist" }, { k:"Got", v:"Got a signed sketchbook" }, { k:"Didn't", v:"Didn't sleep in — woke up at 7:00 AM!" }],
+    clues:["The hall was super crowded two days ago!","I met a comic artist and got a signed sketchbook!","I didn't sleep in because we left early."] },
+  { name:"Power-Outage Night", title:"Flashlight Power-Outage Night", emoji:"🔦", ico:"slept",
+    facts:[{ k:"Scene", v:"There was a big storm & no lights" }, { k:"Mood", v:"We weren't scared — it was hilarious!" }, { k:"Drank", v:"Drank lemonade & told ghost stories" }, { k:"Slept", v:"Slept in a living-room blanket fort!" }],
+    clues:["There was a huge storm and the power went out!","We weren't scared—we told funny stories!","We slept in a blanket fort in the living room!"] }
+];
+
+const SPY_ICON_PROMPTS = [
+  { id:"was_state", w:"Was it cold / crowded?" },
+  { id:"were_state", w:"Were you with family?" },
+  { id:"there_was", w:"Was there a storm?" },
+  { id:"drank", w:"Did you drink...?" },
+  { id:"took", w:"Did you take photos?" },
+  { id:"got", w:"Did you get anything?" }
+];
+
+const POD_KWS = [
+  { id:"ago", w:"... ago (2 days / a week)" },
+  { id:"when_was", w:"when I was..." },
+  { id:"was_state", w:"was / wasn't (feeling)" },
+  { id:"were_state", w:"were / weren't (plural)" },
+  { id:"there_was", w:"there was / there were" },
+  { id:"got", w:"got / gave" },
+  { id:"took", w:"took photos / met" },
+  { id:"sequencers", w:"First, Then, Finally" }
+];
+
+const BOSS_QS = [
+  { id:"b0", area:"Two-Track Past (?)", q:"Choose the error-free question: '___ at the concert last Friday?'", opts:["Did you were","Were you","Was you","Did you was"], ok:1, why:"'At the concert' is a place (Track B) + 'you' takes WERE: 'Were you at the concert?' (never mix 'did' + 'were'!)" },
+  { id:"b1", area:"AGO Word Order", q:"Pick the natural English time phrase: 'I met my best friend ___.'", opts:["ago three days","three ago days","three days ago","the three days ago"], ok:2, why:"English ALWAYS places 'ago' at the END of the time phrase: 'three days ago'!" },
+  { id:"b2", area:"Part 2 Irregular + Magnet", q:"Complete cleanly: '{P2} ___ hot chocolate, so she ___ water instead.'", opts:["didn't drank / got","wasn't drink / get","didn't drink / got","didn't drink / getted"], ok:2, why:"Past Magnet: 'didn't + V1' (didn't drink) + positive irregular V2 ('got')!" },
+  { id:"b3", area:"Plural Pro-Drop Firewall", q:"Finish the reaction: 'We loved Grandma's cookies because ___ still warm!'", opts:["were","it was","they was","they were"], ok:3, why:"Cookies = plural! Never drop 'they' and match plural 'were': 'because they were still warm!'" }
+];
+
+const CANDOS = [
+  "Separate Track B (was/were) from Track A (did/V2) without mixing them",
+  "Use 6 new irregulars (got, drank, took, met, slept, gave) + Past Magnet",
+  "Place '... ago' at the end and react with 'because it was / they were'",
+  "Tell a sequenced real story (First, Then, Finally) & report my partner's story"
+];
+
+/* ================= STATE, DELAY AUTO-DETECT, IDEMPOTENT XP & CALIBRATION ================= */
+function detectClass5Delay(){
+  try{
+    const c5 = JSON.parse(localStorage.getItem(C5_STORE) || "null");
+    if(c5 && typeof c5._t === "number" && c5._t > 0){
+      return Math.max(0, Math.round((Date.now() - c5._t) / 86400000));
+    }
+  }catch(e){}
+  return 1;
+}
+
+function freshState(){
+  return {
+    slide:0, xp:0, xpAwarded:{},
+    lvlA:1, lvlB:2, nameA:"Student A", nameB:"Student B",
+    slow:false, sfx:true, calm:false, es:false,
+    delayDays:detectClass5Delay(),
+    retConf:null, retIn:{r0:"",r1:""}, retOk:{}, retAssisted:{},
+    pollSet:"y", pollIdx:0, pollVotes:{},
+    chatShown:false, tScript:false, gist:"", det:{}, rdAns:{}, disc:{},
+    mixSp:"a", mixTrack:"be", mixSubj:"{P1}", mixPol:"+", mixTime:"two_days", mixWh:"Where", mixActIdx:0, mixStIdx:0, revMix:false,
+    sortAns:{}, cardTab:"core", collected:{},
+    trapIn:{}, trapRev:{}, trapOk:{}, trapAssisted:{},
+    scrIdx:0, scrPick:{}, scrDone:{},
+    spyRound:1, spyCard:0, spyHidden:true, spyPeekEnd:0, spyQCount:0, spyLog:[], spyQ:"", spyEv:"", spyResult:"", spyWins:0,
+    podStage:"prep", podTurn:1, podKwA:[], podKwB:[], podNote:"", podTextA:"", podTextB:"", podAwarded:false, podZeroCtx:true, podVerA:"", podVerB:"",
+    timerLeft:150, timerEnd:0, timerRun:false,
+    stars:["",""], upgrades:[{bad:"",fixed:"",done:false},{bad:"",fixed:"",done:false},{bad:"",fixed:"",done:false}],
+    bossConf:null, bossPick:{}, bossDone:false, bossBest:0, bossAssisted:false,
+    exitA:"", exitB:"", rateA:0, rateB:0, canA:[], canB:[],
+    deliverTo:DELIVER_DEFAULT, hwCopied:false, hwFail:false,
+    tTab:"clock", notes:{stars:[],ups:[]}, clkAcc:0, clkT0:Date.now()
+  };
+}
+
+function loadState(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORE) || "null");
+    if(!raw || !raw._t || (Date.now() - raw._t) > STATE_TTL) return null;
+    const base = freshState();
+    for(const k in base){
+      if(raw[k] !== undefined){
+        if(base[k] === null){
+          if(raw[k] === null || typeof raw[k] === "number") base[k] = raw[k];
+          continue;
+        }
+        if(typeof raw[k] === typeof base[k] && Array.isArray(raw[k]) === Array.isArray(base[k])){
+          if(k === "notes" && (!raw[k] || !Array.isArray(raw[k].stars) || !Array.isArray(raw[k].ups))) continue;
+          base[k] = raw[k];
+        }
+      }
+    }
+    return base;
+  }catch(e){ return null; }
+}
+function save(){ try{ S._t = Date.now(); localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+
+let S = loadState() || freshState();
+if(S.timerRun && !(S.slide === 8 && S.podStage === "interview")){
+  S.timerLeft = Math.max(0, Math.ceil((S.timerEnd - Date.now())/1000));
+  S.timerRun = false; S.timerEnd = 0;
+}
+if(!S.spyHidden && S.spyPeekEnd && Date.now() >= S.spyPeekEnd){ S.spyHidden = true; S.spyPeekEnd = 0; }
+
+/* Idempotent Anti-Goodhart XP: each unique key awards XP at most once */
+function awardXp(key, pts){
+  if(!key || !pts || S.xpAwarded[key]) return false;
+  S.xpAwarded[key] = 1;
+  S.xp += pts;
+  return true;
+}
+
+/* Fleming (2024) Pre-Reveal Calibration Quadrant — strictly separated from rubric score */
+function classifyCalibration(confPct, accPct){
+  if(confPct === null || confPct === undefined || accPct === null || accPct === undefined){
+    return { code:"UNRATED", cls:"cal-gap", label:"Unrated", note:"Pick pre-reveal confidence before checking." };
+  }
+  const hiConf = confPct >= 60, hiAcc = accPct >= 75;
+  if(hiConf && hiAcc) return { code:"CALIBRATED_MASTERY", cls:"cal-mastery", label:"Calibrated Mastery", note:"Your confidence matched your real accuracy!" };
+  if(hiConf && !hiAcc) return { code:"FLUENCY_ILLUSION", cls:"cal-illusion", label:"Fluency Illusion", note:"Felt familiar, but accuracy slipped — slow down and check the firewall!" };
+  if(!hiConf && hiAcc) return { code:"UNDERCONFIDENT_SUCCESS", cls:"cal-under", label:"Underconfident Success", note:"You knew more than you thought — trust your recall!" };
+  return { code:"CALIBRATED_GAP", cls:"cal-gap", label:"Calibrated Gap", note:"Honest self-check! You spotted what needs one more practice round." };
+}
+
+const p1 = () => (S.nameA || "").trim() || "Student A";
+const p2 = () => (S.nameB || "").trim() || "Student B";
+const lvl = w => w === "b" ? S.lvlB : S.lvlA;
+const subP = s => String(s == null ? "" : s).replace(/\{P1\}/g, p1()).replace(/\{P2\}/g, p2());
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const clean = s => String(s || "").trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ");
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmtT = sec => { const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };
+
+/* ================= AUDIO (WEBAUDIO SFX + IOS-HARDENED TTS + CONFETTI) ================= */
+let audioCtx = null;
+function chime(kind){
+  if(!S.sfx) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    if(!audioCtx) audioCtx = new AC(); if(audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const seq = kind==="done" ? [523.25,659.25,783.99,1046.5] : (kind==="match" ? [587.33,880] : (kind==="err" ? [329.63,277.18] : [523.25,659.25]));
+    seq.forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, now + i*0.075);
+      g.gain.setValueAtTime(0.001, now + i*0.075);
+      g.gain.exponentialRampToValueAtTime(0.075, now + i*0.075 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i*0.075 + 0.22);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + i*0.075); o.stop(now + i*0.075 + 0.24);
+    });
+  }catch(e){}
+}
+
+const audioOK = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+let voices = [], actSpk = "", spkTm = null, spkDeb = null, seqIdx = -1, seqTm = null;
+function loadV(){ if(audioOK){ try{ voices = window.speechSynthesis.getVoices() || []; }catch(e){ voices = []; } } }
+if(audioOK){ loadV(); try{ window.speechSynthesis.addEventListener("voiceschanged", loadV); }catch(e){ window.speechSynthesis.onvoiceschanged = loadV; } }
+function pickV(){
+  const pref = /Samantha|Ava|Allison|Aria|Jenny|Google US English/i;
+  const en = voices.filter(v => (v.lang||"").toLowerCase().indexOf("en") === 0);
+  return en.filter(v => pref.test(v.name))[0] || en[0] || null;
+}
+function clrSpk(){ actSpk = ""; clearTimeout(spkTm); document.querySelectorAll(".is-spk").forEach(e => e.classList.remove("is-spk")); }
+function mkSpk(id, ms){
+  clrSpk(); if(!id) return; actSpk = id;
+  document.querySelectorAll(`[data-spkid="${id}"]`).forEach(e => e.classList.add("is-spk"));
+  spkTm = setTimeout(clrSpk, ms || 5200);
+}
+function stopSeq(){ clearTimeout(seqTm); seqIdx = -1; const b = document.getElementById("playAllBtn"); if(b) b.textContent = "🔊 Play 2-Voice Audio"; }
+function speak(txt, id, cb, pitch){
+  if(!txt) return;
+  if(!audioOK){ showToast("Audio unavailable on this browser — read aloud together!"); if(cb) cb(); return; }
+  const ss = window.speechSynthesis; if(!voices.length) loadV();
+  const u = new SpeechSynthesisUtterance(subP(txt));
+  u.lang = "en-US"; const v = pickV(); if(v) u.voice = v;
+  u.rate = S.slow ? 0.72 : 0.94; u.pitch = pitch || 1;
+  mkSpk(id, Math.max(2400, txt.length * (S.slow ? 120 : 85)));
+  let done = false; const fin = () => { if(done) return; done = true; clrSpk(); if(cb) cb(); };
+  u.onend = fin;
+  u.onerror = ev => { fin(); if(ev && ev.error && ev.error !== "interrupted" && ev.error !== "canceled") showToast("No sound? Turn off silent switch & check volume."); };
+  clearTimeout(spkDeb); try{ if(ss.paused) ss.resume(); }catch(e){}
+  if(ss.speaking || ss.pending){ ss.cancel(); spkDeb = setTimeout(()=>{ try{ ss.speak(u); }catch(e){ fin(); } }, 75); }
+  else { try{ ss.speak(u); }catch(e){ fin(); } }
+}
+function playChatNext(){
+  if(seqIdx < 0 || seqIdx >= CHAT_LINES.length || S.slide !== 2){ stopSeq(); return; }
+  const c = CHAT_LINES[seqIdx], b = document.getElementById("playAllBtn");
+  if(b) b.textContent = `⏹️ Stop (${seqIdx+1}/${CHAT_LINES.length})`;
+  speak(c.say, "chat_" + seqIdx, () => {
+    if(seqIdx < 0 || S.slide !== 2) return;
+    seqIdx++; seqTm = setTimeout(playChatNext, 340);
+  }, c.pitch);
+}
+const wave = () => '<span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+const FX = {
+  c:null, x:null, p:[], on:false, last:0,
+  init(){ this.c = document.getElementById("fx"); this.x = this.c.getContext ? this.c.getContext("2d") : null; this.size(); window.addEventListener("resize", () => this.size()); },
+  size(){ if(!this.x) return; const d = window.devicePixelRatio || 1; this.c.width = window.innerWidth*d; this.c.height = window.innerHeight*d; this.x.setTransform(d,0,0,d,0,0); },
+  confetti(n=36){
+    if(!this.x || S.calm || (window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches)) return;
+    const cols = ["#a855f7","#38bdf8","#fbbf24","#34d399","#fb7185","#ffffff"];
+    for(let i=0;i<n;i++) this.p.push({ x:Math.random()*window.innerWidth, y:-15, vx:(Math.random()-.5)*150, vy:130+Math.random()*180, w:7+Math.random()*6, h:9+Math.random()*7, col:cols[i%cols.length], rot:Math.random()*6, life:0, max:2.2+Math.random() });
+    if(!this.on){ this.on = true; this.last = performance.now(); requestAnimationFrame(t => this.loop(t)); }
+  },
+  loop(t){
+    const dt = Math.min(0.05, (t - this.last)/1000); this.last = t;
+    this.x.clearRect(0,0,window.innerWidth,window.innerHeight);
+    this.p = this.p.filter(p => p.life < p.max);
+    this.p.forEach(p => { p.life += dt; p.y += p.vy*dt; p.x += p.vx*dt; p.rot += 3.2*dt; this.x.save(); this.x.translate(p.x,p.y); this.x.rotate(p.rot); this.x.fillStyle = p.col; this.x.fillRect(-p.w/2,-p.h/2,p.w,p.h); this.x.restore(); });
+    if(this.p.length) requestAnimationFrame(tt => this.loop(tt));
+    else { this.on = false; this.x.clearRect(0,0,window.innerWidth,window.innerHeight); }
+  }
+};
+
+/* ================= PEXELS API ENGINE (DUAL-KEY ROTATION + 7D CACHE) ================= */
+const photoCache = {}, inflight = {};
+let pxKeyIdx = 0;
+
+function xmlEsc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c])); }
+function makeSvgPoster(label){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c1d95"/><stop offset=".6" stop-color="#0f172a"/><stop offset="1" stop-color="#040711"/></linearGradient></defs><rect width="360" height="220" fill="url(#g)"/><circle cx="180" cy="95" r="38" fill="none" stroke="#c084fc" stroke-width="3"/><text x="180" y="102" fill="#fbbf24" font-family="sans-serif" font-weight="900" font-size="18" text-anchor="middle">★</text><text x="180" y="176" fill="#fde68a" font-family="sans-serif" font-weight="900" font-size="13" text-anchor="middle">${xmlEsc(String(label).toUpperCase())}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+async function pexelsFetch(q){
+  const url = "https://api.pexels.com/v1/search?query=" + encodeURIComponent(q) + "&per_page=4&orientation=landscape&locale=en-US";
+  for(let attempt=0; attempt<2; attempt++){
+    const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = setTimeout(() => { if(ctl) ctl.abort(); }, PEXELS_TIMEOUT);
+    try{
+      const res = await fetch(url, { headers: { Authorization: PEXELS_KEYS[pxKeyIdx % PEXELS_KEYS.length] }, signal: ctl ? ctl.signal : undefined });
+      clearTimeout(timer);
+      if(res.status === 429 && attempt === 0){ pxKeyIdx++; continue; }
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      return Array.isArray(data.photos) ? data.photos : [];
+    }catch(e){
+      clearTimeout(timer);
+      if(attempt === 1) throw e;
+      await sleep(350);
+    }
+  }
+  return [];
+}
+
+async function resolvePhoto(primaryQuery, altQueries=[]){
+  const key = "pexels_elac6_v1:" + primaryQuery;
+  if(photoCache[key]) return photoCache[key];
+  try{
+    const saved = JSON.parse(localStorage.getItem(key) || "null");
+    if(saved && saved._t && (Date.now() - saved._t) < PEXELS_TTL && Array.isArray(saved.c) && saved.c.length){
+      photoCache[key] = saved.c; return saved.c;
+    }
+  }catch(e){}
+  if(inflight[key]) return inflight[key];
+  inflight[key] = (async () => {
+    const list = [primaryQuery, ...altQueries].filter((q,i,a) => q && a.indexOf(q) === i);
+    for(const q of list){
+      try{
+        const photos = await pexelsFetch(q);
+        const cands = [];
+        photos.slice(0,3).forEach(p => {
+          const s = p.src || {};
+          [s.medium, s.large, s.landscape].filter(Boolean).forEach(src => {
+            cands.push({ src, photographer: p.photographer || "Pexels", photographerUrl: p.photographer_url || "https://www.pexels.com" });
+          });
+        });
+        if(cands.length){
+          photoCache[key] = cands;
+          try{ localStorage.setItem(key, JSON.stringify({ _t: Date.now(), c: cands })); }catch(e){}
+          return cands;
+        }
+      }catch(e){ return null; }
+    }
+    return null;
+  })();
+  const out = await inflight[key];
+  delete inflight[key];
+  return out;
+}
+
+function paintCardImg(img, cands){
+  let k = 0;
+  const cr = img.parentElement ? img.parentElement.querySelector(".credit") : null;
+  img.onload = () => {
+    img.classList.add("ok");
+    if(cr){ const p = cands[k]; cr.innerHTML = `📷 <a href="${esc(p.photographerUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.photographer)}</a> · Pexels`; }
+  };
+  img.onerror = () => { k++; if(k < cands.length) img.src = cands[k].src; };
+  img.referrerPolicy = "no-referrer";
+  img.src = cands[0].src;
+}
+
+function loadHeroPhoto(idx){
+  const s = SLIDES[idx];
+  const img = document.getElementById("hero-img-" + idx);
+  const cap = document.getElementById("hero-cap-" + idx);
+  if(!s || !s.query || !img) return;
+  if(!img.getAttribute("src")) img.src = makeSvgPoster(s.tag || "Class 6");
+  resolvePhoto(s.query, s.alt || []).then(cands => {
+    if(!cands){ if(cap) cap.textContent = "English Language Academy · Class 6"; return; }
+    let k = 0;
+    img.onload = () => { const p = cands[k]; if(cap) cap.innerHTML = `Photo by <a href="${esc(p.photographerUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.photographer)}</a> on Pexels`; };
+    img.onerror = () => { k++; if(k < cands.length) img.src = cands[k].src; else img.src = makeSvgPoster(s.tag); };
+    img.referrerPolicy = "no-referrer";
+    img.src = cands[0].src;
+  });
+}
+
+async function loadSlideCardImages(idx){
+  const el = slideEls[idx]; if(!el) return;
+  const imgs = [...el.querySelectorAll("img[data-card]")].filter(i => !i.classList.contains("ok") && !i.dataset.loading);
+  let cursor = 0;
+  const worker = async () => {
+    while(cursor < imgs.length){
+      const img = imgs[cursor++];
+      const item = CARD_BY_ID[img.dataset.card]; if(!item) continue;
+      img.dataset.loading = "1";
+      const cands = await resolvePhoto(item.query, item.alt);
+      if(cands) paintCardImg(img, cands);
+      await sleep(80);
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+}
+
+/* ===== END OF PART 1 OF 2 — PASTE PART 2 DIRECTLY BELOW THIS LINE ===== */
+
+/* ================= SHARED UI HELPERS ================= */
+function renderVocabCard(v){
+  const exTxt = subP(v.ex);
+  return `
+    <article class="card ${v.color} tcard ${S.collected[v.id]?"open":""}" data-cid="${v.id}" tabindex="0" role="button" aria-label="${esc(v.word)} card">
+      <div class="tc-img">
+        <span class="tc-emoji" aria-hidden="true">${v.emoji}</span>
+        <img data-card="${v.id}" alt="Photo for ${esc(v.word)}" decoding="async">
+        <span class="tc-num">#${v.num}</span>
+        <div class="tc-actbar">
+          <button type="button" class="tc-icon" data-act="saycard" title="Listen" aria-label="Listen to ${esc(v.word)}">🔊</button>
+          <button type="button" class="tc-icon" data-act="zoom" title="Spotlight view" aria-label="Spotlight ${esc(v.word)}">🔍</button>
+        </div>
+        <span class="credit"></span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-word">${esc(v.word)}</div>
+        <div><span class="syl-hint">${esc(v.syl)}</span></div>
+        <p style="font-size:.92rem">${esc(v.def)}</p>
+        <div class="l1-tag">🛡️ ${esc(v.trap)}</div>
+        <div class="tc-more">
+          <div><b>Example:</b> <i>"${esc(exTxt)}"</i></div>
+          <div class="gl" style="margin-top:.28rem"><b>Spanish bridge:</b> ${esc(v.es)}</div>
+          <div style="margin-top:.32rem;color:var(--emerald2);font-weight:800">🗣️ Say your own past sentence aloud!</div>
+        </div>
+        <div class="tc-hint">👆 Tap card to reveal example &amp; collect</div>
+      </div>
+    </article>`;
+}
+
+function retStats(){
+  const resolved = RETRIEVAL.filter(r => !!S.retOk[r.id]).length;
+  const unassistedHits = RETRIEVAL.filter(r => S.retOk[r.id] === "hit" && !S.retAssisted[r.id]).length;
+  const assistedCount = RETRIEVAL.filter(r => !!S.retAssisted[r.id]).length;
+  const accPct = resolved === RETRIEVAL.length ? Math.round((unassistedHits / RETRIEVAL.length) * 100) : null;
+  return { resolved, unassistedHits, assistedCount, accPct };
+}
+
+function bossStats(){
+  let score = 0;
+  BOSS_QS.forEach(q => { if(S.bossPick[q.id] === q.ok) score++; });
+  const accPct = S.bossDone ? Math.round((score / BOSS_QS.length) * 100) : null;
+  return { score, accPct, unassisted: !S.bossAssisted };
+}
+
+/* ================= 10 SLIDES / 7 ZONES (4-PHASE RHYTHM) ================= */
+const SLIDES = [
+  /* 0: Stage 1A — Delayed Retrieval & Fleming Pre-Reveal Calibration (Orient & Encode) */
+  {
+    z:0, tag:"STAGE 1A · RECALL", query:"two smiling teenage friends cozy cafe storytelling", alt:["friends laughing cafe","smiling students notebook"],
+    cue:"Stage 1 (0–5 min · Orient & Encode): Pick your pre-reveal confidence first, recall Class 5 rules unassisted, then jump to the Past Vibe Poll!",
+    render(){
+      const rs = retStats();
+      const cal = classifyCalibration(S.retConf, rs.accPct);
+      return `
+        <div class="card amethyst">
+          <div class="k"><span class="kdot"></span>ENGLISH LANGUAGE ACADEMY · CLASS 6 <span class="scaf-pill scaf-high">Orient &amp; Encode · Lead-In</span> <span class="student-pill sp-a">${esc(p1())} (Track A · L${S.lvlA})</span> <span class="student-pill sp-b">${esc(p2())} (Track B · L${S.lvlB})</span></div>
+          <h1>Story Time: Was/Were, Irregulars &amp; Real Stories</h1>
+          <p style="color:var(--sky2);font-size:1.03rem;margin-top:.28rem">Past Simple Part 2 · Two-Track Past (was/were vs. did) · 6 New Irregulars · "... ago" &amp; Sequencers</p>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm blue" data-spkid="test_snd" onclick="speakWelcome()">🔊 Test Sound ${wave()}</button>
+            <span style="font-size:.82rem;color:var(--text-muted)">iPhone/iPad? Turn silent switch off &amp; volume up.</span>
+          </div>
+        </div>
+
+        <div class="card blue">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h3>⚡ 2-Minute Class 5 Delayed Recall (Active Retrieval First)</h3>
+            <label style="display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:800;color:var(--sky2)">
+              Days since Class 5:
+              <input type="number" min="0" max="60" value="${esc(S.delayDays)}" onchange="setDelayDays(this.value)"
+                style="width:4.4rem;min-height:36px;padding:.2rem .4rem;font-size:16px;background:#030612;color:#fff;border:1.5px solid var(--sky);border-radius:.45rem;font-weight:800" aria-label="Days since Class 5">
+            </label>
+          </div>
+          <div class="conf-bar">
+            <strong style="font-size:.84rem;color:var(--gold2)">Step 1 — Pre-Reveal Confidence (Pick BEFORE checking):</strong>
+            ${[[25,"25% Guessing"],[60,"60% Fairly Sure"],[90,"90% Very Sure"]].map(c =>
+              `<button type="button" class="btn sm ${S.retConf===c[0]?"amethyst":""}" onclick="setRetConf(${c[0]})">${c[1]}</button>`
+            ).join("")}
+          </div>
+          <div class="diag-grid">${RETRIEVAL.map(r => {
+            const st = S.retOk[r.id];
+            const done = st === "hit" || st === "assisted";
+            const assisted = !!S.retAssisted[r.id];
+            return `
+              <div class="diag-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.4rem">
+                  <div style="font-weight:800;font-size:.94rem">${esc(subP(r.q))}</div>
+                  ${assisted ? `<span class="assist-pill">Assisted</span>` : ""}
+                </div>
+                <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+                  <input type="text" class="spell-input ${st==="hit"?"ok":(st==="miss"?"bad":"")}" style="flex:1;min-width:9rem"
+                    value="${esc(done?subP(r.ans):(S.retIn[r.id]||""))}" ${done?"disabled":""}
+                    placeholder="Say aloud, then type fix..." oninput="S.retIn['${r.id}']=this.value;save()" onkeydown="if(event.key==='Enter') checkRet('${r.id}')">
+                  <button type="button" class="btn sm ${st==="hit"?"hit":"gold"}" ${done?"disabled":""} onclick="checkRet('${r.id}')">${st==="hit"?"✓ Unassisted":"Check"}</button>
+                  ${!done ? `<button type="button" class="btn sm" onclick="revealRet('${r.id}')">🔓 Show Model (Marks Assisted)</button>` : ""}
+                </div>
+                <div class="fb ${st==="hit"?"ok":(st==="miss"?"bad":"")}" style="margin-top:.1rem;font-size:.85rem">
+                  ${st==="hit" ? "✓ Unassisted recall: " + esc(subP(r.disp))
+                    : st==="assisted" ? "Model shown (unassisted = false): " + esc(subP(r.disp))
+                    : st==="miss" ? "Hint: " + esc(r.hint) : ""}
+                </div>
+              </div>`;
+          }).join("")}</div>
+          ${rs.resolved === RETRIEVAL.length ? `
+            <div class="box" style="border:1.5px solid var(--sky2);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+              <div><b>Calibration Check (Separate Metrics):</b> Pre-Reveal Confidence: <b style="color:var(--amethyst2)">${S.retConf}%</b> · Unassisted Accuracy: <b style="color:var(--emerald2)">${rs.accPct}%</b> (${rs.unassistedHits}/${RETRIEVAL.length})</div>
+              <span class="cal-pill ${cal.cls}">${esc(cal.label)}</span>
+              <div style="width:100%;font-size:.84rem;color:var(--text-muted)">${esc(cal.note)}</div>
+            </div>` : ""}
+        </div>
+
+        <div class="stt-prompt">🗣️ Warm-Up Out Loud: Tell ${esc(TEACHER)} where you <b>were</b> two days ago and how you <b>felt</b>!</div>
+        <div class="op"><button type="button" class="btn gold" onclick="go(1)">🚀 Go to Past Vibe Pulse Poll</button></div>`;
+    }
+  },
+
+  /* 1: Stage 1B — Past Vibe Pulse Poll (Orient & Encode) */
+  {
+    z:0, tag:"STAGE 1B · PAST PULSE", query:"friends talking cozy cafe rain window", alt:["happy weekend park friends","coffee cafe smiling"],
+    cue:"Stage 1 (0–5 min · Orient & Encode): Predict if Student A & Student B match, vote, and contrast aloud using 'because it was...' or 'because they were...'!",
+    render(){
+      const list = POLL_SETS[S.pollSet] || POLL_SETS.y;
+      const item = list[S.pollIdx] || list[0];
+      const kb = `${S.pollSet}_${S.pollIdx}`;
+      const vPred = S.pollVotes[kb+"_pred"], vA = S.pollVotes[kb+"_a"], vB = S.pollVotes[kb+"_b"];
+      let banner = "";
+      if(vA && vB){
+        if(vA === "a" && vB === "a") banner = `<div class="card emerald" style="margin-top:.7rem"><b>🎉 SAME VIBE!</b> Say aloud: <i>"Me too! We were on the same wavelength!"</i> <button type="button" class="btn sm gold" data-spkid="pm" onclick="speakPollMatch('same_a')">🔊 Listen ${wave()}</button></div>`;
+        else if(vA === "b" && vB === "b") banner = `<div class="card amethyst" style="margin-top:.7rem"><b>🎉 SAME VIBE!</b> Say aloud: <i>"Same here! We both felt that way!"</i> <button type="button" class="btn sm gold" data-spkid="pm" onclick="speakPollMatch('same_b')">🔊 Listen ${wave()}</button></div>`;
+        else banner = `<div class="card gold" style="margin-top:.7rem"><b>⚡ OPPOSITES!</b> Contrast aloud: <i>"${esc(p1())} was/did..., BUT ${esc(p2())} wasn't/didn't..."</i> <button type="button" class="btn sm blue" data-spkid="pm" onclick="speakPollMatch('diff')">🔊 Listen ${wave()}</button></div>`;
+      }
+      return `
+        <div class="card emerald">
+          <div class="k"><span class="kdot"></span>STAGE 1 · PAST VIBE PULSE <span class="scaf-pill scaf-high">Orient &amp; Encode · Pair Check-In</span></div>
+          <h2>Were ${esc(p1())} &amp; ${esc(p2())} Feeling the Same Vibe?</h2>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm ${S.pollSet==="y"?"amethyst":""}" onclick="S.pollSet='y';S.pollIdx=0;renderSlide(1)">Younger Set (${esc(p1())})</button>
+            <button type="button" class="btn sm ${S.pollSet==="t"?"blue":""}" onclick="S.pollSet='t';S.pollIdx=0;renderSlide(1)">Teen Set (${esc(p2())})</button>
+            <button type="button" class="btn sm gold" onclick="S.pollIdx=(S.pollIdx===0?1:0);renderSlide(1)">Switch Poll (${S.pollIdx+1} / 2)</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="card amethyst">
+            <div class="k"><span class="kdot"></span>POLL ${S.pollIdx+1}: ${esc(item.title.toUpperCase())}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.35rem">
+              <h3>${esc(item.q)}</h3>
+              <button type="button" class="btn sm blue" data-spkid="pq" onclick="speakPollQ()">🔊 ${wave()}</button>
+            </div>
+            <div style="margin-top:.6rem;font-size:.84rem;font-weight:800;color:var(--gold2)">1. Predict Match BEFORE Answering:</div>
+            <div class="wrapbtns">
+              <button type="button" class="btn sm ${vPred==="same"?"emerald":""}" onclick="votePoll('${kb}_pred','same')">Same Vibe!</button>
+              <button type="button" class="btn sm ${vPred==="diff"?"rose":""}" onclick="votePoll('${kb}_pred','diff')">Opposites!</button>
+            </div>
+            <div style="margin-top:.7rem;font-size:.84rem;font-weight:800;color:var(--amethyst2)">2. ${esc(p1())} (Track A · L${S.lvlA}):</div>
+            <div class="wrapbtns">
+              <button type="button" class="btn sm ${vA==="a"?"hit":""}" onclick="votePoll('${kb}_a','a')">${esc(item.optA)}</button>
+              <button type="button" class="btn sm ${vA==="b"?"miss":""}" onclick="votePoll('${kb}_a','b')">${esc(item.optB)}</button>
+            </div>
+            <div style="margin-top:.7rem;font-size:.84rem;font-weight:800;color:var(--sky2)">3. ${esc(p2())} (Track B · L${S.lvlB}):</div>
+            <div class="wrapbtns">
+              <button type="button" class="btn sm ${vB==="a"?"hit":""}" onclick="votePoll('${kb}_b','a')">${esc(item.optA)}</button>
+              <button type="button" class="btn sm ${vB==="b"?"miss":""}" onclick="votePoll('${kb}_b','b')">${esc(item.optB)}</button>
+            </div>
+          </div>
+          <div class="card blue">
+            <h3>🗣️ Differentiated Speaking Frames</h3>
+            <div class="box" style="border-left:4px solid var(--amethyst2)">
+              <b style="color:var(--amethyst2)">${esc(p1())} (Track A · L${S.lvlA}):</b><br>
+              ${S.lvlA === 1 ? `<i>"I was / I slept... because <b>${esc(item.reasons[0])}</b>!"</i>
+              <div class="wrapbtns">${item.reasons.map((r, ri) => `<button type="button" class="btn sm" data-spkid="pr_${ri}" onclick="speakPollReason(${ri})">🔊 because ${esc(r)} ${wave()}</button>`).join("")}</div>`
+              : `<i>"Say your past sentence + <b>because it was / they were...</b>"</i>`}
+            </div>
+            <div class="box" style="border-left:4px solid var(--sky2)">
+              <b style="color:var(--sky2)">${esc(p2())} (Track B · L${S.lvlB}):</b><br>
+              <i>"Two days ago / Last week it was..., <b>but</b> I wasn't... because... What about you, ${esc(p1())}?"</i>
+            </div>
+            ${banner}
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 2: Stage 2A — 2-Voice Blind Listening & Short Reading (Orient & Encode) */
+  {
+    z:1, tag:"STAGE 2A · STORY AUDIO", query:"rainy beach ocean storm cafe warm cocoa", alt:["rainstorm ocean clouds","friends cozy cafe rain"],
+    cue:"Stage 2 (5–15 min · Orient & Encode): Listen BLIND first to answer the Gist Check, then reveal the dialogue and read Lucas & Daniela's memories!",
+    render(){
+      const rdTxt = "When Lucas was seven, he got his very first puppy! First, the puppy was tiny and shy. Then, it slept right inside Lucas's backpack! Daniela had a wild night three days ago. There was a huge storm and the power went out. She wasn't bored at all—she read a mystery book by flashlight, drank lemonade, and laughed with her family until midnight!";
+      return `
+        <div class="card blue">
+          <div class="k"><span class="kdot"></span>STAGE 2 · BLIND LISTENING &amp; SHORT READING <span class="scaf-pill scaf-med">Orient &amp; Encode · Reception</span></div>
+          <h2>"The Rainy Beach-Day Rescue"</h2>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm gold" id="playAllBtn" onclick="togglePlayAll()">${seqIdx>=0?"⏹️ Stop ("+(seqIdx+1)+"/"+CHAT_LINES.length+")":"🔊 Play 2-Voice Audio"}</button>
+            <button type="button" class="btn sm amethyst" onclick="S.chatShown=!S.chatShown;renderSlide(2)">${S.chatShown?"🙈 Hide Dialogue":"👁️ Reveal Dialogue & Details"}</button>
+            <button type="button" class="btn sm ${S.tScript?"emerald":""}" onclick="S.tScript=!S.tScript;renderSlide(2)">👨‍🏫 Teacher Reads Live</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="card amethyst">
+            <h3>📱 ${S.chatShown ? "Tap Any Bubble to Hear It" : "Blind Listening Challenge (Text Hidden!)"}</h3>
+            ${!S.chatShown ? `
+              <div class="box" style="border:1.5px dashed var(--sky2)">
+                <b>Listen first!</b> Tap <i>Play 2-Voice Audio</i> (or listen to ${esc(TEACHER)} read live) and answer the Gist Check before revealing the script.
+              </div>
+              ${S.tScript ? `<div class="box" style="margin-top:.6rem;font-size:.86rem"><b style="color:var(--gold2)">Teacher Live Script:</b>${CHAT_LINES.map(c => `<div style="margin-top:.25rem"><b>${esc(subP(c.tag))}:</b> ${esc(subP(c.line))}</div>`).join("")}</div>` : ""}`
+            : `<div class="chat-wrap">${CHAT_LINES.map((c, ci) => `
+                <div class="chat-bub ${c.who==="a"?"stu-a":"stu-b"} ${actSpk==="chat_"+ci?"is-spk":""}" data-spkid="chat_${ci}" role="button" tabindex="0" onclick="speakChat(${ci})">
+                  <div style="flex:1;min-width:0">
+                    <div class="chat-who">${esc(subP(c.tag))}</div>
+                    <div style="font-size:.96rem;font-weight:700">${esc(subP(c.line))}</div>
+                  </div>
+                  ${wave()}
+                </div>`).join("")}</div>`}
+          </div>
+          <div class="stack" style="margin-top:0">
+            <div class="card gold">
+              <b>1. Listening Gist Check:</b> What happened at the beach two days ago, and how did they rescue the day?
+              <div class="wrapbtns">
+                <button type="button" class="btn sm ${S.gist==="ok"?"hit":""}" onclick="pickGist('ok')">A sudden storm hit, so they got warm hoodies, drank hot cocoa &amp; ate cookies!</button>
+                <button type="button" class="btn sm ${S.gist==="bad"?"miss":""}" onclick="pickGist('bad')">They swam all afternoon in sunny weather and never went inside!</button>
+              </div>
+              <div class="fb ${S.gist==="ok"?"ok":(S.gist==="bad"?"bad":"")}">${S.gist==="ok"?"✓ Spot on! Now tap Reveal Dialogue to scan the details!":(S.gist==="bad"?"Listen again — what happened after they took photos?":"")}</div>
+            </div>
+            ${S.chatShown ? `<div class="card emerald"><b>2. Dialogue Detail Scan:</b><div class="stack">${DETAIL_QS.map(d => {
+              const ch = S.det[d.id], ok = ch === d.ans;
+              return `<div class="box" style="margin-top:0;border:1px solid ${ok?"var(--emerald2)":"rgba(255,255,255,.15)"}"><div style="font-weight:800;font-size:.88rem">${esc(subP(d.q))}</div><div class="wrapbtns">${d.opts.map((o, oi) => `<button type="button" class="btn sm ${ch===oi?(oi===d.ans?"hit":"miss"):""}" onclick="pickDet(${d.id},${oi})">${esc(subP(o))}</button>`).join("")}</div></div>`;
+            }).join("")}</div></div>` : ""}
+            <div class="card blue">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+                <h3>📖 Short Reading: Lucas &amp; Daniela</h3>
+                <button type="button" class="btn sm gold" data-spkid="rd6" onclick="speakReading()">🔊 Read ${wave()}</button>
+              </div>
+              <div class="box" style="line-height:1.6;font-size:.93rem">${esc(rdTxt)}</div>
+              <div class="stack">${READING_QS.map(rq => {
+                const ch = S.rdAns[rq.id], ok = ch === rq.ans;
+                return `<div class="box" style="margin-top:0;border:1px solid ${ok?"var(--emerald2)":"rgba(255,255,255,.15)"}"><div style="font-weight:800;font-size:.88rem">${esc(rq.q)}</div><div class="wrapbtns">${rq.opts.map((o, oi) => `<button type="button" class="btn sm ${ch===oi?(oi===rq.ans?"hit":"miss"):""}" onclick="pickRd(${rq.id},${oi})">${esc(o)}</button>`).join("")}</div></div>`;
+              }).join("")}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 3: Stage 2B — 4 Guided-Discovery Rule Puzzles (Orient & Encode) */
+  {
+    z:1, tag:"STAGE 2B · RULE PUZZLES", query:"magnifying glass colorful puzzle detective", alt:["detective clues board","colorful puzzle"],
+    cue:"Stage 2 (5–15 min · Orient & Encode): Crack all 4 Past Part 2 Detective Rules (Two-Track Past, was/were agreement, '... ago' end-position, singular/plural pro-drop)!",
+    render(){
+      const autoHint = Math.min(S.lvlA, S.lvlB) === 1;
+      return `
+        <div class="card gold">
+          <div class="k"><span class="kdot"></span>STAGE 2 · DETECTIVE RULE PUZZLES (GUIDED DISCOVERY) <span class="scaf-pill scaf-med">Orient &amp; Encode · MFP</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h2>Crack the 4 Past Simple Part 2 Rules!</h2>
+            <button type="button" class="btn sm ${S.es?"amethyst":""}" onclick="toggleEs()">🇲🇽 Español Hints: ${S.es?"On":"Off"}</button>
+          </div>
+        </div>
+        <div class="diag-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))">
+          ${DISCOVERY.map((d, idx) => {
+            const ch = S.disc[idx], ok = ch === d.ans;
+            return `
+              <div class="card ${ok?"emerald":"blue"}">
+                <h3>🔎 Puzzle ${idx+1}: ${esc(subP(d.q))}</h3>
+                <div class="stack">${d.opts.map((o, oi) => `<button type="button" class="btn sm ${ch===oi?(oi===d.ans?"hit":"miss"):""}" ${ok?"disabled":""} onclick="pickDisc(${idx},${oi})">${esc(o)}</button>`).join("")}</div>
+                ${(ch !== undefined && !ok) || (autoHint && !ok) ? `<div class="box" style="color:var(--gold2);font-weight:700">💡 Clue: ${esc(subP(d.hint))}</div>` : ""}
+                ${ok ? `<div class="fb ok">✓ ${esc(d.why)}</div>${S.es ? `<div class="box gl" lang="es">${esc(d.es)}</div>` : ""}` : ""}
+              </div>`;
+          }).join("")}
+        </div>`;
+    }
+  },
+
+  /* 4: Stage 3A — Two-Track Past Mixer + Sound & Beat Sort (Prototype & Execute) */
+  {
+    z:2, tag:"STAGE 3A · TWO-TRACK PAST", query:"aesthetic desk clock headphones notebook study", alt:["studio clock notebook","neon desk setup"],
+    cue:"Stage 3 (15–25 min · Prototype & Execute): Flip Track A (Actions: DID/V2) ↔ Track B (States/Places: WAS/WERE), say 3 pairs aloud, and sort the 4 beat cards!",
+    render(){
+      const sent = buildMix();
+      const spkLvl = lvl(S.mixSp);
+      const hideOut = (spkLvl === 3 && !S.revMix);
+      const isAct = S.mixTrack === "act";
+      const curItem = isAct ? (MIX_ACTIONS[S.mixActIdx] || MIX_ACTIONS[0]) : (MIX_STATES[S.mixStIdx] || MIX_STATES[0]);
+      const magnetOn = isAct && S.mixPol !== "+";
+      const vwh = validMixWh();
+
+      return `
+        <div class="card amethyst">
+          <div class="k"><span class="kdot"></span>STAGE 3 · TWO-TRACK PAST CONTRAST LAB <span class="scaf-pill scaf-high">Prototype &amp; Execute · Clarification</span></div>
+          <h2>Track A (Past Actions: DID) ↔ Track B (States &amp; Places: WAS / WERE)</h2>
+          <div class="wrapbtns">
+            <span style="font-size:.82rem;font-weight:800;color:var(--text-muted)">Speaker:</span>
+            <button type="button" class="btn sm ${S.mixSp==="a"?"amethyst":""}" onclick="S.mixSp='a';S.revMix=false;renderSlide(4)">${esc(p1())} (L${S.lvlA})</button>
+            <button type="button" class="btn sm ${S.mixSp==="b"?"blue":""}" onclick="S.mixSp='b';S.revMix=false;renderSlide(4)">${esc(p2())} (L${S.lvlB})</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="card ${isAct?"emerald":"blue"}" style="cursor:pointer" onclick="setMix('track','act')">
+            <b style="color:var(--emerald2)">⚡ TRACK A: PAST ACTIONS (V2 / DID / DIDN'T)</b>
+            <p style="font-size:.88rem;margin-top:.2rem">Part 2 Irregulars: <i>got · drank · took · met · slept · gave</i></p>
+          </div>
+          <div class="card ${!isAct?"gold":"blue"}" style="cursor:pointer" onclick="setMix('track','be')">
+            <b style="color:var(--amethyst2)">🎭 TRACK B: PAST STATES &amp; PLACES (WAS / WERE)</b>
+            <p style="font-size:.88rem;margin-top:.2rem">Feelings, age &amp; places: <i>was / wasn't / were / weren't</i> — ZERO "did"!</p>
+          </div>
+        </div>
+
+        <div class="card blue">
+          <div style="font-size:.8rem;font-weight:800;color:var(--sky2)">1. Subject (Watch WAS vs. WERE flip on Track B!):</div>
+          <div class="wrapbtns">${["I","You","{P1}","{P2}","She","He","We","They"].map(sb => `<button type="button" class="btn sm ${S.mixSubj===sb?"gold":""}" onclick="setMix('subj','${sb}')">${esc(subP(sb))}</button>`).join("")}</div>
+
+          <div style="font-size:.8rem;font-weight:800;color:var(--sky2);margin-top:.6rem">2. Form &amp; Story Anchor (Notice: "... ago" snaps to the END!):</div>
+          <div class="wrapbtns">
+            ${[["+","+ Positive"],["-","- Negative"],["?","? Yes/No"],["wh","? Wh-"]].map(p => `<button type="button" class="btn sm ${S.mixPol===p[0]?"amethyst":""}" onclick="setMix('pol','${p[0]}')">${p[1]}</button>`).join("")}
+            ${S.mixPol !== "wh"
+              ? TIME_ANCHORS.map(t => `<button type="button" class="btn sm ${S.mixTime===t.id?"emerald":""}" onclick="setMix('time','${t.id}')">${esc(formatAnchor(t, S.mixSubj))}</button>`).join("")
+              : WH_LIST.map(w => `<button type="button" class="btn sm ${S.mixWh===w?"emerald":""}" ${vwh.includes(w)?"":"disabled"} onclick="setMix('wh','${w}')">${w}</button>`).join("")}
+          </div>
+
+          <div style="font-size:.8rem;font-weight:800;color:var(--sky2);margin-top:.6rem">3. Choose ${isAct ? "Part 2 Irregular Action (6)" : "Past State / Place (5)"}:</div>
+          <div class="wrapbtns">${(isAct ? MIX_ACTIONS : MIX_STATES).map((item, i) =>
+            `<button type="button" class="btn sm ${(isAct?S.mixActIdx:S.mixStIdx)===i?"gold":""}" onclick="setMix('item',${i})">${esc(item.phr)}</button>`
+          ).join("")}</div>
+
+          <div class="tok-bar">
+            ${hideOut ? `<span class="tok sig">L3 Challenge: Say the sentence aloud first!</span><button type="button" class="btn sm gold" onclick="S.revMix=true;renderSlide(4)">Reveal</button>`
+              : sent.tokens.map(tk => `<span class="tok ${tk.c}">${esc(subP(tk.t))}</span>`).join("")}
+            <button type="button" class="btn sm emerald" style="margin-left:auto" data-spkid="mix_s" onclick="speakMix()">🔊 Listen ${wave()}</button>
+          </div>
+          <div class="box" style="border:1px solid ${!isAct?"var(--amethyst2)":(magnetOn?"var(--emerald2)":"rgba(56,189,248,.4)")}">
+            ${!isAct
+              ? `<b style="color:var(--amethyst2)">🛡️ TRACK B FIREWALL:</b> No "did" with states/places! Use <b>${isSing(S.mixSubj)?"was / wasn't":"were / weren't"}</b> (${esc(curItem.beat)} — ${esc(curItem.tip)})`
+              : magnetOn
+                ? `<b style="color:var(--emerald2)">🧲 PAST MAGNET ACTIVE:</b> <i>did / didn't</i> caught the past tag, so <b>${esc(curItem.v1)}</b> snapped back to base form!`
+                : `<b style="color:var(--gold2)">🎵 Sound &amp; Spelling Tip:</b> ${esc(curItem.beat)} — ${esc(curItem.tip)}`}
+          </div>
+        </div>
+
+        <div class="card teal">
+          <h3>👏 Rhythm &amp; Beat Sort (Tap to Hear, Then Count Beats!)</h3>
+          <div class="diag-grid">${SOUND_SORT_CORE.map((it, idx) => {
+            const ans = S.sortAns["c_"+idx], ok = ans === it.snd;
+            return `
+              <div class="diag-card" style="border-color:${ok?"var(--emerald2)":"rgba(255,255,255,.18)"}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap">
+                  <button type="button" class="btn sm gold" data-spkid="ss_${idx}" onclick="speakSort('core',${idx})">🔊 ${esc(it.w)} ${wave()}</button>
+                  <div class="wrapbtns" style="margin-top:0">${["1 Beat","2 Beats","3 Beats"].map(sd => `<button type="button" class="btn sm ${ans===sd?(sd===it.snd?"hit":"miss"):""}" onclick="pickSort('c_${idx}','${sd}','${it.snd}')">${sd}</button>`).join("")}</div>
+                </div>
+                ${ok ? `<div class="fb ok" style="font-size:.82rem;margin-top:0">✓ ${esc(it.h)}</div>` : ""}
+              </div>`;
+          }).join("")}</div>
+        </div>`;
+    }
+  },
+
+  /* 5: Stage 3B — 12 Core Photo Cards + 4 Bonus Home Cards (Prototype & Execute) */
+  {
+    z:2, tag:"STAGE 3B · 12 PHOTO CARDS", query:"vintage camera sunset scrapbook memories", alt:["hot chocolate cafe cozy","happy friends beach"],
+    cue:"Stage 3 (15–25 min · Prototype & Execute): Explore the 12 Core Story Cards (Tab 1). Tab 2 holds 4 Home Bonus Irregulars + vowel/beat check!",
+    render(){
+      const visCards = CARDS.filter(c => c.tab === S.cardTab);
+      return `
+        <div class="card blue">
+          <div class="k"><span class="kdot"></span>STAGE 3 · ILLUSTRATED STORY-TIME GALLERY <span class="scaf-pill scaf-high">Prototype &amp; Execute · Visual Anchor</span></div>
+          <h2>${S.cardTab==="core" ? "12 Core Story Cards (In-Class Must-Do)" : "4 Bonus Irregulars &amp; Vowel Check (Home / Fast Finisher)"}</h2>
+          <p style="font-size:.93rem">Tap any card for pronunciation beat, L1 firewall, Spanish bridge &amp; example. Tap 🔊 to hear or 🔍 for Spotlight!</p>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm ${S.cardTab==="core"?"amethyst":""}" onclick="S.cardTab='core';renderSlide(5)">1. Core 12 Cards (In-Class)</button>
+            <button type="button" class="btn sm ${S.cardTab==="home"?"blue":""}" onclick="S.cardTab='home';renderSlide(5)">2. Home Bonus (4 Irregulars + Vowel Drill)</button>
+            <button type="button" class="btn sm gold" onclick="toggleBlind('galClass6', this)">🙈 Self-Quiz Blur: OFF</button>
+          </div>
+        </div>
+        <div class="tgrid" id="galClass6">${visCards.map(renderVocabCard).join("")}</div>
+        ${S.cardTab === "home" ? `
+          <div class="card teal">
+            <h3>👏 Bonus Silent-Letter &amp; Vowel Shift Sort (read /rɛd/ &amp; wrote)</h3>
+            <div class="row">${SOUND_SORT_BONUS.map((it, idx) => {
+              const ans = S.sortAns["b_"+idx], ok = ans === it.snd;
+              return `
+                <div class="box" style="border:1px solid ${ok?"var(--emerald2)":"rgba(255,255,255,.16)"}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap">
+                    <button type="button" class="btn sm gold" data-spkid="ssb_${idx}" onclick="speakSort('bonus',${idx})">🔊 ${esc(it.w)} ${wave()}</button>
+                    <div class="wrapbtns" style="margin-top:0">${["1 Beat","2 Beats"].map(sd => `<button type="button" class="btn sm ${ans===sd?(sd===it.snd?"hit":"miss"):""}" onclick="pickSort('b_${idx}','${sd}','${it.snd}')">${sd}</button>`).join("")}</div>
+                  </div>
+                  ${ok ? `<div class="fb ok" style="font-size:.82rem">✓ ${esc(it.h)}</div>` : ""}
+                </div>`;
+            }).join("")}</div>
+            <div class="box" style="border:1px dashed var(--gold2);margin-top:.6rem">
+              <b>Class 5 Spiral Flashback:</b> Say two past sentences aloud using <b>bought</b> (<i>buy → bought</i>) and <b>made</b> (<i>make → made</i>) plus <b>two days ago</b>!
+            </div>
+          </div>` : ""}`;
+    }
+  },
+
+  /* 6: Stage 4 — Recall-First 6-Trap Surgery & 4 Word-Tile Sentences (Prototype & Execute) */
+  {
+    z:3, tag:"STAGE 4 · TRAPS & TILES", query:"magnifying glass detective desk puzzle", alt:["wooden letter tiles","colorful puzzle desk"],
+    cue:"Stage 4 (25–33 min · Prototype & Execute): Say/type the fix first on all 6 Track-Collision & AGO Traps (hints mark assisted), then build all 4 Word-Tile sentences!",
+    render(){
+      const solvedN = Object.keys(S.trapOk).length;
+      const sc = SCRAMBLES[S.scrIdx] || SCRAMBLES[0];
+      const arr = S.scrPick[S.scrIdx] || [];
+      const done = !!S.scrDone[S.scrIdx];
+      const sWho = sc.who, sName = sWho==="a" ? p1() : p2(), sLvl = lvl(sWho);
+      const builtWords = arr.map(p => subP(sc.words[sc.shuf[p]]));
+      const ansStr = subP(sc.ans);
+
+      return `
+        <div class="card rose">
+          <div class="k"><span class="kdot"></span>STAGE 4 · PART A: 6-TRAP SURGERY CLINIC (${solvedN} / 6) <span class="scaf-pill scaf-med">Prototype &amp; Execute · Recall First</span></div>
+          <h2>Heal All 6 Track-Collision, AGO &amp; Agreement Traps!</h2>
+          <p style="font-size:.92rem">Say the fix aloud first, then type ONLY the fixed word(s) for each red highlight. Hints are always available (C09) and honestly tag the item as assisted.</p>
+          <div class="stack">${TRAPS.map((t, i) => {
+            const ok = !!S.trapOk[t.id], pName = t.who==="a" ? p1() : p2(), ast = !!S.trapAssisted[t.id];
+            return `
+              <div class="surgeon-row">
+                <div>
+                  <div style="display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin-bottom:.25rem">
+                    <span class="student-pill ${t.who==="a"?"sp-a":"sp-b"}">#${i+1} · ${esc(pName)}'s Turn</span>
+                    ${ast ? `<span class="assist-pill">Assisted</span>` : ""}
+                  </div>
+                  <div class="bug-word">${subP(t.bad)}</div>
+                  ${S.trapRev[t.id] || ok ? `<span class="bug-clue">💡 ${esc(t.clue)}</span>` : `<span class="bug-clue">Recall-first: say or type your fix before opening a hint!</span>`}
+                </div>
+                <span class="surgeon-arrow" style="font-size:1.3rem;color:var(--gold2)">➜</span>
+                <input type="text" class="spell-input ${ok?"ok":""}" value="${esc(ok?t.fix:(S.trapIn[t.id]||""))}" ${ok?"disabled":""}
+                  placeholder="Type fixed word(s)..." oninput="S.trapIn['${t.id}']=this.value;save()" onkeydown="if(event.key==='Enter') checkTrap('${t.id}')">
+                <div style="display:flex;gap:.35rem;flex-wrap:wrap">
+                  <button type="button" class="btn sm ${ok?"hit":"emerald"}" ${ok?"disabled":""} onclick="checkTrap('${t.id}')">${ok?"✓ Fixed":"🩹 Fix"}</button>
+                  ${!ok && !S.trapRev[t.id] ? `<button type="button" class="btn sm" onclick="revealTrapHint('${t.id}')">💡 Hint</button>` : ""}
+                  ${!ok && S.trapRev[t.id] ? `<button type="button" class="btn sm gold" onclick="revealTrapFix('${t.id}')">🔓 Show Fix</button>` : ""}
+                  ${ok ? `<button type="button" class="btn sm blue" data-spkid="tf_${i}" onclick="speakTrapFull(${i})">🔊 ${wave()}</button>` : ""}
+                </div>
+              </div>`;
+          }).join("")}</div>
+          ${solvedN === TRAPS.length ? `<div class="fb ok">🎉 All 6 Traps Healed! Now build the 4 Word-Tile sentences below!</div>` : ""}
+        </div>
+
+        <div class="card blue">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <div>
+              <h3 style="margin:0">Part B: Word-Tile Architect (${S.scrIdx+1} / ${SCRAMBLES.length})</h3>
+              <span class="student-pill ${sWho==="a"?"sp-a":"sp-b"}" style="margin-top:.3rem">Builder: ${esc(sName)} (L${sLvl})</span>
+            </div>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm" ${S.scrIdx===0?"disabled":""} onclick="S.scrIdx--;renderSlide(6)">◀ Prev</button>
+              <button type="button" class="btn sm gold" ${S.scrIdx===SCRAMBLES.length-1?"disabled":""} onclick="S.scrIdx++;renderSlide(6)">Next Card ▶</button>
+            </div>
+          </div>
+          <div class="tile-tray">${builtWords.length ? builtWords.map(w => `<span class="tok act">${esc(w)}</span>`).join("") : `<span class="mu">Tap tiles below in the right order...</span>`}</div>
+          <div class="wrapbtns">${sc.shuf.map((oi, pos) => `<button type="button" class="wtile ${arr.includes(pos)?"used":""}" ${done?"disabled":""} onclick="scrAdd(${pos})">${esc(subP(sc.words[oi]))}</button>`).join("")}</div>
+          ${sLvl === 1 && !done ? `<div class="box" style="color:var(--sky2)">💡 L1 Hint: First word is <b>"${esc(subP(sc.words[0]))}"</b></div>` : ""}
+          <div class="wrapbtns">
+            <button type="button" class="btn sm" ${arr.length===0||done?"disabled":""} onclick="scrUndo()">Undo</button>
+            <button type="button" class="btn sm" ${arr.length===0||done?"disabled":""} onclick="scrClear()">Clear</button>
+            <button type="button" class="btn sm emerald" ${arr.length<sc.words.length||done?"disabled":""} onclick="scrCheck()">✓ Check Sentence</button>
+          </div>
+          ${done ? `<div class="box" style="border:1.5px solid var(--emerald2);color:var(--emerald2)"><b>🎉 Built!</b> ${esc(ansStr)} <button type="button" class="btn sm blue" data-spkid="scr_s" onclick="speakScrambleAns()">🔊 Listen ${wave()}</button><br><span style="color:#fde68a">🗣️ ${esc(subP(sc.rep))}</span></div>` : ""}
+        </div>`;
+    }
+  },
+
+  /* 7: Stage 5 — Past Mystery Trip Detective (3D Flip Shield + 8s Peek + Split-the-Fade) */
+  {
+    z:4, tag:"STAGE 5 · MYSTERY TRIP", query:"vintage camera map travel adventure mystery", alt:["mountain cabin cozy sunset","mystery travel journal"],
+    cue:"Stage 5 (33–42 min · Analyze & Teach): Witness peeks 8s and combines 1 was/were state + 1 Part 2 irregular + 1 didn't/wasn't; Detective proves the trip with an Evidence Sentence!",
+    render(){
+      const sc = SPY_CARDS[S.spyCard] || SPY_CARDS[0];
+      const detW = S.spyRound === 1 ? "a" : "b", witW = S.spyRound === 1 ? "b" : "a";
+      const det = detW==="a" ? p1() : p2(), wit = witW==="a" ? p1() : p2();
+      const dLv = lvl(detW), flipped = !S.spyHidden || !!S.spyResult;
+      const rem = peekRem(), canGuess = (S.spyEv || "").trim().length >= 8 && !S.spyResult;
+      const logDis = S.spyQCount >= 4 || !!S.spyResult;
+
+      return `
+        <div class="card amethyst">
+          <div class="k"><span class="kdot"></span>STAGE 5 · PAST MYSTERY TRIP DETECTIVE (INFO-GAP) <span class="scaf-pill scaf-low">Analyze &amp; Teach · Interaction</span></div>
+          <h2>Crack the 6 Secret Past Stories!</h2>
+          <p style="font-size:.92rem"><b>Witness (${esc(wit)}):</b> Answer using <b>1 was/were state + 1 Part 2 irregular action + 1 negative (didn't / wasn't / weren't)</b>!</p>
+          <div class="wrapbtns">
+            <span class="student-pill ${detW==="a"?"sp-a":"sp-b"}">Round ${S.spyRound}/2 · Detective: ${esc(det)} (L${dLv})</span>
+            <span class="student-pill ${witW==="a"?"sp-a":"sp-b"}">Witness: ${esc(wit)}</span>
+            <span class="student-pill" style="background:rgba(16,185,129,.2);border:1px solid var(--emerald2);color:#a7f3d0">Solved: ${S.spyWins} / 2</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="card blue">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem;margin-bottom:.65rem">
+              <button type="button" class="btn sm" onclick="spyDeal()">🔄 New Secret Trip</button>
+              <div style="display:flex;align-items:center;gap:.45rem">
+                ${!S.spyHidden && !S.spyResult ? `<span style="display:inline-flex;align-items:center;gap:.35rem;font-weight:900;font-size:.86rem;color:var(--gold2)"><svg width="32" height="32" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3.5"/><circle id="peekRing" cx="17" cy="17" r="14" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-dasharray="87.96" stroke-dashoffset="${(87.96*(1-rem/8)).toFixed(2)}" stroke-linecap="round" transform="rotate(-90 17 17)"/></svg><span id="peekSec">${rem}s</span></span>` : ""}
+                <button type="button" class="btn sm amethyst" ${S.spyResult?"disabled":""} onclick="spyTogglePeek()">${S.spyHidden?"👁️ Peek (8s)":"🙈 Hide Now"}</button>
+              </div>
+            </div>
+            <div class="flip-scene">
+              <div class="flip-card ${flipped?"flipped":""}" id="spyFlip">
+                <div class="flip-face flip-front">
+                  <div class="c" style="margin:auto 0">
+                    <div style="font:800 2.4rem Fredoka,sans-serif;color:var(--amethyst2)">STORY TRIP ?</div>
+                    <h3 style="margin-top:.35rem">Secret Trip Shield (6 Stories)</h3>
+                    <p style="font-size:.9rem;color:var(--text-muted);margin-top:.35rem">Only <b>${esc(wit)}</b> taps <i>Peek (8s)</i>!<br>Mountain Cabin · Rainy Theme Park · Grandma's Kitchen · Beach Sunset · Comic Expo · Power-Outage Night</p>
+                  </div>
+                </div>
+                <div class="flip-face flip-back">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div><span style="font-size:.74rem;font-weight:900;color:var(--emerald2)">SECRET TRIP</span><h3>${esc(sc.title)}</h3></div>
+                    <span style="font-size:2.3rem">${sc.emoji}</span>
+                  </div>
+                  <div class="stack">${sc.facts.map(f => `<div class="box" style="margin-top:0;display:flex;justify-content:space-between;gap:.5rem"><b>${esc(f.k)}:</b><span>${esc(f.v)}</span></div>`).join("")}</div>
+                  <div class="wrapbtns">${sc.clues.map((cl, ci) => `<button type="button" class="btn sm" data-spkid="scl_${ci}" onclick="speakSpyClue(${ci})">🔊 ${esc(cl)} ${wave()}</button>`).join("")}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card emerald">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3>🕵️ Clue Log (${S.spyQCount} / 4)</h3>
+              <button type="button" class="btn sm" onclick="S.spyQCount=0;S.spyLog=[];S.spyEv='';S.spyResult='';renderSlide(7)">Reset</button>
+            </div>
+            ${dLv === 1 && S.spyQCount < 2 ? `
+              <div class="tok-bar" style="padding:.55rem">
+                <span class="tok be">Was it / Were you...</span><span class="tok act">Did you drink / take...?</span><span class="tok sig">Was there...?</span>
+              </div>`
+            : `<div class="box" style="border:1px solid var(--amethyst2);font-size:.86rem"><b>${dLv>=2?"Teen Stretch (No Frames):":"Split-the-Fade (Q"+(S.spyQCount+1)+"):"}</b> Ask from memory — tap any prompt icon below if needed!</div>`}
+            <div class="wrapbtns">${SPY_ICON_PROMPTS.map((iv, idx) => `<button type="button" class="btn sm" data-spkid="siv_${idx}" onclick="speakSpyPrompt(${idx})">🔊 ${esc(iv.w)} ${wave()}</button>`).join("")}</div>
+            <input type="text" class="spell-input" id="spyQIn" value="${esc(S.spyQ)}" oninput="S.spyQ=this.value;save()" placeholder="Optional: log clue (e.g., Cold outside? -> Yes, freezing!)..." style="margin-top:.55rem">
+            <div class="wrapbtns">
+              <button type="button" class="btn sm emerald" ${logDis?"disabled":""} onclick="spyLogClue('Yes, it was / I did!')">Log (+) Clue</button>
+              <button type="button" class="btn sm rose" ${logDis?"disabled":""} onclick="spyLogClue('No, it wasn\\'t / didn\\'t!')">Log (-) Clue</button>
+            </div>
+            ${S.spyLog.length ? `<div class="stack">${S.spyLog.map(l => `<div class="box" style="margin-top:0;display:flex;justify-content:space-between"><span>${esc(l.q)}</span><b style="color:${l.a.startsWith("Yes")?"var(--emerald2)":"var(--rose)"}">${esc(l.a)}</b></div>`).join("")}</div>` : ""}
+            ${!S.spyResult ? `
+              <div class="box" style="border:1.5px solid var(--amethyst2);margin-top:.65rem">
+                <label style="font-size:.82rem;font-weight:800;color:var(--gold2)">Required Evidence Sentence Before Guessing:</label>
+                <input type="text" class="spell-input" id="spyEvIn" value="${esc(S.spyEv)}" placeholder="I think it's ___ because it was... and you drank/took..." style="margin-top:.3rem"
+                  oninput="S.spyEv=this.value;document.querySelectorAll('.spy-gbtn').forEach(b=>b.disabled=S.spyEv.trim().length<8);save()">
+                <div class="wrapbtns">${SPY_CARDS.map((c, ci) => `<button type="button" class="btn sm blue spy-gbtn" ${canGuess?"":"disabled"} onclick="spyGuess(${ci})">${esc(c.name)}</button>`).join("")}</div>
+              </div>`
+            : `<div class="box" style="border:2px solid ${S.spyResult==="right"?"var(--emerald2)":"var(--gold2)"};margin-top:.65rem">
+                <b>${S.spyResult==="right"?"🎉 Story Cracked!":"Plot twist!"} It was ${esc(sc.title)}!</b><br>
+                <i style="color:#fde68a">Evidence: ${esc(S.spyEv)}</i>
+                <div class="wrapbtns">${S.spyRound===1 ? `<button type="button" class="btn sm gold" onclick="S.spyRound=2;spyDeal()">▶ Round 2 (${esc(p2())} is Detective)</button>` : `<button type="button" class="btn sm emerald" onclick="go(1)">Go to Story-Time Studio ▶</button>`}</div>
+              </div>`}
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 8: Stage 6 — Story-Time Podcast, Writing Studio & T8 Zeroed-Context Mediation (Analyze & Teach) */
+  {
+    z:5, tag:"STAGE 6 · STORY STUDIO", query:"podcast microphone recording studio headphones", alt:["studio microphone neon","teenager podcast desk"],
+    cue:"Stage 6 (42–53 min · Analyze & Teach): Pick 4 story keywords, run the 2:30 Live Story Interview, write your sequenced story, and report back with T8 Zeroed-Context!",
+    render(){
+      const iv = S.podTurn === 1 ? p1() : p2(), gs = S.podTurn === 1 ? p2() : p1();
+      const cues = S.podTurn === 1 ? S.podKwA : S.podKwB;
+      const rem = timerRem(), off = (276.46 * (1 - rem/150)).toFixed(2);
+      const tLbl = S.timerRun ? "⏸️ Pause" : (rem <= 0 ? "🔄 Restart 2:30" : (rem === 150 ? "▶ Start 2:30" : "▶ Resume"));
+
+      return `
+        <div class="card gold">
+          <div class="k"><span class="kdot"></span>STAGE 6 · STORY-TIME PODCAST &amp; WRITING STUDIO <span class="scaf-pill scaf-low">Analyze &amp; Teach · Production</span></div>
+          <h2>Interview, Write &amp; Mediate (${esc(p1())} &amp; ${esc(p2())})</h2>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm ${S.podStage==="prep"?"amethyst":""}" onclick="setPodStage('prep')">1. Pick 4 Keywords (1m)</button>
+            <button type="button" class="btn sm ${S.podStage==="interview"?"emerald":""}" onclick="setPodStage('interview')">2. Live Interview (4m)</button>
+            <button type="button" class="btn sm ${S.podStage==="write"?"blue":""}" onclick="setPodStage('write')">3. Story Writing &amp; T8 Report (6m)</button>
+          </div>
+        </div>
+
+        ${S.podStage === "prep" ? `
+          <div class="row">
+            <div class="card amethyst">
+              <h3>${esc(p1())} — Pick 4 Story Keywords (${S.podKwA.length}/4)</h3>
+              <div class="wrapbtns">${POD_KWS.map((k, ki) => `<button type="button" class="btn sm ${S.podKwA.includes(k.w)?"amethyst":""}" onclick="togglePodKw('a',${ki})">${esc(k.w)}</button>`).join("")}</div>
+            </div>
+            <div class="card blue">
+              <h3>${esc(p2())} — Pick 4 Story Keywords (${S.podKwB.length}/4)</h3>
+              <div class="wrapbtns">${POD_KWS.map((k, ki) => `<button type="button" class="btn sm ${S.podKwB.includes(k.w)?"blue":""}" onclick="togglePodKw('b',${ki})">${esc(k.w)}</button>`).join("")}</div>
+            </div>
+          </div>`
+        : S.podStage === "interview" ? `
+          <div class="row">
+            <div class="card blue c">
+              <h3>🎙️ Live Story Interview — ${esc(TEACHER)} Listens Silently</h3>
+              <div class="ring-svg-wrap">
+                <svg viewBox="0 0 104 104"><circle class="ring-bg" cx="52" cy="52" r="44"/><circle class="ring-fg" id="podRing" cx="52" cy="52" r="44" stroke-dasharray="276.46" stroke-dashoffset="${off}" style="stroke:${rem<=20?"#f59e0b":"#38bdf8"}"/></svg>
+                <span class="ring-num" id="podClock">${fmtT(rem)}</span>
+              </div>
+              <div style="font-weight:900;color:var(--gold2);font-size:1.08rem">${esc(iv)} interviews ${esc(gs)}</div>
+              <p style="font-size:.86rem;color:var(--text-muted);margin:.25rem 0">Ask: <i>Where were you...? Was it fun? What did you get/drink/take?</i></p>
+              <div class="wrapbtns" style="justify-content:center">
+                <button type="button" class="btn sm emerald" onclick="toggleTimer()">${tLbl}</button>
+                <button type="button" class="btn sm" onclick="stopTimer();S.timerLeft=150;renderSlide(8)">Reset</button>
+                <button type="button" class="btn sm gold" onclick="stopTimer();S.timerLeft=150;S.podTurn=(S.podTurn===1?2:1);renderSlide(8)">🔄 Swap Turn</button>
+              </div>
+            </div>
+            <div class="card amethyst">
+              <h3>${esc(iv)}'s Keyword Prompts</h3>
+              <div class="wrapbtns">${cues.length ? cues.map(c => `<span class="tok sig">${esc(c)}</span>`).join("") : `<span class="mu">Ask any 4 story questions!</span>`}</div>
+              <label style="display:block;font-size:.82rem;font-weight:800;color:var(--sky2);margin-top:.75rem">1-Word Listener Notes about ${esc(gs)}:</label>
+              <textarea class="mission-area" style="min-height:4.5rem;margin-top:.3rem" placeholder="Keywords only (2 days ago, storm, hot cocoa, wasn't scared)..." oninput="S.podNote=this.value;save()">${esc(S.podNote)}</textarea>
+            </div>
+          </div>`
+        : `
+          <div class="card emerald">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+              <h3>✍️ Differentiated Real Story Writing + Live Grammar Badges</h3>
+              <button type="button" class="btn sm ${S.podZeroCtx?"blue":"gold"}" onclick="S.podZeroCtx=!S.podZeroCtx;renderSlide(8)">${S.podZeroCtx?"👁️ Show Notes/Drafts":"🙈 Enable T8 Zeroed-Context (Hide Drafts)"}</button>
+            </div>
+            <div class="word-chips" id="podBadges"></div>
+            ${S.podZeroCtx ? `
+              <div class="zc-mask" style="margin-top:.55rem">
+                🎯 <b>T8 Zeroed-Context Report Mode Active:</b> Drafts and listener notes are hidden so both students can tell ${esc(TEACHER)} their partner's story independently from memory! Tap <i>Show Notes/Drafts</i> above anytime to write or edit.
+              </div>`
+            : `
+              <div class="row" style="margin-top:.45rem">
+                <div>
+                  <label style="font-size:.84rem;font-weight:800;color:var(--amethyst2)">${esc(p1())} (Track A · L${S.lvlA}) — 4-Sentence Past Story Card:</label>
+                  <textarea class="mission-area" style="min-height:5.8rem;margin-top:.25rem" placeholder="Two days ago I was... First, I met/got... Then, we drank... because it was / they were... Finally, I didn't..."
+                    oninput="S.podTextA=this.value;updatePodBadges();save()">${esc(S.podTextA)}</textarea>
+                </div>
+                <div>
+                  <label style="font-size:.84rem;font-weight:800;color:var(--sky2)">${esc(p2())} (Track B · L${S.lvlB}) — 6-Sentence "Unforgettable Day / Funny Disaster" Narrative:</label>
+                  <textarea class="mission-area" style="min-height:5.8rem;margin-top:.25rem" placeholder="A week ago / When I was... there was... First, we were... Then, I took/got... because they were... We weren't... Finally..."
+                    oninput="S.podTextB=this.value;updatePodBadges();save()">${esc(S.podTextB)}</textarea>
+                </div>
+              </div>
+              <div class="wrapbtns"><button type="button" class="btn gold" onclick="approveWriting()">⭐ Check Badges &amp; Approve (+75 XP Once)</button></div>
+              <div class="fb" id="fb-pod"></div>`}
+          </div>
+
+          <div class="row">
+            <div class="card amethyst">
+              <h3>🗣️ ${esc(p1())} Reports on ${esc(p2())}</h3>
+              <div class="box" style="font-size:.88rem">Tell ${esc(TEACHER)} 2 real facts from ${esc(p2())}'s story (1 <b>was/were</b> + 1 <b>irregular V2</b>)!${S.podZeroCtx ? "<br><i style='color:var(--sky2)'>(T8 Zeroed-Context: speaking from memory!)</i>" : `<br><b>Notes:</b> ${esc(S.podNote || "(Speak from your interview!)")}`}</div>
+              <div class="wrapbtns">
+                <button type="button" class="btn sm ${S.podVerA==="true"?"hit":""}" onclick="setPodVer('a','true')">✓ ${esc(p2())}: Exact Match!</button>
+                <button type="button" class="btn sm ${S.podVerA==="fix"?"miss":""}" onclick="setPodVer('a','fix')">✎ Actually, I...</button>
+              </div>
+            </div>
+            <div class="card blue">
+              <h3>🗣️ ${esc(p2())} Reports on ${esc(p1())}</h3>
+              <div class="box" style="font-size:.88rem">Tell ${esc(TEACHER)} 2 facts from ${esc(p1())}'s story + 1 reaction with <b>because it was / they were</b>!</div>
+              <div class="wrapbtns">
+                <button type="button" class="btn sm ${S.podVerB==="true"?"hit":""}" onclick="setPodVer('b','true')">✓ ${esc(p1())}: Exact Match!</button>
+                <button type="button" class="btn sm ${S.podVerB==="fix"?"miss":""}" onclick="setPodVer('b','fix')">✎ Actually, I...</button>
+              </div>
+            </div>
+          </div>`}`;
+    }
+  },
+
+  /* 9: Stage 7 — DEC, Zeroed-Context Calibrated Boss Check, Per-Student Check-Out & Independent Mission */
+  {
+    z:6, tag:"STAGE 7 · DEC & MISSION", query:"gold trophy star celebration confetti", alt:["gold award star","graduation celebration"],
+    cue:"Stage 7 (53–60 min · Transfer & Consolidate): Complete DEC, rate pre-reveal confidence before grading the Boss Check, log individual check-outs, and copy your Mission!",
+    render(){
+      const pickedN = Object.keys(S.bossPick).length;
+      const bs = bossStats();
+      const bCal = classifyCalibration(S.bossConf, bs.accPct);
+      const canGrade = !S.bossDone && pickedN === BOSS_QS.length && S.bossConf !== null;
+
+      return `
+        <div class="card amethyst">
+          <div class="k"><span class="kdot"></span>STAGE 7 · DELAYED ERROR CORRECTION (2 STARS &amp; 3 UPGRADES) <span class="scaf-pill scaf-low">Transfer &amp; Consolidate</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h2>2 Stars &amp; 3 Upgrades (Fix Together!)</h2>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm blue" onclick="fillFromNotes()">📋 Fill from Teacher Notes</button>
+              <button type="button" class="btn sm" onclick="loadSampleDec()">✨ Sample DEC</button>
+            </div>
+          </div>
+          <div class="row" style="margin-top:.65rem">
+            <div class="box" style="border:1.5px solid var(--emerald2);margin-top:0">
+              <b style="color:var(--emerald2)">★ 2 Stars (Great Sentences Today!)</b>
+              ${S.stars.map((st, i) => `
+                <div style="display:flex;gap:.35rem;margin-top:.45rem">
+                  <input type="text" class="spell-input" value="${esc(st)}" placeholder="Star sentence from ${esc(i===0?p1():p2())}..." oninput="S.stars[${i}]=this.value;save()">
+                  <button type="button" class="btn sm emerald" data-spkid="st_${i}" onclick="speakStar(${i})">🔊 ${wave()}</button>
+                </div>`).join("")}
+            </div>
+            <div class="box" style="border:1.5px solid var(--gold2);margin-top:0">
+              <b style="color:var(--gold2)">⬆️ 3 Upgrades (Fix Together!)</b>
+              ${S.upgrades.map((u, i) => `
+                <div style="margin-top:.45rem;padding:.45rem;border-radius:.55rem;background:rgba(255,255,255,.04);border:1px solid ${u.done?"var(--emerald2)":"rgba(255,255,255,.12)"}">
+                  <input type="text" class="spell-input" style="min-height:36px;padding:.3rem .55rem;font-size:16px" value="${esc(u.bad)}" placeholder="Sentence to upgrade..." oninput="S.upgrades[${i}].bad=this.value;save()">
+                  <div style="display:flex;gap:.35rem;margin-top:.3rem">
+                    <input type="text" class="spell-input ${u.done?"ok":""}" style="min-height:36px;padding:.3rem .55rem;font-size:16px" value="${esc(u.fixed)}" placeholder="Type clean upgraded sentence..." oninput="S.upgrades[${i}].fixed=this.value;save()">
+                    <button type="button" class="btn sm ${u.done?"hit":"gold"}" onclick="toggleUpg(${i})">${u.done?"✓":"Fix"}</button>
+                    ${u.fixed.trim() ? `<button type="button" class="btn sm blue" data-spkid="up_${i}" onclick="speakUpg(${i})">🔊 ${wave()}</button>` : ""}
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="card gold">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.45rem">
+            <h3>⚔️ Zeroed-Context 4-Item Boss Check (${pickedN} / 4 · Best: ${S.bossBest}/4)</h3>
+            ${S.bossAssisted ? `<span class="assist-pill">Assisted Run (unassisted = false)</span>` : `<span class="scaf-pill scaf-low">Closed-Notes · Unassisted</span>`}
+          </div>
+          <div class="hpbar" id="bossHp">${BOSS_QS.map(q => {
+            const hit = S.bossDone && S.bossPick[q.id] === q.ok;
+            return `<i class="${hit?"gone":""}"></i>`;
+          }).join("")}</div>
+          <div class="exam-grid">${BOSS_QS.map((q, idx) => `
+            <div class="exam-item">
+              <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--sky2);font-weight:900"><span>Q${idx+1} of 4</span><span>${esc(q.area)}</span></div>
+              <div style="font-weight:800;font-size:.94rem">${esc(subP(q.q))}</div>
+              <div class="stack" style="margin-top:.15rem">${q.opts.map((o, oi) => {
+                const pick = S.bossPick[q.id] === oi;
+                const cls = S.bossDone ? (oi===q.ok ? "hit" : (pick ? "miss" : "")) : (pick ? "gold" : "");
+                return `<button type="button" class="btn sm ${cls}" ${S.bossDone?"disabled":""} onclick="pickBoss('${q.id}',${oi})">${esc(o)}</button>`;
+              }).join("")}</div>
+              ${S.bossDone || S.bossAssisted ? `<div class="exam-fb" style="color:${S.bossPick[q.id]===q.ok?"var(--emerald2)":"var(--rose)"}">${S.bossDone?(S.bossPick[q.id]===q.ok?"✓ ":"✗ "):"💡 "}${esc(q.why)}</div>` : ""}
+            </div>`).join("")}</div>
+
+          <div class="conf-bar" style="margin-top:.75rem">
+            <strong style="font-size:.84rem;color:var(--gold2)">Mandatory Pre-Grade Confidence (Separate from Score):</strong>
+            ${[[25,"25% Guessing"],[60,"60% Fairly Sure"],[90,"90% Very Sure"]].map(c =>
+              `<button type="button" class="btn sm ${S.bossConf===c[0]?"amethyst":""}" ${S.bossDone?"disabled":""} onclick="S.bossConf=${c[0]};renderSlide(9)">${c[1]}</button>`
+            ).join("")}
+          </div>
+
+          <div class="op" style="margin-top:.55rem">
+            <button type="button" class="btn emerald" ${canGrade?"":"disabled"} onclick="gradeBoss()">⚔️ Grade 4-Item Boss Check</button>
+            ${!S.bossDone && !S.bossAssisted ? `<button type="button" class="btn" onclick="assistBoss()">🔓 Show Explanations (Marks Assisted)</button>` : ""}
+            <button type="button" class="btn blue" onclick="resetBoss()">🔄 Reset Boss Check</button>
+          </div>
+
+          ${S.bossDone ? `
+            <div class="box" style="border:1.5px solid var(--emerald2);margin-top:.65rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+              <div>
+                <b>Boss Calibration (Fleming Separate Display):</b>
+                Pre-Reveal Confidence: <b style="color:var(--amethyst2)">${S.bossConf}%</b> ·
+                Measured Accuracy: <b style="color:var(--emerald2)">${bs.accPct}%</b> (${bs.score}/4) ·
+                Status: <b>${bs.unassisted ? "Unassisted ✓" : "Assisted"}</b>
+              </div>
+              <span class="cal-pill ${bCal.cls}">${esc(bCal.label)}</span>
+              <div style="width:100%;font-size:.84rem;color:var(--text-muted)">${esc(bCal.note)}</div>
+            </div>` : ""}
+        </div>
+
+        <div class="row">
+          ${[{k:"a",nm:p1(),age:"Track A",cls:"amethyst",ex:S.exitA,rt:S.rateA,can:S.canA},
+             {k:"b",nm:p2(),age:"Track B",cls:"blue",ex:S.exitB,rt:S.rateB,can:S.canB}].map(st => `
+            <div class="card ${st.cls}">
+              <h3>🎓 ${esc(st.nm)} (${st.age} · L${lvl(st.k)}) Check-Out</h3>
+              <label style="font-size:.8rem;font-weight:800;color:var(--gold2)">Exit Sentence (1 was/were + 1 Part 2 irregular + ago):</label>
+              <input type="text" class="spell-input" value="${esc(st.ex)}" placeholder="${esc(st.nm)}'s exit sentence..." oninput="${st.k==="a"?"S.exitA":"S.exitB"}=this.value;save()" style="margin-top:.25rem">
+              <div style="font-size:.8rem;font-weight:800;color:var(--text-muted);margin-top:.55rem">How did Class 6 feel? (1 Easy → 5 Hard):</div>
+              <div class="wrapbtns">${[1,2,3,4,5].map(n => `<button type="button" class="btn sm ${st.rt===n?"gold":""}" onclick="setRate('${st.k}',${n})">${n}</button>`).join("")}</div>
+              <div style="font-size:.8rem;font-weight:800;color:var(--emerald2);margin-top:.55rem">Today I Can:</div>
+              <div class="wrapbtns">${CANDOS.map((c, ci) => {
+                const on = st.can.includes(ci);
+                return `<button type="button" class="btn sm ${on?"hit":""}" style="font-size:.78rem" onclick="toggleCan('${st.k}',${ci})">${on?"✓ ":""}${esc(c)}</button>`;
+              }).join("")}</div>
+            </div>`).join("")}
+        </div>
+
+        <div class="card blue">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h3>📋 Independent WhatsApp &amp; Notebook Mission (Before Class 7)</h3>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm gold" onclick="copyMission()">${S.hwCopied?"✓ Copied!":"📋 Copy Mission"}</button>
+              ${navigator.share ? `<button type="button" class="btn sm emerald" onclick="shareMission()">📤 Share</button>` : ""}
+              <button type="button" class="btn sm amethyst" onclick="claimCert()">🏆 Certificate</button>
+            </div>
+          </div>
+          <div class="box" style="line-height:1.65">
+            <b>Delivery:</b> ${esc(S.deliverTo)}<br><br>
+            <b>1. Notebook Work (100% Independent — No Partner Needed):</b><br>
+            • <b>${esc(p1())}:</b> Write a 3-sentence past story: <i>"Two days ago I was _________. First, I _________ (got/drank/took/met/slept/gave). Finally, it was _________!"</i><br>
+            • <b>${esc(p2())} (Track B · Teen Diary):</b> Write a 6-sentence <i>"A Day Everything Changed"</i> story using <i>... ago</i>, <i>when I was...</i>, <i>was/were</i>, <i>wasn't/weren't</i>, 2+ Part 2 irregulars, and <i>First, Then, Finally</i>.<br><br>
+            <b>2. 1-Minute Voice Note on WhatsApp:</b><br>
+            • Tell 1 short real memory using <b>... ago</b> + <b>was/were</b> + 1 irregular verb (<b>got, drank, took, met, slept, gave</b>).<br>
+            • Ask ${esc(TEACHER)} 1 <i>"Were you...?"</i> or <i>"Did you...?"</i> question!
+          </div>
+          ${S.hwFail ? `<div class="box" style="user-select:text;white-space:pre-line;font-size:.84rem">${esc(missionTxt())}</div>` : ""}
+        </div>`;
+    }
+  }
+];
+
+/* ================= BUILD DECK & RENDER ================= */
+const deck = document.getElementById("deck");
+const slideEls = SLIDES.map((s, i) => {
+  const sec = document.createElement("section");
+  sec.className = "sd";
+  sec.id = "slide-" + i;
+  deck.appendChild(sec);
+  return sec;
+});
+
+function renderSlide(idx){
+  idx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  if(idx !== 8) stopTimer();
+  if(idx !== 7) stopPeek();
+  if(idx !== 2) stopSeq();
+  S.slide = idx;
+  const s = SLIDES[idx];
+  const el = slideEls[idx];
+  el.innerHTML = `<div class="body">${s.render()}</div>`;
+  const first = el.querySelector(".body > .card");
+  if(s.tag && first){
+    first.classList.add("has-hero");
+    const fig = document.createElement("figure");
+    fig.className = "ph";
+    fig.innerHTML = `<div class="img-card" onclick="openHeroLightbox(${idx})" role="button" tabindex="0" aria-label="Enlarge banner photo"><span class="badge-tag">${esc(s.tag)}</span><img id="hero-img-${idx}" alt="${esc(s.tag)}" decoding="async"></div><figcaption id="hero-cap-${idx}">Loading photo...</figcaption>`;
+    first.appendChild(fig);
+  }
+  slideEls.forEach((sl, i) => sl.classList.toggle("on", i === idx));
+  document.getElementById("cueText").textContent = subP(s.cue);
+  updateHUD();
+  loadHeroPhoto(idx);
+  loadSlideCardImages(idx);
+  if(idx === 8 && S.podStage === "write") updatePodBadges();
+  if(idx === 8 && S.podStage === "interview" && S.timerRun && !timerId) timerId = setInterval(tickTimer, 350);
+  if(idx === 7 && !S.spyHidden && !peekId) peekId = setInterval(tickPeek, 250);
+  save();
+}
+
+function go(dir){
+  if(!document.getElementById("ov").hidden || !document.getElementById("lb").hidden) return;
+  const next = Math.max(0, Math.min(SLIDES.length - 1, S.slide + dir));
+  if(next !== S.slide){
+    if(audioOK) try{ window.speechSynthesis.cancel(); }catch(e){}
+    clrSpk();
+    renderSlide(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+/* ================= INTERACTIVE HANDLERS (XSS-SAFE & IDEMPOTENT XP) ================= */
+window.speakWelcome = function(){ speak(`Welcome back ${p1()} and ${p2()}! Ready for Class 6 Story Time?`, "test_snd"); };
+window.setDelayDays = function(val){
+  const n = Math.max(0, Math.min(60, parseInt(val, 10) || 0));
+  S.delayDays = n; save();
+};
+window.setRetConf = function(pct){ S.retConf = pct; chime("good"); renderSlide(0); };
+window.checkRet = function(id){
+  if(S.retConf === null){ showToast("Pick your pre-reveal confidence (25% / 60% / 90%) first!"); return; }
+  const r = RETRIEVAL.find(x => x.id === id); if(!r || S.retOk[id] === "hit" || S.retOk[id] === "assisted") return;
+  const v = clean(S.retIn[id]).replace(/[.!?]+$/,"");
+  if(!v){ showToast("Say your fix aloud, then type your answer (or tap Show Model)!"); return; }
+  const targetA = clean(r.ans), targetB = clean(subP(r.alt));
+  const ok = v === targetA || v === targetB || (id === "r0" && v.includes("go") && !v.includes("went"));
+  if(ok){
+    S.retOk[id] = S.retAssisted[id] ? "assisted" : "hit";
+    if(!S.retAssisted[id]) awardXp("ret_" + id, 35);
+    chime("good"); renderSlide(0);
+  }else{
+    S.retOk[id] = "miss"; chime("err"); renderSlide(0);
+  }
+};
+window.revealRet = function(id){
+  if(S.retConf === null){ showToast("Pick your pre-reveal confidence first so calibration stays honest!"); return; }
+  S.retAssisted[id] = true;
+  S.retOk[id] = "assisted";
+  chime("good"); renderSlide(0);
+};
+
+/* Stage 1B Poll */
+window.speakPollQ = function(){
+  const item = (POLL_SETS[S.pollSet] || POLL_SETS.y)[S.pollIdx] || POLL_SETS.y[0];
+  speak(item.q, "pq");
+};
+window.speakPollReason = function(ri){
+  const item = (POLL_SETS[S.pollSet] || POLL_SETS.y)[S.pollIdx] || POLL_SETS.y[0];
+  if(item.reasons[ri]) speak("because " + item.reasons[ri], "pr_" + ri);
+};
+window.speakPollMatch = function(kind){
+  if(kind === "same_a") speak("Me too! We were on the same wavelength!", "pm");
+  else if(kind === "same_b") speak("Same here! We both felt that way!", "pm");
+  else speak(`${p1()} and ${p2()} had totally different past vibes!`, "pm");
+};
+window.votePoll = function(k, val){
+  S.pollVotes[k] = val;
+  awardXp("poll_" + k, 15);
+  chime("good"); renderSlide(1);
+};
+
+/* Stage 2 Listening, Reading & Discovery */
+window.togglePlayAll = function(){
+  if(seqIdx >= 0){ stopSeq(); if(audioOK) try{ window.speechSynthesis.cancel(); }catch(e){} clrSpk(); }
+  else { seqIdx = 0; playChatNext(); }
+};
+window.speakChat = function(ci){
+  const c = CHAT_LINES[ci]; if(!c) return;
+  stopSeq(); speak(c.say, "chat_" + ci, null, c.pitch);
+};
+window.speakReading = function(){
+  speak("When Lucas was seven, he got his very first puppy! First, the puppy was tiny and shy. Then, it slept right inside Lucas's backpack! Daniela had a wild night three days ago. There was a huge storm and the power went out. She wasn't bored at all. She read a mystery book by flashlight, drank lemonade, and laughed with her family until midnight!", "rd6");
+};
+window.pickGist = function(ans){
+  S.gist = ans; chime(ans==="ok" ? "good" : "err");
+  if(ans === "ok") awardXp("gist_ok", 30);
+  renderSlide(2);
+};
+window.pickDet = function(id, oi){
+  S.det[id] = oi;
+  const ok = DETAIL_QS[id].ans === oi;
+  chime(ok ? "good" : "err");
+  if(ok) awardXp("det_" + id, 15);
+  renderSlide(2);
+};
+window.pickRd = function(id, oi){
+  S.rdAns[id] = oi;
+  const ok = READING_QS[id].ans === oi;
+  chime(ok ? "good" : "err");
+  if(ok) awardXp("rd_" + id, 15);
+  renderSlide(2);
+};
+window.pickDisc = function(idx, oi){
+  S.disc[idx] = oi;
+  const ok = DISCOVERY[idx].ans === oi;
+  chime(ok ? "good" : "err");
+  if(ok) awardXp("disc_" + idx, 40);
+  renderSlide(3);
+};
+
+/* Stage 3A Two-Track Past Mixer & Sound Sort */
+function isSing(sub){ return sub === "I" || sub === "{P1}" || sub === "{P2}" || sub === "She" || sub === "He"; }
+function formatAnchor(tObj, sub){
+  if(tObj.id !== "younger") return tObj.lbl;
+  const s = (sub === "I" || sub === "{P1}" || sub === "{P2}") ? sub : sub.toLowerCase();
+  const be = isSing(sub) ? "was" : "were";
+  return tObj.lbl.replace("{s}", s).replace("{be}", be);
+}
+function curMixItem(){
+  return S.mixTrack === "act" ? (MIX_ACTIONS[S.mixActIdx] || MIX_ACTIONS[0]) : (MIX_STATES[S.mixStIdx] || MIX_STATES[0]);
+}
+function validMixWh(){
+  const it = curMixItem();
+  return WH_LIST.filter(w => !!it.whP[w]);
+}
+function ensureMix(){
+  const vwh = validMixWh();
+  if(!vwh.includes(S.mixWh)) S.mixWh = vwh[0] || "What";
+}
+window.setMix = function(k, val){
+  if(k === "track") S.mixTrack = val;
+  else if(k === "subj") S.mixSubj = val;
+  else if(k === "pol") S.mixPol = val;
+  else if(k === "time") S.mixTime = val;
+  else if(k === "wh") S.mixWh = val;
+  else if(k === "item"){ if(S.mixTrack === "act") S.mixActIdx = Number(val); else S.mixStIdx = Number(val); }
+  S.revMix = false; ensureMix(); renderSlide(4);
+};
+function buildMix(){
+  ensureMix();
+  const it = curMixItem(), sub = S.mixSubj;
+  const s = (sub === "I" || sub === "{P1}" || sub === "{P2}") ? sub : sub.toLowerCase();
+  const tObj = TIME_ANCHORS.find(x => x.id === S.mixTime) || TIME_ANCHORS[0];
+  const anchorTxt = formatAnchor(tObj, sub);
+  const be = isSing(sub) ? "was" : "were";
+  const bne = isSing(sub) ? "wasn't" : "weren't";
+  let T = [];
+
+  if(S.mixTrack === "act"){
+    if(S.mixPol === "+"){
+      T.push({c:"subj",t:sub}, {c:"act",t:it.v2}, {c:"obj",t:it.obj}, {c:"sig",t:anchorTxt + "."});
+    }else if(S.mixPol === "-"){
+      T.push({c:"subj",t:sub}, {c:"act",t:"didn't"}, {c:"act",t:it.v1}, {c:"obj",t:it.obj}, {c:"sig",t:anchorTxt + "."});
+    }else if(S.mixPol === "?"){
+      T.push({c:"act",t:"Did"}, {c:"subj",t:s}, {c:"act",t:it.v1}, {c:"obj",t:it.obj}, {c:"sig",t:anchorTxt + "?"});
+    }else{
+      const tp = it.whP[S.mixWh].replace("{aux}", "did").replace("{s}", s);
+      return { tokens: tp.split(" ").map((w, i) => ({ c: i===0?"sig":(i===1?"act":(i===2?"subj":"obj")), t:w })), text: tp };
+    }
+  }else{
+    if(S.mixPol === "+"){
+      T.push({c:"subj",t:sub}, {c:"be",t:be}, {c:"obj",t:it.st}, {c:"sig",t:anchorTxt + "."});
+    }else if(S.mixPol === "-"){
+      T.push({c:"subj",t:sub}, {c:"be",t:bne}, {c:"obj",t:it.st}, {c:"sig",t:anchorTxt + "."});
+    }else if(S.mixPol === "?"){
+      T.push({c:"be",t:be.charAt(0).toUpperCase()+be.slice(1)}, {c:"subj",t:s}, {c:"obj",t:it.st}, {c:"sig",t:anchorTxt + "?"});
+    }else{
+      const tp = it.whP[S.mixWh].replace("{be}", be).replace("{s}", s);
+      return { tokens: tp.split(" ").map((w, i) => ({ c: i===0?"sig":(i===1?"be":(i===2?"subj":"obj")), t:w })), text: tp };
+    }
+  }
+  return { tokens: T, text: T.map(x => x.t).join(" ") };
+}
+window.speakMix = function(){ speak(buildMix().text, "mix_s"); };
+window.speakSort = function(kind, idx){
+  const it = (kind === "core" ? SOUND_SORT_CORE : SOUND_SORT_BONUS)[idx];
+  if(it) speak(it.say, (kind === "core" ? "ss_" : "ssb_") + idx);
+};
+window.pickSort = function(k, picked, target){
+  S.sortAns[k] = picked;
+  const ok = picked === target;
+  chime(ok ? "good" : "err");
+  if(ok) awardXp("sort_" + k, 20);
+  renderSlide(S.slide);
+};
+window.toggleBlind = function(id, btn){
+  const el = document.getElementById(id); if(!el) return;
+  const on = el.classList.toggle("blind-mode");
+  btn.textContent = on ? "👁️ Self-Quiz Blur: ON" : "🙈 Self-Quiz Blur: OFF";
+};
+
+/* Stage 4: Traps (C09 Non-Locking + Assisted Tracking) & Word Tiles */
+window.revealTrapHint = function(id){
+  S.trapRev[id] = true;
+  S.trapAssisted[id] = true;
+  chime("good"); renderSlide(6);
+};
+window.revealTrapFix = function(id){
+  const t = TRAPS.find(x => x.id === id); if(!t) return;
+  S.trapRev[id] = true; S.trapAssisted[id] = true; S.trapOk[id] = true; S.trapIn[id] = t.fix;
+  chime("good"); renderSlide(6);
+};
+window.checkTrap = function(id){
+  const t = TRAPS.find(x => x.id === id); if(!t || S.trapOk[id]) return;
+  const v = clean(S.trapIn[id]).replace(/[.!?]+$/,"");
+  if(!v){ showToast("Say your fix aloud first, then type the fixed word(s) — or tap Hint!"); return; }
+  const ok = v === clean(t.fix) || v === clean(subP(t.full)).replace(/[.!?]+$/,"") || (t.id === "t1" && v === "did not go");
+  if(ok){
+    S.trapOk[id] = true;
+    if(!S.trapAssisted[id]) awardXp("trap_" + id, 35);
+    chime("done");
+    if(Object.keys(S.trapOk).length === TRAPS.length) FX.confetti(35);
+    renderSlide(6);
+  }else{
+    S.trapRev[id] = true; chime("err");
+    showToast("Not quite — check the clue and try again!");
+    renderSlide(6);
+  }
+};
+window.speakTrapFull = function(i){ if(TRAPS[i]) speak(TRAPS[i].full, "tf_" + i); };
+window.scrAdd = function(pos){
+  if(S.scrDone[S.scrIdx]) return;
+  const arr = S.scrPick[S.scrIdx] || (S.scrPick[S.scrIdx] = []);
+  if(!arr.includes(pos)){ arr.push(pos); renderSlide(6); }
+};
+window.scrUndo = function(){ if(!S.scrDone[S.scrIdx] && S.scrPick[S.scrIdx]){ S.scrPick[S.scrIdx].pop(); renderSlide(6); } };
+window.scrClear = function(){ if(!S.scrDone[S.scrIdx]){ S.scrPick[S.scrIdx] = []; renderSlide(6); } };
+window.scrCheck = function(){
+  const sc = SCRAMBLES[S.scrIdx], arr = S.scrPick[S.scrIdx] || [];
+  const built = arr.map(p => subP(sc.words[sc.shuf[p]])).join(" ");
+  if(built === subP(sc.ans)){
+    S.scrDone[S.scrIdx] = true; awardXp("scr_" + S.scrIdx, 45);
+    chime("done"); FX.confetti(28); renderSlide(6);
+  }else{
+    chime("err"); showToast("Check Track A / Track B word order or '... ago' placement!");
+  }
+};
+window.speakScrambleAns = function(){ const sc = SCRAMBLES[S.scrIdx]; if(sc) speak(sc.ans, "scr_s"); };
+
+/* Stage 5: Mystery Trip Detective + 8s Peek Ring */
+let peekId = null;
+function stopPeek(){ if(peekId){ clearInterval(peekId); peekId = null; } }
+function peekRem(){ return (!S.spyHidden && S.spyPeekEnd) ? Math.max(0, Math.ceil((S.spyPeekEnd - Date.now())/1000)) : 0; }
+function tickPeek(){
+  const r = peekRem(), t = document.getElementById("peekSec"), rg = document.getElementById("peekRing");
+  if(t) t.textContent = r + "s";
+  if(rg) rg.style.strokeDashoffset = (87.96 * (1 - r/8)).toFixed(2);
+  if(r <= 0){ S.spyHidden = true; S.spyPeekEnd = 0; stopPeek(); if(S.slide === 7) renderSlide(7); else save(); }
+}
+window.spyDeal = function(){
+  S.spyCard = (S.spyCard + 1) % SPY_CARDS.length;
+  S.spyHidden = true; S.spyPeekEnd = 0; stopPeek();
+  S.spyQCount = 0; S.spyLog = []; S.spyQ = ""; S.spyEv = ""; S.spyResult = "";
+  renderSlide(7);
+};
+window.spyTogglePeek = function(){
+  if(S.spyResult) return;
+  if(S.spyHidden){ S.spyHidden = false; S.spyPeekEnd = Date.now() + 8000; stopPeek(); peekId = setInterval(tickPeek, 250); }
+  else { S.spyHidden = true; S.spyPeekEnd = 0; stopPeek(); }
+  renderSlide(7);
+};
+window.speakSpyClue = function(ci){
+  const sc = SPY_CARDS[S.spyCard] || SPY_CARDS[0];
+  if(sc.clues[ci]) speak(sc.clues[ci], "scl_" + ci);
+};
+window.speakSpyPrompt = function(idx){
+  const iv = SPY_ICON_PROMPTS[idx];
+  if(iv) speak(iv.w, "siv_" + idx);
+};
+window.spyLogClue = function(ans){
+  if(S.spyQCount >= 4 || S.spyResult) return;
+  const q = (S.spyQ || "").trim() ? S.spyQ.trim() : `Clue Question #${S.spyQCount+1}`;
+  S.spyQCount++; S.spyLog.unshift({ q, a: ans }); S.spyQ = ""; chime("good");
+  renderSlide(7);
+};
+window.spyGuess = function(ci){
+  if(S.spyResult) return;
+  const sc = SPY_CARDS[S.spyCard] || SPY_CARDS[0], picked = SPY_CARDS[ci];
+  const ok = picked && picked.name === sc.name;
+  S.spyResult = ok ? "right" : "wrong"; S.spyHidden = false; S.spyPeekEnd = 0; stopPeek();
+  if(ok){
+    S.spyWins = Math.min(2, S.spyWins + 1);
+    awardXp("spy_r" + S.spyRound, 60);
+    chime("done"); FX.confetti(38);
+  }else chime("err");
+  renderSlide(7);
+};
+
+/* Stage 6: Story-Time Podcast Timer, Regex Badges & T8 Mediation */
+let timerId = null;
+function timerRem(){ return S.timerRun ? Math.max(0, Math.ceil((S.timerEnd - Date.now())/1000)) : S.timerLeft; }
+function stopTimer(){ if(S.timerRun){ S.timerLeft = timerRem(); S.timerRun = false; S.timerEnd = 0; } if(timerId){ clearInterval(timerId); timerId = null; } }
+function tickTimer(){
+  const r = timerRem(), cl = document.getElementById("podClock"), rg = document.getElementById("podRing");
+  if(cl) cl.textContent = fmtT(r);
+  if(rg){ rg.style.strokeDashoffset = (276.46 * (1 - r/150)).toFixed(2); rg.style.stroke = r<=20 ? "#f59e0b" : "#38bdf8"; }
+  if(r <= 0){ S.timerRun = false; S.timerLeft = 0; S.timerEnd = 0; stopTimer(); chime("done"); speak("Time is up! Swap turns or write your story!", ""); renderSlide(8); }
+}
+window.toggleTimer = function(){
+  if(S.timerRun) stopTimer();
+  else { if(S.timerLeft <= 0) S.timerLeft = 150; S.timerEnd = Date.now() + S.timerLeft*1000; S.timerRun = true; timerId = setInterval(tickTimer, 350); }
+  renderSlide(8);
+};
+window.setPodStage = function(st){
+  if(st !== "interview") stopTimer();
+  S.podStage = st;
+  if(st === "write" && !S.podTextA && !S.podTextB) S.podZeroCtx = false;
+  renderSlide(8);
+};
+window.togglePodKw = function(w, ki){
+  const item = POD_KWS[ki]; if(!item) return;
+  const arr = w === "a" ? S.podKwA : S.podKwB, i = arr.indexOf(item.w);
+  if(i >= 0) arr.splice(i, 1); else { if(arr.length >= 4) arr.shift(); arr.push(item.w); }
+  chime("good"); renderSlide(8);
+};
+window.setPodVer = function(w, v){
+  if(w === "a") S.podVerA = v; else S.podVerB = v;
+  if(v === "true"){ awardXp("pod_ver_" + w, 25); chime("good"); }
+  renderSlide(8);
+};
+
+const POD_BADGES = [
+  { lbl:"Track B Past (was / were / wasn't / weren't)", rx:/\b(was|were|wasn't|weren't|was not|were not)\b/i },
+  { lbl:"Part 2 Irregular V2 (got/drank/took/met/slept/gave)", rx:/\b(got|drank|took|met|slept|gave|came|wrote|found|read)\b/i },
+  { lbl:"Story Anchor (ago / when ... was / First / Then / Finally)", rx:/\b(ago|when\s+[a-z]+\s+(was|were)|first|then|after that|finally)\b/i },
+  { lbl:"Reaction + Subject (because it was / they were)", rx:/\b(because\s+(it\s+was|they\s+were)|it\s+was|they\s+were)\b/i }
+];
+function countPodBadges(){
+  const combo = (S.podTextA || "") + " " + (S.podTextB || "");
+  return POD_BADGES.reduce((acc, b) => acc + (b.rx.test(combo) ? 1 : 0), 0);
+}
+window.updatePodBadges = function(){
+  const box = document.getElementById("podBadges"); if(!box) return 0;
+  const combo = (S.podTextA || "") + " " + (S.podTextB || "");
+  let hits = 0;
+  box.innerHTML = POD_BADGES.map(b => { const ok = b.rx.test(combo); if(ok) hits++; return `<span class="wchip ${ok?"used":""}">${ok?"✓ ":""}${esc(b.lbl)}</span>`; }).join("");
+  return hits;
+};
+window.approveWriting = function(){
+  const hits = updatePodBadges(), fb = document.getElementById("fb-pod");
+  if(hits < 3){ chime("err"); fb.className = "fb bad"; fb.textContent = `${hits} / 4 badges lit — include was/were, a Part 2 irregular, an anchor (ago/First/Then/Finally), and "it was / they were"!`; return; }
+  S.podAwarded = true;
+  awardXp("pod_writing", 75);
+  chime("done"); FX.confetti(38);
+  fb.className = "fb ok"; fb.textContent = `🌟 Stories Approved! ${hits} / 4 grammar badges unlocked — now tap Enable T8 Zeroed-Context to report aloud!`;
+  updateHUD(); save();
+};
+
+/* Stage 7: DEC, Calibrated Boss Check, Check-Out & WhatsApp Mission */
+window.fillFromNotes = function(){
+  S.stars[0] = S.notes.stars[0] || ""; S.stars[1] = S.notes.stars[1] || "";
+  for(let i=0;i<3;i++) S.upgrades[i] = { bad: S.notes.ups[i] || "", fixed:"", done:false };
+  renderSlide(9);
+};
+window.loadSampleDec = function(){
+  S.stars = [`Two days ago ${p1()} met her cousin and took awesome photos because it was sunny!`, `When ${p2()} was ten, there was a huge storm, so they drank hot cocoa and weren't bored!`];
+  S.upgrades = [
+    { bad:"Did you were tired yesterday?", fixed:"", done:false },
+    { bad:"We met our friends ago two days.", fixed:"", done:false },
+    { bad:"The cookies were great because was warm.", fixed:"", done:false }
+  ];
+  renderSlide(9);
+};
+window.speakStar = function(i){ if(S.stars[i]) speak(S.stars[i], "st_" + i); };
+window.speakUpg = function(i){ if(S.upgrades[i] && S.upgrades[i].fixed) speak(S.upgrades[i].fixed, "up_" + i); };
+window.toggleUpg = function(i){
+  if(!S.upgrades[i].done && !S.upgrades[i].fixed.trim()){ showToast("Type the clean upgraded sentence first!"); return; }
+  S.upgrades[i].done = !S.upgrades[i].done;
+  if(S.upgrades[i].done){ awardXp("dec_upg_" + i, 20); chime("good"); }
+  renderSlide(9);
+};
+window.pickBoss = function(qid, oi){ if(S.bossDone) return; S.bossPick[qid] = oi; renderSlide(9); };
+window.assistBoss = function(){
+  S.bossAssisted = true;
+  chime("good");
+  showToast("Explanations shown (C09) — this Boss Check run is now marked assisted.");
+  renderSlide(9);
+};
+window.gradeBoss = function(){
+  if(Object.keys(S.bossPick).length < BOSS_QS.length){ showToast("Answer all 4 Boss Check items first!"); return; }
+  if(S.bossConf === null){ showToast("Pick your pre-grade confidence (25% / 60% / 90%) first!"); return; }
+  S.bossDone = true;
+  const bs = bossStats();
+  if(!S.bossAssisted){
+    BOSS_QS.forEach(q => { if(S.bossPick[q.id] === q.ok) awardXp("boss_" + q.id, 40); });
+    if(bs.score > S.bossBest) S.bossBest = bs.score;
+  }
+  if(bs.score >= 3){ chime("done"); FX.confetti(50); } else chime("good");
+  renderSlide(9);
+};
+window.resetBoss = function(){
+  S.bossPick = {}; S.bossDone = false; S.bossConf = null; S.bossAssisted = false;
+  renderSlide(9);
+};
+window.setRate = function(w, n){ if(w==="a") S.rateA = n; else S.rateB = n; chime("good"); renderSlide(9); };
+window.toggleCan = function(w, ci){ const arr = w==="a" ? S.canA : S.canB, i = arr.indexOf(ci); if(i>=0) arr.splice(i,1); else arr.push(ci); chime("good"); renderSlide(9); };
+
+function missionTxt(){
+  return `English Language Academy — Class 6 Independent Mission (${p1()} & ${p2()}):\nDELIVERY: ${S.deliverTo}\n\n1. NOTEBOOK WORK (100% Independent — No Partner Needed):\n• ${p1()}: Write a 3-sentence past story: "Two days ago I was _______. First, I _______ (got/drank/took/met/slept/gave). Finally, it was _______!"\n• ${p2()} (Track B · Teen Diary): Write a 6-sentence "A Day Everything Changed" story using ... ago, when I was..., was/were, wasn't/weren't, 2+ Part 2 irregulars, and First, Then, Finally.\n\n2. 1-MINUTE VOICE NOTE ON WHATSAPP:\n• Tell 1 short real memory using "... ago" + "was/were" + 1 irregular verb (got, drank, took, met, slept, gave).\n• Ask ${TEACHER} 1 "Were you...?" or "Did you...?" question!`;
+}
+window.copyMission = function(){
+  const txt = missionTxt();
+  const done = ok => { S.hwCopied = ok; S.hwFail = !ok; if(ok){ chime("done"); showToast("Mission copied for WhatsApp!"); } renderSlide(9); };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(()=>done(true), ()=>done(false));
+  else {
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    let ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+    ta.remove(); done(ok);
+  }
+};
+window.shareMission = function(){ if(navigator.share) navigator.share({ title:"ELA Class 6 Mission", text:missionTxt() }).catch(()=>{}); };
+
+window.claimCert = function(){
+  FX.confetti(60);
+  const dt = new Date().toLocaleDateString("en-US", { year:"numeric", month:"long", day:"numeric" });
+  const cCount = CARDS.filter(c => c.tab==="core" && S.collected[c.id]).length;
+  const bs = bossStats(), bCal = classifyCalibration(S.bossConf, bs.accPct);
+  document.getElementById("ovbox").innerHTML = `
+    <div class="cert">
+      <h2>ENGLISH LANGUAGE ACADEMY · CLASS 6 CERTIFICATE</h2>
+      <p style="font-size:1.15rem;margin:.5rem 0">Awarded to <b>${esc(p1())} &amp; ${esc(p2())}</b></p>
+      <div style="text-align:left;line-height:1.7;margin:.8rem 0;font-size:.98rem">
+        &bull; <b>Mastered:</b> Past Simple Part 2 — Two-Track Past (<i>was/were</i> vs. <i>did</i>) &amp; 6 New Irregulars (<i>got, drank, took, met, slept, gave</i>)<br>
+        &bull; <b>Story Skills:</b> <i>... ago</i> end-position, <i>when I was...</i>, <i>because it was / they were</i>, and <i>First, Then, Finally</i><br>
+        &bull; <b>Unassisted Boss Best:</b> <b>${S.bossBest} / 4</b> (${esc(bCal.label)}) &middot; Core Cards: <b>${cCount} / 12</b> &middot; Idempotent XP: <b>★ ${S.xp}</b>
+      </div>
+      <p>Earned on ${esc(dt)} &middot; ${esc(TEACHER)}</p>
+      <div class="seal">CLASS 6<br>STORY PROS<br>★</div>
+      <div class="no-print" style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem">
+        <button type="button" class="btn sm amethyst" onclick="window.print()">🖨️ Print</button>
+        <button type="button" class="btn sm rose" onclick="closeOv()">Close</button>
+      </div>
+    </div>`;
+  document.getElementById("ov").hidden = false;
+};
+window.closeOv = function(){ document.getElementById("ov").hidden = true; };
+document.getElementById("ov").addEventListener("click", e => { if(e.target.id === "ov") closeOv(); });
+
+/* ================= GCB-001(d) DERIVED-ONLY PROGRESS EXPORT ================= */
+function buildDerivedProgressPayload(){
+  const rs = retStats(), rCal = classifyCalibration(S.retConf, rs.accPct);
+  const bs = bossStats(), bCal = classifyCalibration(S.bossConf, bs.accPct);
+  const trapsSolved = Object.keys(S.trapOk).length;
+  const trapsAssisted = TRAPS.filter(t => S.trapOk[t.id] && S.trapAssisted[t.id]).length;
+  /* Strictly derived symbolic metrics ONLY — zero raw learner prose fields */
+  return {
+    schema: "ELA-C6-DERIVED-PROGRESS-1",
+    epistemic_tag: "REGULARIZER_ONLY",
+    governance: "GCB-001(d) derived-only · human-initiated export · zero raw prose",
+    exported_at: new Date().toISOString(),
+    class_id: "ELA-CLASS-6",
+    delay_days_since_c5: Number(S.delayDays) || 0,
+    elapsed_sec: Math.floor(clkElapsedMs() / 1000),
+    xp_idempotent: S.xp,
+    learner_levels: { a: S.lvlA, b: S.lvlB },
+    cards_explored: {
+      core: CARDS.filter(c => c.tab === "core" && S.collected[c.id]).length,
+      core_total: 12,
+      bonus: CARDS.filter(c => c.tab === "home" && S.collected[c.id]).length,
+      bonus_total: 4
+    },
+    stage1_delayed_retrieval: {
+      pre_reveal_confidence_pct: S.retConf,
+      unassisted_hits: rs.unassistedHits,
+      assisted_count: rs.assistedCount,
+      total: RETRIEVAL.length,
+      unassisted_accuracy_pct: rs.accPct,
+      calibration_quadrant: rCal.code
+    },
+    stage2_discovery_solved: DISCOVERY.filter((d, i) => S.disc[i] === d.ans).length,
+    stage4_traps: {
+      solved: trapsSolved,
+      unassisted_solved: trapsSolved - trapsAssisted,
+      assisted_count: trapsAssisted,
+      total: TRAPS.length
+    },
+    stage4_scrambles_solved: Object.keys(S.scrDone).length,
+    stage5_spy_wins: S.spyWins,
+    stage6_writing_grammar_badges_lit: countPodBadges(),
+    stage7_boss_check: {
+      done: S.bossDone,
+      unassisted: bs.unassisted,
+      pre_reveal_confidence_pct: S.bossConf,
+      score: S.bossDone ? bs.score : null,
+      total: BOSS_QS.length,
+      accuracy_pct: bs.accPct,
+      unassisted_best_score: S.bossBest,
+      calibration_quadrant: bCal.code
+    },
+    checkout_derived: {
+      learner_a: { rating_1_to_5: S.rateA, candos_count: S.canA.length, candos_indices: S.canA.slice() },
+      learner_b: { rating_1_to_5: S.rateB, candos_count: S.canB.length, candos_indices: S.canB.slice() }
+    }
+  };
+}
+
+window.exportDerivedJson = function(){
+  const payload = buildDerivedProgressPayload();
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ela_class6_derived_progress.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+  chime("done");
+  showToast("Downloaded derived progress JSON (zero raw learner text).");
+};
+
+/* ================= LIGHTBOX, CARD CLICKS & TEACHER CONSOLE ================= */
+let lbList = [], lbI = 0, curLbWord = "";
+function collectCard(id){
+  if(S.collected[id]) return;
+  S.collected[id] = 1;
+  awardXp("card_" + id, 15);
+  updateHUD(); save();
+}
+function openLightbox(id){
+  const item = CARD_BY_ID[id]; if(!item) return;
+  const sec = slideEls[S.slide];
+  lbList = [...sec.querySelectorAll(".tcard[data-cid]")].map(x => x.dataset.cid);
+  lbI = Math.max(0, lbList.indexOf(id));
+  renderLb(); document.getElementById("lb").hidden = false;
+}
+window.openHeroLightbox = function(idx){
+  const s = SLIDES[idx], img = document.getElementById("hero-img-" + idx), cap = document.getElementById("hero-cap-" + idx);
+  lbList = []; curLbWord = s.tag || "Class 6";
+  document.getElementById("lbTerm").textContent = curLbWord;
+  document.getElementById("lbSyl").textContent = `Slide ${idx + 1} of ${SLIDES.length}`;
+  document.getElementById("lbEs").textContent = "";
+  document.getElementById("lbDef").textContent = subP(s.cue);
+  document.getElementById("lbEx").hidden = true;
+  document.getElementById("lbEmoji").textContent = "📷";
+  const lbImg = document.getElementById("lbImg");
+  if(img && img.src && !img.src.startsWith("data:")){ lbImg.src = img.src; lbImg.hidden = false; } else { lbImg.removeAttribute("src"); lbImg.hidden = true; }
+  document.getElementById("lbCredit").innerHTML = cap ? cap.innerHTML : "";
+  document.getElementById("lbNav").hidden = true;
+  document.getElementById("lb").hidden = false;
+};
+function renderLb(){
+  const item = CARD_BY_ID[lbList[lbI]]; if(!item) return;
+  collectCard(item.id); curLbWord = item.word;
+  document.getElementById("lbTerm").textContent = item.word;
+  document.getElementById("lbSyl").textContent = item.syl;
+  document.getElementById("lbEs").textContent = `🛡️ ${item.trap} (Spanish: ${item.es})`;
+  document.getElementById("lbDef").textContent = item.def;
+  const exEl = document.getElementById("lbEx"); exEl.textContent = `"${subP(item.ex)}"`; exEl.hidden = false;
+  document.getElementById("lbEmoji").textContent = item.emoji;
+  const cardImg = document.querySelector(`img[data-card="${item.id}"]`), lbImg = document.getElementById("lbImg"), lbCr = document.getElementById("lbCredit");
+  if(cardImg && cardImg.classList.contains("ok")){
+    lbImg.src = cardImg.currentSrc || cardImg.src; lbImg.hidden = false;
+    const cr = cardImg.parentElement.querySelector(".credit"); lbCr.innerHTML = cr ? cr.innerHTML : "";
+  } else { lbImg.removeAttribute("src"); lbImg.hidden = true; lbCr.innerHTML = ""; }
+  document.getElementById("lbNav").hidden = lbList.length < 2;
+}
+window.speakLb = function(){ speak(curLbWord, "lb_say"); };
+window.lbStep = function(d){ if(lbList.length < 2) return; lbI = (lbI + d + lbList.length) % lbList.length; renderLb(); };
+window.closeLb = function(){ document.getElementById("lb").hidden = true; };
+document.getElementById("lb").addEventListener("click", e => { if(e.target.id === "lb") closeLb(); });
+
+deck.addEventListener("click", e => {
+  const act = e.target.closest("[data-act]");
+  if(act){
+    const card = act.closest(".tcard[data-cid]"); if(!card) return;
+    const id = card.dataset.cid, item = CARD_BY_ID[id];
+    if(act.dataset.act === "saycard" && item){ speak(item.word, "c_" + id); collectCard(id); }
+    else openLightbox(id);
+    return;
+  }
+  const card = e.target.closest(".tcard[data-cid]");
+  if(card && !e.target.closest("a")){
+    const open = card.classList.toggle("open");
+    if(open) collectCard(card.dataset.cid);
+  }
+});
+
+/* Settings & Teacher Console (4 Tabs including GCB-001(d) Derived Export) */
+window.toggleSettingsPop = function(){
+  const p = document.getElementById("settingsPop"), b = document.getElementById("gearBtn");
+  p.hidden = !p.hidden; b.setAttribute("aria-expanded", p.hidden ? "false" : "true");
+};
+window.setLearnerName = function(w, val){
+  if(w === "a") S.nameA = val.slice(0,18); else S.nameB = val.slice(0,18);
+  updateHUD(); save();
+};
+window.setLevel = function(w, lv){ if(w==="a") S.lvlA = lv; else S.lvlB = lv; chime("good"); renderSlide(S.slide); };
+window.toggleSlow = function(){ S.slow = !S.slow; updateHUD(); save(); };
+window.toggleSfx = function(){ S.sfx = !S.sfx; if(S.sfx) chime("good"); updateHUD(); save(); };
+window.toggleCalm = function(){ S.calm = !S.calm; document.body.classList.toggle("calm", S.calm); updateHUD(); save(); };
+window.toggleEs = function(){ S.es = !S.es; renderSlide(S.slide); };
+window.revealAll = function(){
+  const cs = [...slideEls[S.slide].querySelectorAll(".tcard")];
+  if(!cs.length){ showToast("No photo cards on this slide."); return; }
+  const openAll = cs.some(c => !c.classList.contains("open"));
+  cs.forEach(c => { c.classList.toggle("open", openAll); if(openAll) collectCard(c.dataset.cid); });
+};
+
+let clkInterval = null;
+function clkElapsedMs(){ return S.clkAcc + (S.clkT0 ? (Date.now() - S.clkT0) : 0); }
+function clkSummary(){
+  const e = clkElapsedMs(), z = SLIDES[S.slide].z, tg = STAGE_END_MIN[z] || 60, diff = Math.round((tg*60000 - e)/1000);
+  return `<b>${fmtT(e/1000)} elapsed</b> · Stage ${z+1} (${ZONES[z].phase}) target ${tg}:00 · ` +
+    (diff >= 0 ? `<span class="t-badge-ahead">Ahead ${fmtT(diff)}</span>` : `<span class="t-badge-behind">Behind ${fmtT(-diff)}</span>`);
+}
+function renderTutorPanel(){
+  const tp = document.getElementById("tp"); if(!tp || tp.hidden) return;
+  const run = !!S.clkT0, tb = S.tTab || "clock";
+  const snap = buildDerivedProgressPayload();
+  tp.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Teacher Console (60 min)</h3>
+      <button type="button" class="btn sm" style="color:#0f172a;border-color:#94a3b8" onclick="toggleTutorPanel()">Close</button>
+    </div>
+    <div class="wrapbtns" style="margin-top:.5rem">
+      <button type="button" class="btn sm ${tb==="clock"?"amethyst":""}" style="color:#0f172a;border-color:#94a3b8" onclick="S.tTab='clock';renderTutorPanel()">⏱️ Clock</button>
+      <button type="button" class="btn sm ${tb==="notes"?"amethyst":""}" style="color:#0f172a;border-color:#94a3b8" onclick="S.tTab='notes';renderTutorPanel()">★ DEC</button>
+      <button type="button" class="btn sm ${tb==="rules"?"amethyst":""}" style="color:#0f172a;border-color:#94a3b8" onclick="S.tTab='rules';renderTutorPanel()">⚖️ Balance</button>
+      <button type="button" class="btn sm ${tb==="export"?"amethyst":""}" style="color:#0f172a;border-color:#94a3b8" onclick="S.tTab='export';renderTutorPanel()">📊 Export</button>
+    </div>
+    ${tb === "clock" ? `
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:.65rem;padding:.65rem;margin-top:.6rem;color:#0f172a">
+        <div id="tClkLine" style="font-size:.86rem;margin-bottom:.5rem">${clkSummary()}</div>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+          <button type="button" class="btn sm emerald" onclick="tToggleClk()">${run?"⏸️ Pause":"▶ Start"}</button>
+          <button type="button" class="btn sm" style="color:#0f172a;border-color:#94a3b8" onclick="S.clkAcc=0;S.clkT0=0;save();renderTutorPanel()">Reset</button>
+          <button type="button" class="btn sm rose" onclick="resetAll()">Reset Lesson</button>
+        </div>
+      </div>
+      <div style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:.65rem;padding:.65rem;margin-top:.65rem;color:#78350f;font-size:.82rem;line-height:1.45">
+        <b>Cut Order If Running Behind:</b><br>
+        1) Stage 1: Cut Poll #2<br>
+        2) Stage 2: Keep Blind Listening + Gist + Puzzles #1–#3 (skip Puzzle #4 &amp; Reading Q2)<br>
+        3) Stage 3: Build 2 Two-Track contrasts + 4-word beat sort (leave Cards #7–#12 for home)<br>
+        4) Stage 4: Traps #1–#4 + 2 Word-Tile cards<br>
+        5) Stage 5: 1 shared Mystery Trip round (4 Qs total)<br>
+        6) Stage 6: 90s per interview + 1-fact T8 Zeroed-Context Report<br>
+        <b>NEVER CUT:</b> Stage 7 DEC, Calibrated Boss Check, Per-Student Check-Out &amp; WhatsApp Mission!
+      </div>`
+    : tb === "notes" ? `
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:.65rem;padding:.65rem;margin-top:.6rem;color:#0f172a">
+        <label style="font-size:.78rem;font-weight:800">WhatsApp Delivery Note:</label>
+        <input type="text" value="${esc(S.deliverTo)}" oninput="S.deliverTo=this.value;save()" style="width:100%;padding:5px 8px;border:1.5px solid #cbd5e1;border-radius:6px;margin:.25rem 0 .5rem;color:#0f172a;font-size:16px">
+        <label style="font-size:.78rem;font-weight:800">Capture Live Star or Upgrade:</label>
+        <input type="text" id="tNoteIn" placeholder="Type live sentence..." style="width:100%;padding:5px 8px;border:1.5px solid #cbd5e1;border-radius:6px;margin:.25rem 0;color:#0f172a;font-size:16px">
+        <div style="display:flex;gap:.4rem;margin-top:.35rem">
+          <button type="button" class="btn sm emerald" onclick="tAddNote('star')">★ Add Star</button>
+          <button type="button" class="btn sm rose" onclick="tAddNote('up')">⬆ Add Upgrade</button>
+        </div>
+        ${S.notes.stars.map((n, i) => `<div class="tnr"><span>★ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:26px;padding:2px 7px;color:#0f172a" onclick="S.notes.stars.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+        ${S.notes.ups.map((n, i) => `<div class="tnr"><span>⬆ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:26px;padding:2px 7px;color:#0f172a" onclick="S.notes.ups.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+      </div>`
+    : tb === "rules" ? `
+      <div style="background:#ecfdf5;border:1.5px solid #10b981;border-radius:.65rem;padding:.65rem;margin-top:.6rem;color:#065f46;font-size:.82rem;line-height:1.5">
+        <b>Mixed-Age Parallel Balance (${esc(p1())} Track A vs. ${esc(p2())} Track B):</b><br>
+        &bull; <b>No Peer-Tutoring Burden:</b> Never ask ${esc(p2())} to teach ${esc(p1())}. Stretch ${esc(p2())} via depth (<i>when I was...</i>, 6-sentence narratives, L3 blind reveal, zeroed-context mediation).<br>
+        &bull; <b>${esc(p1())} Quiet?</b> Keep L1 active + use clickable reason chips and visual photo anchors before open questions.<br>
+        &bull; <b>Track Collision Repeated?</b> Toggle <i>Español Hints</i> briefly in Tools, compare <i>Was/Were</i> (state) vs. <i>Did</i> (action), and repeat aloud cleanly.
+      </div>`
+    : `
+      <div class="t-export-box">
+        <b>GCB-001(d) Derived-Only Progress Export</b><br>
+        Downloads symbolic metrics ONLY (scores, unassisted counts, pre-reveal confidence, calibration quadrants, delay days, ratings). <b>Zero raw learner prose or names</b> are included.<br><br>
+        &bull; <b>Delay Days:</b> ${snap.delay_days_since_c5}d<br>
+        &bull; <b>Stage 1 Recall:</b> ${snap.stage1_delayed_retrieval.unassisted_hits}/${snap.stage1_delayed_retrieval.total} unassisted (${esc(snap.stage1_delayed_retrieval.calibration_quadrant)})<br>
+        &bull; <b>Stage 4 Traps:</b> ${snap.stage4_traps.unassisted_solved}/${snap.stage4_traps.total} unassisted (${snap.stage4_traps.assisted_count} assisted)<br>
+        &bull; <b>Stage 7 Boss:</b> ${snap.stage7_boss_check.done ? (snap.stage7_boss_check.score + "/4 · " + esc(snap.stage7_boss_check.calibration_quadrant)) : "Not graded yet"}<br>
+        <div style="margin-top:.65rem">
+          <button type="button" class="btn sm emerald" onclick="exportDerivedJson()">⬇️ Export Derived Progress JSON</button>
+        </div>
+      </div>`}`;
+}
+window.toggleTutorPanel = function(){
+  const tp = document.getElementById("tp"); tp.hidden = !tp.hidden;
+  if(!tp.hidden){ renderTutorPanel(); if(!clkInterval) clkInterval = setInterval(()=>{ const el = document.getElementById("tClkLine"); if(el) el.innerHTML = clkSummary(); }, 1000); }
+  else if(clkInterval){ clearInterval(clkInterval); clkInterval = null; }
+};
+window.tToggleClk = function(){ if(S.clkT0){ S.clkAcc += (Date.now()-S.clkT0); S.clkT0 = 0; } else S.clkT0 = Date.now(); save(); renderTutorPanel(); };
+window.tAddNote = function(kind){
+  const el = document.getElementById("tNoteIn"); if(!el || !el.value.trim()) return;
+  const arr = kind==="star" ? S.notes.stars : S.notes.ups;
+  if(arr.length >= 10) arr.shift();
+  arr.push(el.value.trim()); el.value = ""; save(); renderTutorPanel();
+};
+window.resetAll = function(){ if(!confirm(`Reset all Class 6 progress for ${p1()} & ${p2()}?`)) return; localStorage.removeItem(STORE); location.reload(); };
+
+/* ================= HUD, GLOBAL EVENTS & BOOT ================= */
+function updateHUD(){
+  document.getElementById("goals").textContent = "★ " + S.xp;
+  const coreDone = CARDS.filter(c => c.tab==="core" && S.collected[c.id]).length;
+  document.getElementById("termCount").textContent = `${coreDone} / 12`;
+  document.getElementById("slideNum").textContent = `${S.slide+1} / ${SLIDES.length}`;
+  document.getElementById("mSlideNum").textContent = `${S.slide+1}/${SLIDES.length}`;
+  document.getElementById("zoneName").textContent = ZONES[SLIDES[S.slide].z].n;
+  document.getElementById("bar").style.width = ((S.slide+1)/SLIDES.length*100) + "%";
+  document.getElementById("hdrSub").textContent = `${p1().toUpperCase()} & ${p2().toUpperCase()}`;
+  document.getElementById("pillATxt").textContent = `${p1()} · L${S.lvlA}`;
+  document.getElementById("pillBTxt").textContent = `${p2()} · L${S.lvlB}`;
+  document.getElementById("popLblA").textContent = `${p1()}`;
+  document.getElementById("popLblB").textContent = `${p2()}`;
+  [1,2,3].forEach(n => {
+    document.getElementById("la"+n).classList.toggle("on", S.lvlA===n);
+    document.getElementById("lb"+n).classList.toggle("on", S.lvlB===n);
+  });
+  const sb = document.getElementById("slowBtn"); sb.textContent = `🐢 Slow: ${S.slow?"On":"Off"}`; sb.classList.toggle("on", S.slow);
+  const xb = document.getElementById("sfxBtn"); xb.textContent = `🔔 SFX: ${S.sfx?"On":"Off"}`; xb.classList.toggle("on", S.sfx);
+  const cb = document.getElementById("calmBtn"); cb.textContent = S.calm ? "🌿 Calm" : "🌿 Motion"; cb.classList.toggle("on", S.calm);
+  const eb = document.getElementById("esBtn"); eb.textContent = `🇲🇽 Español: ${S.es?"On":"Off"}`; eb.classList.toggle("on", S.es);
+
+  const atStart = S.slide === 0, atEnd = S.slide === SLIDES.length - 1;
+  ["backBtn","mBackBtn"].forEach(id => document.getElementById(id).disabled = atStart);
+  ["nextBtn","mNextBtn"].forEach(id => document.getElementById(id).disabled = atEnd);
+  const curZ = SLIDES[S.slide].z;
+  document.getElementById("pips").innerHTML = ZONES.map((zn, i) => `<button type="button" class="pip ${i<curZ?"done":(i===curZ?"on":"")}" onclick="renderSlide(${zn.slide})" title="${esc(zn.n)}">${zn.p}</button>`).join("");
+}
+
+let toastTm = null;
+function showToast(msg){
+  const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTm); toastTm = setTimeout(() => { t.hidden = true; }, 3200);
+}
+
+document.addEventListener("focusin", e => { if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) document.body.classList.add("typing"); });
+document.addEventListener("focusout", () => setTimeout(() => { if(!(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) document.body.classList.remove("typing"); }, 60));
+document.addEventListener("click", e => {
+  const pop = document.getElementById("settingsPop");
+  if(!pop.hidden && !e.target.closest("#settingsPop") && !e.target.closest("#gearBtn") && !e.target.closest("#pillA") && !e.target.closest("#pillB")){
+    pop.hidden = true; document.getElementById("gearBtn").setAttribute("aria-expanded", "false");
+  }
+});
+window.addEventListener("keydown", e => {
+  if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if(!document.getElementById("lb").hidden){
+    if(e.key === "Escape") closeLb();
+    else if(e.key === "ArrowRight") lbStep(1);
+    else if(e.key === "ArrowLeft") lbStep(-1);
+    return;
+  }
+  if(e.key === "Escape"){ closeOv(); const p = document.getElementById("settingsPop"); if(!p.hidden) toggleSettingsPop(); return; }
+  if(e.key === "ArrowRight" || e.key === "PageDown") go(1);
+  if(e.key === "ArrowLeft" || e.key === "PageUp") go(-1);
+});
+
+window.S = S;
+window.save = save;
+window.p1 = p1;
+window.p2 = p2;
+window.stopTimer = stopTimer;
+window.renderTutorPanel = renderTutorPanel;
+window.go = go;
+window.renderSlide = renderSlide;
+window.speak = speak;
+window.stopSeq = stopSeq;
+window.chime = chime;
+
+document.body.classList.toggle("calm", S.calm);
+document.getElementById("nameAIn").value = S.nameA;
+document.getElementById("nameBIn").value = S.nameB;
+FX.init();
+renderSlide(S.slide);
+
+setInterval(() => {
+  document.getElementById("clock").textContent = fmtT(clkElapsedMs() / 1000);
+}, 1000);
+setInterval(save, 15000);
+window.addEventListener("beforeunload", save);
+
+})();
+</script>
+</body>
+</html>

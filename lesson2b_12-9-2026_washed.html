@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230f172a%22/%3E%3Ctext x=%2232%22 y=%2240%22 font-family=%22Arial%22 font-size=%2220%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%23fbbf24%22%3EELA%3C/text%3E%3C/svg%3E">
+<title>English Language Academy — Restart Lesson 2B: Asking &amp; Answering with Wh- Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.pexels.com">
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF8F5;--bg2:#F3EFE9;--surface:#FFFFFF;--surface2:#F7F4EE;
+  --ink:#1C1917;--ink2:#44403C;--muted:#57534E;--line:#E7E2DA;--line2:#D6CFC4;
+  --rust:#C2410C;--rust-d:#9A3412;--rust-s:#FFF4ED;--rust-b:#FDBA74;
+  --teal:#0F766E;--teal-d:#115E59;--teal-s:#F0FDFA;--teal-b:#99F6E4;
+  --amber:#B45309;--amber-s:#FFFBEB;--amber-b:#FCD34D;
+  --sage:#15803D;--sage-s:#F0FDF4;--sage-b:#86EFAC;
+  --rose:#BE123C;--rose-s:#FFF1F2;--rose-b:#FDA4AF;
+  --plum:#6D28D9;--plum-s:#F5F3FF;--plum-b:#DDD6FE;
+  --shadow:0 10px 28px rgba(28,25,23,.07),0 2px 6px rgba(28,25,23,.04);
+  --shadow-lg:0 20px 44px rgba(28,25,23,.14);
+  --hud-h:4.4rem;--cue-h:3.7rem;--r:18px;
+}
+body.evening{
+  --bg:#161311;--bg2:#1E1916;--surface:#221D1A;--surface2:#2B2420;
+  --ink:#F5F0EB;--ink2:#E7DFD6;--muted:#B8AEA3;--line:#3A312B;--line2:#4D423A;
+  --rust:#EA580C;--rust-d:#FB923C;--rust-s:rgba(234,88,12,.16);--rust-b:rgba(251,146,60,.45);
+  --teal:#14B8A6;--teal-d:#2DD4BF;--teal-s:rgba(20,184,166,.15);--teal-b:rgba(45,212,191,.42);
+  --amber:#F59E0B;--amber-s:rgba(245,158,11,.15);--amber-b:rgba(251,191,36,.42);
+  --sage:#22C55E;--sage-s:rgba(34,197,94,.16);--sage-b:rgba(134,239,172,.42);
+  --rose:#FB7185;--rose-s:rgba(251,113,133,.16);--rose-b:rgba(253,164,175,.45);
+  --plum:#A78BFA;--plum-s:rgba(167,139,250,.16);--plum-b:rgba(196,181,253,.45);
+  --shadow:0 12px 30px rgba(0,0,0,.45);--shadow-lg:0 22px 48px rgba(0,0,0,.62);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{font-size:clamp(16px,1.2vw,19px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;background:var(--bg);color:var(--ink);line-height:1.55;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 6% 0%,rgba(194,65,12,.06),transparent 65%),
+    radial-gradient(ellipse 65% 45% at 94% 4%,rgba(15,118,110,.07),transparent 65%);
+}
+button{font:inherit;color:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:2px;border-radius:8px}
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;color:var(--ink);letter-spacing:-.015em;font-weight:700}
+
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+body.typing #cue{display:none}
+
+/* Self-Quiz Blur */
+.blind-mode .blur-target{filter:blur(7px);user-select:none;transition:filter .2s}
+.blind-mode .is-revealed .blur-target{filter:none}
+
+/* ===== TOP STUDIO BAR ===== */
+#hud{
+  position:fixed;top:0;left:0;right:0;height:var(--hud-h);z-index:35;
+  display:flex;align-items:center;justify-content:space-between;gap:.65rem;
+  padding:0 1.1rem;padding-top:env(safe-area-inset-top,0px);
+  background:var(--surface);border-bottom:1.5px solid var(--line);
+  box-shadow:0 4px 16px rgba(28,25,23,.06);
+}
+.brand-wrap{display:flex;align-items:center;gap:.6rem;min-width:0;flex-shrink:0}
+.logo{
+  width:2.35rem;height:2.35rem;border-radius:.65rem;overflow:hidden;
+  border:1.5px solid var(--line2);background:var(--surface2);
+  display:grid;place-items:center;font:800 .78rem "Fraunces",serif;color:var(--rust);flex-shrink:0;
+}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-txt{line-height:1.15;white-space:nowrap}
+.brand-txt b{display:block;font-size:.94rem;color:var(--ink);letter-spacing:.01em}
+.brand-txt small{display:block;font-size:.69rem;font-weight:700;color:var(--teal);letter-spacing:.04em;text-transform:uppercase}
+
+.ribbon-wrap{flex:1;display:flex;align-items:center;justify-content:center;gap:.85rem;min-width:0}
+.ribbon{display:flex;align-items:center;gap:.28rem}
+.rpip{
+  min-width:2.05rem;min-height:30px;padding:.15rem .45rem;border-radius:999px;
+  border:1.5px solid var(--line2);background:var(--surface2);color:var(--muted);
+  font-size:.73rem;font-weight:800;transition:all .15s;
+}
+.rpip:hover{border-color:var(--rust);color:var(--ink)}
+.rpip.done{background:var(--sage-s);border-color:var(--sage-b);color:var(--sage)}
+.rpip.on{background:var(--rust);border-color:var(--rust);color:#fff;box-shadow:0 2px 8px rgba(194,65,12,.3)}
+
+.meta-chips{display:flex;align-items:center;gap:.45rem;flex-shrink:0}
+.mchip{
+  display:inline-flex;align-items:center;gap:.3rem;padding:.24rem .62rem;border-radius:999px;
+  background:var(--surface2);border:1px solid var(--line);font-size:.75rem;font-weight:800;color:var(--ink2);
+  white-space:nowrap;
+}
+.mchip strong{color:var(--teal)}
+
+.hbtns{display:flex;gap:.38rem;align-items:center;flex-shrink:0;position:relative}
+.lpill{
+  display:inline-flex;align-items:center;gap:.35rem;padding:.26rem .68rem;border-radius:999px;
+  background:var(--teal-s);border:1.5px solid var(--teal-b);color:var(--teal);
+  font-size:.78rem;font-weight:800;min-height:38px;
+}
+.lpill .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.nav-btn{
+  background:var(--rust);color:#fff;border:1.5px solid var(--rust-d);border-radius:.65rem;
+  padding:.35rem .8rem;font-weight:800;font-size:.84rem;min-height:40px;
+  transition:transform .12s,background .15s;
+}
+.nav-btn:hover:not(:disabled){background:var(--rust-d);transform:translateY(-1px)}
+.nav-btn:disabled{opacity:.38;cursor:not-allowed}
+.nav-btn.ghost{background:var(--surface2);color:var(--ink);border-color:var(--line2)}
+.nav-btn.ghost:hover:not(:disabled){background:var(--bg2)}
+.dock-btn{
+  background:var(--surface2);border:1.5px solid var(--line2);color:var(--ink);
+  padding:.3rem .62rem;border-radius:.62rem;font-weight:700;font-size:.79rem;min-height:38px;white-space:nowrap;
+}
+.dock-btn:hover{border-color:var(--rust)}
+.dock-btn.on{background:var(--teal);color:#fff;border-color:var(--teal-d)}
+
+/* Settings Popover */
+.pop{
+  position:absolute;top:calc(100% + .55rem);right:0;z-index:55;width:min(380px,calc(100vw - 24px));
+  background:var(--surface);border:1.5px solid var(--line2);border-radius:1rem;
+  box-shadow:var(--shadow-lg);padding:.9rem 1rem;
+}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.prow:last-child{border-bottom:0;padding-bottom:.1rem}
+.sgrp{display:inline-flex;background:var(--surface2);border:1px solid var(--line2);padding:3px;border-radius:.55rem;gap:2px}
+.sgrp button{border:0;background:transparent;color:var(--muted);font-size:.76rem;font-weight:800;padding:.28rem .6rem;border-radius:.42rem;min-height:32px}
+.sgrp button.on{background:var(--rust);color:#fff}
+
+#bar{position:fixed;top:var(--hud-h);left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--rust));z-index:34;transition:width .35s ease}
+#deck{position:relative;margin-top:calc(var(--hud-h) + .6rem);margin-bottom:calc(var(--cue-h) + 1rem);min-height:calc(100vh - 9.5rem)}
+
+/* Bottom Cue Bar */
+#cue{
+  position:fixed;bottom:0;left:0;right:0;min-height:var(--cue-h);z-index:35;
+  background:var(--surface);border-top:1.5px solid var(--line);color:var(--ink2);
+  font-size:.88rem;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:.55rem;
+  padding:.4rem 1rem calc(.4rem + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -4px 16px rgba(28,25,23,.05);
+}
+#cueText{flex:1;text-align:center;line-height:1.3}
+.cue-nav{display:none;flex-shrink:0}
+.cue-pill{display:none;font:700 .76rem "JetBrains Mono",monospace;background:var(--rust-s);border:1px solid var(--rust-b);border-radius:.45rem;padding:.15rem .45rem;color:var(--rust);flex-shrink:0}
+
+/* ===== SLIDE CONTAINER & EDITORIAL CARDS ===== */
+.sd{display:none;padding:1.05rem 1.25rem 4.8rem;max-width:1180px;margin:0 auto}
+.sd.on{display:block;animation:fadeIn .22s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.body{display:flex;flex-direction:column;gap:1rem;min-width:0}
+
+.card{
+  position:relative;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:var(--r);box-shadow:var(--shadow);padding:1.15rem 1.35rem;
+}
+.card.tint-rust{background:linear-gradient(135deg,var(--rust-s),var(--surface) 60%);border-color:var(--rust-b)}
+.card.tint-teal{background:linear-gradient(135deg,var(--teal-s),var(--surface) 60%);border-color:var(--teal-b)}
+.card.tint-amber{background:linear-gradient(135deg,var(--amber-s),var(--surface) 60%);border-color:var(--amber-b)}
+.card.tint-sage{background:linear-gradient(135deg,var(--sage-s),var(--surface) 60%);border-color:var(--sage-b)}
+.card.tint-plum{background:linear-gradient(135deg,var(--plum-s),var(--surface) 60%);border-color:var(--plum-b)}
+.card.tint-rose{background:linear-gradient(135deg,var(--rose-s),var(--surface) 60%);border-color:var(--rose-b)}
+
+.has-hero{padding-right:calc(27% + 1.5rem)!important;min-height:10rem}
+.has-hero>.ph{position:absolute;top:.9rem;right:.9rem;width:27%;height:min(calc(100% - 1.8rem),13.5rem);margin:0}
+.ph .img-card{position:relative;height:100%;border:1.5px solid var(--line2);border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--bg2)}
+.ph .img-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph .badge-tag{position:absolute;top:.45rem;left:.45rem;z-index:2;background:rgba(28,25,23,.84);color:#FAF8F5;font:700 .68rem "JetBrains Mono",monospace;letter-spacing:.05em;padding:.16rem .48rem;border-radius:.38rem}
+.ph figcaption{position:absolute;left:.35rem;bottom:.35rem;right:.35rem;font-size:.58rem;color:#FAF8F5;font-weight:600;background:rgba(28,25,23,.74);border-radius:.3rem;padding:.06rem .35rem;pointer-events:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ph figcaption a{color:#FDBA74;pointer-events:auto}
+
+.k{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--rust);display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-bottom:.25rem}
+.pill{display:inline-flex;align-items:center;gap:.28rem;font-size:.72rem;font-weight:800;padding:.16rem .56rem;border-radius:999px;letter-spacing:.02em;text-transform:none}
+.pill-teal{background:var(--teal-s);border:1px solid var(--teal-b);color:var(--teal)}
+.pill-rust{background:var(--rust-s);border:1px solid var(--rust-b);color:var(--rust)}
+.pill-amber{background:var(--amber-s);border:1px solid var(--amber-b);color:var(--amber)}
+.pill-sage{background:var(--sage-s);border:1px solid var(--sage-b);color:var(--sage)}
+.pill-rose{background:var(--rose-s);border:1px solid var(--rose-b);color:var(--rose)}
+.pill-plum{background:var(--plum-s);border:1px solid var(--plum-b);color:var(--plum)}
+
+h1{font-size:clamp(1.5rem,2.7vw,2.15rem);line-height:1.15;margin-top:.15rem}
+h2{font-size:clamp(1.24rem,2.1vw,1.65rem);line-height:1.2}
+h3{font-size:clamp(1.02rem,1.5vw,1.22rem);line-height:1.25}
+.sub{color:var(--muted);font-size:.96rem;margin-top:.25rem}
+.row{display:flex;gap:.9rem;align-items:stretch}.row>*{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:.6rem;margin-top:.6rem}
+.wrapbtns{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap;align-items:center}
+.box{background:var(--surface2);border:1px solid var(--line);padding:.7rem .9rem;border-radius:12px;margin-top:.5rem;font-size:.94rem}
+.syl{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--teal);background:var(--teal-s);border:1px solid var(--teal-b);padding:.12rem .45rem;border-radius:6px;display:inline-block}
+.es-note{font-style:italic;color:var(--amber);font-size:.88rem;font-weight:700;margin-top:.25rem}
+.fb{margin-top:.45rem;font-weight:800;min-height:1.2em;font-size:.92rem}
+.fb.ok{color:var(--sage)}.fb.bad{color:var(--rose)}
+.speak-prompt{border:1.5px dashed var(--teal);background:var(--teal-s);border-radius:12px;padding:.65rem .95rem;font-size:.94rem;color:var(--teal-d);font-weight:700}
+
+/* Buttons & Wave */
+.btn{
+  background:var(--surface);color:var(--ink);border:1.5px solid var(--line2);border-radius:11px;
+  padding:.52rem .92rem;font-weight:700;font-size:.92rem;min-height:45px;
+  display:inline-flex;align-items:center;justify-content:center;gap:.42rem;
+  box-shadow:0 2px 0 rgba(28,25,23,.07);transition:transform .12s,border-color .15s,background .15s;
+}
+.btn:hover:not(:disabled){border-color:var(--rust);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.btn:disabled{opacity:.48;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:.34rem .72rem;font-size:.84rem;border-radius:9px}
+.btn.rust{background:var(--rust);border-color:var(--rust-d);color:#fff}
+.btn.teal{background:var(--teal);border-color:var(--teal-d);color:#fff}
+.btn.amber{background:var(--amber-s);border-color:var(--amber-b);color:var(--amber)}
+.btn.plum{background:var(--plum);border-color:var(--plum);color:#fff}
+.btn.hit,.btn.hit:disabled{opacity:1;background:var(--sage);border-color:var(--sage);color:#fff}
+.btn.miss,.btn.miss:disabled{opacity:.9;background:var(--rose-s);border-color:var(--rose);color:var(--rose)}
+
+.wave{display:none;align-items:flex-end;gap:2px;height:13px;width:13px;flex-shrink:0}
+.is-spk .wave{display:inline-flex}
+.wave i{display:block;width:3px;border-radius:2px;background:currentColor;height:4px;animation:eq .7s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.18s}.wave i:nth-child(3){animation-delay:.34s}
+@keyframes eq{0%,100%{height:4px}50%{height:13px}}
+.is-spk{box-shadow:0 0 0 3px var(--rust-b)!important}
+
+/* Inputs (16px prevents iOS zoom) */
+.field,.area{
+  width:100%;background:var(--surface);color:var(--ink);border:1.5px solid var(--line2);border-radius:11px;
+  padding:.56rem .82rem;font-size:16px;font-weight:600;min-height:46px;outline:none;
+  transition:border-color .15s,box-shadow .15s;scroll-margin-bottom:130px;
+}
+.field:focus,.area:focus{border-color:var(--rust);box-shadow:0 0 0 3px var(--rust-s)}
+.field.ok{border-color:var(--sage);background:var(--sage-s);color:var(--sage)}
+.field.bad{border-color:var(--rose);background:var(--rose-s);color:var(--rose)}
+.area{min-height:6.2rem;resize:vertical;line-height:1.55}
+
+/* Confidence Calibration Bar */
+.conf-bar{
+  display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;
+  background:var(--surface2);border:1.5px dashed var(--teal-b);
+  border-radius:12px;padding:.58rem .8rem;margin:.5rem 0;
+}
+
+/* ===== MECHANIC 1: 6-POINT QUESTION COMPASS ===== */
+.compass-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem;margin-top:.7rem}
+.c-card{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:15px;padding:.9rem 1rem;
+  display:flex;flex-direction:column;gap:.4rem;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;
+}
+.c-card:hover{transform:translateY(-2px);border-color:var(--rust);box-shadow:var(--shadow)}
+.c-card.flipped{border-color:var(--teal);background:var(--teal-s)}
+.c-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+.c-word{font-family:"Fraunces",Georgia,serif;font-size:1.38rem;color:var(--rust)}
+.c-card.flipped .c-word{color:var(--teal)}
+.c-qa{margin-top:.35rem;padding:.55rem .7rem;border-radius:10px;background:var(--surface);border:1px solid var(--teal-b);font-size:.9rem}
+
+/* ===== MECHANIC 2: EVENT INVITATION CARD & REVERSE MATCHER ===== */
+.invite-card{
+  background:linear-gradient(180deg,var(--surface),var(--surface2));
+  border:2px solid var(--rust-b);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);
+}
+.invite-banner{position:relative;height:9.5rem;background:var(--bg2);overflow:hidden}
+.invite-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.invite-banner .inv-title{
+  position:absolute;left:.85rem;bottom:.7rem;right:.85rem;z-index:2;
+  background:rgba(28,25,23,.82);color:#FAF8F5;padding:.42rem .75rem;border-radius:10px;
+}
+.invite-body{padding:.9rem 1rem;display:flex;flex-direction:column;gap:.55rem}
+.match-row{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;
+  padding:.62rem .75rem;border-radius:11px;background:var(--surface);border:1.5px solid var(--line);
+}
+.match-row.solved{border-color:var(--sage);background:var(--sage-s)}
+
+/* Dialogue Bubbles */
+.chat-wrap{display:flex;flex-direction:column;gap:.58rem;margin-top:.55rem}
+.chat-bub{
+  max-width:92%;padding:.72rem .95rem;border-radius:15px;border:1.5px solid var(--line);
+  cursor:pointer;display:flex;align-items:center;gap:.6rem;background:var(--surface);
+}
+.chat-bub.stu{align-self:flex-start;border-left:4px solid var(--rust);border-bottom-left-radius:4px}
+.chat-bub.frn{align-self:flex-end;border-right:4px solid var(--teal);border-bottom-right-radius:4px;flex-direction:row-reverse;text-align:right;background:var(--teal-s)}
+.chat-who{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.12rem}
+
+/* ===== MECHANIC 3: Q ↔ A MIRROR STUDIO ===== */
+.mirror-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;align-items:stretch;margin-top:.75rem}
+.mirror-panel{background:var(--surface2);border:1.5px solid var(--line2);border-radius:14px;padding:.95rem;display:flex;flex-direction:column;justify-content:space-between;gap:.55rem}
+.mirror-panel.qside{border-top:4px solid var(--rust)}
+.mirror-panel.aside{border-top:4px solid var(--teal)}
+.mirror-bridge{display:grid;place-items:center;font-size:1.5rem;font-weight:800;color:var(--rust)}
+.tok-row{display:flex;flex-wrap:wrap;gap:.38rem;align-items:center}
+.tok{padding:.34rem .68rem;border-radius:8px;font-weight:800;font-size:.98rem;border:1.5px solid transparent}
+.tok.wh{background:var(--rust-s);border-color:var(--rust-b);color:var(--rust)}
+.tok.be{background:var(--teal-s);border-color:var(--teal-b);color:var(--teal)}
+.tok.subj{background:var(--surface);border-color:var(--line2);color:var(--ink)}
+.tok.ans{background:var(--sage-s);border-color:var(--sage-b);color:var(--sage)}
+.tok.mel{background:var(--amber-s);border-color:var(--amber-b);color:var(--amber);font-family:"JetBrains Mono",monospace;font-size:.82rem}
+
+/* ===== MECHANIC 4: SINGLE-FOCUS FLASH-DECK ===== */
+.fdeck-wrap{max-width:44rem;margin:.3rem auto;width:100%}
+.fcard{
+  background:var(--surface);border:2px solid var(--line2);border-radius:20px;overflow:hidden;
+  box-shadow:var(--shadow);cursor:pointer;transition:border-color .18s;
+}
+.fcard.is-revealed{border-color:var(--teal)}
+.fcard-media{position:relative;height:14.5rem;background:var(--bg2);display:grid;place-items:center;overflow:hidden}
+.fcard-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.fcard-media img.ok{opacity:1}
+.fcard-emoji{font-size:3.5rem}
+.fcard-badge{position:absolute;top:.6rem;left:.6rem;background:rgba(28,25,23,.84);color:#FAF8F5;padding:.2rem .58rem;border-radius:999px;font-size:.74rem;font-weight:800}
+.fcard-media .credit{position:absolute;left:.5rem;bottom:.4rem;font-size:.6rem;background:rgba(28,25,23,.76);color:#FAF8F5;padding:.08rem .4rem;border-radius:6px}
+.fcard-media .credit a{color:#FDBA74}
+.fcard-body{padding:1.15rem 1.3rem;display:flex;flex-direction:column;gap:.5rem}
+.fcard-reveal{margin-top:.45rem;padding:.75rem .9rem;border-radius:12px;background:var(--teal-s);border:1.5px solid var(--teal-b)}
+
+/* ===== MECHANIC 5: TAP-THE-ERROR TEXT MESSAGE EDITOR ===== */
+.sms-card{background:var(--surface2);border:1.5px solid var(--line);border-radius:15px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.5rem}
+.sms-card.solved{border-color:var(--sage);background:var(--sage-s)}
+.sms-pills{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.wpill{
+  padding:.36rem .72rem;border-radius:999px;border:1.5px solid var(--line2);background:var(--surface);
+  font-weight:700;font-size:.96rem;min-height:40px;transition:all .15s;
+}
+.wpill:hover:not(:disabled){border-color:var(--rust);background:var(--rust-s)}
+.wpill.picked-bad{border-color:var(--rose);background:var(--rose-s);color:var(--rose);text-decoration:line-through}
+.wpill.fixed-ok{border-color:var(--sage);background:var(--sage);color:#fff}
+
+/* ===== MECHANIC 6: EVENT TICKET ROLEPLAY BOARD ===== */
+.ticket{
+  background:var(--surface);border:2px dashed var(--rust);border-radius:18px;padding:1.1rem 1.2rem;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.65rem;
+}
+.ticket-slot{
+  display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;
+  padding:.65rem .85rem;border-radius:12px;background:var(--surface2);border:1.5px solid var(--line);
+}
+.ticket-slot.stamped{border-color:var(--sage);background:var(--sage-s)}
+
+/* Grammar Verification Chips */
+.word-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}
+.wchip{padding:.3rem .68rem;border-radius:999px;font-weight:800;font-size:.82rem;background:var(--surface2);border:1.5px solid var(--line2);color:var(--muted)}
+.wchip.used{background:var(--sage-s);border-color:var(--sage);color:var(--sage)}
+.zc-mask{border:1.5px dashed var(--teal);background:var(--teal-s);border-radius:12px;padding:.75rem .95rem;color:var(--teal-d);font-weight:700;font-size:.94rem}
+
+/* Final Check Grid */
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.8rem;margin-top:.7rem}
+.exam-item{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:.9rem;display:flex;flex-direction:column;gap:.5rem}
+.exam-fb{font-size:.86rem;font-weight:700;min-height:1.15em}
+
+/* Teacher Console, Modal, Lightbox, Toast */
+#tp{
+  position:fixed;top:var(--hud-h);right:0;bottom:var(--cue-h);width:27.5rem;max-width:94vw;
+  background:var(--surface);color:var(--ink);border-left:2px solid var(--rust);
+  padding:1rem;overflow-y:auto;font-size:.88rem;z-index:42;box-shadow:-8px 0 26px rgba(28,25,23,.18);
+}
+.t-ahead{display:inline-block;background:var(--sage-s);color:var(--sage);border:1px solid var(--sage-b);padding:.1rem .48rem;border-radius:999px;font-weight:800;font-size:.76rem}
+.t-behind{display:inline-block;background:var(--rose-s);color:var(--rose);border:1px solid var(--rose-b);padding:.1rem .48rem;border-radius:999px;font-weight:800;font-size:.76rem}
+.tnr{display:flex;justify-content:space-between;align-items:center;gap:.4rem;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:.35rem .55rem;font-size:.8rem;margin-top:.32rem}
+
+#ov{position:fixed;top:var(--hud-h);bottom:var(--cue-h);left:0;right:0;background:rgba(28,25,23,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:45;padding:.85rem}
+.ovbox{background:#FAF8F5;color:#1C1917;border:2px solid #C2410C;border-radius:18px;padding:1.4rem;max-width:min(48rem,96vw);max-height:88vh;overflow-y:auto;width:100%}
+.cert{border:4px double #0F766E;border-radius:14px;padding:1.3rem 1.4rem;background:#FFFFFF;color:#1C1917}
+.cert h2{color:#0F766E;margin-bottom:.3rem}.cert *{color:#1C1917}
+
+#lb{position:fixed;inset:0;z-index:60;background:rgba(22,19,17,.94);display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;color:#FAF8F5}
+.lb-in{display:grid;grid-template-columns:1.1fr 1fr;gap:1.3rem;width:min(100%,76rem);align-items:center}
+.lb-img{position:relative;height:min(58vh,28rem);border-radius:16px;overflow:hidden;border:2px solid #FDBA74;background:#221D1A;display:grid;place-items:center}
+.lb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lb-txt{display:flex;flex-direction:column;gap:.55rem}
+.lb-txt h2{color:#FDBA74;font-size:clamp(1.5rem,3.4vw,2.2rem)}
+#lbCredit{position:absolute;left:.5rem;bottom:.45rem;font-size:.66rem;background:rgba(22,19,17,.8);padding:.1rem .45rem;border-radius:6px}
+#lbCredit a{color:#99F6E4}
+
+#toast{
+  position:fixed;bottom:calc(var(--cue-h) + .75rem);left:50%;transform:translateX(-50%);z-index:100;
+  background:#1C1917;color:#FAF8F5;border:1.5px solid #FDBA74;border-radius:12px;
+  padding:.58rem 1.15rem;font-size:.9rem;font-weight:700;max-width:90vw;text-align:center;box-shadow:var(--shadow-lg);
+}
+
+@media(pointer:coarse){
+  .btn,.dock-btn,.lpill,.wpill,.rpip{min-height:44px}
+}
+@media(max-width:1080px){
+  .brand-txt{display:none}
+  .meta-chips .mchip:nth-child(2){display:none}
+}
+@media(max-width:880px){
+  .has-hero{padding-right:1.35rem!important}
+  .has-hero>.ph{position:relative;top:auto;right:auto;width:100%;height:10.5rem;margin-top:.75rem}
+  .mirror-grid{grid-template-columns:1fr}
+  .mirror-bridge{transform:rotate(90deg);padding:.1rem 0}
+  .lb-in{grid-template-columns:1fr}
+  .lb-img{height:30vh}
+}
+@media(max-width:768px){
+  :root{--hud-h:3.9rem;--cue-h:3.85rem}
+  #hud{padding:0 .55rem;gap:.35rem}
+  .ribbon,.meta-chips,.lpill,#hud .nav-btn{display:none}
+  .cue-nav,.cue-pill{display:inline-flex;align-items:center;justify-content:center}
+  #cue{padding:.36rem .5rem calc(.36rem + env(safe-area-inset-bottom,0px));font-size:.82rem}
+  .sd{padding:.8rem .7rem 5rem}
+  .row{flex-direction:column}
+  .card{padding:.95rem 1rem}
+}
+@media print{
+  body>*:not(#ov){display:none!important}
+  #ov{position:static;background:none;backdrop-filter:none}
+  .ovbox{box-shadow:none;border:none;max-height:none}
+  .no-print{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<header id="hud">
+  <div class="brand-wrap">
+    <div class="logo"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230f172a%22/%3E%3Ctext x=%2232%22 y=%2240%22 font-family=%22Arial%22 font-size=%2220%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%23fbbf24%22%3EELA%3C/text%3E%3C/svg%3E" alt="ELA" onerror="this.style.display='none';this.nextSibling.style.display='grid'"><span style="display:none">ELA</span></div>
+    <div class="brand-txt">
+      <b>English Language Academy</b>
+      <small id="hdrSub">Restart Lesson 2B · Wh- Questions</small>
+    </div>
+  </div>
+
+  <div class="ribbon-wrap">
+    <nav class="ribbon" id="ribbon" aria-label="Lesson chapters"></nav>
+    <div class="meta-chips">
+      <span class="mchip">Milestones: <strong id="mileCount">0 / 12</strong></span>
+      <span class="mchip" id="clock">00:00</span>
+      <span class="mchip" id="slideNum">1 / 9</span>
+    </div>
+  </div>
+
+  <div class="hbtns">
+    <button type="button" class="lpill" id="pillLearner" onclick="toggleSettingsPop()"><span class="dot"></span><span id="pillTxt">Student · L1</span></button>
+    <button type="button" class="nav-btn ghost" id="backBtn" onclick="go(-1)" aria-label="Previous slide">◀ Back</button>
+    <button type="button" class="nav-btn" id="nextBtn" onclick="go(1)" aria-label="Next slide">Next ▶</button>
+    <button type="button" class="dock-btn" id="gearBtn" onclick="toggleSettingsPop()" aria-expanded="false" aria-controls="settingsPop">⚙️ Tools</button>
+
+    <div class="pop" id="settingsPop" hidden role="region" aria-label="Lesson Settings">
+      <div class="prow">
+        <strong style="font-size:.82rem">Learner &amp; Support</strong>
+        <div class="row" style="gap:.35rem;flex:0 0 auto">
+          <input type="text" class="field" id="nameIn" style="width:7.2rem;min-height:36px;padding:.2rem .5rem;font-size:16px" maxlength="18" value="Student" oninput="setLearnerName(this.value)" aria-label="Learner name">
+          <div class="sgrp">
+            <button type="button" id="l1" onclick="setLevel(1)">L1</button>
+            <button type="button" id="l2" onclick="setLevel(2)">L2</button>
+            <button type="button" id="l3" onclick="setLevel(3)">L3</button>
+          </div>
+        </div>
+      </div>
+      <div class="prow">
+        <strong style="font-size:.82rem">Audio &amp; Theme</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="slowBtn" onclick="toggleSlow()">🐢 Slow: Off</button>
+          <button type="button" class="dock-btn" id="sfxBtn" onclick="toggleSfx()">🔔 Chimes: On</button>
+          <button type="button" class="dock-btn" id="themeBtn" onclick="toggleEvening()">🌙 Evening</button>
+          <button type="button" class="dock-btn" id="calmBtn" onclick="toggleCalm()">🌿 Motion</button>
+        </div>
+      </div>
+      <div class="prow">
+        <strong style="font-size:.82rem">Language &amp; Teacher</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="esBtn" onclick="toggleEs()">🇲🇽 Español: Off</button>
+          <button type="button" class="dock-btn" onclick="toggleTutorPanel();toggleSettingsPop()">👨‍🏫 Teacher</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="bar"></div>
+<main id="deck"></main>
+
+<footer id="cue" aria-live="polite">
+  <button type="button" class="nav-btn ghost cue-nav" id="mBackBtn" onclick="go(-1)" aria-label="Previous slide">◀</button>
+  <span class="cue-pill" id="mSlideNum">1/9</span>
+  <span id="cueText"></span>
+  <button type="button" class="nav-btn cue-nav" id="mNextBtn" onclick="go(1)" aria-label="Next slide">▶</button>
+</footer>
+
+<aside id="tp" hidden aria-label="Teacher Console"></aside>
+<div id="ov" hidden><div class="ovbox" id="ovbox" tabindex="-1" role="dialog" aria-modal="true"></div></div>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo Spotlight">
+  <div class="lb-in">
+    <div class="lb-img">
+      <span id="lbEmoji" style="font-size:4.5rem" aria-hidden="true">📷</span>
+      <img id="lbImg" alt="">
+      <span id="lbCredit"></span>
+    </div>
+    <div class="lb-txt">
+      <h2 id="lbTerm"></h2>
+      <div id="lbSyl" style="font-family:'JetBrains Mono',monospace;color:#99F6E4;font-weight:700"></div>
+      <div id="lbDef" style="font-size:1.05rem;line-height:1.45"></div>
+      <div class="wrapbtns">
+        <button type="button" class="btn sm rust" onclick="closeLb()">✕ Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= CONFIG & CONTINUITY ================= */
+const PEXELS_KEYS = [
+  "aRt9wdxpc76Ermz7SgTz6Elm6okhs12NLX2lIYptDtGbkv9S1y37Zxag",
+  "g3VqTyF72Ubuvp7Thl4tAemP85JH0fsl6A96Q7rmi1NKiv42YUjS7QVw"
+];
+const TEACHER = "Your Teacher";
+const DELIVER_DEFAULT = "Send to Your Teacher on WhatsApp before Lesson 3";
+const STORE = "ela_restart_l2b_v1";
+const PREV_STORE = "ela_restart_l2_v1";
+const STAGE_END_MIN = [6, 16, 27, 36, 46, 54, 60];
+const PEXELS_TIMEOUT = 8000;
+const PEXELS_TTL = 7 * 24 * 60 * 60 * 1000;
+const STATE_TTL = 12 * 60 * 60 * 1000;
+const TOTAL_MILESTONES = 12;
+
+const ZONES = [
+  { n:"1. Recall & Compass", short:"1", slide:0, phase:"Orient & Encode" },
+  { n:"2. Invite & Rules", short:"2", slide:1, phase:"Orient & Encode" },
+  { n:"3. Mirror & Deck", short:"3", slide:3, phase:"Prototype & Execute" },
+  { n:"4. Edit & Build", short:"4", slide:5, phase:"Prototype & Execute" },
+  { n:"5. Roleplay Board", short:"5", slide:6, phase:"Analyze & Teach" },
+  { n:"6. Note & Summary", short:"6", slide:7, phase:"Analyze & Teach" },
+  { n:"7. DEC & Check", short:"7", slide:8, phase:"Transfer & Consolidate" }
+];
+
+/* ================= ZONE 1: RETRIEVAL & 6-POINT QUESTION COMPASS ================= */
+const RETRIEVAL = [
+  {
+    id:"r0",
+    q:'1. Lesson 2 Question Flip: "You are ready for class?"',
+    ans:"are you ready for class",
+    shortAns:"are you",
+    disp:"Are you ready for class? (Flip ARE before YOU!)",
+    hint:"For Yes/No questions with TO BE, move ARE to the front before YOU."
+  },
+  {
+    id:"r1",
+    q:'2. Lesson 2 Negative TO BE: "My sister no is busy today."',
+    ans:"my sister isn't busy today",
+    shortAns:"isn't",
+    disp:"My sister isn't busy today. (Put NOT after IS!)",
+    hint:"Never say 'no is'. Put NOT after IS: isn't (or is not)."
+  }
+];
+
+const COMPASS = [
+  { id:"who", word:"WHO", syl:"hoo (silent 'w'!)", tag:"Person", pill:"pill-rust", es:"¿Quién?",
+    q:"Who is she?", a:"She is my sister Laura.", say:"Who is she? She is my sister Laura." },
+  { id:"what", word:"WHAT", syl:"wuht (1 crisp beat)", tag:"Thing / Name / Event", pill:"pill-teal", es:"¿Qué? / ¿Cuál?",
+    q:"What is the event?", a:"It is a birthday dinner.", say:"What is the event? It is a birthday dinner." },
+  { id:"where", word:"WHERE", syl:"wair (like 'air')", tag:"Place", pill:"pill-amber", es:"¿Dónde?",
+    q:"Where is the cafe?", a:"It is downtown.", say:"Where is the cafe? It is downtown." },
+  { id:"when", word:"WHEN", syl:"wen (short 'e')", tag:"Time / Day", pill:"pill-sage", es:"¿Cuándo?",
+    q:"When is the dinner?", a:"It is on Saturday at 6:00 PM.", say:"When is the dinner? It is on Saturday at six P M." },
+  { id:"why", word:"WHY", syl:"wy (long 'i')", tag:"Reason → because...", pill:"pill-plum", es:"¿Por qué?",
+    q:"Why is she happy?", a:"Because it is her birthday!", say:"Why is she happy? Because it is her birthday!" },
+  { id:"how", word:"HOW", syl:"how (soft breath /h/)", tag:"Feeling / Condition", pill:"pill-rose", es:"¿Cómo?",
+    q:"How is your mom?", a:"She is relaxed and happy.", say:"How is your mom? She is relaxed and happy." }
+];
+
+/* ================= ZONE 2: INVITATION VOICEMAIL, REVERSE MATCHER & DISCOVERY ================= */
+const INVITE_CHAT = [
+  { who:"frn", tag:"Elena (Voicemail)", line:"Hi {P}! How are you? Are you free on Saturday evening?", say:"Hi {P}! How are you? Are you free on Saturday evening?", pitch:0.90 },
+  { who:"stu", tag:"{P}", line:"Hi Elena! I'm relaxed today. What is the plan on Saturday?", say:"Hi Elena! I am relaxed today. What is the plan on Saturday?", pitch:1.06 },
+  { who:"frn", tag:"Elena", line:"It is a birthday dinner! Who is the guest of honor? She is my sister Laura!", say:"It is a birthday dinner! Who is the guest of honor? She is my sister Laura!", pitch:0.90 },
+  { who:"stu", tag:"{P}", line:"How lovely! Where is the dinner, and when is it?", say:"How lovely! Where is the dinner, and when is it?", pitch:1.06 },
+  { who:"frn", tag:"Elena", line:"It is at Café Sol downtown, on Saturday at 6:00 PM. Why is everyone excited? Because it is Laura's birthday and the coffee is amazing!", say:"It is at Cafe Sol downtown, on Saturday at six P M. Why is everyone excited? Because it is Laura's birthday and the coffee is amazing!", pitch:0.90 }
+];
+
+const INVITE_MATCHES = [
+  { id:"m0", answer:"Laura — Elena's sister", slot:"Person", ok:"Who", fullQ:"Who is the guest of honor?", say:"Who is the guest of honor? She is Elena's sister Laura." },
+  { id:"m1", answer:"A birthday dinner", slot:"Event / Thing", ok:"What", fullQ:"What is the event?", say:"What is the event? It is a birthday dinner." },
+  { id:"m2", answer:"At Café Sol downtown", slot:"Place", ok:"Where", fullQ:"Where is the dinner?", say:"Where is the dinner? It is at Cafe Sol downtown." },
+  { id:"m3", answer:"On Saturday at 6:00 PM", slot:"Day & Time", ok:"When", fullQ:"When is the dinner?", say:"When is the dinner? It is on Saturday at six P M." },
+  { id:"m4", answer:"Because it is Laura's birthday!", slot:"Reason", ok:"Why", fullQ:"Why is everyone excited?", say:"Why is everyone excited? Because it is Laura's birthday!" }
+];
+
+const DISCOVERY = [
+  {
+    q:'Look at "Where is the dinner?" and "When is it?" — What is the exact English word order?',
+    opts:[
+      "Wh- word + am / is / are + subject? (Where IS the cafe?)",
+      "Wh- word + subject + is / are? (Where the cafe is?)",
+      "Subject + Wh- word + is? (The cafe where is?)"
+    ],
+    ans:0,
+    hint:"Look at which word stands right after WHERE and WHEN: is it the verb or the place?",
+    why:"Wh- Question Order: Question Word FIRST → AM / IS / ARE second → Subject third! Never 'Where the cafe is?'.",
+    es:"Orden en preguntas Wh-: Palabra Wh- primero → AM / IS / ARE segundo → Sujeto tercero ('Where IS the cafe?')."
+  },
+  {
+    q:'Look at "Because it is Laura\'s birthday!" — What must ALWAYS follow "Because" in English?',
+    opts:[
+      "Just 'is': 'Because is her birthday.'",
+      "A clear subject + am / is / are: 'Because IT is...' or 'Because SHE is...'",
+      "Only a single adjective: 'Because happy.'"
+    ],
+    ans:1,
+    hint:"Remember our Lesson 1 & 2 Subject Rule: can an English verb start without I/you/he/she/it/we/they?",
+    why:"Never drop the subject after 'Because'! Always pair subject + TO BE: 'Because it is important' / 'Because she is happy'.",
+    es:"Después de 'Because' SIEMPRE escribe un sujeto + TO BE: 'Because IT is...' / 'Because SHE is...' (nunca 'Because is')."
+  },
+  {
+    q:'Compare "Are you free? ↗" vs. "Where is the cafe? ↘" — How does your voice move at the end?',
+    opts:[
+      "Yes/No questions rise UP (↗) at the end; Wh- information questions fall gently DOWN (↘)!",
+      "Every English question rises UP (↗) at the end.",
+      "Both sound completely flat with no change."
+    ],
+    ans:0,
+    hint:"Listen to 'Are you free? ↗' (checking yes/no) vs. 'Where is it? ↘' (asking for a fact).",
+    why:"Natural English melody: Yes/No questions lift UP (↗), while Who/What/Where/When/Why/How questions glide DOWN (↘) at the end!",
+    es:"Melodía natural: preguntas de Sí/No suben al final (↗); preguntas con Who/What/Where/When/Why/How bajan suavemente (↘)."
+  }
+];
+
+/* ================= ZONE 3: Q ↔ A MIRROR STUDIO & SINGLE-FOCUS FLASH-DECK ================= */
+const MIRROR_SUBJS = [
+  { id:"you", qSubj:"you", be:"are", aSubj:"I", aBe:"am", aNeg:"I'm not" },
+  { id:"she", qSubj:"she", be:"is", aSubj:"She", aBe:"is", aNeg:"She isn't" },
+  { id:"he", qSubj:"he", be:"is", aSubj:"He", aBe:"is", aNeg:"He isn't" },
+  { id:"sister", qSubj:"your sister", be:"is", aSubj:"My sister", aBe:"is", aNeg:"My sister isn't" },
+  { id:"meeting", qSubj:"the meeting", be:"is", aSubj:"It", aBe:"is", aNeg:"It isn't" },
+  { id:"they", qSubj:"they", be:"are", aSubj:"They", aBe:"are", aNeg:"They aren't" }
+];
+
+const MIRROR_WH_ANS = {
+  Who:     { you:"{P}, your student.", she:"my friend Elena.", he:"my coworker Carlos.", sister:"Laura, my sister.", meeting:"with the whole team.", they:"my family and neighbors." },
+  What:    { you:"a dedicated English learner.", she:"a warm and friendly person.", he:"a great chef.", sister:"a smart designer.", meeting:"a short coffee chat.", they:"fresh pastries from the cafe." },
+  Where:   { you:"at home right now.", she:"at the cafe downtown.", he:"at work this morning.", sister:"at home with our mom.", meeting:"at Café Sol downtown.", they:"at the park nearby." },
+  When:    { you:"free on Saturday afternoon.", she:"free tomorrow at 5:00 PM.", he:"ready at 9:00 AM.", sister:"free this weekend.", meeting:"on Saturday at 6:00 PM.", they:"ready at 7:00 PM." },
+  Why:     { you:"happy because this lesson is clear!", she:"happy because it is her birthday!", he:"tired because work is busy today.", sister:"proud because she is ready!", meeting:"important because it is a celebration.", they:"relaxed because today is Sunday." },
+  How:     { you:"relaxed and ready today.", she:"very happy today!", he:"a little tired, but fine.", sister:"doing great, thank you!", meeting:"warm and friendly.", they:"fine and excited!" }
+};
+
+const MIRROR_YN_STATE = {
+  you:"free on Saturday", she:"at the cafe", he:"busy at work",
+  sister:"happy today", meeting:"at 6:00 PM", they:"ready for dinner"
+};
+
+const PRON_PAIRS = [
+  { id:"pp0", title:"Where vs. When vs. Why", say:"Where is the cafe? When is the dinner? Why is she happy?", guide:"wair (place) · wen (time) · wy (reason) — ↘ falling melody" },
+  { id:"pp1", title:"Who (Silent 'w'!)", say:"Who is she? Who is he? Who are they?", guide:"Say 'hoo' (never 'w-hoo'!) with soft /h/ breath" },
+  { id:"pp2", title:"How (Soft /h/ Breath)", say:"How are you today? How is your family?", guide:"Gentle warm breath /h/ — not hard Spanish /j/" }
+];
+
+const FLASH_CARDS = [
+  /* 6 Question Words */
+  { id:"fc_who", cat:"wh", emoji:"👤", word:"Who ... ?", syl:"hoo (silent 'w')", es:"¿Quién?",
+    tag:"Question Word · Person", q:"Who is he?", a:"He is my neighbor Carlos.",
+    tip:"Always asks about a PERSON. Keep BE right after WHO: 'Who IS she?'",
+    query:"friendly smiling neighbor man portrait cafe", alt:["smiling man coffee","friendly portrait"] },
+  { id:"fc_what", cat:"wh", emoji:"☕", word:"What ... ?", syl:"wuht (1 crisp beat)", es:"¿Qué? / ¿Cuál?",
+    tag:"Question Word · Thing / Event", q:"What is this?", a:"It is a birthday invitation.",
+    tip:"Asks about a THING, NAME, JOB, or EVENT. Answer with 'It is...' or 'My name is...'.",
+    query:"handwritten invitation card coffee cup table", alt:["cafe table notebook","invitation card aesthetic"] },
+  { id:"fc_where", cat:"wh", emoji:"📍", word:"Where ... ?", syl:"wair (rhymes with 'air')", es:"¿Dónde?",
+    tag:"Question Word · Place", q:"Where is Café Sol?", a:"It is downtown.",
+    tip:"Asks about a PLACE. Flip IS before the place: 'Where IS the cafe?' (never 'Where the cafe is?').",
+    query:"cozy neighborhood cafe street outdoor tables", alt:["warm coffee shop exterior","bistro cafe street"] },
+  { id:"fc_when", cat:"wh", emoji:"🗓️", word:"When ... ?", syl:"wen (short 'e')", es:"¿Cuándo?",
+    tag:"Question Word · Time / Day", q:"When is the meeting?", a:"It is on Saturday at 6:00 PM.",
+    tip:"Asks about a DAY or TIME. Use ON for days (on Saturday) and AT for clock times (at 6:00).",
+    query:"minimalist desk calendar planner pen coffee", alt:["planner notebook morning","watch calendar desk"] },
+  { id:"fc_why", cat:"wh", emoji:"💬", word:"Why ... ?", syl:"wy (long 'i')", es:"¿Por qué?",
+    tag:"Question Word · Reason", q:"Why are you happy?", a:"Because I am with my family!",
+    tip:"Always answer with 'Because + subject + am/is/are' (never 'Because is...').",
+    query:"warm family dinner smiling table candles", alt:["happy family laughing","friends dinner table"] },
+  { id:"fc_how", cat:"wh", emoji:"🌿", word:"How ... ?", syl:"how (soft breath /h/)", es:"¿Cómo?",
+    tag:"Question Word · Feeling / State", q:"How is your mom?", a:"She is relaxed and fine, thank you!",
+    tip:"Soft warm /h/ breath! Great for starting any polite conversation.",
+    query:"smiling woman warm tea home living room", alt:["calm woman smiling","tea mug cozy morning"] },
+
+  /* 4 Answer Anchors */
+  { id:"fc_home", cat:"ans", emoji:"🏡", word:"at home / at work", syl:"at HOHM · at WERK", es:"en casa / en el trabajo",
+    tag:"Place Answer Anchor", q:"Where is your sister?", a:"She isn't at work — she is at home.",
+    tip:"No 'the' before home or work! Say 'at home' and 'at work'.",
+    query:"bright cozy living room armchair sunlit", alt:["clean modern desk home","warm living room"] },
+  { id:"fc_downtown", cat:"ans", emoji:"🏙️", word:"at the cafe / downtown", syl:"at thə ka-FAY · down-TOWN", es:"en el café / en el centro",
+    tag:"Place Answer Anchor", q:"Where is the dinner?", a:"It is at the cafe downtown.",
+    tip:"Notice 'the' before specific places like 'at the cafe', 'at the park'.",
+    query:"warm artisan coffee shop interior lights", alt:["downtown cafe tables","cozy bistro interior"] },
+  { id:"fc_time", cat:"ans", emoji:"⏰", word:"tomorrow / on Saturday at 6:00", syl:"tə-MOR-oh · on SA-ter-day", es:"mañana / el sábado a las 6:00",
+    tag:"Time Answer Anchor", q:"When is the celebration?", a:"It is tomorrow at 6:00 PM.",
+    tip:"No preposition before 'today / tomorrow'; use ON + day, AT + exact time.",
+    query:"golden sunset dining table evening warm", alt:["clock cafe table","evening dinner table"] },
+  { id:"fc_because", cat:"ans", emoji:"✨", word:"because it is / she is...", syl:"bi-KUZ it iz", es:"porque es / ella está...",
+    tag:"Reason Answer Anchor", q:"Why is the dinner special?", a:"Because it is Laura's birthday!",
+    tip:"Always keep the pronoun right after 'because' (it / she / he / I / they).",
+    query:"birthday cake candles warm celebration table", alt:["friends toasting dinner","celebration cake table"] },
+
+  /* 4 Bonus Home Review Cards */
+  { id:"fc_neighbor", cat:"bonus", emoji:"👋", word:"my neighbor", syl:"NAY-ber (silent 'gh')", es:"mi vecino / vecina",
+    tag:"Home Bonus · Person", q:"Who is she?", a:"She is my neighbor. She is very kind!",
+    tip:"Silent 'gh' in neighbor — pronounce NAY-ber (2 beats).",
+    query:"friendly neighbor smiling garden doorway", alt:["woman smiling porch","friendly greeting outdoors"] },
+  { id:"fc_important", cat:"bonus", emoji:"📌", word:"important", syl:"im-POR-tənt (3 beats)", es:"importante",
+    tag:"Home Bonus · Reason Word", q:"Why are you busy today?", a:"Because this meeting is important.",
+    tip:"Stress the middle beat: im-POR-tant!",
+    query:"notebook fountain pen planning desk calm", alt:["neat journal office","desk planner coffee"] },
+  { id:"fc_close", cat:"bonus", emoji:"🚶", word:"nearby / close", syl:"NEER-by · klohs", es:"cerca",
+    tag:"Home Bonus · Place Word", q:"Where is the bakery?", a:"It isn't far — it is nearby!",
+    tip:"Great for describing places: 'It is close' / 'It isn't far'.",
+    query:"charming neighborhood bakery window bread", alt:["street cafe sidewalk","local bakery shop"] },
+  { id:"fc_early", cat:"bonus", emoji:"🌅", word:"early / on time", syl:"ER-lee · on TYM", es:"temprano / puntual",
+    tag:"Home Bonus · Time Word", q:"Are we late for dinner?", a:"No, we aren't late — we are early!",
+    tip:"Pair with TO BE: 'I am early' / 'We are on time'.",
+    query:"peaceful morning coffee window sunlight", alt:["morning sunrise cafe","watch coffee cup"] }
+];
+const FC_BY_ID = Object.fromEntries(FLASH_CARDS.map(c => [c.id, c]));
+
+/* ================= ZONE 4: TAP-THE-ERROR MESSAGES & ANSWER-FIRST BUILDER ================= */
+const MSG_ERRORS = [
+  {
+    id:"e0", from:"Message 1 · Finding a Cafe",
+    pills:["Hi!","Where","the cafe","is?"],
+    badIdx:2,
+    choices:["is the cafe?","the cafe is?","are the cafe?"],
+    ok:0,
+    repaired:["Hi!","Where","is the cafe?"],
+    clue:"Wh- Question Order: Put IS right after WHERE ('Where is the cafe?').",
+    say:"Hi! Where is the cafe?"
+  },
+  {
+    id:"e1", from:"Message 2 · Checking on a Friend",
+    pills:["Why","you are","tired","today?"],
+    badIdx:1,
+    choices:["are you","you is","is you"],
+    ok:0,
+    repaired:["Why","are you","tired","today?"],
+    clue:"Flip ARE before YOU right after WHY: 'Why are you tired today?'",
+    say:"Why are you tired today?"
+  },
+  {
+    id:"e2", from:"Message 3 · Asking for a Time",
+    pills:["Where","is","the meeting?","— At 3:00 PM."],
+    badIdx:0,
+    choices:["When","Who","Why"],
+    ok:0,
+    repaired:["When","is","the meeting?","— At 3:00 PM."],
+    clue:"'At 3:00 PM' is a TIME — unlock it with WHEN, not WHERE!",
+    say:"When is the meeting? At three P M."
+  },
+  {
+    id:"e3", from:"Message 4 · Giving a Reason",
+    pills:["I am happy","because","is","Saturday!"],
+    badIdx:2,
+    choices:["it is","are","is it"],
+    ok:0,
+    repaired:["I am happy","because","it is","Saturday!"],
+    clue:"Never drop the subject after 'because' — always say 'because IT is'!",
+    say:"I am happy because it is Saturday!"
+  },
+  {
+    id:"e4", from:"Message 5 · Clarifying a Schedule",
+    pills:["My sister","no is","at work","today."],
+    badIdx:1,
+    choices:["isn't","aren't","not are"],
+    ok:0,
+    repaired:["My sister","isn't","at work","today."],
+    clue:"Negative TO BE puts NOT after IS: 'My sister isn't at work today.'",
+    say:"My sister isn't at work today."
+  }
+];
+
+const ANS_FIRST = [
+  { id:"af0", ans:"The meeting is at 3:00 PM.", tail:"the meeting?", okWh:"When", okBe:"is", say:"When is the meeting? The meeting is at three P M." },
+  { id:"af1", ans:"He is my neighbor Carlos.", tail:"he?", okWh:"Who", okBe:"is", say:"Who is he? He is my neighbor Carlos." },
+  { id:"af2", ans:"I am at the cafe downtown.", tail:"you right now?", okWh:"Where", okBe:"are", say:"Where are you right now? I am at the cafe downtown." },
+  { id:"af3", ans:"Because I am very busy today.", tail:"you tired?", okWh:"Why", okBe:"are", say:"Why are you tired? Because I am very busy today." },
+  { id:"af4", ans:"My mom is relaxed and happy!", tail:"your mom today?", okWh:"How", okBe:"is", say:"How is your mom today? My mom is relaxed and happy!" }
+];
+
+/* ================= ZONE 5: ROLEPLAY TICKET & REAL-LIFE CUES ================= */
+const TICKET_SLOTS = [
+  { id:"ts0", cue:"Event / Thing", wh:"What", stem:"What is the event?", reveal:"A Saturday Coffee & Music Gathering", fade:1 },
+  { id:"ts1", cue:"Host / Person", wh:"Who", stem:"Who is the host?", reveal:"Elena & her sister Laura", fade:1 },
+  { id:"ts2", cue:"Place", wh:"Where", stem:"Where ... ?", reveal:"At Café Sol (downtown, near the park)", fade:2 },
+  { id:"ts3", cue:"Day & Time", wh:"When", stem:"When ... ?", reveal:"This Saturday at 6:00 PM", fade:2 },
+  { id:"ts4", cue:"Reason", wh:"Why", stem:"(Ask for the reason!)", reveal:"Because it is Laura's birthday celebration!", fade:3 }
+];
+
+const LIFE_CUES = [
+  "at home", "at work", "at the cafe", "happy / relaxed",
+  "busy, not stressed", "my family / sister", "my friend / coworker", "because it is..."
+];
+
+/* ================= ZONE 7: FINAL 5-ITEM PRACTICAL CHECK (FLEMING CALIBRATED) ================= */
+const FINAL_CHECK_QS = [
+  { id:"q0", area:"Wh- Meaning (Time)", q:'Your friend says: "It is on Friday at 5:00 PM." Which question matches this answer?',
+    opts:["Where is the dinner?","When is the dinner?","Who is the dinner?","Why is the dinner?"], ok:1,
+    why:"Friday at 5:00 PM is a DAY & TIME — match it with WHEN!" },
+  { id:"q1", area:"Wh- Word Order", q:'Choose the correct English question to ask for a location:',
+    opts:["Where the cafe is?","Where is the cafe?","Is where the cafe?","Where are the cafe?"], ok:1,
+    why:"Wh- word FIRST + IS second + singular subject third: 'Where is the cafe?'" },
+  { id:"q2", area:"Wh- Meaning (Person)", q:'Complete the question: "___ is she?" — "She is my coworker Elena."',
+    opts:["What","Where","Who","When"], ok:2,
+    why:"Elena is a PERSON — always ask with WHO!" },
+  { id:"q3", area:"Reason & Subject Rule", q:'Answer naturally: "Why is she smiling?" — "___."',
+    opts:["Because is happy","Because she is happy","Why she is happy","Because are happy"], ok:1,
+    why:"Never drop the subject after 'because' — always say 'Because she is happy!'" },
+  { id:"q4", area:"Yes/No Flip & Agreement", q:'Choose the natural polite question for a friend:',
+    opts:["You are relaxed today?","Is you relaxed today?","Are you relaxed today?","Why you are relaxed?"], ok:2,
+    why:"Yes/No Question Flip with 'you' puts ARE in front: 'Are you relaxed today? ↗'" }
+];
+
+const CANDOS = [
+  "Match Who, What, Where, When, Why & How to the right kind of answer",
+  "Ask clean questions using Wh- + am/is/are + subject (never 'Where she is?')",
+  "Answer in full sentences with zero dropped subjects ('Because it is...')",
+  "Use 'Can you repeat that, please?' calmly during live Zoom conversations"
+];
+
+/* ================= STATE, DELAY AUTO-DETECT, IDEMPOTENT MILESTONES & CALIBRATION ================= */
+function detectL2Delay(){
+  try{
+    const prev = JSON.parse(localStorage.getItem(PREV_STORE) || "null");
+    if(prev && typeof prev._t === "number" && prev._t > 0){
+      return Math.max(0, Math.round((Date.now() - prev._t) / 86400000));
+    }
+  }catch(e){}
+  return 7;
+}
+
+function freshState(){
+  return {
+    slide:0, lvl:1, name:"Student",
+    slow:false, sfx:true, calm:false, evening:false, es:false,
+    milestones:{},
+    delayDays:detectL2Delay(),
+    retConf:null, retIn:{r0:"",r1:""}, retOk:{}, retAssisted:{},
+    compFlip:{},
+    chatShown:false, tScript:false, gist:"", invPick:{}, invSel:0,
+    disc:{},
+    mirMode:"wh", mirWh:"Where", mirSubj:4, mirBlind:false,
+    fcCat:"wh", fcIdx:0, fcFlipped:false, fcBlur:false, fcSeen:{},
+    msgPicked:{}, msgSolved:{}, msgHint:{}, msgAssisted:{},
+    afWh:{}, afBe:{}, afSolved:{},
+    rpTab:"ticket", rpTeacherPeek:false, rpStamped:{}, rpCuePicked:[],
+    noteText:"", noteZeroCtx:false, noteApproved:false,
+    stars:["",""], upgrades:[{bad:"",fixed:"",done:false},{bad:"",fixed:"",done:false},{bad:"",fixed:"",done:false}],
+    chkConf:null, chkPick:{}, chkDone:false, chkAssisted:false, chkBest:0,
+    exitQ:"", rate:0, candos:[],
+    deliverTo:DELIVER_DEFAULT, hwCopied:false, hwFail:false,
+    tTab:"clock", notes:{stars:[],ups:[]}, clkAcc:0, clkT0:Date.now()
+  };
+}
+
+function loadState(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORE) || "null");
+    if(!raw || !raw._t || (Date.now() - raw._t) > STATE_TTL) return null;
+    const base = freshState();
+    for(const k in base){
+      if(raw[k] !== undefined){
+        if(base[k] === null){
+          if(raw[k] === null || typeof raw[k] === "number") base[k] = raw[k];
+          continue;
+        }
+        if(typeof raw[k] === typeof base[k] && Array.isArray(raw[k]) === Array.isArray(base[k])){
+          if(k === "notes" && (!raw[k] || !Array.isArray(raw[k].stars) || !Array.isArray(raw[k].ups))) continue;
+          base[k] = raw[k];
+        }
+      }
+    }
+    return base;
+  }catch(e){ return null; }
+}
+function save(){ try{ S._t = Date.now(); localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+
+let S = loadState() || freshState();
+
+/* Idempotent Anti-Goodhart Milestone Tracker */
+function markMilestone(key){
+  if(!key || S.milestones[key]) return false;
+  S.milestones[key] = 1;
+  return true;
+}
+function milestoneCount(){ return Math.min(TOTAL_MILESTONES, Object.keys(S.milestones).length); }
+
+/* Fleming (2024) Pre-Reveal Calibration Quadrant — strictly separated from rubric score */
+function classifyCalibration(confPct, accPct){
+  if(confPct === null || confPct === undefined || accPct === null || accPct === undefined){
+    return { code:"UNRATED", pill:"pill-amber", label:"Unrated", note:"Pick pre-check confidence before checking your answers." };
+  }
+  const hiConf = confPct >= 60, hiAcc = accPct >= 75;
+  if(hiConf && hiAcc) return { code:"CALIBRATED_MASTERY", pill:"pill-sage", label:"Calibrated Mastery", note:"Your confidence matched your actual accuracy — solid grasp!" };
+  if(hiConf && !hiAcc) return { code:"FLUENCY_ILLUSION", pill:"pill-rose", label:"Fluency Illusion", note:"It felt familiar, but accuracy slipped — let's pause and reinforce the pattern." };
+  if(!hiConf && hiAcc) return { code:"UNDERCONFIDENT_SUCCESS", pill:"pill-teal", label:"Underconfident Success", note:"You knew more than you gave yourself credit for — well done!" };
+  return { code:"CALIBRATED_GAP", pill:"pill-amber", label:"Calibrated Gap", note:"Clear, honest self-check — now we know exactly what to practice next." };
+}
+
+const pName = () => (S.name || "").trim() || "Student";
+const subP = s => String(s == null ? "" : s).replace(/\{P\}/g, pName());
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const clean = s => String(s || "").trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ");
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmtT = sec => { const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };
+
+/* ================= GENTLE WEBAUDIO CHIMES & IOS/ZOOM-SAFE TTS ================= */
+let audioCtx = null;
+function chime(kind){
+  if(!S.sfx) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    if(!audioCtx) audioCtx = new AC(); if(audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const seq = kind==="done" ? [440, 554.37, 659.25] : (kind==="err" ? [311.13, 277.18] : [440, 523.25]);
+    seq.forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, now + i*0.09);
+      g.gain.setValueAtTime(0.001, now + i*0.09);
+      g.gain.exponentialRampToValueAtTime(0.055, now + i*0.09 + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i*0.09 + 0.26);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + i*0.09); o.stop(now + i*0.09 + 0.28);
+    });
+  }catch(e){}
+}
+
+const audioOK = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+let voices = [], actSpk = "", spkTm = null, spkDeb = null, seqIdx = -1, seqTm = null;
+function loadV(){ if(audioOK){ try{ voices = window.speechSynthesis.getVoices() || []; }catch(e){ voices = []; } } }
+if(audioOK){ loadV(); try{ window.speechSynthesis.addEventListener("voiceschanged", loadV); }catch(e){ window.speechSynthesis.onvoiceschanged = loadV; } }
+function pickV(){
+  const pref = /Samantha|Ava|Allison|Aria|Jenny|Google US English/i;
+  const en = voices.filter(v => (v.lang||"").toLowerCase().indexOf("en") === 0);
+  return en.filter(v => pref.test(v.name))[0] || en[0] || null;
+}
+function clrSpk(){ actSpk = ""; clearTimeout(spkTm); document.querySelectorAll(".is-spk").forEach(e => e.classList.remove("is-spk")); }
+function mkSpk(id, ms){
+  clrSpk(); if(!id) return; actSpk = id;
+  document.querySelectorAll(`[data-spkid="${id}"]`).forEach(e => e.classList.add("is-spk"));
+  spkTm = setTimeout(clrSpk, ms || 5200);
+}
+function stopSeq(){ clearTimeout(seqTm); seqIdx = -1; const b = document.getElementById("playAllBtn"); if(b) b.textContent = "🔊 Play 2-Voice Voicemail"; }
+function speak(txt, id, cb, pitch){
+  if(!txt) return;
+  if(!audioOK){ showToast("Audio unavailable on this browser — read aloud together!"); if(cb) cb(); return; }
+  const ss = window.speechSynthesis; if(!voices.length) loadV();
+  const u = new SpeechSynthesisUtterance(subP(txt));
+  u.lang = "en-US"; const v = pickV(); if(v) u.voice = v;
+  u.rate = S.slow ? 0.72 : 0.90; u.pitch = pitch || 1;
+  mkSpk(id, Math.max(2400, txt.length * (S.slow ? 120 : 88)));
+  let done = false; const fin = () => { if(done) return; done = true; clrSpk(); if(cb) cb(); };
+  u.onend = fin;
+  u.onerror = ev => { fin(); if(ev && ev.error && ev.error !== "interrupted" && ev.error !== "canceled") showToast("No sound? Check volume or Zoom audio sharing."); };
+  clearTimeout(spkDeb); try{ if(ss.paused) ss.resume(); }catch(e){}
+  if(ss.speaking || ss.pending){ ss.cancel(); spkDeb = setTimeout(()=>{ try{ ss.speak(u); }catch(e){ fin(); } }, 75); }
+  else { try{ ss.speak(u); }catch(e){ fin(); } }
+}
+function playChatNext(){
+  if(seqIdx < 0 || seqIdx >= INVITE_CHAT.length || S.slide !== 1){ stopSeq(); return; }
+  const c = INVITE_CHAT[seqIdx], b = document.getElementById("playAllBtn");
+  if(b) b.textContent = `⏹️ Stop (${seqIdx+1}/${INVITE_CHAT.length})`;
+  speak(c.say, "chat_" + seqIdx, () => {
+    if(seqIdx < 0 || S.slide !== 1) return;
+    seqIdx++; seqTm = setTimeout(playChatNext, 360);
+  }, c.pitch);
+}
+const wave = () => '<span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+/* ================= PEXELS DUAL-KEY ENGINE + WARM EDITORIAL SVG FALLBACKS ================= */
+const photoCache = {}, inflight = {};
+let pxKeyIdx = 0;
+
+function xmlEsc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c])); }
+function makeEditorialPoster(label){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3EFE9"/><stop offset="1" stop-color="#E7DFD6"/></linearGradient></defs><rect width="360" height="220" fill="url(#g)"/><circle cx="180" cy="96" r="36" fill="none" stroke="#C2410C" stroke-width="2.5"/><circle cx="180" cy="96" r="26" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 4"/><text x="180" y="102" fill="#0F766E" font-family="Georgia,serif" font-weight="700" font-size="16" text-anchor="middle">ELA</text><text x="180" y="176" fill="#44403C" font-family="sans-serif" font-weight="800" font-size="12" text-anchor="middle">${xmlEsc(String(label).toUpperCase())}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+async function pexelsFetch(q){
+  const url = "https://api.pexels.com/v1/search?query=" + encodeURIComponent(q) + "&per_page=4&orientation=landscape&locale=en-US";
+  for(let attempt=0; attempt<2; attempt++){
+    const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = setTimeout(() => { if(ctl) ctl.abort(); }, PEXELS_TIMEOUT);
+    try{
+      const res = await fetch(url, { headers: { Authorization: PEXELS_KEYS[pxKeyIdx % PEXELS_KEYS.length] }, signal: ctl ? ctl.signal : undefined });
+      clearTimeout(timer);
+      if(res.status === 429 && attempt === 0){ pxKeyIdx++; continue; }
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      return Array.isArray(data.photos) ? data.photos : [];
+    }catch(e){
+      clearTimeout(timer);
+      if(attempt === 1) throw e;
+      await sleep(350);
+    }
+  }
+  return [];
+}
+
+async function resolvePhoto(primaryQuery, altQueries=[]){
+  const key = "pexels_ela_r2b:" + primaryQuery;
+  if(photoCache[key]) return photoCache[key];
+  try{
+    const saved = JSON.parse(localStorage.getItem(key) || "null");
+    if(saved && saved._t && (Date.now() - saved._t) < PEXELS_TTL && Array.isArray(saved.c) && saved.c.length){
+      photoCache[key] = saved.c; return saved.c;
+    }
+  }catch(e){}
+  if(inflight[key]) return inflight[key];
+  inflight[key] = (async () => {
+    const list = [primaryQuery, ...altQueries].filter((q,i,a) => q && a.indexOf(q) === i);
+    for(const q of list){
+      try{
+        const photos = await pexelsFetch(q);
+        const cands = [];
+        photos.slice(0,3).forEach(p => {
+          const s = p.src || {};
+          [s.medium, s.large, s.landscape].filter(Boolean).forEach(src => {
+            cands.push({ src, photographer: p.photographer || "Pexels", photographerUrl: p.photographer_url || "https://www.pexels.com" });
+          });
+        });
+        if(cands.length){
+          photoCache[key] = cands;
+          try{ localStorage.setItem(key, JSON.stringify({ _t: Date.now(), c: cands })); }catch(e){}
+          return cands;
+        }
+      }catch(e){ return null; }
+    }
+    return null;
+  })();
+  const out = await inflight[key];
+  delete inflight[key];
+  return out;
+}
+
+function loadHeroPhoto(idx){
+  const s = SLIDES[idx];
+  const img = document.getElementById("hero-img-" + idx);
+  const cap = document.getElementById("hero-cap-" + idx);
+  if(!s || !s.query || !img) return;
+  if(!img.getAttribute("src")) img.src = makeEditorialPoster(s.tag || "Lesson 2B");
+  resolvePhoto(s.query, s.alt || []).then(cands => {
+    if(!cands){ if(cap) cap.textContent = "English Language Academy · Lesson 2B"; return; }
+    let k = 0;
+    img.onload = () => { const p = cands[k]; if(cap) cap.innerHTML = `Photo: <a href="${esc(p.photographerUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.photographer)}</a> · Pexels`; };
+    img.onerror = () => { k++; if(k < cands.length) img.src = cands[k].src; else img.src = makeEditorialPoster(s.tag); };
+    img.referrerPolicy = "no-referrer";
+    img.src = cands[0].src;
+  });
+}
+
+function loadNamedPhoto(imgId, query, altList, creditId){
+  const img = document.getElementById(imgId);
+  if(!img) return;
+  resolvePhoto(query, altList || []).then(cands => {
+    if(!cands) return;
+    let k = 0;
+    const cr = creditId ? document.getElementById(creditId) : null;
+    img.onload = () => {
+      img.classList.add("ok");
+      if(cr){ const p = cands[k]; cr.innerHTML = `📷 <a href="${esc(p.photographerUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.photographer)}</a> · Pexels`; }
+    };
+    img.onerror = () => { k++; if(k < cands.length) img.src = cands[k].src; };
+    img.referrerPolicy = "no-referrer";
+    img.src = cands[0].src;
+  });
+}
+
+/* ===== END OF PART 1 OF 2 — PASTE PART 2 DIRECTLY BELOW THIS LINE ===== */
+
+/* ================= STATS & MIRROR HELPERS ================= */
+function retStats(){
+  const resolved = RETRIEVAL.filter(r => S.retOk[r.id] === "hit" || S.retOk[r.id] === "assisted").length;
+  const unassistedHits = RETRIEVAL.filter(r => S.retOk[r.id] === "hit" && !S.retAssisted[r.id]).length;
+  const assistedCount = RETRIEVAL.filter(r => !!S.retAssisted[r.id]).length;
+  const accPct = resolved === RETRIEVAL.length ? Math.round((unassistedHits / RETRIEVAL.length) * 100) : null;
+  return { resolved, unassistedHits, assistedCount, accPct };
+}
+
+function finalCheckStats(){
+  let score = 0;
+  FINAL_CHECK_QS.forEach(q => { if(S.chkPick[q.id] === q.ok) score++; });
+  const accPct = S.chkDone ? Math.round((score / FINAL_CHECK_QS.length) * 100) : null;
+  return { score, accPct, unassisted: !S.chkAssisted };
+}
+
+function buildMirrorPair(){
+  const sub = MIRROR_SUBJS[S.mirSubj] || MIRROR_SUBJS[0];
+  if(S.mirMode === "yn"){
+    const beCap = sub.be.charAt(0).toUpperCase() + sub.be.slice(1);
+    const st = MIRROR_YN_STATE[sub.id] || "ready today";
+    const qTokens = [
+      { c:"be", t:beCap },
+      { c:"subj", t:sub.qSubj },
+      { c:"ans", t:st + "?" },
+      { c:"mel", t:"↗ UP" }
+    ];
+    const qSay = `${beCap} ${sub.qSubj} ${st}?`;
+    const aTokens = [
+      { c:"ans", t:`Yes, ${sub.aSubj.toLowerCase()==="i"?"I":sub.aSubj} ${sub.aBe}.` },
+      { c:"subj", t:"/" },
+      { c:"wh", t:`No, ${sub.aNeg}.` }
+    ];
+    const aSay = `Yes, ${sub.aSubj} ${sub.aBe}. Or: No, ${sub.aNeg}.`;
+    return { qTokens, aTokens, qSay, aSay, bothSay: `${qSay} ${aSay}` };
+  }
+  const wh = S.mirWh || "Where";
+  const ansTail = subP((MIRROR_WH_ANS[wh] && MIRROR_WH_ANS[wh][sub.id]) || "at home right now.");
+  const qTokens = [
+    { c:"wh", t:wh },
+    { c:"be", t:sub.be },
+    { c:"subj", t:sub.qSubj + "?" },
+    { c:"mel", t:"↘ DOWN" }
+  ];
+  const qSay = `${wh} ${sub.be} ${sub.qSubj}?`;
+  const aTokens = wh === "Why"
+    ? [{ c:"subj", t:sub.aSubj }, { c:"be", t:sub.aBe }, { c:"ans", t:ansTail }]
+    : [{ c:"subj", t:sub.aSubj }, { c:"be", t:sub.aBe }, { c:"ans", t:ansTail }];
+  const aSay = `${sub.aSubj} ${sub.aBe} ${ansTail}`;
+  return { qTokens, aTokens, qSay, aSay, bothSay: `${qSay} ${aSay}` };
+}
+
+function filteredFlashCards(){
+  return FLASH_CARDS.filter(c => c.cat === S.fcCat);
+}
+
+/* ================= 9 FOCUSED SLIDES / 7 ZONES ================= */
+const SLIDES = [
+  /* 0: Zone 1 (0–6m · Orient & Encode) — Welcome, Lesson 2 Recall & 6-Point Question Compass */
+  {
+    z:0, tag:"STAGE 1 · COMPASS", query:"warm coffee cup notebook wooden table morning light", alt:["calm desk notebook coffee","journal pen cafe"],
+    cue:"Stage 1 (0–6 min · Orient & Encode): Pick your confidence, recall 2 Lesson 2 essentials, then explore all 6 Question Words on the Compass!",
+    render(){
+      const rs = retStats();
+      const cal = classifyCalibration(S.retConf, rs.accPct);
+      const flippedN = COMPASS.filter(c => !!S.compFlip[c.id]).length;
+      return `
+        <div class="card tint-rust">
+          <div class="k">ENGLISH LANGUAGE ACADEMY · RESTART LESSON 2B <span class="pill pill-teal">Orient &amp; Encode</span> <span class="pill pill-rust">${esc(pName())} · L${S.lvl}</span></div>
+          <h1>Asking &amp; Answering: Who, What, Where, When, Why &amp; How</h1>
+          <p class="sub">Continuing smoothly from Lesson 2 (<i>am / is / are</i>, negatives, and Yes/No Question Flip) — calm pace, one clear step at a time.</p>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm teal" data-spkid="hi_btn" onclick="speakWelcome()">🔊 Test Sound ${wave()}</button>
+            <button type="button" class="btn sm amber" data-spkid="rep_btn" onclick="speakRepeat()">🎧 "Can you repeat that, please?" ${wave()}</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h3>1. Gentle Lesson 2 Recall (Active Retrieval First)</h3>
+            <label style="display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:700;color:var(--muted)">
+              Days since last class:
+              <input type="number" min="0" max="60" value="${esc(S.delayDays)}" onchange="setDelayDays(this.value)"
+                style="width:4.4rem;min-height:36px;padding:.2rem .45rem;font-size:16px;background:var(--surface2);color:var(--ink);border:1.5px solid var(--line2);border-radius:8px;font-weight:700" aria-label="Days since last class">
+            </label>
+          </div>
+          <div class="conf-bar">
+            <strong style="font-size:.83rem;color:var(--teal)">Step A — How sure do you feel BEFORE checking?</strong>
+            ${[[25,"Not Sure (25%)"],[60,"Pretty Sure (60%)"],[90,"Very Sure (90%)"]].map(c =>
+              `<button type="button" class="btn sm ${S.retConf===c[0]?"teal":""}" onclick="setRetConf(${c[0]})">${c[1]}</button>`
+            ).join("")}
+          </div>
+          <div class="row" style="margin-top:.55rem">
+            ${RETRIEVAL.map(r => {
+              const st = S.retOk[r.id];
+              const done = st === "hit" || st === "assisted";
+              const ast = !!S.retAssisted[r.id];
+              return `
+                <div class="box" style="margin-top:0;display:flex;flex-direction:column;gap:.45rem">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.4rem">
+                    <div style="font-weight:800;font-size:.92rem">${esc(r.q)}</div>
+                    ${ast ? `<span class="pill pill-amber">Assisted</span>` : ""}
+                  </div>
+                  <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+                    <input type="text" class="field ${st==="hit"?"ok":(st==="miss"?"bad":"")}" style="flex:1;min-width:9rem"
+                      value="${esc(done?r.shortAns:(S.retIn[r.id]||""))}" ${done?"disabled":""}
+                      placeholder="Say aloud, then type fix..." oninput="S.retIn['${r.id}']=this.value;save()" onkeydown="if(event.key==='Enter') checkRet('${r.id}')">
+                    <button type="button" class="btn sm ${st==="hit"?"hit":"rust"}" ${done?"disabled":""} onclick="checkRet('${r.id}')">${st==="hit"?"✓ Unassisted":"Check"}</button>
+                    ${!done ? `<button type="button" class="btn sm" onclick="revealRet('${r.id}')">🔓 Show Model (Assisted)</button>` : ""}
+                  </div>
+                  <div class="fb ${st==="hit"?"ok":(st==="miss"?"bad":"")}" style="margin-top:0;font-size:.84rem">
+                    ${st==="hit" ? "✓ Unassisted: " + esc(r.disp)
+                      : st==="assisted" ? "Model shown (unassisted = false): " + esc(r.disp)
+                      : st==="miss" ? "Hint: " + esc(r.hint) : ""}
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+          ${rs.resolved === RETRIEVAL.length ? `
+            <div class="box" style="border-color:var(--teal-b);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+              <div><b>Self-Check Calibration:</b> Pre-Check Confidence: <b style="color:var(--rust)">${S.retConf}%</b> · Unassisted Accuracy: <b style="color:var(--sage)">${rs.accPct}%</b> (${rs.unassistedHits}/${RETRIEVAL.length})</div>
+              <span class="pill ${cal.pill}">${esc(cal.label)}</span>
+              <div style="width:100%;font-size:.84rem;color:var(--muted)">${esc(cal.note)}</div>
+            </div>` : ""}
+        </div>
+
+        <div class="card tint-teal">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.45rem">
+            <div>
+              <h2>2. The 6-Point Question Compass (${flippedN} / 6 Explored)</h2>
+              <p class="sub">Each question word unlocks ONE specific piece of information. Tap any card to flip and hear a real Q &amp; A pair!</p>
+            </div>
+            <button type="button" class="btn sm ${S.es?"teal":""}" onclick="toggleEs()">🇲🇽 Español: ${S.es?"On":"Off"}</button>
+          </div>
+          <div class="compass-grid">${COMPASS.map((c, ci) => {
+            const on = !!S.compFlip[c.id];
+            return `
+              <div class="c-card ${on?"flipped":""}" role="button" tabindex="0" onclick="flipCompass('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCompass('${c.id}');}">
+                <div class="c-head">
+                  <span class="c-word">${esc(c.word)}</span>
+                  <span class="pill ${c.pill}">${esc(c.tag)}</span>
+                </div>
+                <div><span class="syl">${esc(c.syl)}</span></div>
+                ${S.es ? `<div class="es-note" lang="es">${esc(c.es)}</div>` : ""}
+                ${on ? `
+                  <div class="c-qa">
+                    <div><b>Q:</b> ${esc(c.q)}</div>
+                    <div style="color:var(--teal);margin-top:.15rem"><b>A:</b> ${esc(c.a)}</div>
+                  </div>
+                  <div style="margin-top:.2rem"><button type="button" class="btn sm teal" data-spkid="cmp_${ci}" onclick="event.stopPropagation();speakCompass(${ci})">🔊 Hear Q &amp; A ${wave()}</button></div>`
+                : `<div style="font-size:.8rem;color:var(--muted);font-weight:700;margin-top:auto">Tap to flip Q &amp; A example →</div>`}
+              </div>`;
+          }).join("")}</div>
+        </div>`;
+    }
+  },
+
+  /* 1: Zone 2A (6–16m · Orient & Encode) — Event Invitation Decoder & Voicemail */
+  {
+    z:1, tag:"STAGE 2A · INVITATION", query:"warm dinner table cafe candles coffee evening", alt:["birthday dinner cafe","cozy restaurant table"],
+    cue:"Stage 2A (6–16 min · Orient & Encode): Listen BLIND to Elena's voicemail first, answer the Gist Check, then match each detail on the Invitation Card to its Wh- word!",
+    render(){
+      const solvedN = INVITE_MATCHES.filter(m => S.invPick[m.id] === m.ok).length;
+      return `
+        <div class="card tint-amber">
+          <div class="k">STAGE 2A · EVENT INVITATION DECODER <span class="pill pill-teal">Orient &amp; Encode · Listening</span></div>
+          <h2>"Saturday Dinner Invitation"</h2>
+          <p class="sub">Listen first with the voicemail text hidden, then match every detail on the Invitation Card to the Question Word that unlocks it.</p>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm rust" id="playAllBtn" onclick="togglePlayAll()">${seqIdx>=0?"⏹️ Stop ("+(seqIdx+1)+"/"+INVITE_CHAT.length+")":"🔊 Play 2-Voice Voicemail"}</button>
+            <button type="button" class="btn sm teal" onclick="S.chatShown=!S.chatShown;renderSlide(1)">${S.chatShown?"🙈 Hide Transcript":"👁️ Show Transcript"}</button>
+            <button type="button" class="btn sm ${S.tScript?"amber":""}" onclick="S.tScript=!S.tScript;renderSlide(1)">👨‍🏫 Teacher Reads Live</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="card">
+            <h3>🎧 Voicemail &amp; Gist Check</h3>
+            ${!S.chatShown ? `
+              <div class="box" style="border:1.5px dashed var(--teal-b)">
+                <b>Listen Blind First:</b> Play the voicemail (or listen to ${esc(TEACHER)} read live) and choose the Gist answer below before opening the transcript.
+              </div>
+              ${S.tScript ? `<div class="box" style="font-size:.86rem"><b style="color:var(--rust)">Teacher Live Script:</b>${INVITE_CHAT.map(c => `<div style="margin-top:.25rem"><b>${esc(subP(c.tag))}:</b> ${esc(subP(c.line))}</div>`).join("")}</div>` : ""}`
+            : `<div class="chat-wrap">${INVITE_CHAT.map((c, ci) => `
+                <div class="chat-bub ${c.who} ${actSpk==="chat_"+ci?"is-spk":""}" data-spkid="chat_${ci}" role="button" tabindex="0" onclick="speakInviteLine(${ci})">
+                  <div style="flex:1;min-width:0">
+                    <div class="chat-who">${esc(subP(c.tag))}</div>
+                    <div style="font-size:.94rem;font-weight:600">${esc(subP(c.line))}</div>
+                  </div>
+                  ${wave()}
+                </div>`).join("")}</div>`}
+            <div class="box" style="margin-top:.75rem;border-color:var(--amber-b)">
+              <b>Gist Check:</b> What is Elena inviting ${esc(pName())} to?
+              <div class="wrapbtns">
+                <button type="button" class="btn sm ${S.gist==="ok"?"hit":""}" onclick="pickGist('ok')">A birthday dinner for Elena's sister Laura at Café Sol</button>
+                <button type="button" class="btn sm ${S.gist==="bad"?"miss":""}" onclick="pickGist('bad')">A morning work meeting at an office</button>
+              </div>
+              <div class="fb ${S.gist==="ok"?"ok":(S.gist==="bad"?"bad":"")}">${S.gist==="ok"?"✓ Exactly! Now decode the 5 Invitation Details on the right!":(S.gist==="bad"?"Listen one more time — who is the dinner for?":"")}</div>
+            </div>
+          </div>
+
+          <div class="invite-card">
+            <div class="invite-banner">
+              <img id="invBannerImg" alt="Warm evening dinner at Café Sol" decoding="async">
+              <div class="inv-title">
+                <div style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#FDBA74;font-weight:800">Reverse Answer → Question Decoder (${solvedN} / 5)</div>
+                <strong style="font-family:'Fraunces',serif;font-size:1.15rem">You Are Invited · Saturday Evening</strong>
+              </div>
+            </div>
+            <div class="invite-body">
+              <p style="font-size:.86rem;color:var(--muted);font-weight:600">Look at each real answer below. Tap the Question Word that asks for it:</p>
+              ${INVITE_MATCHES.map((m, mi) => {
+                const picked = S.invPick[m.id];
+                const ok = picked === m.ok;
+                return `
+                  <div class="match-row ${ok?"solved":""}">
+                    <div style="flex:1;min-width:11rem">
+                      <div style="font-weight:800;font-size:.93rem">${esc(m.answer)}</div>
+                      ${ok ? `<div style="font-size:.82rem;color:var(--sage);font-weight:700">✓ ${esc(m.fullQ)} <button type="button" class="btn sm" style="min-height:30px;padding:.15rem .45rem;font-size:.76rem;margin-left:.3rem" data-spkid="im_${mi}" onclick="speakInviteMatch(${mi})">🔊 ${wave()}</button></div>`
+                        : `<div style="font-size:.78rem;color:var(--muted)">Clue: ${esc(m.slot)}</div>`}
+                    </div>
+                    <div class="wrapbtns" style="margin-top:0;gap:.3rem">
+                      ${["Who","What","Where","When","Why"].map(w =>
+                        `<button type="button" class="btn sm ${picked===w?(w===m.ok?"hit":"miss"):""}" style="min-height:36px;padding:.24rem .52rem;font-size:.8rem" ${ok?"disabled":""} onclick="pickInvMatch('${m.id}','${w}')">${w}</button>`
+                      ).join("")}
+                    </div>
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 2: Zone 2B (6–16m · Orient & Encode) — 3 Guided-Discovery Mini-Puzzles */
+  {
+    z:1, tag:"STAGE 2B · 3 PATTERNS", query:"minimalist desk coffee notebook pen study", alt:["notebook study warm light","writing journal desk"],
+    cue:"Stage 2B (6–16 min · Orient & Encode): Notice the 3 clear patterns yourself — Wh- Word Order, Full-Subject Reasons, and Rising vs. Falling Voice Melody!",
+    render(){
+      const autoHint = S.lvl === 1;
+      return `
+        <div class="card tint-teal">
+          <div class="k">STAGE 2B · GUIDED DISCOVERY <span class="pill pill-teal">Orient &amp; Encode · MFP</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h2>3 Simple Patterns to Remember Forever</h2>
+            <button type="button" class="btn sm ${S.es?"teal":""}" onclick="toggleEs()">🇲🇽 Español Notes: ${S.es?"On":"Off"}</button>
+          </div>
+          <p class="sub">Use the Saturday Invitation dialogue to confirm each pattern below.</p>
+        </div>
+        <div class="stack" style="gap:.85rem">
+          ${DISCOVERY.map((d, idx) => {
+            const ch = S.disc[idx], ok = ch === d.ans;
+            return `
+              <div class="card ${ok?"tint-sage":""}">
+                <h3>Pattern ${idx+1}: ${esc(d.q)}</h3>
+                <div class="stack">${d.opts.map((o, oi) =>
+                  `<button type="button" class="btn ${ch===oi?(oi===d.ans?"hit":"miss"):""}" style="justify-content:flex-start;text-align:left" ${ok?"disabled":""} onclick="pickDisc(${idx},${oi})">${esc(o)}</button>`
+                ).join("")}</div>
+                ${(ch !== undefined && !ok) || (autoHint && !ok) ? `<div class="box" style="border-color:var(--amber-b);color:var(--amber);font-weight:700">💡 Clue: ${esc(d.hint)}</div>` : ""}
+                ${ok ? `<div class="fb ok">✓ ${esc(d.why)}</div>${S.es ? `<div class="es-note" lang="es">${esc(d.es)}</div>` : ""}` : ""}
+              </div>`;
+          }).join("")}
+        </div>`;
+    }
+  },
+
+  /* 3: Zone 3A (16–27m · Prototype & Execute) — Q ↔ A Mirror Studio & Pronunciation Check */
+  {
+    z:2, tag:"STAGE 3A · MIRROR LAB", query:"two people coffee table calm conversation", alt:["cozy cafe conversation","notebooks coffee desk"],
+    cue:"Stage 3A (16–27 min · Prototype & Execute): Build questions on the left and watch the matching full-sentence answer appear on the right! Say 4 pairs aloud.",
+    render(){
+      const pair = buildMirrorPair();
+      const hideA = (S.lvl === 3 && !S.mirBlind);
+      return `
+        <div class="card tint-rust">
+          <div class="k">STAGE 3A · QUESTION ↔ ANSWER MIRROR STUDIO <span class="pill pill-amber">Prototype &amp; Execute</span></div>
+          <h2>See Every Question Connected to Its Exact Answer</h2>
+          <p class="sub">Switch between <b>Yes/No Flip (↗)</b> and <b>Wh- Questions (↘)</b>, choose a Question Word and Subject, and practice both sides aloud.</p>
+        </div>
+
+        <div class="card">
+          <div class="wrapbtns" style="margin-top:0">
+            <button type="button" class="btn sm ${S.mirMode==="yn"?"teal":""}" onclick="setMirror('mode','yn')">Mode 1: Yes/No Flip (↗)</button>
+            <button type="button" class="btn sm ${S.mirMode==="wh"?"rust":""}" onclick="setMirror('mode','wh')">Mode 2: Wh- Questions (↘)</button>
+            ${S.lvl === 3 ? `<button type="button" class="btn sm amber" onclick="S.mirBlind=!S.mirBlind;renderSlide(3)">${S.mirBlind?"🙈 Hide Answer (L3)":"👁️ Reveal Answer"}</button>` : ""}
+          </div>
+
+          ${S.mirMode === "wh" ? `
+            <div style="font-size:.8rem;font-weight:800;color:var(--rust);margin-top:.75rem;text-transform:uppercase">1. Pick Your Question Word:</div>
+            <div class="wrapbtns">${["Who","What","Where","When","Why","How"].map(w =>
+              `<button type="button" class="btn sm ${S.mirWh===w?"rust":""}" onclick="setMirror('wh','${w}')">${w}</button>`
+            ).join("")}</div>` : ""}
+
+          <div style="font-size:.8rem;font-weight:800;color:var(--teal);margin-top:.7rem;text-transform:uppercase">${S.mirMode==="wh"?"2":"1"}. Pick the Subject (Watch IS vs. ARE):</div>
+          <div class="wrapbtns">${MIRROR_SUBJS.map((sb, si) =>
+            `<button type="button" class="btn sm ${S.mirSubj===si?"teal":""}" onclick="setMirror('subj',${si})">${esc(sb.qSubj)}</button>`
+          ).join("")}</div>
+
+          <div class="mirror-grid">
+            <div class="mirror-panel qside">
+              <div style="font-size:.74rem;font-weight:800;text-transform:uppercase;color:var(--rust)">Left · The Question</div>
+              <div class="tok-row">${pair.qTokens.map(t => `<span class="tok ${t.c}">${esc(t.t)}</span>`).join("")}</div>
+              <div><button type="button" class="btn sm rust" data-spkid="mq_say" onclick="speakMirror('q')">🔊 Hear Question ${wave()}</button></div>
+            </div>
+            <div class="mirror-bridge" aria-hidden="true">↔</div>
+            <div class="mirror-panel aside">
+              <div style="font-size:.74rem;font-weight:800;text-transform:uppercase;color:var(--teal)">Right · Matching Full Answer</div>
+              ${hideA
+                ? `<div class="box" style="margin-top:0"><b>L3 Challenge:</b> Say the full answer aloud before clicking Reveal!</div>`
+                : `<div class="tok-row">${pair.aTokens.map(t => `<span class="tok ${t.c}">${esc(t.t)}</span>`).join("")}</div>`}
+              <div><button type="button" class="btn sm teal" data-spkid="ma_say" onclick="speakMirror('a')">🔊 Hear Answer ${wave()}</button></div>
+            </div>
+          </div>
+
+          <div class="wrapbtns" style="justify-content:space-between;margin-top:.85rem">
+            <button type="button" class="btn rust" data-spkid="mb_say" onclick="speakMirror('both')">🔊 Listen to Full Exchange (Q → A) ${wave()}</button>
+            <span style="font-size:.85rem;color:var(--muted);font-weight:700">Tip: Notice BE (<i>am/is/are</i>) comes BEFORE the subject in questions, and AFTER the subject in answers!</span>
+          </div>
+        </div>
+
+        <div class="card tint-teal">
+          <h3>🎙️ Pronunciation Micro-Check (3 Sound Pairs)</h3>
+          <div class="row" style="margin-top:.55rem">${PRON_PAIRS.map((pp, pi) => `
+            <div class="box" style="margin-top:0;display:flex;flex-direction:column;gap:.45rem">
+              <button type="button" class="btn sm amber" data-spkid="pp_${pi}" onclick="speakPron(${pi})">🔊 ${esc(pp.title)} ${wave()}</button>
+              <div style="font-size:.84rem;color:var(--muted);font-weight:600">${esc(pp.guide)}</div>
+            </div>`).join("")}</div>
+        </div>`;
+    }
+  },
+
+  /* 4: Zone 3B (16–27m · Prototype & Execute) — Single-Focus Interactive Flash-Deck */
+  {
+    z:2, tag:"STAGE 3B · FLASH-DECK", query:"coffee shop window warm sunlight journal", alt:["cozy cafe table","minimalist journal"],
+    cue:"Stage 3B (16–27 min · Prototype & Execute): Study one clean card at a time! Flip to check Q & A, and turn on Self-Quiz Blur to test Wh- word recall.",
+    render(){
+      const list = filteredFlashCards();
+      const idx = Math.max(0, Math.min(list.length - 1, S.fcIdx));
+      const c = list[idx] || list[0];
+      const seenN = Object.keys(S.fcSeen).length;
+      return `
+        <div class="card tint-plum">
+          <div class="k">STAGE 3B · SINGLE-FOCUS STUDY DECK <span class="pill pill-amber">Prototype &amp; Execute</span> <span class="pill pill-sage">Reviewed: ${seenN} / ${FLASH_CARDS.length}</span></div>
+          <h2>Calm One-Card Study Deck</h2>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm ${S.fcCat==="wh"?"rust":""}" onclick="setFcCat('wh')">1. 6 Question Words (Must-Do)</button>
+            <button type="button" class="btn sm ${S.fcCat==="ans"?"teal":""}" onclick="setFcCat('ans')">2. 4 Answer Anchors</button>
+            <button type="button" class="btn sm ${S.fcCat==="bonus"?"plum":""}" onclick="setFcCat('bonus')">3. Home Bonus (4 Cards)</button>
+            <button type="button" class="btn sm ${S.fcBlur?"amber":""}" onclick="S.fcBlur=!S.fcBlur;renderSlide(4)">${S.fcBlur?"👁️ Self-Quiz Blur: ON":"🙈 Self-Quiz Blur: OFF"}</button>
+          </div>
+        </div>
+
+        <div class="fdeck-wrap ${S.fcBlur?"blind-mode":""}">
+          <div class="fcard ${S.fcFlipped?"is-revealed":""}" role="button" tabindex="0" onclick="flipFlashCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipFlashCard();}">
+            <div class="fcard-media">
+              <span class="fcard-emoji" aria-hidden="true">${c.emoji}</span>
+              <img id="fcActiveImg" alt="Photo for ${esc(c.word)}" decoding="async">
+              <span class="fcard-badge">${esc(c.tag)} · Card ${idx + 1} / ${list.length}</span>
+              <span class="credit" id="fcActiveCredit"></span>
+            </div>
+            <div class="fcard-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+                <h2 class="blur-target" style="font-size:1.7rem">${esc(c.word)}</h2>
+                <button type="button" class="btn sm teal" data-spkid="fc_say" onclick="event.stopPropagation();speakFlashCard()">🔊 Hear Q &amp; A ${wave()}</button>
+              </div>
+              <div class="blur-target"><span class="syl">${esc(c.syl)}</span></div>
+              ${S.fcFlipped ? `
+                <div class="fcard-reveal">
+                  <div style="font-weight:800;font-size:1rem">Q: ${esc(c.q)}</div>
+                  <div style="font-weight:800;font-size:1rem;color:var(--teal);margin-top:.18rem">A: ${esc(c.a)}</div>
+                  <div style="font-size:.88rem;margin-top:.45rem;color:var(--ink2)">🛡️ ${esc(c.tip)}</div>
+                  <div class="es-note" lang="es">Español: ${esc(c.es)}</div>
+                </div>`
+              : `<div style="font-size:.88rem;color:var(--muted);font-weight:700;padding-top:.3rem">👆 Say a question with this word aloud, then tap card to flip Q &amp; A!</div>`}
+            </div>
+          </div>
+
+          <div class="wrapbtns" style="justify-content:space-between;margin-top:.85rem">
+            <button type="button" class="btn" ${idx===0?"disabled":""} onclick="stepFlashCard(-1)">◀ Previous Card</button>
+            <button type="button" class="btn teal" onclick="flipFlashCard()">${S.fcFlipped?"🙈 Hide Details":"👁️ Flip Card"}</button>
+            <button type="button" class="btn rust" ${idx===list.length-1?"disabled":""} onclick="stepFlashCard(1)">Next Card ▶</button>
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 5: Zone 4 (27–36m · Prototype & Execute) — Tap-the-Error Message Editor & Answer-First Question Builder */
+  {
+    z:3, tag:"STAGE 4 · EDIT & BUILD", query:"smartphone coffee cup wooden cafe desk", alt:["texting smartphone cafe","editing notebook coffee"],
+    cue:"Stage 4 (27–36 min · Prototype & Execute): Tap the wrong phrase in each text message to repair it, then build 5 real questions from the given answers!",
+    render(){
+      const smsSolved = MSG_ERRORS.filter(m => !!S.msgSolved[m.id]).length;
+      const afSolved = ANS_FIRST.filter(a => !!S.afSolved[a.id]).length;
+      return `
+        <div class="card tint-rose">
+          <div class="k">STAGE 4 · PART A: TAP-THE-ERROR MESSAGE EDITOR (${smsSolved} / 5) <span class="pill pill-amber">Recall First · C09</span></div>
+          <h2>Fix 5 Everyday Text Messages</h2>
+          <p class="sub">Tap the misplaced or wrong word pill in each message, say the clean fix aloud, and choose the right repair. Hints are always available and mark the item assisted.</p>
+          <div class="stack">${MSG_ERRORS.map((m, mi) => {
+            const solved = !!S.msgSolved[m.id];
+            const pickedPill = S.msgPicked[m.id];
+            const showHint = !!S.msgHint[m.id];
+            const ast = !!S.msgAssisted[m.id];
+            const pills = solved ? m.repaired : m.pills;
+            return `
+              <div class="sms-card ${solved?"solved":""}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap">
+                  <strong style="font-size:.82rem;color:var(--muted);text-transform:uppercase">${esc(m.from)}</strong>
+                  <div style="display:flex;gap:.35rem;align-items:center">
+                    ${ast ? `<span class="pill pill-amber">Assisted</span>` : ""}
+                    ${!solved && !showHint ? `<button type="button" class="btn sm" style="min-height:34px;font-size:.78rem" onclick="hintMsg('${m.id}')">💡 Show Hint (Assisted)</button>` : ""}
+                    ${solved ? `<button type="button" class="btn sm teal" style="min-height:34px;font-size:.78rem" data-spkid="msg_${mi}" onclick="speakMsg(${mi})">🔊 Hear Clean ${wave()}</button>` : ""}
+                  </div>
+                </div>
+                <div class="sms-pills">${pills.map((w, wi) => {
+                  const isBadSel = !solved && pickedPill === wi && wi === m.badIdx;
+                  const cls = solved && wi === m.badIdx ? "fixed-ok" : (isBadSel ? "picked-bad" : "");
+                  return `<button type="button" class="wpill ${cls}" ${solved?"disabled":""} onclick="tapMsgPill('${m.id}',${wi})">${esc(w)}</button>`;
+                }).join("")}</div>
+                ${!solved && pickedPill === m.badIdx ? `
+                  <div class="wrapbtns" style="margin-top:.2rem">
+                    <span style="font-size:.82rem;font-weight:800;color:var(--rust)">Choose repair:</span>
+                    ${m.choices.map((ch, ci) => `<button type="button" class="btn sm" onclick="pickMsgRepair('${m.id}',${ci})">${esc(ch)}</button>`).join("")}
+                  </div>` : ""}
+                ${showHint || solved ? `<div style="font-size:.84rem;color:${solved?"var(--sage)":"var(--amber)"};font-weight:700">${solved?"✓ ":"💡 "}${esc(m.clue)}</div>` : ""}
+              </div>`;
+          }).join("")}</div>
+        </div>
+
+        <div class="card tint-teal">
+          <div class="k">STAGE 4 · PART B: ANSWER-FIRST QUESTION BUILDER (${afSolved} / 5) <span class="pill pill-teal">Meaning → Structure</span></div>
+          <h2>Read the Answer First — Then Build the Matching Question!</h2>
+          <p class="sub">Pick the matching <b>Wh- Word</b> + <b>is / are</b> to unlock each real answer, then practice the 2-line mini-dialogue aloud.</p>
+          <div class="stack">${ANS_FIRST.map((a, ai) => {
+            const done = !!S.afSolved[a.id];
+            const wSel = S.afWh[a.id] || "";
+            const bSel = S.afBe[a.id] || "";
+            return `
+              <div class="box" style="margin-top:0;border-color:${done?"var(--sage)":"var(--line2)"};background:${done?"var(--sage-s)":"var(--surface)"}">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem">
+                  <div><span class="pill pill-teal">Answer</span> <strong style="font-size:.98rem;margin-left:.3rem">"${esc(a.ans)}"</strong></div>
+                  ${done ? `<button type="button" class="btn sm teal" data-spkid="af_${ai}" onclick="speakAf(${ai})">🔊 Hear Q &amp; A ${wave()}</button>` : ""}
+                </div>
+                <div style="margin-top:.55rem;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap">
+                  <span style="font-weight:800;color:var(--rust)">Question:</span>
+                  <span class="tok wh">${esc(wSel || "[ Wh-? ]")}</span>
+                  <span class="tok be">${esc(bSel || "[ is/are? ]")}</span>
+                  <span class="tok subj">${esc(a.tail)}</span>
+                </div>
+                ${!done ? `
+                  <div class="wrapbtns" style="margin-top:.5rem;gap:.35rem">
+                    ${["Who","What","Where","When","Why","How"].map(w =>
+                      `<button type="button" class="btn sm ${wSel===w?"rust":""}" style="min-height:36px;padding:.24rem .55rem;font-size:.82rem" onclick="setAf('${a.id}','wh','${w}')">${w}</button>`
+                    ).join("")}
+                    <span style="color:var(--muted);font-weight:800">|</span>
+                    ${["is","are"].map(b =>
+                      `<button type="button" class="btn sm ${bSel===b?"teal":""}" style="min-height:36px;padding:.24rem .6rem;font-size:.82rem" onclick="setAf('${a.id}','be','${b}')">${b}</button>`
+                    ).join("")}
+                    <button type="button" class="btn sm amber" style="min-height:36px" onclick="checkAf('${a.id}')">✓ Check</button>
+                  </div>`
+                : `<div class="fb ok" style="margin-top:.35rem;font-size:.86rem">✓ ${esc(a.okWh)} ${esc(a.okBe)} ${esc(a.tail)}</div>`}
+              </div>`;
+          }).join("")}</div>
+        </div>`;
+    }
+  },
+
+  /* 6: Zone 5 (36–46m · Analyze & Teach) — Real-Life Roleplay Board (Dinner Ticket & Real People) */
+  {
+    z:4, tag:"STAGE 5 · ROLEPLAY", query:"cafe table two cups coffee warm sunlight", alt:["friends dining outdoor cafe","warm coffee invitation"],
+    cue:"Stage 5 (36–46 min · Analyze & Teach): Roleplay A: Student asks 5 Wh- questions to stamp every blank on the Saturday Ticket. Roleplay B: Swap and answer about real people in your life!",
+    render(){
+      const stampedN = TICKET_SLOTS.filter(s => !!S.rpStamped[s.id]).length;
+      return `
+        <div class="card tint-rust">
+          <div class="k">STAGE 5 · REAL-LIFE 1-ON-1 ROLEPLAY BOARD <span class="pill pill-sage">Analyze &amp; Teach · Interaction</span></div>
+          <h2>Ask &amp; Answer in Real Situations (${esc(pName())} ↔ ${esc(TEACHER)})</h2>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm ${S.rpTab==="ticket"?"rust":""}" onclick="S.rpTab='ticket';renderSlide(6)">Roleplay A: Missing Details Invite (${esc(pName())} Asks!)</button>
+            <button type="button" class="btn sm ${S.rpTab==="life"?"teal":""}" onclick="S.rpTab='life';renderSlide(6)">Roleplay B: Real People in My Life (${esc(pName())} Answers!)</button>
+          </div>
+        </div>
+
+        ${S.rpTab === "ticket" ? `
+          <div class="row">
+            <div class="ticket">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem">
+                <div>
+                  <div style="font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)">Saturday Event Ticket · ${stampedN} / 5 Stamped</div>
+                  <h3>Ask ${esc(TEACHER)} to Complete Your Invite!</h3>
+                </div>
+                <button type="button" class="btn sm" onclick="S.rpStamped={};renderSlide(6)">Reset Ticket</button>
+              </div>
+              ${TICKET_SLOTS.map(sl => {
+                const on = !!S.rpStamped[sl.id];
+                const promptText = S.lvl === 1
+                  ? (sl.fade === 1 ? `Stem: "${sl.stem}"` : sl.fade === 2 ? `Cue: ${sl.wh} ... ?` : `Open: Ask for the ${sl.cue}!`)
+                  : (sl.fade === 1 ? `Cue: ${sl.wh} ... ?` : `Open: Ask for the ${sl.cue}!`);
+                return `
+                  <div class="ticket-slot ${on?"stamped":""}">
+                    <div style="flex:1;min-width:12rem">
+                      <div style="font-size:.76rem;font-weight:800;color:var(--muted);text-transform:uppercase">${esc(sl.cue)}</div>
+                      ${on
+                        ? `<div style="font-weight:800;color:var(--sage);font-size:1rem">✓ ${esc(sl.reveal)}</div>`
+                        : `<div style="font-weight:700;color:var(--ink2);font-size:.92rem">${esc(promptText)}</div>`}
+                    </div>
+                    <button type="button" class="btn sm ${on?"hit":"teal"}" onclick="toggleTicketSlot('${sl.id}')">${on?"✓ Stamped":"Stamp Detail"}</button>
+                  </div>`;
+              }).join("")}
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+                <h3>👨‍🏫 Host Details (${esc(TEACHER)} Only)</h3>
+                <button type="button" class="btn sm ${S.rpTeacherPeek?"amber":""}" onclick="S.rpTeacherPeek=!S.rpTeacherPeek;renderSlide(6)">${S.rpTeacherPeek?"🙈 Hide Details":"👁️ Teacher Peek"}</button>
+              </div>
+              ${S.rpTeacherPeek
+                ? `<div class="stack">${TICKET_SLOTS.map(sl => `<div class="box" style="margin-top:0"><b>${esc(sl.wh)} (${esc(sl.cue)}):</b> ${esc(sl.reveal)}</div>`).join("")}</div>`
+                : `<div class="box">Details stay hidden while ${esc(pName())} asks questions! When ${esc(pName())} asks a clear question aloud, tap <b>Stamp Detail</b> on the ticket.</div>`}
+              <div class="speak-prompt" style="margin-top:.75rem">🗣️ Remember Split-the-Fade: Slots 1–2 give a warm starter, Slots 3–4 give only the Wh- word, and Slot 5 is 100% independent!</div>
+            </div>
+          </div>`
+        : `
+          <div class="card tint-teal">
+            <h3>Roleplay B — Swap Roles: Real People in Your Life</h3>
+            <p class="sub">${esc(TEACHER)} asks 4–5 natural Wh- and Yes/No questions about your family, a friend, or your weekend plans. Tap any helpful cue words below to keep in view (no full script!):</p>
+            <div class="wrapbtns">${LIFE_CUES.map((c, ci) => {
+              const on = S.rpCuePicked.includes(c);
+              return `<button type="button" class="btn sm ${on?"teal":""}" onclick="toggleLifeCue(${ci})">${esc(c)}</button>`;
+            }).join("")}</div>
+            <div class="box" style="margin-top:.75rem">
+              <b>Sample Questions from ${esc(TEACHER)}:</b><br>
+              1. <i>Who is someone important in your life?</i><br>
+              2. <i>How is she/he today? Is she/he busy?</i><br>
+              3. <i>Where is your favorite cafe or place to relax?</i><br>
+              4. <i>When are you free this weekend? Why is it a good day?</i>
+            </div>
+            <div class="speak-prompt" style="margin-top:.75rem">🗣️ Goal: Answer every question with a visible subject (<i>She is... / It is... / Because I am...</i>) — zero dropped subjects!</div>
+          </div>`}`;
+    }
+  },
+
+  /* 7: Zone 6 (46–54m · Analyze & Teach) — Practical Writing & T8 Zeroed-Context Summary */
+  {
+    z:5, tag:"STAGE 6 · WRITING", query:"hand writing notebook warm coffee desk", alt:["adult writing journal cafe","pen notebook coffee"],
+    cue:"Stage 6 (46–54 min · Analyze & Teach): Write a short 4-line note + 2 Wh- questions for Your Teacher, then toggle T8 Hide Note to speak from memory!",
+    render(){
+      const hits = countNoteBadges();
+      return `
+        <div class="card tint-sage">
+          <div class="k">STAGE 6 · PRACTICAL NOTE &amp; T8 ZEROED-CONTEXT SUMMARY <span class="pill pill-sage">Analyze &amp; Teach · Production</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h2>Write Your Real Note + 2 Wh- Questions</h2>
+            <button type="button" class="btn sm ${S.noteZeroCtx?"rust":"teal"}" onclick="S.noteZeroCtx=!S.noteZeroCtx;renderSlide(7)">${S.noteZeroCtx?"👁️ Show My Note":"🙈 Hide Note (Speak From Memory)"}</button>
+          </div>
+          <p class="sub">Write 3–4 real sentences about a person or weekend plan, PLUS 2 Wh- questions to ask ${esc(TEACHER)}.</p>
+          <div class="word-chips" id="noteBadges"></div>
+
+          ${S.noteZeroCtx ? `
+            <div class="zc-mask" style="margin-top:.65rem">
+              🎯 <b>T8 Zeroed-Context Oral Summary Active:</b> Your note is hidden! Share 2 facts aloud from memory and ask ${esc(TEACHER)} your 2 Wh- questions naturally on Zoom. Tap <i>Show My Note</i> anytime to edit.
+            </div>`
+          : `
+            <textarea class="area" style="margin-top:.55rem"
+              placeholder="Example: My sister is Elena. She isn't busy this Saturday, so we are excited! Our coffee chat is at Café Sol because it is warm and quiet. Where is your favorite cafe, Teacher? When are you free on weekends?"
+              oninput="S.noteText=this.value;updateNoteBadges();save()">${esc(S.noteText)}</textarea>
+            <div class="wrapbtns">
+              <button type="button" class="btn rust" onclick="approveNote()">✓ Check My 4 Grammar Signals</button>
+              ${S.noteText.trim() ? `<button type="button" class="btn sm teal" data-spkid="nt_s" onclick="speakNote()">🔊 Hear My Note ${wave()}</button>` : ""}
+            </div>
+            <div class="fb" id="fb-note">${S.noteApproved ? `✓ Wonderful note, ${esc(pName())}! (${hits}/4 grammar signals lit) — Now tap Hide Note above to practice speaking from memory!` : ""}</div>`}
+        </div>`;
+    }
+  },
+
+  /* 8: Zone 7 (54–60m · Transfer & Consolidate) — DEC, Calibrated 5-Item Practical Check, Check-Out & Mission */
+  {
+    z:6, tag:"STAGE 7 · CHECK-OUT", query:"warm sunlight journal cup tea calm morning", alt:["minimalist notebook flower","coffee journal morning"],
+    cue:"Stage 7 (54–60 min · Transfer & Consolidate): Review 2 Stars & 3 Upgrades, pick confidence before checking your 5-Item Practical Check, and copy your WhatsApp Mission!",
+    render(){
+      const pickedN = Object.keys(S.chkPick).length;
+      const cs = finalCheckStats();
+      const cal = classifyCalibration(S.chkConf, cs.accPct);
+      const canGrade = !S.chkDone && pickedN === FINAL_CHECK_QS.length && S.chkConf !== null;
+
+      return `
+        <div class="card tint-amber">
+          <div class="k">STAGE 7 · DELAYED ERROR CORRECTION (2 STARS &amp; 3 UPGRADES) <span class="pill pill-sage">Transfer &amp; Consolidate</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h2>2 Stars &amp; 3 Gentle Upgrades</h2>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm teal" onclick="fillFromNotes()">📋 Fill from Teacher Notes</button>
+              <button type="button" class="btn sm" onclick="loadSampleDec()">✨ Sample DEC</button>
+            </div>
+          </div>
+          <div class="row" style="margin-top:.65rem">
+            <div class="box" style="margin-top:0;border-color:var(--sage-b)">
+              <b style="color:var(--sage)">★ 2 Stars (Strong Sentences Today!)</b>
+              ${S.stars.map((st, i) => `
+                <div style="display:flex;gap:.35rem;margin-top:.45rem">
+                  <input type="text" class="field" value="${esc(st)}" placeholder="Star sentence #${i+1} from ${esc(pName())}..." oninput="S.stars[${i}]=this.value;save()">
+                  <button type="button" class="btn sm teal" data-spkid="st_${i}" onclick="speakStar(${i})">🔊 ${wave()}</button>
+                </div>`).join("")}
+            </div>
+            <div class="box" style="margin-top:0;border-color:var(--amber-b)">
+              <b style="color:var(--amber)">⬆️ 3 Upgrades (Refine Together)</b>
+              ${S.upgrades.map((u, i) => `
+                <div style="margin-top:.45rem;padding:.48rem;border-radius:10px;background:var(--surface);border:1px solid ${u.done?"var(--sage)":"var(--line)"}">
+                  <input type="text" class="field" style="min-height:38px;padding:.32rem .6rem" value="${esc(u.bad)}" placeholder="Original sentence..." oninput="S.upgrades[${i}].bad=this.value;save()">
+                  <div style="display:flex;gap:.35rem;margin-top:.32rem">
+                    <input type="text" class="field ${u.done?"ok":""}" style="min-height:38px;padding:.32rem .6rem" value="${esc(u.fixed)}" placeholder="Clean upgraded sentence..." oninput="S.upgrades[${i}].fixed=this.value;save()">
+                    <button type="button" class="btn sm ${u.done?"hit":"rust"}" onclick="toggleUpg(${i})">${u.done?"✓":"Fix"}</button>
+                    ${u.fixed.trim() ? `<button type="button" class="btn sm teal" data-spkid="up_${i}" onclick="speakUpg(${i})">🔊 ${wave()}</button>` : ""}
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.45rem">
+            <h3>Zeroed-Context 5-Item Practical Check (${pickedN} / 5 · Best Unassisted: ${S.chkBest}/5)</h3>
+            ${S.chkAssisted ? `<span class="pill pill-amber">Assisted Run (unassisted = false)</span>` : `<span class="pill pill-sage">Closed-Notes · Unassisted</span>`}
+          </div>
+          <div class="exam-grid">${FINAL_CHECK_QS.map((q, idx) => `
+            <div class="exam-item">
+              <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--teal);font-weight:800"><span>Item ${idx+1} of 5</span><span>${esc(q.area)}</span></div>
+              <div style="font-weight:700;font-size:.93rem">${esc(q.q)}</div>
+              <div class="stack" style="margin-top:.15rem">${q.opts.map((o, oi) => {
+                const pick = S.chkPick[q.id] === oi;
+                const cls = S.chkDone ? (oi===q.ok ? "hit" : (pick ? "miss" : "")) : (pick ? "amber" : "");
+                return `<button type="button" class="btn sm ${cls}" style="justify-content:flex-start;text-align:left" ${S.chkDone?"disabled":""} onclick="pickCheck('${q.id}',${oi})">${esc(o)}</button>`;
+              }).join("")}</div>
+              ${S.chkDone || S.chkAssisted ? `<div class="exam-fb" style="color:${S.chkPick[q.id]===q.ok?"var(--sage)":"var(--rose)"}">${S.chkDone?(S.chkPick[q.id]===q.ok?"✓ ":"✗ "):"💡 "}${esc(q.why)}</div>` : ""}
+            </div>`).join("")}</div>
+
+          <div class="conf-bar" style="margin-top:.8rem">
+            <strong style="font-size:.83rem;color:var(--teal)">Mandatory Pre-Check Confidence (Separate from Accuracy):</strong>
+            ${[[25,"Not Sure (25%)"],[60,"Pretty Sure (60%)"],[90,"Very Sure (90%)"]].map(c =>
+              `<button type="button" class="btn sm ${S.chkConf===c[0]?"teal":""}" ${S.chkDone?"disabled":""} onclick="S.chkConf=${c[0]};renderSlide(8)">${c[1]}</button>`
+            ).join("")}
+          </div>
+
+          <div class="wrapbtns">
+            <button type="button" class="btn rust" ${canGrade?"":"disabled"} onclick="gradeCheck()">✓ Check My Answers</button>
+            ${!S.chkDone && !S.chkAssisted ? `<button type="button" class="btn" onclick="assistCheck()">🔓 Show Explanations (Marks Assisted)</button>` : ""}
+            <button type="button" class="btn" onclick="resetCheck()">🔄 Reset Check</button>
+          </div>
+
+          ${S.chkDone ? `
+            <div class="box" style="border-color:var(--teal-b);margin-top:.7rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+              <div>
+                <b>Calibration Report (Separate Metrics):</b>
+                Pre-Check Confidence: <b style="color:var(--rust)">${S.chkConf}%</b> ·
+                Measured Accuracy: <b style="color:var(--sage)">${cs.accPct}%</b> (${cs.score}/5) ·
+                Mode: <b>${cs.unassisted ? "Unassisted ✓" : "Assisted"}</b>
+              </div>
+              <span class="pill ${cal.pill}">${esc(cal.label)}</span>
+              <div style="width:100%;font-size:.84rem;color:var(--muted)">${esc(cal.note)}</div>
+            </div>` : ""}
+        </div>
+
+        <div class="card tint-teal">
+          <h3>${esc(pName())}'s Check-Out &amp; Comfort Reflection</h3>
+          <label style="display:block;font-size:.83rem;font-weight:800;color:var(--teal);margin-top:.35rem">Exit Question — Write 1 real Wh- question for ${esc(TEACHER)}:</label>
+          <input type="text" class="field" value="${esc(S.exitQ)}" placeholder="e.g., Where is your favorite coffee shop, Teacher?" oninput="S.exitQ=this.value;save()" style="margin-top:.28rem">
+          <div style="font-size:.83rem;font-weight:800;color:var(--muted);margin-top:.65rem">How comfortable did today feel? (1 Very Easy → 3 Just Right → 5 Challenging):</div>
+          <div class="wrapbtns">${[1,2,3,4,5].map(n => `<button type="button" class="btn sm ${S.rate===n?"rust":""}" onclick="S.rate=${n};chime('good');renderSlide(8)">${n}</button>`).join("")}</div>
+          <div style="font-size:.83rem;font-weight:800;color:var(--sage);margin-top:.65rem">Today I Can (Tap what feels ready!):</div>
+          <div class="wrapbtns">${CANDOS.map((c, ci) => {
+            const on = S.candos.includes(ci);
+            return `<button type="button" class="btn sm ${on?"hit":""}" style="font-size:.8rem" onclick="toggleCan(${ci})">${on?"✓ ":""}${esc(c)}</button>`;
+          }).join("")}</div>
+        </div>
+
+        <div class="card tint-rust">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h3>📋 Independent WhatsApp &amp; Notebook Mission (Before Lesson 3)</h3>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm rust" onclick="copyMission()">${S.hwCopied?"✓ Copied!":"📋 Copy Mission"}</button>
+              ${navigator.share ? `<button type="button" class="btn sm teal" onclick="shareMission()">📤 Share</button>` : ""}
+              <button type="button" class="btn sm" onclick="openSummary()">🖨️ Mastery Summary</button>
+            </div>
+          </div>
+          <div class="box" style="line-height:1.68">
+            <b>Delivery:</b> ${esc(S.deliverTo)}<br><br>
+            <b>1. Notebook Practice (5 Short Q &amp; A Pairs — 100% Independent):</b><br>
+            Write 1 question + 1 full-sentence answer using <b>is / are</b> for each of the 5 Wh- words about real people or plans in your week:<br>
+            • <b>Who</b> is...? · <b>What</b> is...? · <b>Where</b> is...? · <b>When</b> is...? · <b>Why</b> is/are...? (Answer with <i>Because + subject + am/is/are</i>!)<br><br>
+            <b>2. 45-Second Voice Note on WhatsApp:</b><br>
+            • Ask ${esc(TEACHER)} 3 real Wh- questions (e.g., <i>Where is...? / When is...? / How is...? / Why is...?</i>).<br>
+            • Keep the verb right after the Wh- word (<i>Where IS...?</i>) and glide your voice gently down (↘) at the end!
+          </div>
+          ${S.hwFail ? `<div class="box" style="user-select:text;white-space:pre-line;font-size:.84rem">${esc(missionTxt())}</div>` : ""}
+        </div>`;
+    }
+  }
+];
+
+/* ================= BUILD DECK & RENDER ENGINE ================= */
+const deck = document.getElementById("deck");
+const slideEls = SLIDES.map((s, i) => {
+  const sec = document.createElement("section");
+  sec.className = "sd";
+  sec.id = "slide-" + i;
+  deck.appendChild(sec);
+  return sec;
+});
+
+function renderSlide(idx){
+  idx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  if(idx !== 1) stopSeq();
+  S.slide = idx;
+  const s = SLIDES[idx];
+  const el = slideEls[idx];
+  el.innerHTML = `<div class="body">${s.render()}</div>`;
+  const first = el.querySelector(".body > .card");
+  if(s.tag && first){
+    first.classList.add("has-hero");
+    const fig = document.createElement("figure");
+    fig.className = "ph";
+    fig.innerHTML = `<div class="img-card" onclick="openHeroLightbox(${idx})" role="button" tabindex="0" aria-label="Enlarge banner photo"><span class="badge-tag">${esc(s.tag)}</span><img id="hero-img-${idx}" alt="${esc(s.tag)}" decoding="async"></div><figcaption id="hero-cap-${idx}">Loading photo...</figcaption>`;
+    first.appendChild(fig);
+  }
+  slideEls.forEach((sl, i) => sl.classList.toggle("on", i === idx));
+  document.getElementById("cueText").textContent = subP(s.cue);
+  updateHUD();
+  loadHeroPhoto(idx);
+  if(idx === 1) loadNamedPhoto("invBannerImg", "warm restaurant dinner candles wine coffee table", ["cozy cafe dinner evening"], null);
+  if(idx === 4){
+    const list = filteredFlashCards(), c = list[Math.max(0, Math.min(list.length - 1, S.fcIdx))] || list[0];
+    if(c) loadNamedPhoto("fcActiveImg", c.query, c.alt, "fcActiveCredit");
+  }
+  if(idx === 7) updateNoteBadges();
+  save();
+}
+
+function go(dir){
+  if(!document.getElementById("ov").hidden || !document.getElementById("lb").hidden) return;
+  const next = Math.max(0, Math.min(SLIDES.length - 1, S.slide + dir));
+  if(next !== S.slide){
+    if(audioOK) try{ window.speechSynthesis.cancel(); }catch(e){}
+    clrSpk();
+    renderSlide(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+/* ================= INTERACTIVE HANDLERS (XSS-SAFE & ANTI-GOODHART) ================= */
+window.speakWelcome = function(){ speak(`Hello ${pName()}! Welcome back to Restart Lesson 2B. Let's practice asking and answering questions together.`, "hi_btn"); };
+window.speakRepeat = function(){ speak("Sorry, can you repeat that, please?", "rep_btn"); };
+window.setDelayDays = function(v){ S.delayDays = Math.max(0, Math.min(60, parseInt(v, 10) || 0)); save(); };
+window.setRetConf = function(pct){ S.retConf = pct; chime("good"); renderSlide(0); };
+
+window.checkRet = function(id){
+  if(S.retConf === null){ showToast("Please pick your confidence (25% / 60% / 90%) first!"); return; }
+  const r = RETRIEVAL.find(x => x.id === id); if(!r || S.retOk[id] === "hit" || S.retOk[id] === "assisted") return;
+  const v = clean(S.retIn[id]).replace(/[.!?]+$/,"");
+  if(!v){ showToast("Say the fix aloud first, then type it — or click Show Model!"); return; }
+  const ok = v === clean(r.ans) || v === clean(r.shortAns) || (id === "r1" && (v === "is not" || v === "my sister is not busy today"));
+  if(ok){
+    S.retOk[id] = S.retAssisted[id] ? "assisted" : "hit";
+    if(retStats().unassistedHits >= 1) markMilestone("m_ret");
+    chime("good"); renderSlide(0);
+  }else{
+    S.retOk[id] = "miss"; chime("err"); renderSlide(0);
+  }
+};
+window.revealRet = function(id){
+  if(S.retConf === null){ showToast("Pick your confidence first so self-calibration stays accurate!"); return; }
+  S.retAssisted[id] = true; S.retOk[id] = "assisted"; chime("good"); renderSlide(0);
+};
+
+window.flipCompass = function(id){
+  S.compFlip[id] = !S.compFlip[id];
+  if(COMPASS.every(c => !!S.compFlip[c.id])) markMilestone("m_compass");
+  chime("good"); renderSlide(0);
+};
+window.speakCompass = function(ci){ const c = COMPASS[ci]; if(c) speak(c.say, "cmp_" + ci); };
+
+/* Zone 2 Handlers */
+window.togglePlayAll = function(){
+  if(seqIdx >= 0){ stopSeq(); if(audioOK) try{ window.speechSynthesis.cancel(); }catch(e){} clrSpk(); }
+  else { seqIdx = 0; playChatNext(); }
+};
+window.speakInviteLine = function(ci){ const c = INVITE_CHAT[ci]; if(!c) return; stopSeq(); speak(c.say, "chat_" + ci, null, c.pitch); };
+window.pickGist = function(ans){
+  S.gist = ans; chime(ans==="ok" ? "good" : "err");
+  if(ans === "ok") markMilestone("m_gist");
+  renderSlide(1);
+};
+window.pickInvMatch = function(mid, wh){
+  S.invPick[mid] = wh;
+  const m = INVITE_MATCHES.find(x => x.id === mid);
+  const ok = m && m.ok === wh;
+  chime(ok ? "good" : "err");
+  if(INVITE_MATCHES.every(x => S.invPick[x.id] === x.ok)) markMilestone("m_invite");
+  renderSlide(1);
+};
+window.speakInviteMatch = function(mi){ const m = INVITE_MATCHES[mi]; if(m) speak(m.say, "im_" + mi); };
+window.pickDisc = function(idx, oi){
+  S.disc[idx] = oi;
+  const ok = DISCOVERY[idx].ans === oi;
+  chime(ok ? "good" : "err");
+  if(DISCOVERY.every((d, i) => S.disc[i] === d.ans)) markMilestone("m_disc");
+  renderSlide(2);
+};
+
+/* Zone 3 Handlers (Mirror Studio & Flash-Deck) */
+window.setMirror = function(k, val){
+  if(k === "mode") S.mirMode = val;
+  else if(k === "wh") S.mirWh = val;
+  else if(k === "subj") S.mirSubj = Number(val);
+  S.mirBlind = false;
+  if(S.mirMode === "yn" || S.mirMode === "wh") markMilestone("m_mirror");
+  renderSlide(3);
+};
+window.speakMirror = function(part){
+  const pair = buildMirrorPair();
+  if(part === "q") speak(pair.qSay, "mq_say");
+  else if(part === "a") speak(pair.aSay, "ma_say");
+  else speak(pair.bothSay, "mb_say");
+};
+window.speakPron = function(pi){ const p = PRON_PAIRS[pi]; if(p) speak(p.say, "pp_" + pi); };
+
+window.setFcCat = function(cat){ S.fcCat = cat; S.fcIdx = 0; S.fcFlipped = false; renderSlide(4); };
+window.flipFlashCard = function(){
+  const list = filteredFlashCards(), c = list[S.fcIdx];
+  S.fcFlipped = !S.fcFlipped;
+  if(S.fcFlipped && c){
+    S.fcSeen[c.id] = 1;
+    if(Object.keys(S.fcSeen).length >= 6) markMilestone("m_deck");
+    chime("good");
+  }
+  renderSlide(4);
+};
+window.stepFlashCard = function(d){
+  const list = filteredFlashCards();
+  S.fcIdx = Math.max(0, Math.min(list.length - 1, S.fcIdx + d));
+  S.fcFlipped = false; renderSlide(4);
+};
+window.speakFlashCard = function(){
+  const list = filteredFlashCards(), c = list[S.fcIdx];
+  if(c) speak(`${c.q} ${c.a}`, "fc_say");
+};
+
+/* Zone 4 Handlers (Tap-the-Error SMS & Answer-First Builder) */
+window.hintMsg = function(mid){
+  S.msgHint[mid] = true; S.msgAssisted[mid] = true;
+  chime("good"); renderSlide(5);
+};
+window.tapMsgPill = function(mid, wi){
+  const m = MSG_ERRORS.find(x => x.id === mid); if(!m || S.msgSolved[mid]) return;
+  S.msgPicked[mid] = wi;
+  if(wi === m.badIdx) chime("good");
+  else { chime("err"); showToast("That part looks fine — tap the phrase that needs fixing!"); }
+  renderSlide(5);
+};
+window.pickMsgRepair = function(mid, ci){
+  const m = MSG_ERRORS.find(x => x.id === mid); if(!m || S.msgSolved[mid]) return;
+  if(ci === m.ok){
+    S.msgSolved[mid] = true; chime("done");
+    if(MSG_ERRORS.every(x => !!S.msgSolved[x.id])) markMilestone("m_sms");
+  }else{
+    S.msgHint[mid] = true; chime("err");
+    showToast("Not quite — read the clue and try again!");
+  }
+  renderSlide(5);
+};
+window.speakMsg = function(mi){ const m = MSG_ERRORS[mi]; if(m) speak(m.say, "msg_" + mi); };
+
+window.setAf = function(aid, field, val){
+  if(S.afSolved[aid]) return;
+  if(field === "wh") S.afWh[aid] = val; else S.afBe[aid] = val;
+  renderSlide(5);
+};
+window.checkAf = function(aid){
+  const a = ANS_FIRST.find(x => x.id === aid); if(!a || S.afSolved[aid]) return;
+  if(!S.afWh[aid] || !S.afBe[aid]){ showToast("Pick both a Wh- word and is/are first!"); return; }
+  if(S.afWh[aid] === a.okWh && S.afBe[aid] === a.okBe){
+    S.afSolved[aid] = true; chime("done");
+    if(ANS_FIRST.every(x => !!S.afSolved[x.id])) markMilestone("m_af");
+    renderSlide(5);
+  }else{
+    chime("err");
+    showToast(S.afWh[aid] !== a.okWh ? "Check the meaning of the answer (Person / Place / Time / Reason / Feeling)!" : "Check IS (singular) vs. ARE (you / plural)!");
+  }
+};
+window.speakAf = function(ai){ const a = ANS_FIRST[ai]; if(a) speak(a.say, "af_" + ai); };
+
+/* Zone 5 Handlers (Roleplay Ticket & Real-Life Cues) */
+window.toggleTicketSlot = function(sid){
+  S.rpStamped[sid] = !S.rpStamped[sid];
+  if(S.rpStamped[sid]) chime("good");
+  if(TICKET_SLOTS.every(x => !!S.rpStamped[x.id])){ markMilestone("m_roleplay"); chime("done"); }
+  renderSlide(6);
+};
+window.toggleLifeCue = function(ci){
+  const c = LIFE_CUES[ci]; if(!c) return;
+  const i = S.rpCuePicked.indexOf(c);
+  if(i >= 0) S.rpCuePicked.splice(i, 1); else S.rpCuePicked.push(c);
+  renderSlide(6);
+};
+
+/* Zone 6 Handlers (Practical Writing & T8 Zeroed-Context Summary) */
+const NOTE_BADGES = [
+  { lbl:"2+ Different Wh- Words", test: t => { const m = (t.match(/\b(who|what|where|when|why|how)\b/gi) || []).map(x => x.toLowerCase()); return new Set(m).size >= 2; } },
+  { lbl:"Clean Wh- + is/are Order", test: t => /\b(who|what|where|when|why|how)\s+(am|is|are)\b/i.test(t) },
+  { lbl:"Full Subject + am/is/are", test: t => /\b(i\s+am|i'm|she\s+is|she's|he\s+is|he's|it\s+is|it's|we\s+are|we're|they\s+are|they're|sister\s+is|mom\s+is|friend\s+is|meeting\s+is|chat\s+is|dinner\s+is)\b/i.test(t) },
+  { lbl:"Negative or Because + Subject", test: t => /\b(isn't|is not|aren't|are not|i'm not|am not|because\s+(i|you|he|she|it|we|they|my|our))\b/i.test(t) }
+];
+function countNoteBadges(){
+  const t = S.noteText || "";
+  return NOTE_BADGES.reduce((acc, b) => acc + (b.test(t) ? 1 : 0), 0);
+}
+window.updateNoteBadges = function(){
+  const box = document.getElementById("noteBadges"); if(!box) return 0;
+  const t = S.noteText || "";
+  let hits = 0;
+  box.innerHTML = NOTE_BADGES.map(b => { const ok = b.test(t); if(ok) hits++; return `<span class="wchip ${ok?"used":""}">${ok?"✓ ":""}${esc(b.lbl)}</span>`; }).join("");
+  return hits;
+};
+window.approveNote = function(){
+  const hits = updateNoteBadges(), fb = document.getElementById("fb-note");
+  if(hits < 3){
+    chime("err");
+    if(fb){ fb.className = "fb bad"; fb.textContent = `${hits} / 4 signals lit — include 2 Wh- questions (Wh- + is/are), full subjects, and a negative or 'because + subject'!`; }
+    return;
+  }
+  S.noteApproved = true;
+  markMilestone("m_writing");
+  chime("done");
+  if(fb){ fb.className = "fb ok"; fb.textContent = `✓ Wonderful note, ${pName()}! (${hits}/4 grammar signals lit) — Now tap Hide Note above to practice speaking from memory!`; }
+  updateHUD(); save();
+};
+window.speakNote = function(){ if(S.noteText.trim()) speak(S.noteText, "nt_s"); };
+
+/* Zone 7 Handlers (DEC, Calibrated 5-Item Practical Check, Check-Out & Summary) */
+window.fillFromNotes = function(){
+  S.stars[0] = S.notes.stars[0] || ""; S.stars[1] = S.notes.stars[1] || "";
+  for(let i=0;i<3;i++) S.upgrades[i] = { bad: S.notes.ups[i] || "", fixed:"", done:false };
+  renderSlide(8);
+};
+window.loadSampleDec = function(){
+  S.stars = ["Where is the cafe? — It is downtown near the park!", "My sister isn't busy on Saturday because it is her day off!"];
+  S.upgrades = [
+    { bad:"Where the cafe is?", fixed:"", done:false },
+    { bad:"Why you are happy?", fixed:"", done:false },
+    { bad:"Because is her birthday.", fixed:"", done:false }
+  ];
+  renderSlide(8);
+};
+window.speakStar = function(i){ if(S.stars[i]) speak(S.stars[i], "st_" + i); };
+window.speakUpg = function(i){ if(S.upgrades[i] && S.upgrades[i].fixed) speak(S.upgrades[i].fixed, "up_" + i); };
+window.toggleUpg = function(i){
+  if(!S.upgrades[i].done && !S.upgrades[i].fixed.trim()){ showToast("Type the clean upgraded sentence first!"); return; }
+  S.upgrades[i].done = !S.upgrades[i].done;
+  if(S.upgrades[i].done) chime("good");
+  renderSlide(8);
+};
+
+window.pickCheck = function(qid, oi){ if(S.chkDone) return; S.chkPick[qid] = oi; renderSlide(8); };
+window.assistCheck = function(){
+  S.chkAssisted = true; chime("good");
+  showToast("Explanations shown (C09) — this run is now marked assisted.");
+  renderSlide(8);
+};
+window.gradeCheck = function(){
+  if(Object.keys(S.chkPick).length < FINAL_CHECK_QS.length){ showToast("Answer all 5 items first!"); return; }
+  if(S.chkConf === null){ showToast("Pick your pre-check confidence (25% / 60% / 90%) first!"); return; }
+  S.chkDone = true;
+  const cs = finalCheckStats();
+  if(!S.chkAssisted){
+    if(cs.score > S.chkBest) S.chkBest = cs.score;
+    if(cs.score >= 4) markMilestone("m_final");
+  }
+  chime(cs.score >= 4 ? "done" : "good");
+  renderSlide(8);
+};
+window.resetCheck = function(){
+  S.chkPick = {}; S.chkDone = false; S.chkConf = null; S.chkAssisted = false;
+  renderSlide(8);
+};
+window.toggleCan = function(ci){
+  const i = S.candos.indexOf(ci);
+  if(i >= 0) S.candos.splice(i, 1); else S.candos.push(ci);
+  chime("good"); renderSlide(8);
+};
+
+function missionTxt(){
+  return `English Language Academy — Restart Lesson 2B Mission (${pName()}):\nDELIVERY: ${S.deliverTo}\n\n1. NOTEBOOK PRACTICE (5 Short Q & A Pairs — Independent):\nWrite 1 question + 1 full-sentence answer using is / are for each Wh- word about real people or plans in your week:\n• Who is...? · What is...? · Where is...? · When is...? · Why is/are...? (Answer with Because + subject + am/is/are!)\n\n2. 45-SECOND VOICE NOTE ON WHATSAPP:\n• Ask ${TEACHER} 3 real Wh- questions (Where is...? / When is...? / How is...? / Why is...?).\n• Keep the verb right after the Wh- word (Where IS...?) and glide your voice gently down at the end!`;
+}
+window.copyMission = function(){
+  const txt = missionTxt();
+  const done = ok => { S.hwCopied = ok; S.hwFail = !ok; if(ok){ chime("done"); showToast("Mission copied for WhatsApp!"); } renderSlide(8); };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(()=>done(true), ()=>done(false));
+  else {
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    let ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+    ta.remove(); done(ok);
+  }
+};
+window.shareMission = function(){ if(navigator.share) navigator.share({ title:"ELA Restart Lesson 2B Mission", text:missionTxt() }).catch(()=>{}); };
+
+window.openSummary = function(){
+  const dt = new Date().toLocaleDateString("en-US", { year:"numeric", month:"long", day:"numeric" });
+  const cs = finalCheckStats(), cal = classifyCalibration(S.chkConf, cs.accPct);
+  document.getElementById("ovbox").innerHTML = `
+    <div class="cert">
+      <h2>English Language Academy · Mastery Summary</h2>
+      <p style="font-size:1.08rem;margin:.35rem 0 .85rem">Restart Lesson 2B · Prepared for <b>${esc(pName())}</b></p>
+      <div style="line-height:1.75;font-size:.96rem">
+        &bull; <b>Core Focus:</b> Asking &amp; Answering with <i>Who, What, Where, When, Why &amp; How</i> using <i>to be</i> (<i>am / is / are</i>)<br>
+        &bull; <b>Key Habits Practiced:</b> Wh- + <i>is/are</i> + subject word order, full-subject answers (<i>Because it is...</i>), and rising (↗) vs. falling (↘) question melody<br>
+        &bull; <b>Lesson Milestones Completed:</b> <b>${milestoneCount()} / ${TOTAL_MILESTONES}</b> &middot; Practical Check Best (Unassisted): <b>${S.chkBest} / 5</b> (${esc(cal.label)})
+      </div>
+      <p style="margin-top:1rem;font-size:.9rem;color:#57534E">Completed on ${esc(dt)} &middot; ${esc(TEACHER)}</p>
+      <div class="no-print wrapbtns" style="margin-top:1rem">
+        <button type="button" class="btn sm teal" onclick="window.print()">🖨️ Print Summary</button>
+        <button type="button" class="btn sm rust" onclick="closeOv()">Close</button>
+      </div>
+    </div>`;
+  document.getElementById("ov").hidden = false;
+};
+window.closeOv = function(){ document.getElementById("ov").hidden = true; };
+document.getElementById("ov").addEventListener("click", e => { if(e.target.id === "ov") closeOv(); });
+
+/* ================= GCB-001(d) DERIVED-ONLY PROGRESS EXPORT ================= */
+function buildDerivedProgressPayload(){
+  const rs = retStats(), rCal = classifyCalibration(S.retConf, rs.accPct);
+  const cs = finalCheckStats(), cCal = classifyCalibration(S.chkConf, cs.accPct);
+  const msgSolvedN = MSG_ERRORS.filter(m => !!S.msgSolved[m.id]).length;
+  const msgAssistedN = MSG_ERRORS.filter(m => S.msgSolved[m.id] && S.msgAssisted[m.id]).length;
+  /* Strictly derived symbolic metrics ONLY — zero learner name, zero raw prose */
+  return {
+    schema: "ELA-RESTART-L2B-DERIVED-1",
+    epistemic_tag: "REGULARIZER_ONLY",
+    governance: "GCB-001(d) derived-only · human-initiated export · zero raw prose or PII",
+    exported_at: new Date().toISOString(),
+    lesson_id: "ELA-RESTART-L2B",
+    support_level: S.lvl,
+    delay_days_since_l2: Number(S.delayDays) || 0,
+    elapsed_sec: Math.floor(clkElapsedMs() / 1000),
+    milestones_completed: milestoneCount(),
+    milestones_total: TOTAL_MILESTONES,
+    stage1_delayed_retrieval: {
+      pre_reveal_confidence_pct: S.retConf,
+      unassisted_hits: rs.unassistedHits,
+      assisted_count: rs.assistedCount,
+      total: RETRIEVAL.length,
+      unassisted_accuracy_pct: rs.accPct,
+      calibration_quadrant: rCal.code
+    },
+    stage1_compass_flipped: COMPASS.filter(c => !!S.compFlip[c.id]).length,
+    stage2_invite_matches_solved: INVITE_MATCHES.filter(m => S.invPick[m.id] === m.ok).length,
+    stage2_discovery_solved: DISCOVERY.filter((d, i) => S.disc[i] === d.ans).length,
+    stage3_flashcards_seen: Object.keys(S.fcSeen).length,
+    stage4_message_editor: {
+      solved: msgSolvedN,
+      unassisted_solved: msgSolvedN - msgAssistedN,
+      assisted_count: msgAssistedN,
+      total: MSG_ERRORS.length
+    },
+    stage4_answer_first_solved: ANS_FIRST.filter(a => !!S.afSolved[a.id]).length,
+    stage5_ticket_slots_stamped: TICKET_SLOTS.filter(s => !!S.rpStamped[s.id]).length,
+    stage6_writing_signals_lit: countNoteBadges(),
+    stage7_practical_check: {
+      done: S.chkDone,
+      unassisted: cs.unassisted,
+      pre_check_confidence_pct: S.chkConf,
+      score: S.chkDone ? cs.score : null,
+      total: FINAL_CHECK_QS.length,
+      accuracy_pct: cs.accPct,
+      unassisted_best_score: S.chkBest,
+      calibration_quadrant: cCal.code
+    },
+    checkout_derived: {
+      comfort_rating_1_to_5: S.rate,
+      candos_count: S.candos.length,
+      candos_indices: S.candos.slice()
+    }
+  };
+}
+
+window.exportDerivedJson = function(){
+  const payload = buildDerivedProgressPayload();
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ela_restart_l2b_derived_progress.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+  chime("done");
+  showToast("Downloaded derived progress JSON (zero raw learner text or PII).");
+};
+
+/* ================= LIGHTBOX, SETTINGS & TEACHER CONSOLE ================= */
+window.openHeroLightbox = function(idx){
+  const s = SLIDES[idx], img = document.getElementById("hero-img-" + idx), cap = document.getElementById("hero-cap-" + idx);
+  document.getElementById("lbTerm").textContent = s.tag || "Lesson 2B";
+  document.getElementById("lbSyl").textContent = `Slide ${idx + 1} of ${SLIDES.length} · ${ZONES[s.z].phase}`;
+  document.getElementById("lbDef").textContent = subP(s.cue);
+  const lbImg = document.getElementById("lbImg");
+  if(img && img.src && !img.src.startsWith("data:")){ lbImg.src = img.src; lbImg.hidden = false; }
+  else { lbImg.removeAttribute("src"); lbImg.hidden = true; }
+  document.getElementById("lbCredit").innerHTML = cap ? cap.innerHTML : "";
+  document.getElementById("lb").hidden = false;
+};
+window.closeLb = function(){ document.getElementById("lb").hidden = true; };
+document.getElementById("lb").addEventListener("click", e => { if(e.target.id === "lb") closeLb(); });
+
+window.toggleSettingsPop = function(){
+  const p = document.getElementById("settingsPop"), b = document.getElementById("gearBtn");
+  p.hidden = !p.hidden; b.setAttribute("aria-expanded", p.hidden ? "false" : "true");
+};
+window.setLearnerName = function(val){ S.name = val.slice(0,18); updateHUD(); save(); };
+window.setLevel = function(lv){ S.lvl = lv; chime("good"); renderSlide(S.slide); };
+window.toggleSlow = function(){ S.slow = !S.slow; updateHUD(); save(); };
+window.toggleSfx = function(){ S.sfx = !S.sfx; if(S.sfx) chime("good"); updateHUD(); save(); };
+window.toggleEvening = function(){ S.evening = !S.evening; document.body.classList.toggle("evening", S.evening); updateHUD(); save(); };
+window.toggleCalm = function(){ S.calm = !S.calm; document.body.classList.toggle("calm", S.calm); updateHUD(); save(); };
+window.toggleEs = function(){ S.es = !S.es; renderSlide(S.slide); };
+
+let clkInterval = null;
+function clkElapsedMs(){ return S.clkAcc + (S.clkT0 ? (Date.now() - S.clkT0) : 0); }
+function clkSummary(){
+  const e = clkElapsedMs(), z = SLIDES[S.slide].z, tg = STAGE_END_MIN[z] || 60, diff = Math.round((tg*60000 - e)/1000);
+  return `<b>${fmtT(e/1000)} elapsed</b> · Stage ${z+1} (${ZONES[z].phase}) target ${tg}:00 · ` +
+    (diff >= 0 ? `<span class="t-ahead">Ahead ${fmtT(diff)}</span>` : `<span class="t-behind">Behind ${fmtT(-diff)}</span>`);
+}
+function renderTutorPanel(){
+  const tp = document.getElementById("tp"); if(!tp || tp.hidden) return;
+  const run = !!S.clkT0, tb = S.tTab || "clock";
+  const snap = buildDerivedProgressPayload();
+  tp.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Teacher Console (60 min · 1-on-1)</h3>
+      <button type="button" class="btn sm" onclick="toggleTutorPanel()">Close</button>
+    </div>
+    <div class="wrapbtns" style="margin-top:.5rem">
+      <button type="button" class="btn sm ${tb==="clock"?"rust":""}" onclick="S.tTab='clock';renderTutorPanel()">⏱️ Clock</button>
+      <button type="button" class="btn sm ${tb==="notes"?"rust":""}" onclick="S.tTab='notes';renderTutorPanel()">★ DEC</button>
+      <button type="button" class="btn sm ${tb==="coach"?"rust":""}" onclick="S.tTab='coach';renderTutorPanel()">🤝 Coaching</button>
+      <button type="button" class="btn sm ${tb==="export"?"rust":""}" onclick="S.tTab='export';renderTutorPanel()">📊 Export</button>
+    </div>
+    ${tb === "clock" ? `
+      <div class="box" style="margin-top:.65rem">
+        <div id="tClkLine" style="font-size:.86rem;margin-bottom:.5rem">${clkSummary()}</div>
+        <div class="wrapbtns" style="margin-top:.35rem">
+          <button type="button" class="btn sm teal" onclick="tToggleClk()">${run?"⏸️ Pause":"▶ Start"}</button>
+          <button type="button" class="btn sm" onclick="S.clkAcc=0;S.clkT0=0;save();renderTutorPanel()">Reset Clock</button>
+          <button type="button" class="btn sm miss" onclick="resetAll()">Reset Lesson</button>
+        </div>
+      </div>
+      <div class="box" style="border-color:var(--amber-b);background:var(--amber-s);margin-top:.65rem;font-size:.82rem;line-height:1.48">
+        <b>Cut Order If Running Behind:</b><br>
+        1) Stage 1: Keep Recall + Compass (skip 2nd audio replay)<br>
+        2) Stage 2: Keep Voicemail + 5 Reverse Matches + Puzzles #1–#2<br>
+        3) Stage 3: Build 3 Mirror pairs + 6 Wh- Flashcards (save Answer Anchors &amp; Bonus for home)<br>
+        4) Stage 4: Fix Messages #1–#4 + Build 3 Answer-First questions<br>
+        5) Stage 5: Complete Roleplay A Ticket (do 2 verbal Qs from Roleplay B)<br>
+        6) Stage 6: 3-line written note + 1-min T8 Zeroed-Context oral summary<br>
+        <b>NEVER CUT:</b> Stage 7 DEC, Calibrated 5-Item Practical Check &amp; WhatsApp Mission!
+      </div>`
+    : tb === "notes" ? `
+      <div class="box" style="margin-top:.65rem">
+        <label style="font-size:.78rem;font-weight:800">WhatsApp Delivery Note:</label>
+        <input type="text" class="field" value="${esc(S.deliverTo)}" oninput="S.deliverTo=this.value;save()" style="min-height:38px;margin:.25rem 0 .55rem">
+        <label style="font-size:.78rem;font-weight:800">Capture Live Star or Upgrade:</label>
+        <input type="text" class="field" id="tNoteIn" placeholder="Type live sentence..." style="min-height:38px;margin:.25rem 0">
+        <div class="wrapbtns" style="margin-top:.35rem">
+          <button type="button" class="btn sm teal" onclick="tAddNote('star')">★ Add Star</button>
+          <button type="button" class="btn sm rust" onclick="tAddNote('up')">⬆ Add Upgrade</button>
+        </div>
+        ${S.notes.stars.map((n, i) => `<div class="tnr"><span>★ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:28px;padding:2px 8px" onclick="S.notes.stars.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+        ${S.notes.ups.map((n, i) => `<div class="tnr"><span>⬆ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:28px;padding:2px 8px" onclick="S.notes.ups.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+      </div>`
+    : tb === "coach" ? `
+      <div class="box" style="border-color:var(--teal-b);background:var(--teal-s);margin-top:.65rem;font-size:.82rem;line-height:1.52">
+        <b>Adult 1-on-1 Coaching Guide (${esc(pName())}):</b><br>
+        &bull; <b>4–5 Second Wait Time:</b> Hold comfortable silence after asking a Wh- question so she can retrieve the word order without pressure.<br>
+        &bull; <b>Gentle Recast for Word Order:</b> If she says <i>"Where the cafe is?"</i>, smile and echo smoothly: <i>"Yes — Where IS the cafe? Let's say it together: Where is the cafe?"</i><br>
+        &bull; <b>Strict TO BE Scope:</b> Hold <i>do/does</i> action questions for Lesson 3 so <i>Wh- + am/is/are</i> locks in cleanly first.
+      </div>`
+    : `
+      <div class="box" style="border-color:var(--sage-b);background:var(--sage-s);margin-top:.65rem;font-size:.82rem;line-height:1.5">
+        <b>GCB-001(d) Derived-Only Progress Export</b><br>
+        Downloads strictly symbolic progress metrics ONLY (scores, unassisted counts, pre-check confidence, calibration quadrants, delay days). <b>Zero raw learner prose or learner name</b> is exported.<br><br>
+        &bull; <b>Delay Days:</b> ${snap.delay_days_since_l2}d · <b>Milestones:</b> ${snap.milestones_completed}/${snap.milestones_total}<br>
+        &bull; <b>Stage 1 Recall:</b> ${snap.stage1_delayed_retrieval.unassisted_hits}/${snap.stage1_delayed_retrieval.total} unassisted (${esc(snap.stage1_delayed_retrieval.calibration_quadrant)})<br>
+        &bull; <b>Stage 4 Messages:</b> ${snap.stage4_message_editor.unassisted_solved}/${snap.stage4_message_editor.total} unassisted (${snap.stage4_message_editor.assisted_count} assisted)<br>
+        &bull; <b>Stage 7 Check:</b> ${snap.stage7_practical_check.done ? (snap.stage7_practical_check.score + "/5 · " + esc(snap.stage7_practical_check.calibration_quadrant)) : "Not checked yet"}<br>
+        <div class="wrapbtns" style="margin-top:.6rem">
+          <button type="button" class="btn sm teal" onclick="exportDerivedJson()">⬇️ Export Derived Progress JSON</button>
+        </div>
+      </div>`}`;
+}
+window.toggleTutorPanel = function(){
+  const tp = document.getElementById("tp"); tp.hidden = !tp.hidden;
+  if(!tp.hidden){ renderTutorPanel(); if(!clkInterval) clkInterval = setInterval(()=>{ const el = document.getElementById("tClkLine"); if(el) el.innerHTML = clkSummary(); }, 1000); }
+  else if(clkInterval){ clearInterval(clkInterval); clkInterval = null; }
+};
+window.tToggleClk = function(){ if(S.clkT0){ S.clkAcc += (Date.now()-S.clkT0); S.clkT0 = 0; } else S.clkT0 = Date.now(); save(); renderTutorPanel(); };
+window.tAddNote = function(kind){
+  const el = document.getElementById("tNoteIn"); if(!el || !el.value.trim()) return;
+  const arr = kind==="star" ? S.notes.stars : S.notes.ups;
+  if(arr.length >= 10) arr.shift();
+  arr.push(el.value.trim()); el.value = ""; save(); renderTutorPanel();
+};
+window.resetAll = function(){ if(!confirm(`Reset all Lesson 2B progress for ${pName()}?`)) return; localStorage.removeItem(STORE); location.reload(); };
+
+/* ================= HUD, GLOBAL EVENTS & BOOT ================= */
+function updateHUD(){
+  document.getElementById("mileCount").textContent = `${milestoneCount()} / ${TOTAL_MILESTONES}`;
+  document.getElementById("slideNum").textContent = `${S.slide+1} / ${SLIDES.length}`;
+  document.getElementById("mSlideNum").textContent = `${S.slide+1}/${SLIDES.length}`;
+  document.getElementById("bar").style.width = ((S.slide+1)/SLIDES.length*100) + "%";
+  document.getElementById("hdrSub").textContent = `Restart Lesson 2B · ${ZONES[SLIDES[S.slide].z].n}`;
+  document.getElementById("pillTxt").textContent = `${pName()} · L${S.lvl}`;
+  [1,2,3].forEach(n => document.getElementById("l"+n).classList.toggle("on", S.lvl===n));
+  const sb = document.getElementById("slowBtn"); sb.textContent = `🐢 Slow: ${S.slow?"On":"Off"}`; sb.classList.toggle("on", S.slow);
+  const xb = document.getElementById("sfxBtn"); xb.textContent = `🔔 Chimes: ${S.sfx?"On":"Off"}`; xb.classList.toggle("on", S.sfx);
+  const tb = document.getElementById("themeBtn"); tb.textContent = S.evening ? "☀️ Morning" : "🌙 Evening"; tb.classList.toggle("on", S.evening);
+  const cb = document.getElementById("calmBtn"); cb.textContent = S.calm ? "🌿 Calm" : "🌿 Motion"; cb.classList.toggle("on", S.calm);
+  const eb = document.getElementById("esBtn"); eb.textContent = `🇲🇽 Español: ${S.es?"On":"Off"}`; eb.classList.toggle("on", S.es);
+
+  const atStart = S.slide === 0, atEnd = S.slide === SLIDES.length - 1;
+  ["backBtn","mBackBtn"].forEach(id => document.getElementById(id).disabled = atStart);
+  ["nextBtn","mNextBtn"].forEach(id => document.getElementById(id).disabled = atEnd);
+  const curZ = SLIDES[S.slide].z;
+  document.getElementById("ribbon").innerHTML = ZONES.map((zn, i) =>
+    `<button type="button" class="rpip ${i<curZ?"done":(i===curZ?"on":"")}" onclick="renderSlide(${zn.slide})" title="${esc(zn.n)}">${zn.short}</button>`
+  ).join("");
+}
+
+let toastTm = null;
+function showToast(msg){
+  const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTm); toastTm = setTimeout(() => { t.hidden = true; }, 3200);
+}
+
+document.addEventListener("focusin", e => { if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) document.body.classList.add("typing"); });
+document.addEventListener("focusout", () => setTimeout(() => { if(!(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) document.body.classList.remove("typing"); }, 60));
+document.addEventListener("click", e => {
+  const pop = document.getElementById("settingsPop");
+  if(!pop.hidden && !e.target.closest("#settingsPop") && !e.target.closest("#gearBtn") && !e.target.closest("#pillLearner")){
+    pop.hidden = true; document.getElementById("gearBtn").setAttribute("aria-expanded", "false");
+  }
+});
+window.addEventListener("keydown", e => {
+  if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if(!document.getElementById("lb").hidden){ if(e.key === "Escape") closeLb(); return; }
+  if(e.key === "Escape"){ closeOv(); const p = document.getElementById("settingsPop"); if(!p.hidden) toggleSettingsPop(); return; }
+  if(e.key === "ArrowRight" || e.key === "PageDown") go(1);
+  if(e.key === "ArrowLeft" || e.key === "PageUp") go(-1);
+});
+
+window.S = S;
+window.save = save;
+window.pName = pName;
+window.renderSlide = renderSlide;
+window.renderTutorPanel = renderTutorPanel;
+window.go = go;
+window.speak = speak;
+window.stopSeq = stopSeq;
+window.chime = chime;
+
+document.body.classList.toggle("calm", S.calm);
+document.body.classList.toggle("evening", S.evening);
+document.getElementById("nameIn").value = S.name;
+renderSlide(S.slide);
+
+setInterval(() => {
+  document.getElementById("clock").textContent = fmtT(clkElapsedMs() / 1000);
+}, 1000);
+setInterval(save, 15000);
+window.addEventListener("beforeunload", save);
+
+})();
+</script>
+</body>
+</html>
