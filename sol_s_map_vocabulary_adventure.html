@@ -1,0 +1,2874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sol's Map &amp; Vocabulary Adventure — Fun with Maps &amp; Week 5 Sight Words</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fffaf3;
+      --surface: #ffffff;
+      --surface-soft: #fff4e6;
+      --ink: #243046;
+      --muted: #5f6c80;
+      --border: #eadfce;
+      --coral: #ff6b6b;
+      --coral-bg: #fff0f0;
+      --purple: #7c5dfa;
+      --purple-bg: #f3f0ff;
+      --mint: #0ca678;
+      --mint-bg: #e6fcf5;
+      --gold: #f59f00;
+      --gold-bg: #fff9db;
+      --sky: #228be6;
+      --sky-bg: #e7f5ff;
+      --pink: #e64980;
+      --pink-bg: #fff0f6;
+      --danger: #e03131;
+      --success: #2b8a3e;
+      --shadow: 0 10px 26px rgba(36, 48, 70, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', 'Quicksand', 'Trebuchet MS', system-ui, sans-serif;
+      background: radial-gradient(circle at top left, #fff3e0 0%, #fffaf3 42%, #eef8ff 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.48;
+    }
+
+    h1, h2, h3, h4, .display-font {
+      font-family: 'Fredoka', 'Nunito', 'Trebuchet MS', sans-serif;
+      letter-spacing: 0.01em;
+      margin: 0;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 16px 68px;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #ff9f43 0%, #ff6b6b 48%, #7c5dfa 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 20px 24px;
+      box-shadow: 0 14px 32px rgba(255, 107, 107, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -55px;
+      top: -80px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      left: -35px;
+      bottom: -60px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.09);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title h1 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1.15;
+    }
+
+    .hero-sub {
+      margin-top: 5px;
+      font-size: 0.95rem;
+      opacity: 0.96;
+      font-weight: 700;
+    }
+
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.87rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.34); }
+    .pill-btn.active { background: #fff; color: #ff6b6b; border-color: #fff; }
+
+    /* Readiness Meter */
+    .meter-bar-wrap {
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 12px 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .meter-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 14px;
+      background: rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffe066, #69db7c);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .pexels-status {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0.96;
+    }
+
+    .pexels-status a { color: #fff; text-decoration: underline; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin: 18px 0 20px;
+    }
+
+    .nav-tab {
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 10px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      box-shadow: 0 4px 12px rgba(36, 48, 70, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+    }
+
+    .nav-tab span.tab-icon { font-size: 1.35rem; }
+    .nav-tab span.tab-sub { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+
+    .nav-tab.active {
+      background: #243046;
+      color: #fff;
+      border-color: #243046;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(36, 48, 70, 0.16);
+    }
+
+    .nav-tab.active span.tab-sub { color: #d0d7e3; }
+
+    /* Sections */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.22s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-header {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-header h2 { font-size: 1.45rem; }
+    .panel-header p { margin: 4px 0 0; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+
+    /* Sub-section Pills */
+    .sub-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .sub-pill {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 0.91rem;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-pill.active {
+      border-color: var(--sky);
+      background: var(--sky-bg);
+      color: #1864ab;
+      box-shadow: 0 6px 14px rgba(34, 139, 230, 0.14);
+    }
+
+    /* Word & Concept Grids */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .word-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .word-card.mastered { border-color: #51cf66; }
+
+    .card-top-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-coral { background: var(--coral-bg); color: #c92a2a; }
+    .badge-purple { background: var(--purple-bg); color: #5f3dc4; }
+    .badge-mint { background: var(--mint-bg); color: #087f5b; }
+    .badge-gold { background: var(--gold-bg); color: #b45309; }
+    .badge-sky { background: var(--sky-bg); color: #1864ab; }
+    .badge-pink { background: var(--pink-bg); color: #a61e4d; }
+
+    .mastery-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      background: #fff;
+      border: 1.5px solid rgba(0,0,0,0.08);
+      color: var(--ink);
+      text-transform: none;
+    }
+
+    /* Pexels Photo Frame */
+    .photo-box {
+      position: relative;
+      height: 192px;
+      background: linear-gradient(110deg, #f3efe9 8%, #fcfaf6 18%, #f3efe9 33%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s linear infinite;
+      overflow: hidden;
+    }
+
+    .photo-box.loaded { animation: none; background: #f3efe9; }
+
+    @keyframes shimmer {
+      to { background-position-x: -200%; }
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-label {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(36, 48, 70, 0.85);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .photo-cycle-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.93);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+    }
+
+    .photo-credit {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(16, 24, 40, 0.8));
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 14px 10px 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .photo-credit a { color: #ffe066; text-decoration: none; font-weight: 700; }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      font-weight: 800;
+      color: var(--muted);
+      gap: 6px;
+      background: #f8f4ed;
+    }
+
+    /* Card Body & Sound Boxes */
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .word-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .big-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+    }
+
+    .audio-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .btn-speak {
+      background: var(--sky);
+      color: #fff;
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .btn-slow {
+      background: #e7f5ff;
+      color: #1864ab;
+      border: 1.5px solid #a5d8ff;
+      border-radius: 12px;
+      padding: 7px 9px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .syllable-boxes {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .syl-box {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 11px;
+      border: 2.5px solid #cfd8e3;
+      background: #f8fafc;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    .syl-box.focus-coral { border-color: #ffa8a8; background: #fff5f5; color: #c92a2a; }
+    .syl-box.focus-purple { border-color: #b197fc; background: #f3f0ff; color: #5f3dc4; }
+    .syl-box.focus-mint { border-color: #63e6be; background: #e6fcf5; color: #087f5b; }
+    .syl-box.tapped { transform: scale(1.12); box-shadow: 0 0 0 3px rgba(34,139,230,0.28); }
+
+    .sound-hint-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meaning-line {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tpr-box {
+      background: #fff9db;
+      border-left: 4px solid #fab005;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .sentence-box {
+      background: #f1f7ff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-ccq {
+      background: #f8f9fa;
+      border: 1.5px solid #e9ecef;
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 0.84rem;
+    }
+
+    .mini-ccq-q { font-weight: 800; margin-bottom: 6px; }
+    .mini-ccq-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .ccq-btn {
+      background: #fff;
+      border: 1.5px solid #ced4da;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .ccq-btn.right { background: #d3f9d8; border-color: #40c057; color: #2b8a3e; }
+    .ccq-btn.wrong { background: #ffe3e3; border-color: #fa5252; color: #c92a2a; }
+
+    .card-footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .btn-bridge {
+      background: #f1f3f5;
+      color: #495057;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .bridge-drawer {
+      display: none;
+      background: #fff4e6;
+      border: 1.5px dashed #fd7e14;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #9c4221;
+    }
+
+    .bridge-drawer.open { display: block; }
+
+    .btn-practice-check {
+      background: #e6fcf5;
+      color: #087f5b;
+      border: 1.5px solid #63e6be;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .btn-practice-check.done {
+      background: #2b8a3e;
+      color: #fff;
+      border-color: #2b8a3e;
+    }
+
+    /* Concept Cards & Content Boxes */
+    .concept-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .concept-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .concept-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-weight: 700;
+    }
+
+    .concept-list li { margin-bottom: 5px; }
+
+    .content-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .icq-strip {
+      background: #e7f5ff;
+      border-left: 4px solid #228be6;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 10px 0 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* Interactive Map Key Grid */
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .key-tile {
+      background: #fffdf7;
+      border: 2px solid #ffe066;
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .key-tile:hover { transform: translateY(-2px); border-color: #f59f00; }
+    .key-tile .key-emoji { font-size: 2.2rem; display: block; margin-bottom: 6px; }
+    .key-tile .key-name { font-family: 'Fredoka', sans-serif; font-size: 1.1rem; font-weight: 700; }
+    .key-tile .key-desc { font-size: 0.8rem; color: var(--muted); font-weight: 700; margin-top: 3px; }
+
+    /* Interactive Compass Rose */
+    .compass-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+    }
+
+    .compass-grid {
+      display: grid;
+      grid-template-columns: 110px 110px 110px;
+      grid-template-rows: 90px 90px 90px;
+      gap: 8px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .dir-btn {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      border: 2.5px solid var(--border);
+      background: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: 0 4px 12px rgba(36, 48, 70, 0.06);
+    }
+
+    .dir-btn:hover { transform: scale(1.04); }
+    .dir-n { background: #e6fcf5; border-color: #20c997; color: #087f5b; }
+    .dir-e { background: #e7f5ff; border-color: #339af0; color: #1864ab; }
+    .dir-s { background: #fff0f0; border-color: #ff6b6b; color: #c92a2a; }
+    .dir-w { background: #fff9db; border-color: #fcc419; color: #b45309; }
+    .dir-center {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c5dfa, #228be6);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(124, 93, 250, 0.3);
+    }
+
+    /* Interactive Chester Zoo Map Grid */
+    .zoo-map-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 680px;
+      margin: 14px auto;
+      background: #fef9c3;
+      border: 3px solid #f59f00;
+      border-radius: 22px;
+      padding: 14px;
+    }
+
+    .zoo-cell {
+      background: #fff;
+      border: 2px solid #eadfce;
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 105px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .zoo-cell:hover { transform: scale(1.03); border-color: var(--sky); }
+    .zoo-cell.zoo-empty { background: transparent; border: none; cursor: default; pointer-events: none; }
+    .zoo-cell.zoo-center { background: #fff0f6; border-color: #f783ac; }
+    .zoo-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    /* Interactive Flip Cards (Let's Review 10 Words) */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .flip-card {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 14px;
+      min-height: 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(36, 48, 70, 0.05);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .flip-card:hover { transform: translateY(-2px); border-color: var(--sky); }
+    .flip-card.flipped { background: #e7f5ff; border-color: #339af0; }
+
+    /* Interactive Game Stage */
+    .stage-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      justify-content: center;
+    }
+
+    .mode-btn {
+      background: #f1f3f5;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      border: 2px solid transparent;
+    }
+
+    .mode-btn.active {
+      background: var(--purple-bg);
+      color: #5f3dc4;
+      border-color: #9775fa;
+    }
+
+    .stage-photo {
+      width: 100%;
+      max-width: 360px;
+      height: 220px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid var(--border);
+      position: relative;
+      background: #f3efe9;
+    }
+
+    .stage-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .prompt-banner {
+      text-align: center;
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin: 8px 0 14px;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 12px;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .choice-tile {
+      background: #f8fafc;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .choice-tile:hover { border-color: var(--sky); background: #f0f9ff; }
+    .choice-tile.correct { background: #d3f9d8; border-color: #2b8a3e; color: #2b8a3e; }
+    .choice-tile.wrong { background: #ffe3e3; border-color: #e03131; color: #c92a2a; }
+
+    .spell-input-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .spell-text-input {
+      width: min(440px, 94%);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.55rem;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 18px;
+      border: 3px solid #7c5dfa;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .spell-text-input:focus { box-shadow: 0 0 0 4px rgba(124, 93, 250, 0.22); }
+
+    .primary-action {
+      background: linear-gradient(135deg, #228be6, #7c5dfa);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(34, 139, 230, 0.25);
+    }
+
+    .secondary-action {
+      background: #f1f3f5;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .feedback-banner {
+      margin-top: 14px;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-weight: 800;
+      text-align: center;
+      display: none;
+    }
+
+    .feedback-banner.show { display: block; animation: fadeIn 0.2s ease; }
+    .feedback-banner.ok { background: #d3f9d8; color: #2b8a3e; border: 2px solid #69db7c; }
+    .feedback-banner.nope { background: #fff3bf; color: #8f5b00; border: 2px solid #ffd43b; }
+
+    /* Story / Fact Lines */
+    .story-reader-card {
+      background: linear-gradient(135deg, #f0fdf4 0%, #fffdf5 100%);
+      border: 2.5px solid #8ce99a;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .story-line {
+      font-size: 1.08rem;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.88);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid #d3f9d8;
+    }
+
+    /* Tracker & Certificate */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tracker-pill {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .tracker-pill.done { background: #d3f9d8; border-color: #51cf66; color: #2b8a3e; }
+    .tracker-pill.partial { background: #fff9db; border-color: #fcc419; color: #8f5b00; }
+    .tracker-pill.missed { background: #ffe3e3; border-color: #ff8787; color: #c92a2a; }
+
+    .certificate {
+      border: 6px double #fab005;
+      background: linear-gradient(135deg, #fffdf5 0%, #fff9db 100%);
+      border-radius: 24px;
+      padding: 26px;
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .certificate h3 { font-size: 1.7rem; color: #b45309; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 840px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      margin: 10px 0 16px;
+    }
+
+    table.ref-table th, table.ref-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.ref-table th { background: #f8fafc; font-weight: 800; }
+
+    #confettiLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    @media (max-width: 600px) {
+      .compass-grid {
+        grid-template-columns: 92px 92px 92px;
+        grid-template-rows: 80px 80px 80px;
+      }
+      .choices-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .nav-tabs, .hero-controls, .mode-bar, .sub-pills, button { display: none !important; }
+      body { background: #fff; }
+      .tab-panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiLayer"></canvas>
+
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-title">
+          <h1>🗺️ Sol's Map &amp; Vocabulary Adventure!</h1>
+          <div class="hero-sub">1st Grade Quiz Review • Fun with Maps • North, East, South, or West? • Week 5 Sight Words &amp; Oral Vocabulary</div>
+        </div>
+        <div class="hero-controls">
+          <button id="slowToggleBtn" class="pill-btn" onclick="toggleSlowVoice()">🐢 Slow Voice: OFF</button>
+          <button id="sfxToggleBtn" class="pill-btn active" onclick="toggleSfx()">🔔 Sound FX: ON</button>
+          <button class="pill-btn" onclick="openParentModal()">👩‍🏫 Parent Guide &amp; Answer Keys</button>
+        </div>
+      </div>
+
+      <div class="meter-bar-wrap">
+        <div class="meter-stats">
+          <span id="masteryHeadline">🎯 Quiz Readiness: 0% Mastered</span>
+          <span id="starCounter">⭐ Stars Earned: 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="masteryBar" class="progress-fill"></div>
+        </div>
+        <div class="pexels-status">
+          <span id="pexelsStatusText">📸 Connecting to Pexels for real photos…</span>
+          <span>Photos provided by <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="Study Modules">
+      <button class="nav-tab active" data-tab="maps" onclick="switchTab('maps')">
+        <span class="tab-icon">🗺️</span>
+        <span>1. Fun with Maps</span>
+        <span class="tab-sub">Room, Town, Park, Island</span>
+      </button>
+      <button class="nav-tab" data-tab="compass" onclick="switchTab('compass')">
+        <span class="tab-icon">🧭</span>
+        <span>2. Compass &amp; Zoo</span>
+        <span class="tab-sub">N, E, S, W &amp; Chester Zoo</span>
+      </button>
+      <button class="nav-tab" data-tab="sight" onclick="switchTab('sight')">
+        <span class="tab-icon">👀</span>
+        <span>3. Sight Words (5)</span>
+        <span class="tab-sub">around, by, many, place, walk</span>
+      </button>
+      <button class="nav-tab" data-tab="vocab" onclick="switchTab('vocab')">
+        <span class="tab-icon">💡</span>
+        <span>4. Oral Vocab (5)</span>
+        <span class="tab-sub">locate, route, height, model...</span>
+      </button>
+      <button class="nav-tab" data-tab="games" onclick="switchTab('games')">
+        <span class="tab-icon">🎮</span>
+        <span>5. Map &amp; Word Games</span>
+        <span class="tab-sub">5 Fun Practice Modes</span>
+      </button>
+      <button class="nav-tab" data-tab="quiz" onclick="switchTab('quiz')">
+        <span class="tab-icon">🏆</span>
+        <span>6. Practice Quiz</span>
+        <span class="tab-sub">Tomorrow's Quiz Prep</span>
+      </button>
+    </nav>
+
+    <!-- ================================================================
+         TAB 1: FUN WITH MAPS
+         ================================================================ -->
+    <section id="tab-maps" class="tab-panel active">
+      <div class="panel-header">
+        <div>
+          <h2>🗺️ Fun with Maps (Nonfiction)</h2>
+          <p><strong>Essential Question:</strong> How can you find your way around? Learn how to use a map!</p>
+        </div>
+        <button class="secondary-action" onclick="refetchMissingPhotos()">🔄 Load Missing Photos</button>
+      </div>
+
+      <div class="sub-pills" id="mapSubPills">
+        <button class="sub-pill active" data-mapsub="room" onclick="selectMapSub('room')">🛏️ What is a Map? &amp; Phil's Room</button>
+        <button class="sub-pill" data-mapsub="town" onclick="selectMapSub('town')">🏘️ Town of Chatwell (Big Place)</button>
+        <button class="sub-pill" data-mapsub="park" onclick="selectMapSub('park')">🏞️ Bell Park (Symbols &amp; Key)</button>
+        <button class="sub-pill" data-mapsub="island" onclick="selectMapSub('island')">🏴‍☠️ Treasure Island &amp; Respond</button>
+      </div>
+
+      <div id="mapsContent"></div>
+    </section>
+
+    <!-- ================================================================
+         TAB 2: COMPASS & CHESTER ZOO
+         ================================================================ -->
+    <section id="tab-compass" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>🧭 North, East, South, or West? (Chester Zoo)</h2>
+          <p>Directions tell us which way to go! Tap the compass rose and explore <strong>Chester Zoo</strong>.</p>
+        </div>
+      </div>
+
+      <div id="compassContent"></div>
+    </section>
+
+    <!-- ================================================================
+         TAB 3: SIGHT WORDS (5 HIGH FREQUENCY WORDS)
+         ================================================================ -->
+    <section id="tab-sight" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>👀 Week 5 Sight Words (High Frequency Words)</h2>
+          <p>Read it • Say it • Picture it! Tap <strong>🔊 Hear</strong>, tap the sound boxes, and try the mini check!</p>
+        </div>
+        <button class="secondary-action" onclick="refetchMissingPhotos()">🔄 Load Missing Photos</button>
+      </div>
+
+      <div id="sightWordsGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- ================================================================
+         TAB 4: ORAL VOCABULARY (5 WORDS) + LET'S REVIEW BOARD
+         ================================================================ -->
+    <section id="tab-vocab" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>💡 Week 5 Oral Vocabulary &amp; Review Board</h2>
+          <p>Learn all 5 Oral Vocabulary words, then practice reading all 10 Week 5 words aloud!</p>
+        </div>
+        <button class="secondary-action" onclick="refetchMissingPhotos()">🔄 Load Missing Photos</button>
+      </div>
+
+      <div id="oralVocabGrid" class="cards-grid" style="margin-bottom:24px;"></div>
+
+      <div class="content-box">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <div>
+            <h3>🌟 Let's Review! Read Each Word Aloud! (All 10 Words)</h3>
+            <p style="color:var(--muted); font-weight:700; margin:4px 0 0;">Tap any card to hear the word, flip for its meaning, and read it out loud!</p>
+          </div>
+          <button class="primary-action" onclick="speakEn('around, by, many, place, walk, locate, route, height, model, separate', true)">🔊 Hear All 10 Words</button>
+        </div>
+        <div id="reviewBoardGrid" class="flip-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 5: MAP & WORD GAMES ARCADE
+         ================================================================ -->
+    <section id="tab-games" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>🎮 Map &amp; Word Game Arcade!</h2>
+          <p>Play 5 fun games to get 100% ready for tomorrow's quiz!</p>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <div class="mode-bar">
+          <button class="mode-btn active" data-gmode="photoMatch" onclick="setGameMode('photoMatch')">🖼️ Photo Word Match</button>
+          <button class="mode-btn" data-gmode="fillSentence" onclick="setGameMode('fillSentence')">🧩 Fill the Sentence</button>
+          <button class="mode-btn" data-gmode="compassExplorer" onclick="setGameMode('compassExplorer')">🧭 Compass &amp; Map Explorer</button>
+          <button class="mode-btn" data-gmode="symbolKey" onclick="setGameMode('symbolKey')">🔑 Symbol &amp; Key Match</button>
+          <button class="mode-btn" data-gmode="listenSpell" onclick="setGameMode('listenSpell')">✏️ Listen &amp; Spell</button>
+        </div>
+        <div id="gameStage"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 6: PRACTICE QUIZ & READINESS MAP
+         ================================================================ -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <h2>🏆 Sol's Practice Quiz!</h2>
+          <p>Test your Map skills, your 10 Week 5 Words, or take the Mega Tomorrow's Quiz to earn your Explorer Certificate!</p>
+        </div>
+      </div>
+
+      <div class="stage-card" id="quizStage"></div>
+
+      <div class="content-box" style="margin-top:18px;">
+        <h3>⭐ Sol's Complete Study Readiness Map</h3>
+        <p style="font-size:0.86rem; color:var(--muted); font-weight:700; margin:4px 0 0;">
+          Green = Mastered! Yellow = In Progress! Red = Needs Extra Practice!
+        </p>
+        <div id="readinessMap" class="tracker-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================================================================
+       PARENT COACHING GUIDE & COMPLETE ANSWER KEY MODAL
+       ================================================================ -->
+  <div id="parentModal" class="modal-backdrop" onclick="if(event.target===this) closeParentModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>👩‍🏫 Parent Coaching Guide &amp; Complete Answer Keys</h3>
+        <button class="secondary-action" onclick="closeParentModal()">✕ Close</button>
+      </div>
+
+      <p><strong>How to coach Sol for tomorrow's quiz:</strong></p>
+      <ul>
+        <li><strong>Nonfiction Genre:</strong> Remind Sol that <em>Fun with Maps</em> and <em>North, East, South, or West?</em> are <strong>Nonfiction</strong> because they teach real facts about how to use maps and directions.</li>
+        <li><strong>Symbols vs. Key:</strong> A <strong>symbol</strong> is a small picture on a map that stands for a real thing. A <strong>key</strong> is the box that tells what each symbol means.</li>
+        <li><strong>Compass Directions (N, E, S, W):</strong> Practice clockwise with <em>"Never Eat Soggy Waffles"</em> (North = Up, East = Right, South = Down, West = Left).</li>
+        <li><strong>Sight Words vs. Oral Vocabulary:</strong> Have Sol read the 5 Sight Words (<em>around, by, many, place, walk</em>) quickly by sight, and explain the meaning of the 5 Oral Vocabulary words (<em>locate, route, height, model, separate</em>) in her own words.</li>
+      </ul>
+
+      <h4>✅ Answer Key 1: Fun with Maps &amp; North, East, South, or West?</h4>
+      <table class="ref-table">
+        <thead><tr><th>Map / Section</th><th>Questions &amp; Exact Answers</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Phil's Room</strong><br/>(Small Place)</td>
+            <td>
+              • What is a map? <strong>A drawing of a place that shows where we are and how to get around.</strong><br/>
+              • How many windows do you see? <strong>2 windows</strong> (at the top wall).<br/>
+              • What is next to Phil's bed? <strong>A nightstand (red table) with a clock and a lamp.</strong><br/>
+              • What is by the door? <strong>A toy box labeled TOYS.</strong>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Town of Chatwell</strong><br/>(Big Place)</td>
+            <td>
+              • Streets: <strong>Moss Street, Elm Street, West Street, March Street, Ash Street, Dent Street</strong>.<br/>
+              • Places: <strong>Market, Town Hall, Chatwell School, Chatwell Fire Dept, U.S. Post Office, Library, Park</strong>.<br/>
+              • Which street is the market on? <strong>Moss Street.</strong><br/>
+              • What is by the firehouse? <strong>U.S. Post Office (south), Park (east), and shops (north).</strong><br/>
+              • How would you walk from the school to the library? <strong>Walk east along West Street, cross Ash Street, and go south on Dent Street to the Library.</strong>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Bell Park</strong><br/>(Fun Place)</td>
+            <td>
+              • Key Symbols: <strong>pond, picnic tables, playground (swings), baseball field, band shell (trumpet), snack bar (burger &amp; fries)</strong>.<br/>
+              • What symbol stands for a place to eat lunch? <strong>Snack bar (burger, fries, and drink).</strong><br/>
+              • What does the swing set stand for? <strong>Playground.</strong><br/>
+              • What is north of the baseball field on Bell Park? <strong>The playground.</strong>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Treasure Island</strong><br/>(Imaginary Place)</td>
+            <td>
+              • Key Symbols: <strong>pirate ship, cave, waterfall, volcano, cove, chest of gold</strong>.<br/>
+              • How can maps help us? <strong>Maps show where we are, help us locate places, and show routes to get around.</strong>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Chester Zoo</strong><br/>(N, E, S, W)</td>
+            <td>
+              • Key: <strong>N = North, E = East, S = South, W = West</strong>.<br/>
+              • Is the lion north or south of the snack bar? <strong>South.</strong><br/>
+              • Are the chimps closer to the east or west? <strong>East.</strong><br/>
+              • Where are the sheep? <strong>North.</strong> • Where are the frog &amp; snake? <strong>West.</strong>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>✅ Answer Key 2: Week 5 Sight Words &amp; Oral Vocabulary (All 10 Words)</h4>
+      <table class="ref-table">
+        <thead><tr><th>Word</th><th>Type</th><th>Meaning &amp; Example Sentence</th><th>Español</th></tr></thead>
+        <tbody>
+          <tr><td><strong>around</strong></td><td>Sight Word</td><td>On all sides / in a circle — <em>We walk around the park.</em></td><td>Alrededor</td></tr>
+          <tr><td><strong>by</strong></td><td>Sight Word</td><td>Next to / near — <em>Sit by me.</em></td><td>Junto a</td></tr>
+          <tr><td><strong>many</strong></td><td>Sight Word</td><td>A large number of — <em>I see many stars.</em></td><td>Muchos / Muchas</td></tr>
+          <tr><td><strong>place</strong></td><td>Sight Word</td><td>A spot or area — <em>This is my happy place.</em></td><td>Lugar</td></tr>
+          <tr><td><strong>walk</strong></td><td>Sight Word</td><td>Move on foot — <em>I walk to school.</em></td><td>Caminar</td></tr>
+          <tr><td><strong>locate</strong></td><td>Oral Vocab</td><td>To find where something is — <em>I can locate my school on the map.</em></td><td>Encontrar / Ubicar</td></tr>
+          <tr><td><strong>route</strong></td><td>Oral Vocab</td><td>The way to go from one place to another — <em>This is my route to school.</em></td><td>Ruta / Camino</td></tr>
+          <tr><td><strong>height</strong></td><td>Oral Vocab</td><td>How tall something is — <em>The tree has great height.</em></td><td>Altura</td></tr>
+          <tr><td><strong>model</strong></td><td>Oral Vocab</td><td>A small copy of something — <em>This is a model of a house.</em></td><td>Modelo / Maqueta</td></tr>
+          <tr><td><strong>separate</strong></td><td>Oral Vocab</td><td>To keep things apart — <em>Separate the red and blue blocks.</em></td><td>Separar</td></tr>
+        </tbody>
+      </table>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px;">
+        <div id="resetConfirmWrap" style="display:flex; gap:8px; align-items:center;">
+          <button id="resetProgressBtn" class="secondary-action" onclick="requestResetProgress()" style="color:#c92a2a;">🗑️ Reset Sol's Saved Progress</button>
+        </div>
+        <button class="primary-action" onclick="closeParentModal()">Back to Sol's Adventure</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       HARDCODED PEXELS API KEY (Per User Request)
+       ========================================================================= */
+    const PEXELS_API_KEY = "aRt9wdxpc76Ermz7SgTz6Elm6okhs12NLX2lIYptDtGbkv9S1y37Zxag";
+    const PEXELS_CACHE_KEY = "sol_maps_pexels_cache_v1";
+    const PROGRESS_KEY = "sol_maps_progress_v1";
+
+    /* =========================================================================
+       CURATED PEXELS PHOTO CATALOG
+       ========================================================================= */
+    const PEXELS_CATALOG = {
+      // Fun with Maps scenes
+      map_kids_room: { q: "colorful kids bedroom bed desk window", fb: "child bedroom" },
+      map_town: { q: "small town street buildings library school", fb: "small town street" },
+      map_park: { q: "sunny green park playground pond picnic", fb: "city park playground" },
+      map_treasure: { q: "treasure map compass island adventure", fb: "vintage map compass" },
+      map_compass: { q: "compass rose map direction travel", fb: "brass compass" },
+      map_zoo: { q: "zoo lion monkey sheep animals", fb: "zoo animals" },
+
+      // Sight Words (5)
+      w_around: { q: "children walking path around park pond", fb: "park walking path" },
+      w_by: { q: "two kids sitting together reading book", fb: "friends sitting together" },
+      w_many: { q: "many bright stars night sky", fb: "starry night sky" },
+      w_place: { q: "happy kids playground slide sunny", fb: "kids playground" },
+      w_walk: { q: "child walking sidewalk backpack school", fb: "kid walking school" },
+
+      // Oral Vocabulary (5)
+      w_locate: { q: "pointing finger map location pin", fb: "looking at map" },
+      w_route: { q: "winding path bridge park trail", fb: "park footpath bridge" },
+      w_height: { q: "tall giant tree looking up sky", fb: "tall green tree" },
+      w_model: { q: "miniature toy house model craft", fb: "small model house" },
+      w_separate: { q: "colorful wooden building blocks sorted", fb: "colorful toy blocks" }
+    };
+
+    /* =========================================================================
+       CURRICULUM DATA — 100% COVERAGE OF BOTH PDFs
+       ========================================================================= */
+
+    // 1. SIGHT WORDS (5 High Frequency Words)
+    const SIGHT_WORDS = [
+      {
+        id: "w_around", word: "around", type: "Sight Word", photoKey: "w_around",
+        spanish: "Alrededor",
+        meaning: "On all sides, or moving in a circle past something",
+        boxes: ["a", "r", "ou", "n", "d"],
+        sentence: "We walk around the park.",
+        blankSentence: "We walk ___ the park.",
+        tpr: "Walk in a big circle around your chair!",
+        ccqQ: "If you walk around a pond, do you swim inside it or walk along the outside?",
+        ccqOpts: ["Walk along the outside 🔄", "Swim inside it 🏊"], ccqAns: 0,
+        esTip: "Listen for 'ou' saying /ow/ like in house: a-r-ou-n-d!"
+      },
+      {
+        id: "w_by", word: "by", type: "Sight Word", photoKey: "w_by",
+        spanish: "Junto a",
+        meaning: "Next to or very close to someone or something",
+        boxes: ["b", "y"],
+        sentence: "Sit by me.",
+        blankSentence: "Sit ___ me.",
+        tpr: "Pat the seat right next to you and smile!",
+        ccqQ: "If Phil's toy box is by the door, where is it?",
+        ccqOpts: ["Right next to the door 🚪", "Up on the roof 🏠"], ccqAns: 0,
+        esTip: "Short 2-letter word! Here 'y' sounds like long I (/baɪ/)."
+      },
+      {
+        id: "w_many", word: "many", type: "Sight Word", photoKey: "w_many",
+        spanish: "Muchos / Muchas",
+        meaning: "A large number of things (lots and lots!)",
+        boxes: ["m", "a", "n", "y"],
+        sentence: "I see many stars.",
+        blankSentence: "I see ___ stars.",
+        tpr: "Wiggle all 10 fingers high in the sky like lots of twinkling stars!",
+        ccqQ: "Which means MANY stars?",
+        ccqOpts: ["100 twinkling stars ✨✨✨", "Just 1 star ⭐"], ccqAns: 0,
+        esTip: "Tricky vowel! 'a' in many sounds like short e: 'MEN-ee'."
+      },
+      {
+        id: "w_place", word: "place", type: "Sight Word", photoKey: "w_place",
+        spanish: "Lugar",
+        meaning: "A spot, room, town, park, or area",
+        boxes: ["p", "l", "a", "ce"],
+        sentence: "This is my happy place.",
+        blankSentence: "This is my happy ___.",
+        tpr: "Open both arms wide and point around your favorite room!",
+        ccqQ: "A map is a drawing of a ___.",
+        ccqOpts: ["place 🗺️", "banana 🍌"], ccqAns: 0,
+        esTip: "Silent 'e' makes 'a' say its name, and 'ce' makes the /s/ sound!"
+      },
+      {
+        id: "w_walk", word: "walk", type: "Sight Word", photoKey: "w_walk",
+        spanish: "Caminar",
+        meaning: "To move forward on your feet step by step",
+        boxes: ["w", "al", "k"],
+        sentence: "I walk to school.",
+        blankSentence: "I ___ to school.",
+        tpr: "March in place swinging your arms like walking to school!",
+        ccqQ: "How do you get from the school to the library on foot?",
+        ccqOpts: ["Walk along the street 🚶", "Fly a spaceship 🚀"], ccqAns: 0,
+        esTip: "Watch out for the silent 'l' in w-a-l-k!"
+      }
+    ];
+
+    // 2. ORAL VOCABULARY (5 Words)
+    const ORAL_VOCAB = [
+      {
+        id: "w_locate", word: "locate", type: "Oral Vocab", photoKey: "w_locate",
+        spanish: "Encontrar / Ubicar",
+        meaning: "To find where something is.",
+        boxes: ["lo", "ca", "te"],
+        sentence: "I can locate my school on the map.",
+        blankSentence: "I can ___ my school on the map.",
+        tpr: "Make pretend binoculars with your hands, then point down at a spot!",
+        ccqQ: "What does it mean to LOCATE your school on a map?",
+        ccqOpts: ["Find where it is 📍", "Hide it under a bed 🛏️"], ccqAns: 0,
+        esTip: "Silent 'e' makes 'a' long: lo-CATE!"
+      },
+      {
+        id: "w_route", word: "route", type: "Oral Vocab", photoKey: "w_route",
+        spanish: "Ruta / Camino",
+        meaning: "The way to go from one place to another.",
+        boxes: ["r", "ou", "te"],
+        sentence: "This is my route to school.",
+        blankSentence: "This is my ___ to school.",
+        tpr: "Trace a winding path through the air with your finger!",
+        ccqQ: "What shows the ROUTE to the chest of gold on a treasure map?",
+        ccqOpts: ["The path from start to treasure 🗺️", "A pillow on a bed 🛏️"], ccqAns: 0,
+        esTip: "Cognate alert! English 'route' looks just like Spanish 'ruta'!"
+      },
+      {
+        id: "w_height", word: "height", type: "Oral Vocab", photoKey: "w_height",
+        spanish: "Altura",
+        meaning: "How tall something is.",
+        boxes: ["h", "ei", "gh", "t"],
+        sentence: "The tree has great height.",
+        blankSentence: "The tree has great ___.",
+        tpr: "Stretch up on your tiptoes and reach as high as a giant tree!",
+        ccqQ: "What does HEIGHT measure?",
+        ccqOpts: ["How tall something is 🌳", "What color something is 🎨"], ccqAns: 0,
+        esTip: "Silent 'gh' in the middle! Sounds like 'h-ite'."
+      },
+      {
+        id: "w_model", word: "model", type: "Oral Vocab", photoKey: "w_model",
+        spanish: "Modelo / Maqueta",
+        meaning: "A small copy of something.",
+        boxes: ["mo", "d", "el"],
+        sentence: "This is a model of a house.",
+        blankSentence: "This is a ___ of a house.",
+        tpr: "Cup your hands together like holding a tiny miniature house!",
+        ccqQ: "If you build a tiny copy of a house out of paper, what is it?",
+        ccqOpts: ["A model 🏠", "A thunderstorm ⛈️"], ccqAns: 0,
+        esTip: "Cognate alert! English 'model' is almost the same as Spanish 'modelo'!"
+      },
+      {
+        id: "w_separate", word: "separate", type: "Oral Vocab", photoKey: "w_separate",
+        spanish: "Separar",
+        meaning: "To keep things apart.",
+        boxes: ["se", "pa", "ra", "te"],
+        sentence: "Separate the red and blue blocks.",
+        blankSentence: "___ the red and blue blocks.",
+        tpr: "Push your two hands apart—red blocks on the left, blue blocks on the right!",
+        ccqQ: "When you SEPARATE red and blue blocks, what do you do?",
+        ccqOpts: ["Put them into two different piles 🟥🟦", "Glue them all together"], ccqAns: 0,
+        esTip: "Cognate alert! 'separate' matches Spanish 'separar'!"
+      }
+    ];
+
+    const ALL_WORDS = [...SIGHT_WORDS, ...ORAL_VOCAB];
+
+    // 3. FUN WITH MAPS — QUESTIONS & KEYS
+    const PHILS_ROOM_QA = [
+      { id: "m_room_1", q: "1. What is a map?", opts: ["A drawing of a place", "A type of snack"], ans: 0, tip: "A map is a drawing of a place. It shows where we are and how to get around." },
+      { id: "m_room_2", q: "2. How many windows do you see in Phil's room?", opts: ["2 windows", "5 windows"], ans: 0, tip: "Look at the top wall of Phil's room—there are 2 windows!" },
+      { id: "m_room_3", q: "3. What is next to Phil's bed?", opts: ["A nightstand with a clock and a lamp", "A swimming pool"], ans: 0, tip: "Right beside Phil's rocket-ship bed is a red nightstand with a clock and lamp." },
+      { id: "m_room_4", q: "4. What is by the door?", opts: ["A toy box (TOYS)", "A baseball field"], ans: 0, tip: "Just inside the yellow door is Phil's toy box labeled TOYS!" }
+    ];
+
+    const CHATWELL_QA = [
+      { id: "m_town_1", q: "1. A map of a town is a map of a ___ place.", opts: ["big", "tiny"], ans: 0, tip: "Phil's room is a small place; the Town of Chatwell is a big place!" },
+      { id: "m_town_2", q: "2. Which street is the Market on?", opts: ["Moss Street", "Dent Street"], ans: 0, tip: "The Market sits right along Moss Street on the left side of Chatwell." },
+      { id: "m_town_3", q: "3. What is by the firehouse (Chatwell Fire Dept)?", opts: ["U.S. Post Office, Park, and shops", "A volcano and pirate ship"], ans: 0, tip: "Right across from the firehouse are the U.S. Post Office, the Park, and shops!" },
+      { id: "m_town_4", q: "4. How would you walk from Chatwell School to the Library?", opts: ["Go east on West Street, cross Ash Street, then go south on Dent Street", "Swim across the ocean"], ans: 0, tip: "Follow West Street past Ash Street and turn down Dent Street to reach the Library!" }
+    ];
+
+    const BELL_PARK_KEY = [
+      { id: "k_pond", emoji: "💧", name: "pond", desc: "Blue water with cattails and rocks", map: "Bell Park" },
+      { id: "k_picnic", emoji: "🪑", name: "picnic tables", desc: "Wooden table with benches under trees", map: "Bell Park" },
+      { id: "k_playground", emoji: "🛝", name: "playground", desc: "Swing set where kids play", map: "Bell Park" },
+      { id: "k_baseball", emoji: "⚾", name: "baseball field", desc: "Green diamond with a baseball", map: "Bell Park" },
+      { id: "k_bandshell", emoji: "🎺", name: "band shell", desc: "Music stage with a trumpet and notes", map: "Bell Park" },
+      { id: "k_snackbar", emoji: "🍔", name: "snack bar", desc: "Burger, fries, and drink (place to eat lunch)", map: "Bell Park" }
+    ];
+
+    const BELL_PARK_QA = [
+      { id: "m_park_1", q: "1. What do symbols on a map do?", opts: ["They stand for real things", "They tell jokes"], ans: 0, tip: "Symbols are small pictures that stand for real things!" },
+      { id: "m_park_2", q: "2. What does a map KEY tell us?", opts: ["What the symbols mean", "What time lunch is"], ans: 0, tip: "A key explains what every symbol on the map stands for." },
+      { id: "m_park_3", q: "3. On Bell Park's map, what stands for a place to eat lunch?", opts: ["The snack bar (burger & fries)", "The baseball field"], ans: 0, tip: "The burger, fries, and drink symbol stands for the snack bar!" },
+      { id: "m_park_4", q: "4. What does the swing set symbol stand for?", opts: ["Playground", "Pond"], ans: 0, tip: "The swing set symbol stands for the playground!" },
+      { id: "m_park_5", q: "5. Make Connections: What is NORTH (up) of the baseball field on Bell Park?", opts: ["The playground", "The snack bar"], ans: 0, tip: "Look up (North) from the baseball field—you'll find the playground!" }
+    ];
+
+    const TREASURE_KEY = [
+      { id: "k_ship", emoji: "🏴‍☠️", name: "pirate ship", desc: "Ship sailing in the water", map: "Treasure Island" },
+      { id: "k_cave", emoji: "🕳️", name: "cave", desc: "Dark rocky opening in the hill", map: "Treasure Island" },
+      { id: "k_waterfall", emoji: "🌊", name: "waterfall", desc: "Water pouring down rocks", map: "Treasure Island" },
+      { id: "k_volcano", emoji: "🌋", name: "volcano", desc: "Tall mountain with smoke on top", map: "Treasure Island" },
+      { id: "k_cove", emoji: "🏝️", name: "cove", desc: "Curved sandy bay by the sea", map: "Treasure Island" },
+      { id: "k_gold", emoji: "💰", name: "chest of gold", desc: "Hidden treasure chest!", map: "Treasure Island" }
+    ];
+
+    const ALL_SYMBOLS = [...BELL_PARK_KEY, ...TREASURE_KEY];
+
+    const CHESTER_ZOO_QA = [
+      { id: "m_zoo_1", q: "1. What do directions (North, East, South, West) tell us?", opts: ["Which way to go", "How much food costs"], ans: 0, tip: "Directions tell us which way to go on a map!" },
+      { id: "m_zoo_2", q: "2. On the Chester Zoo map, is the LION north or south of the snack bar?", opts: ["South (S)", "North (N)"], ans: 0, tip: "Look below the snack bar—the Lion is at the South (S)!" },
+      { id: "m_zoo_3", q: "3. Are the CHIMPS (monkeys) closer to the east or west?", opts: ["East (E)", "West (W)"], ans: 0, tip: "Look to the right side of the map—the chimps are at the East (E)!" },
+      { id: "m_zoo_4", q: "4. Which direction are the SHEEP?", opts: ["North (N)", "South (S)"], ans: 0, tip: "Look at the top of Chester Zoo—the sheep are at the North (N)!" },
+      { id: "m_zoo_5", q: "5. Which direction are the FROG and SNAKE?", opts: ["West (W)", "East (E)"], ans: 0, tip: "Look to the left side of Chester Zoo—the frog and snake are at the West (W)!" }
+    ];
+
+    const ALL_MAP_QA = [...PHILS_ROOM_QA, ...CHATWELL_QA, ...BELL_PARK_QA, ...CHESTER_ZOO_QA];
+
+    /* =========================================================================
+       STATE & PERSISTENCE
+       ========================================================================= */
+    let pexelsCache = loadJSON(PEXELS_CACHE_KEY, {});
+    let progress = loadJSON(PROGRESS_KEY, {
+      learned: {},
+      mastered: {},
+      missed: {},
+      ccq: {},
+      stars: 0
+    });
+
+    let slowVoice = false;
+    let sfxEnabled = true;
+    let mapSubTab = "room";
+    let currentGameMode = "photoMatch";
+    let currentGameQ = null;
+    let quizState = { active: false, track: "mega", list: [], idx: 0, results: [] };
+    let resetArmed = false;
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveProgress() {
+      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch {}
+      updateTopMeters();
+      renderReadinessMap();
+    }
+
+    function savePexelsCache() {
+      try { localStorage.setItem(PEXELS_CACHE_KEY, JSON.stringify(pexelsCache)); } catch {}
+    }
+
+    function addStar(n = 1) {
+      progress.stars += n;
+      saveProgress();
+    }
+
+    /* =========================================================================
+       DUAL-LANGUAGE WEB SPEECH API & SOUND FX
+       ========================================================================= */
+    let enVoice = null;
+    let esVoice = null;
+
+    function pickVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      enVoice =
+        voices.find(v => v.lang === "en-US" && /natural|google|samantha|aria|jenny|zira/i.test(v.name)) ||
+        voices.find(v => v.lang === "en-US") ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) ||
+        null;
+      esVoice =
+        voices.find(v => /es-(MX|419|US)/i.test(v.lang) && /natural|google|paulina|sabina|dalia|paloma/i.test(v.name)) ||
+        voices.find(v => /es-(MX|419|US)/i.test(v.lang)) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("es")) ||
+        null;
+    }
+
+    if ("speechSynthesis" in window) {
+      pickVoices();
+      window.speechSynthesis.onvoiceschanged = pickVoices;
+    }
+
+    function speakEn(text, forceSlow = null) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      if (enVoice) u.voice = enVoice;
+      const useSlow = forceSlow !== null ? forceSlow : slowVoice;
+      u.rate = useSlow ? 0.68 : 0.92;
+      u.pitch = 1.05;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakEs(text, forceSlow = null) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = esVoice ? esVoice.lang : "es-MX";
+      if (esVoice) u.voice = esVoice;
+      const useSlow = forceSlow !== null ? forceSlow : slowVoice;
+      u.rate = useSlow ? 0.68 : 0.9;
+      u.pitch = 1.05;
+      window.speechSynthesis.speak(u);
+    }
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq = 523.25, duration = 0.12) {
+      if (!sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      if (ctx.state === "suspended") ctx.resume();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(0.13, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + duration);
+    }
+
+    function playSuccessChime() {
+      if (!sfxEnabled) return;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, 0.15), i * 75));
+    }
+
+    function playTryAgainSound() {
+      if (!sfxEnabled) return;
+      playTone(260, 0.13);
+      setTimeout(() => playTone(215, 0.17), 110);
+    }
+
+    function toggleSlowVoice() {
+      slowVoice = !slowVoice;
+      const btn = document.getElementById("slowToggleBtn");
+      btn.textContent = slowVoice ? "🐢 Slow Voice: ON" : "🐢 Slow Voice: OFF";
+      btn.classList.toggle("active", slowVoice);
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      const btn = document.getElementById("sfxToggleBtn");
+      btn.textContent = sfxEnabled ? "🔔 Sound FX: ON" : "🔕 Sound FX: OFF";
+      btn.classList.toggle("active", sfxEnabled);
+    }
+
+    /* =========================================================================
+       PEXELS API PHOTO ENGINE (HARDCODED API KEY + CACHE + CYCLING)
+       ========================================================================= */
+    const ALL_PHOTO_KEYS = Object.keys(PEXELS_CATALOG);
+    const inFlightKeys = new Set();
+    const failedKeys = new Set();
+    let isFetchingPhotos = false;
+    let pexelsRateLimited = false;
+
+    Object.keys(pexelsCache).forEach(k => {
+      if (!pexelsCache[k] || !Array.isArray(pexelsCache[k].photos) || pexelsCache[k].photos.length === 0) {
+        delete pexelsCache[k];
+      }
+    });
+    savePexelsCache();
+
+    async function fetchPexelsPhoto(photoKey) {
+      if (pexelsCache[photoKey]?.photos?.length) return true;
+      const entry = PEXELS_CATALOG[photoKey];
+      if (!entry) return false;
+
+      const queryOnce = async (q) => {
+        const url = `https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=4&orientation=landscape`;
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+        try {
+          const res = await fetch(url, {
+            headers: { Authorization: PEXELS_API_KEY },
+            signal: ctrl ? ctrl.signal : undefined
+          });
+          if (res.status === 429) {
+            pexelsRateLimited = true;
+            throw new Error("HTTP 429 rate limit");
+          }
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          return (data.photos || []).map(p => ({
+            src: p.src.medium || p.src.small || p.src.original,
+            photographer: p.photographer || "Pexels Artist",
+            url: p.url || "https://www.pexels.com",
+            alt: p.alt || photoKey
+          }));
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      };
+
+      try {
+        let photos = await queryOnce(entry.q);
+        if (!photos.length && !pexelsRateLimited && entry.fb) {
+          photos = await queryOnce(entry.fb);
+        }
+        if (photos.length) {
+          pexelsCache[photoKey] = { photos, index: 0, ts: Date.now() };
+          failedKeys.delete(photoKey);
+          savePexelsCache();
+          return true;
+        }
+      } catch (err) {
+        console.warn("Pexels API notice for", photoKey, err.message);
+      }
+      return false;
+    }
+
+    function pickNextPhotoKey() {
+      if (pexelsRateLimited) return null;
+      const activeKeys = Array.from(document.querySelectorAll(".tab-panel.active [data-photo-key]"))
+        .map(el => el.getAttribute("data-photo-key"));
+
+      for (const k of activeKeys) {
+        if (k && !pexelsCache[k]?.photos?.length && !inFlightKeys.has(k) && !failedKeys.has(k)) {
+          inFlightKeys.add(k);
+          return k;
+        }
+      }
+      for (const k of ALL_PHOTO_KEYS) {
+        if (!pexelsCache[k]?.photos?.length && !inFlightKeys.has(k) && !failedKeys.has(k)) {
+          inFlightKeys.add(k);
+          return k;
+        }
+      }
+      return null;
+    }
+
+    async function loadAllPexelsPhotos() {
+      if (isFetchingPhotos) return;
+      isFetchingPhotos = true;
+
+      const updateStatus = (done = false) => {
+        const loaded = ALL_PHOTO_KEYS.filter(k => pexelsCache[k]?.photos?.length).length;
+        const el = document.getElementById("pexelsStatusText");
+        if (el) {
+          if (loaded === ALL_PHOTO_KEYS.length) {
+            el.textContent = `📸 All ${loaded}/${ALL_PHOTO_KEYS.length} real Pexels photos ready!`;
+          } else if (done && pexelsRateLimited) {
+            el.textContent = `📸 Loaded ${loaded}/${ALL_PHOTO_KEYS.length} photos (Pexels limit paused — tap 🔄 Load Missing Photos later)`;
+          } else if (done) {
+            el.textContent = `📸 Loaded ${loaded}/${ALL_PHOTO_KEYS.length} photos (tap 🔄 Load Missing Photos to retry)`;
+          } else {
+            el.textContent = `📸 Loading real Pexels photos (${loaded}/${ALL_PHOTO_KEYS.length})…`;
+          }
+        }
+        refreshVisiblePhotoSlots();
+      };
+
+      try {
+        updateStatus(false);
+        const runWorker = async () => {
+          while (true) {
+            const nextKey = pickNextPhotoKey();
+            if (!nextKey) break;
+            let ok = false;
+            try {
+              ok = await fetchPexelsPhoto(nextKey);
+            } finally {
+              inFlightKeys.delete(nextKey);
+              if (!ok) failedKeys.add(nextKey);
+            }
+            updateStatus(false);
+            await new Promise(r => setTimeout(r, 140));
+          }
+        };
+        await Promise.all([runWorker(), runWorker()]);
+      } finally {
+        isFetchingPhotos = false;
+        updateStatus(true);
+      }
+    }
+
+    function refetchMissingPhotos() {
+      failedKeys.clear();
+      inFlightKeys.clear();
+      pexelsRateLimited = false;
+      refreshVisiblePhotoSlots();
+      loadAllPexelsPhotos();
+    }
+
+    function getPhotoData(photoKey) {
+      const entry = pexelsCache[photoKey];
+      if (!entry || !entry.photos || !entry.photos.length) return null;
+      const idx = (entry.index || 0) % entry.photos.length;
+      return { ...entry.photos[idx], total: entry.photos.length, idx };
+    }
+
+    function cyclePhoto(photoKey) {
+      const entry = pexelsCache[photoKey];
+      if (!entry || !entry.photos || entry.photos.length <= 1) return;
+      entry.index = ((entry.index || 0) + 1) % entry.photos.length;
+      savePexelsCache();
+      refreshVisiblePhotoSlots();
+      playTone(660, 0.08);
+    }
+
+    function renderPhotoBoxHTML(photoKey, label = "", allowCycle = true) {
+      const p = getPhotoData(photoKey);
+      if (p) {
+        return `
+          <div class="photo-box loaded" data-photo-key="${photoKey}" data-label="${escapeAttr(label)}" data-cycle="${allowCycle ? "1" : "0"}">
+            <img src="${p.src}" alt="${escapeAttr(p.alt)}" loading="lazy" />
+            ${label ? `<span class="photo-label">${label}</span>` : ""}
+            ${allowCycle && p.total > 1 ? `<button class="photo-cycle-btn" onclick="cyclePhoto('${photoKey}')" title="Try another photo">↻ ${p.idx + 1}/${p.total}</button>` : ""}
+            <div class="photo-credit">
+              <span>Photo by <a href="${p.url}" target="_blank" rel="noopener">${escapeHTML(p.photographer)}</a></span>
+              <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>
+            </div>
+          </div>
+        `;
+      }
+      const isUnavailable = failedKeys.has(photoKey) || pexelsRateLimited;
+      return `
+        <div class="photo-box ${isUnavailable ? "loaded" : ""}" data-photo-key="${photoKey}" data-label="${escapeAttr(label)}" data-cycle="${allowCycle ? "1" : "0"}" data-state="${isUnavailable ? "failed" : "loading"}">
+          <div class="photo-fallback">
+            <span style="font-size:1.5rem;">${isUnavailable ? "🖼️" : "📸"}</span>
+            <span>${isUnavailable ? "Tap 🔄 Load Missing Photos" : "Loading Pexels photo…"}</span>
+          </div>
+          ${label ? `<span class="photo-label">${label}</span>` : ""}
+        </div>
+      `;
+    }
+
+    function refreshVisiblePhotoSlots() {
+      document.querySelectorAll("[data-photo-key]").forEach(el => {
+        const key = el.getAttribute("data-photo-key");
+        const label = el.getAttribute("data-label") || "";
+        const allowCycle = el.getAttribute("data-cycle") === "1";
+        const p = getPhotoData(key);
+        if (p) {
+          const img = el.querySelector("img");
+          if (img && img.getAttribute("src") === p.src) return;
+          el.outerHTML = renderPhotoBoxHTML(key, label, allowCycle);
+          return;
+        }
+        const isUnavailable = failedKeys.has(key) || pexelsRateLimited;
+        const curState = el.getAttribute("data-state") || "loading";
+        if ((isUnavailable && curState !== "failed") || (!isUnavailable && curState === "failed")) {
+          el.outerHTML = renderPhotoBoxHTML(key, label, allowCycle);
+        }
+      });
+    }
+
+    /* =========================================================================
+       UTILS & PROGRESS TRACKING
+       ========================================================================= */
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[s]));
+    }
+    function escapeAttr(str) { return escapeHTML(str); }
+    function escJsAttr(str) { return escapeHTML(String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'")); }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getAllTrackableItems() {
+      return [
+        ...ALL_WORDS.map(w => ({ id: w.id, label: (w.type === "Sight Word" ? "👀 " : "💡 ") + w.word })),
+        ...ALL_MAP_QA.map((q, i) => ({ id: q.id, label: "🗺️ Map Q" + (i + 1) }))
+      ];
+    }
+
+    function updateTopMeters() {
+      const all = getAllTrackableItems();
+      const done = all.filter(it => progress.mastered[it.id] || progress.learned[it.id] || progress.ccq[it.id]).length;
+      const pct = Math.round((done / all.length) * 100);
+      document.getElementById("masteryHeadline").textContent = `🎯 Quiz Readiness: ${done} / ${all.length} Topics & Words Mastered (${pct}%)`;
+      document.getElementById("masteryBar").style.width = `${pct}%`;
+      document.getElementById("starCounter").textContent = `⭐ Stars Earned: ${progress.stars}`;
+    }
+
+    function markItemLearned(id, isMastered = false) {
+      progress.learned[id] = true;
+      if (isMastered) {
+        progress.mastered[id] = true;
+        delete progress.missed[id];
+      }
+      saveProgress();
+    }
+
+    /* =========================================================================
+       NAVIGATION
+       ========================================================================= */
+    function switchTab(tabName) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabName}`));
+      if (tabName === "games" && !currentGameQ) nextGameQuestion();
+      if (tabName === "quiz") renderQuizHome();
+      setTimeout(() => {
+        refreshVisiblePhotoSlots();
+        loadAllPexelsPhotos();
+      }, 40);
+    }
+
+    function selectMapSub(sub) {
+      mapSubTab = sub;
+      document.querySelectorAll("#mapSubPills .sub-pill").forEach(b => b.classList.toggle("active", b.dataset.mapsub === sub));
+      renderMapsContent();
+      loadAllPexelsPhotos();
+    }
+
+    /* =========================================================================
+       TAB 1: FUN WITH MAPS
+       ========================================================================= */
+    function renderQABlock(list) {
+      return list.map(q => {
+        const solved = !!progress.ccq[q.id];
+        return `
+          <div class="mini-ccq" style="margin-bottom:10px; background:#fff;">
+            <div class="mini-ccq-q" style="font-size:0.96rem;">
+              ${q.q}
+              <button class="btn-slow" style="margin-left:6px; padding:4px 8px;" onclick="speakEn('${escJsAttr(q.q)}')">🔊</button>
+            </div>
+            <div class="mini-ccq-opts">
+              ${q.opts.map((op, oi) => `
+                <button class="ccq-btn ${solved && oi === q.ans ? "right" : ""}" onclick="checkMapQA('${q.id}', ${oi}, this)">${op}</button>
+              `).join("")}
+            </div>
+            <div id="qa-fb-${q.id}" style="margin-top:6px; font-weight:800; font-size:0.84rem; color:#2b8a3e; display:${solved ? "block" : "none"};">
+              ✅ ${q.tip}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function checkMapQA(id, oi, btn) {
+      const q = ALL_MAP_QA.find(x => x.id === id);
+      if (!q) return;
+      const sibs = btn.parentElement.querySelectorAll(".ccq-btn");
+      if (oi === q.ans) {
+        sibs.forEach(b => b.classList.remove("wrong"));
+        btn.classList.add("right");
+        playSuccessChime();
+        progress.ccq[id] = true;
+        markItemLearned(id, true);
+        addStar(1);
+        const fb = document.getElementById(`qa-fb-${id}`);
+        if (fb) fb.style.display = "block";
+        speakEn(q.tip);
+      } else {
+        btn.classList.add("wrong");
+        playTryAgainSound();
+        progress.missed[id] = true;
+        saveProgress();
+      }
+    }
+
+    function renderMapsContent() {
+      const box = document.getElementById("mapsContent");
+
+      if (mapSubTab === "room") {
+        box.innerHTML = `
+          <div class="two-col-grid">
+            <div class="concept-card" style="background:var(--mint-bg); border-color:#96f2d7;">
+              <h3>📖 What is a Map? <button class="btn-speak" onclick="speakEn('A map is a drawing of a place. A map shows us where we are. It shows us how to get around, too. A map can be of a small place, like Phil\\'s room.')">🔊 Listen</button></h3>
+              <p style="margin:4px 0; font-weight:800; color:#087f5b;">Genre: Nonfiction (Real Information)</p>
+              <ul class="concept-list">
+                <li>A map is a <strong>drawing of a place</strong>.</li>
+                <li>A map shows us <strong>where we are</strong>.</li>
+                <li>It shows us <strong>how to get around</strong>, too.</li>
+                <li>A map can be of a <strong>small place</strong> — like Phil's Room!</li>
+              </ul>
+            </div>
+            <div class="concept-card">
+              <h3>🛏️ Phil's Room (Small Place)</h3>
+              <div style="margin:10px 0; border-radius:14px; overflow:hidden;">
+                ${renderPhotoBoxHTML("map_kids_room", "Small Place: Phil's Room", true)}
+              </div>
+              <div class="tpr-box">🤸 <strong>Look Around Your Room:</strong> Point to your window, your bed, and your door—just like Phil's map!</div>
+            </div>
+          </div>
+
+          <div class="content-box">
+            <h3>❓ Phil's Room Map Check</h3>
+            ${renderQABlock(PHILS_ROOM_QA)}
+          </div>
+        `;
+      } else if (mapSubTab === "town") {
+        box.innerHTML = `
+          <div class="two-col-grid">
+            <div class="concept-card" style="background:var(--sky-bg); border-color:#a5d8ff;">
+              <h3>🏘️ Town of Chatwell (Big Place) <button class="btn-speak" onclick="speakEn('A map can be of a big place. This is a map of a town called Chatwell. It shows streets and buildings like the Market, Town Hall, School, Fire Department, Post Office, and Library.')">🔊 Listen</button></h3>
+              <ul class="concept-list">
+                <li><strong>6 Streets:</strong> Moss Street, Elm Street, West Street, March Street, Ash Street, Dent Street.</li>
+                <li><strong>Places:</strong> Market, Town Hall, Chatwell School, Chatwell Fire Dept, U.S. Post Office, Library, and Park!</li>
+              </ul>
+            </div>
+            <div class="concept-card">
+              <div style="border-radius:14px; overflow:hidden;">
+                ${renderPhotoBoxHTML("map_town", "Big Place: Town of Chatwell", true)}
+              </div>
+              <p style="font-weight:700; font-size:0.9rem; margin:10px 0 0; color:var(--muted);">
+                Tip: Follow the street names to trace your <strong>route</strong> from Chatwell School to the Library!
+              </p>
+            </div>
+          </div>
+
+          <div class="content-box">
+            <h3>❓ Town of Chatwell Map Check</h3>
+            ${renderQABlock(CHATWELL_QA)}
+          </div>
+        `;
+      } else if (mapSubTab === "park") {
+        const keyHTML = BELL_PARK_KEY.map(k => `
+          <div class="key-tile" onclick="speakEn('${escJsAttr(k.name + ". " + k.desc)}'); playTone(620, 0.09);">
+            <span class="key-emoji">${k.emoji}</span>
+            <div class="key-name">${k.name}</div>
+            <div class="key-desc">${k.desc}</div>
+          </div>
+        `).join("");
+
+        box.innerHTML = `
+          <div class="two-col-grid">
+            <div class="concept-card" style="background:var(--gold-bg); border-color:#ffe066;">
+              <h3>🔑 Symbols &amp; Map Key <button class="btn-speak" onclick="speakEn('A map can be of a fun place, like Bell Park. The symbols on maps stand for real things. A key tells what the symbols mean.')">🔊 Listen</button></h3>
+              <ul class="concept-list">
+                <li><strong>Symbols:</strong> Small pictures on a map that <strong>stand for real things</strong>.</li>
+                <li><strong>Key:</strong> The box on a map that <strong>tells what the symbols mean</strong>.</li>
+                <li>On Bell Park's map, the <strong>🍔 snack bar</strong> stands for a place to eat lunch!</li>
+              </ul>
+            </div>
+            <div class="concept-card">
+              <div style="border-radius:14px; overflow:hidden;">
+                ${renderPhotoBoxHTML("map_park", "Fun Place: Bell Park", true)}
+              </div>
+            </div>
+          </div>
+
+          <div class="content-box">
+            <h3>🏞️ Bell Park Key (Tap each symbol to hear it!)</h3>
+            <div class="key-grid">${keyHTML}</div>
+          </div>
+
+          <div class="content-box">
+            <h3>❓ Bell Park Symbols &amp; Key Check</h3>
+            ${renderQABlock(BELL_PARK_QA)}
+          </div>
+        `;
+      } else {
+        const treasureHTML = TREASURE_KEY.map(k => `
+          <div class="key-tile" onclick="speakEn('${escJsAttr(k.name + ". " + k.desc)}'); playTone(660, 0.09);">
+            <span class="key-emoji">${k.emoji}</span>
+            <div class="key-name">${k.name}</div>
+            <div class="key-desc">${k.desc}</div>
+          </div>
+        `).join("");
+
+        box.innerHTML = `
+          <div class="two-col-grid">
+            <div class="concept-card" style="background:var(--purple-bg); border-color:#d0bfff;">
+              <h3>🏴‍☠️ Treasure Island (Imaginary Place) <button class="btn-speak" onclick="speakEn('A map can be of an imaginary place. This is a treasure map. What routes could you take to get to the chest of gold? This map could help you a lot!')">🔊 Listen</button></h3>
+              <ul class="concept-list">
+                <li>Maps don't only show real places—a map can be of an <strong>imaginary place</strong>!</li>
+                <li>You can trace different <strong>routes</strong> from the pirate ship to the <strong>chest of gold</strong>!</li>
+              </ul>
+            </div>
+            <div class="concept-card">
+              <div style="border-radius:14px; overflow:hidden;">
+                ${renderPhotoBoxHTML("map_treasure", "Imaginary Place: Treasure Island", true)}
+              </div>
+            </div>
+          </div>
+
+          <div class="content-box">
+            <h3>💰 Treasure Island Key (Tap each symbol!)</h3>
+            <div class="key-grid">${treasureHTML}</div>
+          </div>
+
+          <div class="story-reader-card">
+            <h3>💬 Respond to the Text (Read Aloud Together)</h3>
+            <div class="story-line">
+              <span><strong>1. Retell:</strong> A map is a drawing of a place. Maps can show small places (a room), big places (a town), fun places (a park), or imaginary places (Treasure Island).</span>
+              <button class="btn-slow" onclick="speakEn('A map is a drawing of a place. Maps can show small places like a room, big places like a town, fun places like a park, or imaginary places like Treasure Island.')">🔊</button>
+            </div>
+            <div class="story-line">
+              <span><strong>2. How can maps help us?</strong> Maps show us where we are, help us locate places, and show routes so we don't get lost!</span>
+              <button class="btn-slow" onclick="speakEn('Maps show us where we are, help us locate places, and show routes so we do not get lost!')">🔊</button>
+            </div>
+            <div class="story-line">
+              <span><strong>3. Text to World:</strong> A park map helps me find the playground, picnic tables, pond, and snack bar!</span>
+              <button class="btn-slow" onclick="speakEn('A park map helps me find the playground, picnic tables, pond, and snack bar!')">🔊</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       TAB 2: COMPASS ROSE & CHESTER ZOO
+       ========================================================================= */
+    function renderCompassTab() {
+      const box = document.getElementById("compassContent");
+      box.innerHTML = `
+        <div class="two-col-grid">
+          <div class="concept-card" style="background:var(--gold-bg); border-color:#ffe066;">
+            <h3>🧭 Interactive Compass Rose <button class="btn-speak" onclick="speakEn('Many maps show directions. North, East, South, and West are directions. Directions tell us which way to go. Remember: Never Eat Soggy Waffles!')">🔊 Listen</button></h3>
+            <p style="font-weight:800; color:#b45309; margin:6px 0;">Memory Trick: <strong>N</strong>ever <strong>E</strong>at <strong>S</strong>oggy <strong>W</strong>affles!</p>
+            <div class="compass-wrap">
+              <div class="compass-grid">
+                <div></div>
+                <button class="dir-btn dir-n" onclick="tapDirection('North', 'N is North — UP! Never!')">⬆️<span><strong>N</strong> = North</span></button>
+                <div></div>
+                <button class="dir-btn dir-w" onclick="tapDirection('West', 'W is West — LEFT! Waffles!')">⬅️<span><strong>W</strong> = West</span></button>
+                <div class="dir-center">🧭<br/>Compass</div>
+                <button class="dir-btn dir-e" onclick="tapDirection('East', 'E is East — RIGHT! Eat!')">➡️<span><strong>E</strong> = East</span></button>
+                <div></div>
+                <button class="dir-btn dir-s" onclick="tapDirection('South', 'S is South — DOWN! Soggy!')">⬇️<span><strong>S</strong> = South</span></button>
+                <div></div>
+              </div>
+              <div id="compassReadout" style="font-weight:800; color:#1864ab; min-height:24px; text-align:center;">
+                Tap N, E, S, or W to hear each direction!
+              </div>
+            </div>
+          </div>
+
+          <div class="concept-card">
+            <h3>🦁 Chester Zoo Interactive Map</h3>
+            <p style="font-weight:700; color:var(--muted); margin:4px 0 8px;">Tap any animal or the snack bar to hear where it is!</p>
+            <div class="zoo-map-grid">
+              <div class="zoo-cell zoo-empty"></div>
+              <div class="zoo-cell" onclick="speakEn('The sheep are at the North of Chester Zoo!'); playTone(587, 0.1);">
+                <span class="zoo-badge" style="background:#0ca678;">N = North</span>
+                <span style="font-size:2rem;">🐑🐑</span>
+                <span>Sheep</span>
+              </div>
+              <div class="zoo-cell zoo-empty"></div>
+
+              <div class="zoo-cell" onclick="speakEn('The frog and snake are at the West of Chester Zoo!'); playTone(523, 0.1);">
+                <span class="zoo-badge" style="background:#f59f00;">W = West</span>
+                <span style="font-size:2rem;">🐸🐍</span>
+                <span>Frog &amp; Snake</span>
+              </div>
+              <div class="zoo-cell zoo-center" onclick="speakEn('The ice cream snack bar is right in the middle of Chester Zoo!'); playTone(659, 0.1);">
+                <span class="zoo-badge" style="background:#e64980;">Center</span>
+                <span style="font-size:2rem;">🍦</span>
+                <span>Snack Bar</span>
+              </div>
+              <div class="zoo-cell" onclick="speakEn('The chimps are at the East of Chester Zoo!'); playTone(698, 0.1);">
+                <span class="zoo-badge" style="background:#228be6;">E = East</span>
+                <span style="font-size:2rem;">🐒</span>
+                <span>Chimps</span>
+              </div>
+
+              <div class="zoo-cell zoo-empty"></div>
+              <div class="zoo-cell" onclick="speakEn('The lion is at the South of Chester Zoo, below the snack bar!'); playTone(440, 0.1);">
+                <span class="zoo-badge" style="background:#e03131;">S = South</span>
+                <span style="font-size:2rem;">🦁</span>
+                <span>Lion</span>
+              </div>
+              <div class="zoo-cell zoo-empty"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-box">
+          <h3>❓ Chester Zoo Direction Questions</h3>
+          ${renderQABlock(CHESTER_ZOO_QA)}
+        </div>
+      `;
+    }
+
+    function tapDirection(dir, msg) {
+      playTone(620, 0.1);
+      speakEn(msg);
+      const el = document.getElementById("compassReadout");
+      if (el) el.textContent = "🧭 " + msg;
+    }
+
+    /* =========================================================================
+       TABS 3 & 4: SIGHT WORDS (5) & ORAL VOCABULARY (5) + REVIEW BOARD
+       ========================================================================= */
+    function renderWordCardHTML(w, idx) {
+      const badgeCls = w.type === "Sight Word" ? "badge-pink" : "badge-purple";
+      const boxCls = w.type === "Sight Word" ? "focus-coral" : "focus-purple";
+      const solved = !!progress.ccq[w.id];
+
+      return `
+        <article class="word-card ${progress.mastered[w.id] ? "mastered" : ""}">
+          <div class="card-top-badge ${badgeCls}">
+            <span>${w.type} #${idx + 1}</span>
+            <span class="mastery-chip">${progress.mastered[w.id] ? "⭐ Mastered" : "🌱 Practice"}</span>
+          </div>
+          ${renderPhotoBoxHTML(w.photoKey, "", true)}
+          <div class="card-body">
+            <div class="word-title-row">
+              <div class="big-word">${w.word}</div>
+              <div class="audio-btns">
+                <button class="btn-speak" onclick="hearWord('${w.id}', false)">🔊 Hear</button>
+                <button class="btn-slow" onclick="hearWord('${w.id}', true)">🐢</button>
+              </div>
+            </div>
+
+            <div class="syllable-boxes">
+              ${w.boxes.map((b, bi) => `<button class="syl-box ${boxCls}" onclick="tapSoundBox(this, '${w.word}', ${bi})">${b}</button>`).join("")}
+              <span class="sound-hint-label">← Tap sounds!</span>
+            </div>
+
+            <div class="meaning-line">💡 ${w.meaning}</div>
+            <div class="tpr-box">🤸 <strong>Move &amp; Act:</strong> ${w.tpr}</div>
+
+            <div class="sentence-box">
+              <span>💬 "${w.sentence}"</span>
+              <button class="btn-slow" onclick="speakEn('${escJsAttr(w.sentence)}')">🔊</button>
+            </div>
+
+            <div class="mini-ccq">
+              <div class="mini-ccq-q">🤔 ${w.ccqQ}</div>
+              <div class="mini-ccq-opts">
+                ${w.ccqOpts.map((op, oi) => `
+                  <button class="ccq-btn ${solved && oi === w.ccqAns ? "right" : ""}" onclick="checkWordCCQ('${w.id}', ${oi}, this)">${op}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div id="es-${w.id}" class="bridge-drawer">
+              🇪🇸 <strong>${w.spanish}</strong> — ${w.esTip}
+              <button class="btn-slow" style="margin-left:6px; padding:3px 7px;" onclick="speakEs('${escJsAttr(w.spanish)}')">🔊</button>
+            </div>
+
+            <div class="card-footer-actions">
+              <button class="btn-bridge" onclick="toggleDrawer('es-${w.id}')">🇪🇸 Spanish Hint</button>
+              <button class="btn-practice-check ${progress.mastered[w.id] ? "done" : ""}" onclick="toggleWordMaster('${w.id}')">
+                ${progress.mastered[w.id] ? "✅ Mastered!" : "Mark Mastered"}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSightAndVocab() {
+      document.getElementById("sightWordsGrid").innerHTML = SIGHT_WORDS.map((w, i) => renderWordCardHTML(w, i)).join("");
+      document.getElementById("oralVocabGrid").innerHTML = ORAL_VOCAB.map((w, i) => renderWordCardHTML(w, i)).join("");
+
+      document.getElementById("reviewBoardGrid").innerHTML = ALL_WORDS.map((w, idx) => `
+        <div class="flip-card" id="rev-card-${idx}" onclick="flipReviewWord(${idx})">
+          <span style="font-size:0.74rem; font-weight:800; color:${w.type === "Sight Word" ? "#e64980" : "#7c5dfa"}; text-transform:uppercase;">${w.type} • Tap 🔊</span>
+          <h4 style="font-size:1.45rem; margin:6px 0; text-transform:uppercase;">${w.word}</h4>
+          <div id="rev-back-${idx}" style="display:none; font-size:0.85rem; font-weight:700; color:#1864ab;">
+            <div>${w.meaning}</div>
+            <div style="margin-top:4px; color:#2b8a3e;">"${w.sentence}"</div>
+            <div style="margin-top:4px; color:#5f6c80;">🇪🇸 ${w.spanish}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function hearWord(id, slow) {
+      const w = ALL_WORDS.find(x => x.id === id);
+      if (!w) return;
+      speakEn(w.word, slow);
+      markItemLearned(id, false);
+    }
+
+    function tapSoundBox(btn, fullWord, idx) {
+      const pitches = [440, 493.88, 554.37, 659.25, 783.99];
+      playTone(pitches[idx % pitches.length], 0.12);
+      btn.classList.add("tapped");
+      setTimeout(() => btn.classList.remove("tapped"), 220);
+      speakEn(fullWord, true);
+    }
+
+    function checkWordCCQ(id, oi, btn) {
+      const w = ALL_WORDS.find(x => x.id === id);
+      if (!w) return;
+      const sibs = btn.parentElement.querySelectorAll(".ccq-btn");
+      if (oi === w.ccqAns) {
+        sibs.forEach(b => b.classList.remove("wrong"));
+        btn.classList.add("right");
+        playSuccessChime();
+        progress.ccq[id] = true;
+        markItemLearned(id, true);
+        addStar(1);
+      } else {
+        btn.classList.add("wrong");
+        playTryAgainSound();
+        progress.missed[id] = true;
+        saveProgress();
+      }
+    }
+
+    function toggleWordMaster(id) {
+      progress.mastered[id] = !progress.mastered[id];
+      if (progress.mastered[id]) { playSuccessChime(); addStar(1); }
+      saveProgress();
+      renderSightAndVocab();
+    }
+
+    function flipReviewWord(idx) {
+      const card = document.getElementById(`rev-card-${idx}`);
+      const back = document.getElementById(`rev-back-${idx}`);
+      const isOpen = back.style.display === "block";
+      back.style.display = isOpen ? "none" : "block";
+      card.classList.toggle("flipped", !isOpen);
+      const w = ALL_WORDS[idx];
+      speakEn(isOpen ? w.word : `${w.word}. ${w.sentence}`);
+      playTone(620, 0.09);
+    }
+
+    function toggleDrawer(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("open");
+    }
+
+    /* =========================================================================
+       TAB 5: INTERACTIVE GAMES ARCADE (5 MODES)
+       ========================================================================= */
+    function setGameMode(mode) {
+      currentGameMode = mode;
+      document.querySelectorAll("[data-gmode]").forEach(b => b.classList.toggle("active", b.dataset.gmode === mode));
+      nextGameQuestion();
+    }
+
+    function nextGameQuestion() {
+      const stage = document.getElementById("gameStage");
+
+      if (currentGameMode === "photoMatch") {
+        const target = ALL_WORDS[Math.floor(Math.random() * ALL_WORDS.length)];
+        const opts = shuffle([target, ...shuffle(ALL_WORDS.filter(x => x.id !== target.id)).slice(0, 3)]);
+        currentGameQ = { mode: "photoMatch", target, opts, solved: false };
+        stage.innerHTML = `
+          <div class="stage-photo">${renderPhotoBoxHTML(target.photoKey, "", false)}</div>
+          <div class="prompt-banner">🖼️ Which word matches this picture? <button class="btn-slow" onclick="speakEn('${target.word}')">🔊 Hint</button></div>
+          <div class="choices-grid">
+            ${opts.map((o, i) => `<button class="choice-tile" onclick="checkGameChoice(${i}, this)">${o.word}</button>`).join("")}
+          </div>
+          <div id="gameFeedback" class="feedback-banner"></div>
+          <div style="text-align:center; margin-top:14px;"><button class="secondary-action" onclick="nextGameQuestion()">Next ➡️</button></div>
+        `;
+      } else if (currentGameMode === "fillSentence") {
+        const target = ALL_WORDS[Math.floor(Math.random() * ALL_WORDS.length)];
+        const opts = shuffle([target, ...shuffle(ALL_WORDS.filter(x => x.id !== target.id)).slice(0, 3)]);
+        currentGameQ = { mode: "fillSentence", target, opts, solved: false };
+        stage.innerHTML = `
+          <div class="stage-photo">${renderPhotoBoxHTML(target.photoKey, "", false)}</div>
+          <div class="prompt-banner">
+            🧩 "${target.blankSentence}"
+            <button class="btn-slow" style="margin-left:8px;" onclick="speakEn('${escJsAttr(target.sentence)}')">🔊 Hear Sentence</button>
+          </div>
+          <div class="choices-grid">
+            ${opts.map((o, i) => `<button class="choice-tile" onclick="checkGameChoice(${i}, this)">${o.word}</button>`).join("")}
+          </div>
+          <div id="gameFeedback" class="feedback-banner"></div>
+          <div style="text-align:center; margin-top:14px;"><button class="secondary-action" onclick="nextGameQuestion()">Next ➡️</button></div>
+        `;
+      } else if (currentGameMode === "compassExplorer") {
+        const q = ALL_MAP_QA[Math.floor(Math.random() * ALL_MAP_QA.length)];
+        currentGameQ = { mode: "compassExplorer", target: q, opts: q.opts, solved: false };
+        stage.innerHTML = `
+          <div class="prompt-banner" style="padding:18px; background:#f8fafc; border-radius:18px;">
+            🧭 ${q.q}
+            <div style="margin-top:8px;"><button class="btn-slow" onclick="speakEn('${escJsAttr(q.q)}')">🔊 Hear Question</button></div>
+          </div>
+          <div class="choices-grid">
+            ${q.opts.map((o, i) => `<button class="choice-tile" style="font-size:1.05rem;" onclick="checkGameChoice(${i}, this)">${escapeHTML(o)}</button>`).join("")}
+          </div>
+          <div id="gameFeedback" class="feedback-banner"></div>
+          <div style="text-align:center; margin-top:14px;"><button class="secondary-action" onclick="nextGameQuestion()">Next ➡️</button></div>
+        `;
+      } else if (currentGameMode === "symbolKey") {
+        const target = ALL_SYMBOLS[Math.floor(Math.random() * ALL_SYMBOLS.length)];
+        const opts = shuffle([target, ...shuffle(ALL_SYMBOLS.filter(x => x.id !== target.id)).slice(0, 3)]);
+        currentGameQ = { mode: "symbolKey", target, opts, solved: false };
+        stage.innerHTML = `
+          <div style="text-align:center; padding:18px; background:#fff9db; border:2px solid #ffe066; border-radius:20px; max-width:340px; margin:0 auto 14px;">
+            <div style="font-size:4rem; line-height:1.1;">${target.emoji}</div>
+            <div style="font-weight:800; color:#b45309; margin-top:6px;">Map: ${target.map}</div>
+            <div style="font-size:0.86rem; color:var(--muted); font-weight:700;">Clue: ${target.desc}</div>
+          </div>
+          <div class="prompt-banner">🔑 What does this map symbol stand for?</div>
+          <div class="choices-grid">
+            ${opts.map((o, i) => `<button class="choice-tile" onclick="checkGameChoice(${i}, this)">${o.name}</button>`).join("")}
+          </div>
+          <div id="gameFeedback" class="feedback-banner"></div>
+          <div style="text-align:center; margin-top:14px;"><button class="secondary-action" onclick="nextGameQuestion()">Next ➡️</button></div>
+        `;
+      } else {
+        // Listen & Spell
+        const target = ALL_WORDS[Math.floor(Math.random() * ALL_WORDS.length)];
+        currentGameQ = { mode: "listenSpell", target, solved: false };
+        stage.innerHTML = `
+          <div class="stage-photo">${renderPhotoBoxHTML(target.photoKey, target.type, false)}</div>
+          <div class="prompt-banner">
+            <button class="btn-speak" onclick="speakEn('${target.word}')">🔊 Listen &amp; Spell</button>
+            <button class="btn-slow" onclick="speakEn('${target.word}', true)">🐢 Slow</button>
+            <div style="margin-top:8px; font-size:0.95rem; color:var(--muted);">💡 ${target.meaning}</div>
+          </div>
+          <div class="spell-input-wrap">
+            <input id="typeGameInput" class="spell-text-input" type="text" placeholder="type the word…"
+              autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+              onkeydown="if(event.key==='Enter') checkSpellGame()" />
+            <button class="primary-action" onclick="checkSpellGame()">Check ✅</button>
+          </div>
+          <div id="gameFeedback" class="feedback-banner"></div>
+          <div style="text-align:center; margin-top:14px;"><button class="secondary-action" onclick="nextGameQuestion()">Skip / Next ➡️</button></div>
+        `;
+        setTimeout(() => {
+          speakEn(target.word);
+          const inp = document.getElementById("typeGameInput");
+          if (inp) inp.focus();
+        }, 180);
+      }
+    }
+
+    function checkGameChoice(idx, btn) {
+      if (currentGameQ.solved) return;
+      const fb = document.getElementById("gameFeedback");
+      const q = currentGameQ;
+      let isOk = false;
+      let okMsg = "";
+      let noMsg = "";
+
+      if (q.mode === "photoMatch" || q.mode === "fillSentence") {
+        const chosen = q.opts[idx];
+        isOk = chosen.id === q.target.id;
+        okMsg = `🎉 Awesome, Sol! <strong>${q.target.word}</strong> — "${q.target.sentence}"`;
+        noMsg = `That says <strong>${chosen.word}</strong>. Hint: ${q.target.meaning}`;
+        if (isOk) speakEn(q.target.sentence);
+      } else if (q.mode === "compassExplorer") {
+        isOk = idx === q.target.ans;
+        okMsg = `🧭 Great job! ${q.target.tip}`;
+        noMsg = `Try again! Think about the map or compass directions.`;
+        if (isOk) speakEn(q.target.tip);
+      } else if (q.mode === "symbolKey") {
+        const chosen = q.opts[idx];
+        isOk = chosen.id === q.target.id;
+        okMsg = `🔑 Spot on! ${q.target.emoji} stands for <strong>${q.target.name}</strong>!`;
+        noMsg = `Not quite! Look closely at the clue: ${q.target.desc}.`;
+        if (isOk) speakEn(q.target.name);
+      }
+
+      if (isOk) {
+        q.solved = true;
+        btn.classList.add("correct");
+        playSuccessChime();
+        if (q.target.id && q.mode !== "symbolKey") markItemLearned(q.target.id, true);
+        addStar(1);
+        fb.className = "feedback-banner show ok";
+        fb.innerHTML = okMsg;
+        setTimeout(() => nextGameQuestion(), 1350);
+      } else {
+        btn.classList.add("wrong");
+        playTryAgainSound();
+        if (q.target.id && q.mode !== "symbolKey") {
+          progress.missed[q.target.id] = true;
+          saveProgress();
+        }
+        fb.className = "feedback-banner show nope";
+        fb.innerHTML = noMsg;
+      }
+    }
+
+    function checkSpellGame() {
+      if (currentGameQ.solved) return;
+      const inp = document.getElementById("typeGameInput");
+      const fb = document.getElementById("gameFeedback");
+      const raw = (inp.value || "").trim().toLowerCase();
+      const target = currentGameQ.target;
+
+      if (raw === target.word) {
+        currentGameQ.solved = true;
+        playSuccessChime();
+        speakEn(target.word);
+        markItemLearned(target.id, true);
+        addStar(2);
+        launchConfetti(28);
+        fb.className = "feedback-banner show ok";
+        fb.innerHTML = `🏆 Perfect spelling, Sol! You wrote <strong>${target.word}</strong>! (+2 ⭐)`;
+        setTimeout(() => nextGameQuestion(), 1400);
+      } else {
+        playTryAgainSound();
+        progress.missed[target.id] = true;
+        saveProgress();
+        fb.className = "feedback-banner show nope";
+        fb.innerHTML = `You wrote <strong>${escapeHTML(raw || "nothing")}</strong>. Listen again and check each letter! (${target.esTip})`;
+        inp.focus();
+      }
+    }
+
+    /* =========================================================================
+       TAB 6: PRACTICE QUIZ ENGINE & READINESS MAP
+       ========================================================================= */
+    function renderReadinessMap() {
+      const el = document.getElementById("readinessMap");
+      if (!el) return;
+      const items = getAllTrackableItems();
+      el.innerHTML = items.map(it => {
+        const isMast = !!progress.mastered[it.id];
+        const isMiss = !!progress.missed[it.id];
+        const isLearn = !!progress.learned[it.id] || !!progress.ccq[it.id];
+        const cls = isMast ? "done" : isMiss ? "missed" : isLearn ? "partial" : "";
+        const icon = isMast ? "⭐" : isMiss ? "🔄" : isLearn ? "🌤️" : "🌱";
+        return `<div class="tracker-pill ${cls}">${icon} ${escapeHTML(it.label)}</div>`;
+      }).join("");
+    }
+
+    function buildQuizQuestions(track) {
+      const mapPool = ALL_MAP_QA.map(q => ({
+        id: q.id,
+        photoKey: q.id.startsWith("m_room") ? "map_kids_room" : q.id.startsWith("m_town") ? "map_town" : q.id.startsWith("m_park") ? "map_park" : "map_zoo",
+        prompt: q.q.replace(/^\d+\.\s*/, ""),
+        audio: q.q.replace(/^\d+\.\s*/, ""),
+        type: "choice",
+        opts: q.opts,
+        ans: q.ans,
+        tip: q.tip
+      }));
+
+      const wordPool = ALL_WORDS.map((w, idx) => {
+        if (idx % 3 === 0) {
+          return {
+            id: w.id, photoKey: w.photoKey,
+            prompt: `Listen & spell this word: (${w.meaning})`,
+            audio: w.word,
+            type: "type",
+            ansWord: w.word,
+            tip: `${w.word} — "${w.sentence}"`
+          };
+        }
+        const distractors = shuffle(ALL_WORDS.filter(x => x.id !== w.id)).slice(0, 3).map(x => x.word);
+        const opts = shuffle([w.word, ...distractors]);
+        return {
+          id: w.id, photoKey: w.photoKey,
+          prompt: `Complete the sentence: "${w.blankSentence}"`,
+          audio: w.sentence,
+          type: "choice",
+          opts,
+          ans: opts.indexOf(w.word),
+          tip: `${w.word}: ${w.meaning}`
+        };
+      });
+
+      if (track === "maps") return shuffle(mapPool).slice(0, 12);
+      if (track === "words") return shuffle(wordPool).slice(0, 10);
+      return shuffle([...shuffle(mapPool).slice(0, 10), ...shuffle(wordPool).slice(0, 10)]);
+    }
+
+    function renderQuizHome() {
+      renderReadinessMap();
+      if (quizState.active) {
+        renderQuizQuestion();
+        return;
+      }
+      document.getElementById("quizStage").innerHTML = `
+        <div style="text-align:center; padding:12px 6px;">
+          <div style="font-size:3rem;">🏆</div>
+          <h3 style="font-size:1.55rem; margin:6px 0;">Choose Your Practice Quiz, Sol!</h3>
+          <p style="color:var(--muted); font-weight:700; max-width:560px; margin:0 auto 18px;">
+            Practice Fun with Maps, all 10 Week 5 Words, or take the Mega Tomorrow's Quiz! Score 80%+ to unlock your printable Super Explorer Certificate!
+          </p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+            <button class="primary-action" onclick="startQuiz('maps')">🗺️ Fun with Maps Quiz (12 Qs)</button>
+            <button class="primary-action" style="background:linear-gradient(135deg,#ff6b6b,#f59f00);" onclick="startQuiz('words')">👀 Sight &amp; Vocab Words (10 Qs)</button>
+            <button class="secondary-action" style="background:#e6fcf5; border:2px solid #0ca678; color:#087f5b;" onclick="startQuiz('mega')">🌟 Mega Tomorrow's Quiz (20 Qs)</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function startQuiz(track) {
+      const list = buildQuizQuestions(track);
+      quizState = { active: true, track, list, idx: 0, results: [] };
+      renderQuizQuestion();
+      loadAllPexelsPhotos();
+    }
+
+    function renderQuizQuestion() {
+      const stage = document.getElementById("quizStage");
+      if (quizState.idx >= quizState.list.length) {
+        renderQuizReport();
+        return;
+      }
+      const q = quizState.list[quizState.idx];
+      const num = quizState.idx + 1;
+      const total = quizState.list.length;
+
+      const photoBlock = q.photoKey
+        ? `<div class="stage-photo">${renderPhotoBoxHTML(q.photoKey, "", false)}</div>`
+        : "";
+
+      const inputBlock = q.type === "choice"
+        ? `<div class="choices-grid">${q.opts.map((opt, oi) => `<button class="choice-tile" style="font-size:1.05rem;" onclick="submitQuizChoice(${oi})">${escapeHTML(opt)}</button>`).join("")}</div>`
+        : `<div class="spell-input-wrap">
+            <input id="quizTypeInput" class="spell-text-input" type="text" placeholder="type your answer…"
+              autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+              onkeydown="if(event.key==='Enter') submitQuizType()" />
+            <button class="primary-action" onclick="submitQuizType()">Submit &amp; Next ➡️</button>
+          </div>`;
+
+      stage.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-weight:800; color:var(--muted);">
+          <span>Question ${num} of ${total}</span>
+          <span>🗺️ Sol's Practice Quiz</span>
+        </div>
+        ${photoBlock}
+        <div class="prompt-banner">
+          <div>${escapeHTML(q.prompt)}</div>
+          <div style="margin-top:8px;">
+            <button class="btn-speak" onclick="speakEn('${escJsAttr(q.audio)}')">🔊 Hear</button>
+            <button class="btn-slow" onclick="speakEn('${escJsAttr(q.audio)}', true)">🐢 Slow</button>
+          </div>
+        </div>
+        ${inputBlock}
+      `;
+
+      setTimeout(() => {
+        speakEn(q.audio);
+        if (q.type === "type") {
+          const inp = document.getElementById("quizTypeInput");
+          if (inp) inp.focus();
+        }
+      }, 180);
+    }
+
+    function submitQuizChoice(oi) {
+      const q = quizState.list[quizState.idx];
+      recordQuizAnswer(q, q.opts[oi], q.opts[q.ans], oi === q.ans);
+    }
+
+    function submitQuizType() {
+      const q = quizState.list[quizState.idx];
+      const inp = document.getElementById("quizTypeInput");
+      const typed = (inp.value || "").trim().toLowerCase();
+      recordQuizAnswer(q, typed || "(blank)", q.ansWord, typed === q.ansWord);
+    }
+
+    function recordQuizAnswer(q, solAns, correctAns, ok) {
+      quizState.results.push({ q, solAns, correctAns, ok });
+      if (ok) {
+        playTone(784, 0.11);
+        markItemLearned(q.id, true);
+      } else {
+        playTryAgainSound();
+        progress.missed[q.id] = true;
+        saveProgress();
+      }
+      quizState.idx++;
+      renderQuizQuestion();
+    }
+
+    function renderQuizReport() {
+      quizState.active = false;
+      const total = quizState.results.length;
+      const correct = quizState.results.filter(r => r.ok).length;
+      const pct = Math.round((correct / total) * 100);
+      const missed = quizState.results.filter(r => !r.ok);
+
+      if (pct >= 80) {
+        playSuccessChime();
+        launchConfetti(80);
+        addStar(6);
+      }
+
+      const rowsHTML = quizState.results.map((r, i) => `
+        <tr>
+          <td><strong>${i + 1}.</strong> ${escapeHTML(r.q.prompt)}</td>
+          <td>${escapeHTML(r.solAns)}</td>
+          <td>${r.ok ? "✅ Correct!" : `❌ ${escapeHTML(r.correctAns)}<br/><small>${escapeHTML(r.q.tip)}</small>`}</td>
+        </tr>
+      `).join("");
+
+      const certHTML = pct >= 80 ? `
+        <div class="certificate">
+          <h3>🌟 Official Super Explorer Certificate 🌟</h3>
+          <p style="font-size:1.15rem; font-weight:800; margin:10px 0;">
+            Awarded to <strong>SOL</strong> for scoring <strong>${correct} / ${total} (${pct}%)</strong>!
+          </p>
+          <p style="color:#5f6c80; font-weight:700;">
+            1st Grade Quiz Review • Fun with Maps &amp; Week 5 Sight Words
+          </p>
+          <button class="secondary-action" onclick="window.print()">🖨️ Print Certificate</button>
+        </div>
+      ` : "";
+
+      document.getElementById("quizStage").innerHTML = `
+        <div style="text-align:center;">
+          <h3 style="font-size:1.65rem;">🎉 You Scored ${correct} / ${total} (${pct}%)!</h3>
+          <p style="color:var(--muted); font-weight:700;">
+            ${missed.length === 0 ? "100% Perfection, Sol! You are totally ready for tomorrow's quiz!" : `Review the ${missed.length} tricky question(s) below so you can get 100%!`}
+          </p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:14px 0;">
+            ${missed.length ? `<button class="primary-action" onclick="retryMissedQuiz()">🔄 Retry Missed (${missed.length})</button>` : ""}
+            <button class="secondary-action" onclick="renderQuizHome()">Back to Quiz Menu</button>
+          </div>
+        </div>
+        <table class="ref-table">
+          <thead><tr><th>Question</th><th>Sol Answered</th><th>Feedback</th></tr></thead>
+          <tbody>${rowsHTML}</tbody>
+        </table>
+        ${certHTML}
+      `;
+      renderReadinessMap();
+    }
+
+    function retryMissedQuiz() {
+      const missedList = quizState.results.filter(r => !r.ok).map(r => r.q);
+      if (!missedList.length) return;
+      quizState = { active: true, track: "missed", list: shuffle(missedList), idx: 0, results: [] };
+      renderQuizQuestion();
+    }
+
+    /* =========================================================================
+       PARENT MODAL & TWO-STEP RESET (NO browser confirm() dialog)
+       ========================================================================= */
+    function openParentModal() {
+      resetArmed = false;
+      renderResetControl();
+      document.getElementById("parentModal").classList.add("open");
+    }
+
+    function closeParentModal() {
+      resetArmed = false;
+      document.getElementById("parentModal").classList.remove("open");
+    }
+
+    function renderResetControl() {
+      const wrap = document.getElementById("resetConfirmWrap");
+      if (!wrap) return;
+      if (!resetArmed) {
+        wrap.innerHTML = `<button class="secondary-action" onclick="requestResetProgress()" style="color:#c92a2a;">🗑️ Reset Sol's Saved Progress</button>`;
+      } else {
+        wrap.innerHTML = `
+          <span style="font-weight:800; color:#c92a2a; font-size:0.86rem;">Clear all stars &amp; checks?</span>
+          <button class="secondary-action" onclick="confirmResetProgress()" style="background:#ffe3e3; color:#c92a2a;">Yes, Reset</button>
+          <button class="secondary-action" onclick="cancelResetProgress()">Cancel</button>
+        `;
+      }
+    }
+
+    function requestResetProgress() {
+      resetArmed = true;
+      renderResetControl();
+    }
+
+    function cancelResetProgress() {
+      resetArmed = false;
+      renderResetControl();
+    }
+
+    function confirmResetProgress() {
+      progress = { learned: {}, mastered: {}, missed: {}, ccq: {}, stars: 0 };
+      saveProgress();
+      renderMapsContent();
+      renderCompassTab();
+      renderSightAndVocab();
+      renderReadinessMap();
+      closeParentModal();
+    }
+
+    /* =========================================================================
+       CONFETTI CELEBRATION ENGINE
+       ========================================================================= */
+    function launchConfetti(count = 40) {
+      const canvas = document.getElementById("confettiLayer");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#ff6b6b", "#fcc419", "#51cf66", "#339af0", "#845ef7"];
+      const particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        size: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI
+      }));
+      let frame = 0;
+      function tick() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 0.1;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+        if (frame < 110) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      tick();
+    }
+
+    /* =========================================================================
+       BOOT APPLICATION
+       ========================================================================= */
+    (function init() {
+      updateTopMeters();
+      renderMapsContent();
+      renderCompassTab();
+      renderSightAndVocab();
+      renderReadinessMap();
+      loadAllPexelsPhotos();
+    })();
+  </script>
+</body>
+</html>
