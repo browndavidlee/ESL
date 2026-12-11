@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://browndavidlee.github.io/ESL/logo.jpeg">
+<title>Brown American Academy — Clase Demo de Español (20 min): Del Café a la Conversación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.pexels.com">
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF7F2;--bg2:#F2ECE3;--surface:#FFFFFF;--surface2:#F6F1EA;
+  --ink:#1C1917;--ink2:#3F3A36;--muted:#635B54;--line:#E5DDD2;--line2:#D4C9BA;
+  --terra:#C2410C;--terra-d:#9A3412;--terra-s:#FFF3EC;--terra-b:#FDBA74;
+  --teal:#0F766E;--teal-d:#115E59;--teal-s:#EEFBF9;--teal-b:#99F6E4;
+  --amber:#B45309;--amber-s:#FFFBEB;--amber-b:#FCD34D;
+  --sage:#15803D;--sage-s:#F0FDF4;--sage-b:#86EFAC;
+  --rose:#BE123C;--rose-s:#FFF1F2;--rose-b:#FDA4AF;
+  --navy:#1E3A5F;--navy-s:#EFF6FF;--navy-b:#93C5FD;
+  --shadow:0 10px 28px rgba(28,25,23,.07),0 2px 6px rgba(28,25,23,.04);
+  --shadow-lg:0 20px 44px rgba(28,25,23,.16);
+  --hud-h:4.35rem;--cue-h:3.75rem;--r:18px;
+}
+body.evening{
+  --bg:#141210;--bg2:#1C1815;--surface:#211C19;--surface2:#2A231F;
+  --ink:#F7F3EE;--ink2:#E6DDD3;--muted:#B7ABA0;--line:#3A312B;--line2:#4E433B;
+  --terra:#EA580C;--terra-d:#FB923C;--terra-s:rgba(234,88,12,.16);--terra-b:rgba(251,146,60,.45);
+  --teal:#14B8A6;--teal-d:#2DD4BF;--teal-s:rgba(20,184,166,.15);--teal-b:rgba(45,212,191,.42);
+  --amber:#F59E0B;--amber-s:rgba(245,158,11,.15);--amber-b:rgba(251,191,36,.42);
+  --sage:#22C55E;--sage-s:rgba(34,197,94,.16);--sage-b:rgba(134,239,172,.42);
+  --rose:#FB7185;--rose-s:rgba(251,113,133,.16);--rose-b:rgba(253,164,175,.45);
+  --navy:#60A5FA;--navy-s:rgba(96,165,250,.14);--navy-b:rgba(147,197,253,.4);
+  --shadow:0 12px 30px rgba(0,0,0,.45);--shadow-lg:0 22px 48px rgba(0,0,0,.65);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{font-size:clamp(16px,1.18vw,19px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;background:var(--bg);color:var(--ink);line-height:1.55;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 6% 0%,rgba(194,65,12,.07),transparent 65%),
+    radial-gradient(ellipse 65% 45% at 94% 4%,rgba(15,118,110,.08),transparent 65%);
+}
+button{font:inherit;color:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px;border-radius:8px}
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;color:var(--ink);letter-spacing:-.015em;font-weight:700}
+
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+body.typing #cue{display:none}
+body.hide-en .en-gloss{display:none!important}
+
+/* Self-Quiz Blur */
+.blind-mode .blur-target{filter:blur(7px);user-select:none;transition:filter .2s}
+.blind-mode .tcard.open .blur-target{filter:none}
+
+/* ===== TOP HUD ===== */
+#hud{
+  position:fixed;top:0;left:0;right:0;height:var(--hud-h);z-index:35;
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:0 1rem;padding-top:env(safe-area-inset-top,0px);
+  background:var(--surface);border-bottom:1.5px solid var(--line);
+  box-shadow:0 4px 16px rgba(28,25,23,.06);
+}
+.brand-wrap{display:flex;align-items:center;gap:.55rem;min-width:0;flex-shrink:0}
+.logo{
+  width:2.3rem;height:2.3rem;border-radius:.65rem;overflow:hidden;
+  border:1.5px solid var(--line2);background:var(--surface2);
+  display:grid;place-items:center;font:800 .78rem "Fraunces",serif;color:var(--terra);flex-shrink:0;
+}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-txt{line-height:1.15;white-space:nowrap}
+.brand-txt b{display:block;font-size:.92rem;color:var(--ink)}
+.brand-txt small{display:block;font-size:.68rem;font-weight:800;color:var(--teal);letter-spacing:.04em;text-transform:uppercase}
+
+.ribbon-wrap{flex:1;display:flex;align-items:center;justify-content:center;gap:.75rem;min-width:0}
+.ribbon{display:flex;align-items:center;gap:.26rem}
+.rpip{
+  min-width:2.1rem;min-height:30px;padding:.15rem .48rem;border-radius:999px;
+  border:1.5px solid var(--line2);background:var(--surface2);color:var(--muted);
+  font-size:.73rem;font-weight:800;transition:all .15s;
+}
+.rpip:hover{border-color:var(--terra);color:var(--ink)}
+.rpip.done{background:var(--sage-s);border-color:var(--sage-b);color:var(--sage)}
+.rpip.on{background:var(--terra);border-color:var(--terra);color:#fff;box-shadow:0 2px 8px rgba(194,65,12,.3)}
+
+.meta-chips{display:flex;align-items:center;gap:.4rem;flex-shrink:0}
+.mchip{
+  display:inline-flex;align-items:center;gap:.3rem;padding:.24rem .6rem;border-radius:999px;
+  background:var(--surface2);border:1px solid var(--line);font-size:.75rem;font-weight:800;color:var(--ink2);white-space:nowrap;
+}
+.mchip strong{color:var(--teal)}
+.mchip.warn{background:var(--amber-s);border-color:var(--amber-b);color:var(--amber)}
+
+.hbtns{display:flex;gap:.35rem;align-items:center;flex-shrink:0;position:relative}
+.nav-btn{
+  background:var(--terra);color:#fff;border:1.5px solid var(--terra-d);border-radius:.65rem;
+  padding:.34rem .78rem;font-weight:800;font-size:.83rem;min-height:40px;
+  transition:transform .12s,background .15s;white-space:nowrap;
+}
+.nav-btn:hover:not(:disabled){background:var(--terra-d);transform:translateY(-1px)}
+.nav-btn:disabled{opacity:.38;cursor:not-allowed}
+.nav-btn.ghost{background:var(--surface2);color:var(--ink);border-color:var(--line2)}
+.nav-btn.ghost:hover:not(:disabled){background:var(--bg2)}
+.dock-btn{
+  background:var(--surface2);border:1.5px solid var(--line2);color:var(--ink);
+  padding:.3rem .6rem;border-radius:.62rem;font-weight:700;font-size:.78rem;min-height:38px;white-space:nowrap;
+}
+.dock-btn:hover{border-color:var(--terra)}
+.dock-btn.on{background:var(--teal);color:#fff;border-color:var(--teal-d)}
+
+/* Settings Popover */
+.pop{
+  position:absolute;top:calc(100% + .55rem);right:0;z-index:55;width:min(385px,calc(100vw - 24px));
+  background:var(--surface);border:1.5px solid var(--line2);border-radius:1rem;
+  box-shadow:var(--shadow-lg);padding:.9rem 1rem;
+}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.prow:last-child{border-bottom:0;padding-bottom:.1rem}
+.sgrp{display:inline-flex;background:var(--surface2);border:1px solid var(--line2);padding:3px;border-radius:.55rem;gap:2px}
+.sgrp button{border:0;background:transparent;color:var(--muted);font-size:.76rem;font-weight:800;padding:.28rem .58rem;border-radius:.42rem;min-height:32px}
+.sgrp button.on{background:var(--terra);color:#fff}
+
+#bar{position:fixed;top:var(--hud-h);left:0;height:3.5px;background:linear-gradient(90deg,var(--teal),var(--terra));z-index:34;transition:width .35s ease}
+#deck{position:relative;margin-top:calc(var(--hud-h) + .55rem);margin-bottom:calc(var(--cue-h) + 1rem);min-height:calc(100vh - 9.2rem)}
+
+/* Bottom Cue Bar */
+#cue{
+  position:fixed;bottom:0;left:0;right:0;min-height:var(--cue-h);z-index:35;
+  background:var(--surface);border-top:1.5px solid var(--line);color:var(--ink2);
+  font-size:.86rem;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  padding:.4rem .95rem calc(.4rem + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -4px 16px rgba(28,25,23,.05);
+}
+#cueText{flex:1;text-align:center;line-height:1.3}
+.cue-nav{display:none;flex-shrink:0}
+.cue-pill{display:none;font:700 .76rem "JetBrains Mono",monospace;background:var(--terra-s);border:1px solid var(--terra-b);border-radius:.45rem;padding:.15rem .45rem;color:var(--terra);flex-shrink:0}
+
+/* ===== SLIDES & CARDS ===== */
+.sd{display:none;padding:1rem 1.2rem 4.8rem;max-width:1180px;margin:0 auto}
+.sd.on{display:block;animation:fadeIn .22s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.body{display:flex;flex-direction:column;gap:1rem;min-width:0}
+
+.card{
+  position:relative;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:var(--r);box-shadow:var(--shadow);padding:1.15rem 1.35rem;
+}
+.card.tint-terra{background:linear-gradient(135deg,var(--terra-s),var(--surface) 62%);border-color:var(--terra-b)}
+.card.tint-teal{background:linear-gradient(135deg,var(--teal-s),var(--surface) 62%);border-color:var(--teal-b)}
+.card.tint-amber{background:linear-gradient(135deg,var(--amber-s),var(--surface) 62%);border-color:var(--amber-b)}
+.card.tint-sage{background:linear-gradient(135deg,var(--sage-s),var(--surface) 62%);border-color:var(--sage-b)}
+.card.tint-navy{background:linear-gradient(135deg,var(--navy-s),var(--surface) 62%);border-color:var(--navy-b)}
+.card.tint-rose{background:linear-gradient(135deg,var(--rose-s),var(--surface) 62%);border-color:var(--rose-b)}
+
+.has-hero{padding-right:calc(28% + 1.4rem)!important;min-height:10.5rem}
+.has-hero>.ph{position:absolute;top:.85rem;right:.85rem;width:28%;height:min(calc(100% - 1.7rem),13.8rem);margin:0}
+.ph .img-card{position:relative;height:100%;border:1.5px solid var(--line2);border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--bg2)}
+.ph .img-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph .badge-tag{position:absolute;top:.45rem;left:.45rem;z-index:2;background:rgba(28,25,23,.84);color:#FAF7F2;font:700 .67rem "JetBrains Mono",monospace;letter-spacing:.05em;padding:.16rem .48rem;border-radius:.38rem}
+.ph figcaption{position:absolute;left:.35rem;bottom:.35rem;right:.35rem;font-size:.58rem;color:#FAF7F2;font-weight:600;background:rgba(28,25,23,.74);border-radius:.3rem;padding:.06rem .35rem;pointer-events:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ph figcaption a{color:#FDBA74;pointer-events:auto}
+
+.k{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--terra);display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-bottom:.25rem}
+.pill{display:inline-flex;align-items:center;gap:.26rem;font-size:.72rem;font-weight:800;padding:.16rem .56rem;border-radius:999px;letter-spacing:.02em;text-transform:none}
+.pill-teal{background:var(--teal-s);border:1px solid var(--teal-b);color:var(--teal)}
+.pill-terra{background:var(--terra-s);border:1px solid var(--terra-b);color:var(--terra)}
+.pill-amber{background:var(--amber-s);border:1px solid var(--amber-b);color:var(--amber)}
+.pill-sage{background:var(--sage-s);border:1px solid var(--sage-b);color:var(--sage)}
+.pill-rose{background:var(--rose-s);border:1px solid var(--rose-b);color:var(--rose)}
+.pill-navy{background:var(--navy-s);border:1px solid var(--navy-b);color:var(--navy)}
+
+h1{font-size:clamp(1.48rem,2.65vw,2.1rem);line-height:1.15;margin-top:.12rem}
+h2{font-size:clamp(1.22rem,2vw,1.62rem);line-height:1.2}
+h3{font-size:clamp(1.02rem,1.45vw,1.2rem);line-height:1.25}
+.sub{color:var(--muted);font-size:.95rem;margin-top:.24rem}
+.en-gloss{display:block;font-size:.84rem;color:var(--navy);font-weight:600;margin-top:.18rem;line-height:1.4}
+.en-gloss.inline{display:inline;margin-top:0;margin-left:.35rem}
+.row{display:flex;gap:.9rem;align-items:stretch}.row>*{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:.6rem;margin-top:.6rem}
+.wrapbtns{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap;align-items:center}
+.box{background:var(--surface2);border:1px solid var(--line);padding:.72rem .92rem;border-radius:12px;margin-top:.5rem;font-size:.93rem}
+.syl{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--teal);background:var(--teal-s);border:1px solid var(--teal-b);padding:.12rem .44rem;border-radius:6px;display:inline-block}
+.fb{margin-top:.45rem;font-weight:800;min-height:1.2em;font-size:.92rem}
+.fb.ok{color:var(--sage)}.fb.bad{color:var(--rose)}
+.speak-prompt{border:1.5px dashed var(--teal);background:var(--teal-s);border-radius:12px;padding:.68rem .95rem;font-size:.93rem;color:var(--teal-d);font-weight:700}
+
+/* Buttons & TTS Wave */
+.btn{
+  background:var(--surface);color:var(--ink);border:1.5px solid var(--line2);border-radius:11px;
+  padding:.52rem .92rem;font-weight:700;font-size:.91rem;min-height:45px;
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  box-shadow:0 2px 0 rgba(28,25,23,.07);transition:transform .12s,border-color .15s,background .15s;
+}
+.btn:hover:not(:disabled){border-color:var(--terra);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.btn:disabled{opacity:.48;cursor:not-allowed}
+.btn.sm{min-height:40px;padding:.34rem .72rem;font-size:.83rem;border-radius:9px}
+.btn.terra{background:var(--terra);border-color:var(--terra-d);color:#fff}
+.btn.teal{background:var(--teal);border-color:var(--teal-d);color:#fff}
+.btn.amber{background:var(--amber-s);border-color:var(--amber-b);color:var(--amber)}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.hit,.btn.hit:disabled{opacity:1;background:var(--sage);border-color:var(--sage);color:#fff}
+.btn.miss,.btn.miss:disabled{opacity:.92;background:var(--rose-s);border-color:var(--rose);color:var(--rose)}
+
+.wave{display:none;align-items:flex-end;gap:2px;height:13px;width:13px;flex-shrink:0}
+.is-spk .wave{display:inline-flex}
+.wave i{display:block;width:3px;border-radius:2px;background:currentColor;height:4px;animation:eq .7s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.18s}.wave i:nth-child(3){animation-delay:.34s}
+@keyframes eq{0%,100%{height:4px}50%{height:13px}}
+.is-spk{box-shadow:0 0 0 3px var(--terra-b)!important}
+
+/* Inputs (16px minimum prevents iOS zoom) */
+.field,.area{
+  width:100%;background:var(--surface);color:var(--ink);border:1.5px solid var(--line2);border-radius:11px;
+  padding:.55rem .8rem;font-size:16px;font-weight:600;min-height:45px;outline:none;
+  transition:border-color .15s,box-shadow .15s;scroll-margin-bottom:130px;
+}
+.field:focus,.area:focus{border-color:var(--terra);box-shadow:0 0 0 3px var(--terra-s)}
+.field.ok{border-color:var(--sage);background:var(--sage-s);color:var(--sage)}
+
+/* ===== PHOTO CARDS & GRIDS ===== */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14.8rem),1fr));gap:.85rem}
+.vgrid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.2rem),1fr));gap:.8rem}
+.tcard{
+  padding:0!important;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;
+  transition:transform .16s,border-color .16s,box-shadow .16s;
+}
+.tcard:hover{transform:translateY(-3px);border-color:var(--terra);box-shadow:var(--shadow-lg)}
+.tcard.open{border-color:var(--teal);box-shadow:0 0 0 2.5px var(--teal-b),var(--shadow)}
+.tc-img{
+  position:relative;height:clamp(8.6rem,12vw,10.5rem);flex:none;
+  background:var(--bg2);display:grid;place-items:center;overflow:hidden;
+}
+.tc-emoji{font-size:2.6rem}
+.tc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.tc-img img.ok{opacity:1}
+.tc-num{
+  position:absolute;top:.45rem;left:.45rem;background:rgba(28,25,23,.84);color:#FAF7F2;
+  font:700 .69rem "JetBrains Mono",monospace;padding:.12rem .44rem;border-radius:999px;
+}
+.tc-actbar{position:absolute;top:.4rem;right:.4rem;display:flex;gap:.3rem}
+.tc-icon{
+  width:2.2rem;height:2.2rem;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);
+  background:rgba(28,25,23,.8);color:#fff;font-size:.86rem;display:grid;place-items:center;padding:0;
+}
+.tc-img .credit{
+  position:absolute;left:.38rem;bottom:.32rem;font-size:.56rem;
+  background:rgba(28,25,23,.76);color:#FAF7F2;padding:.05rem .36rem;border-radius:6px;
+  max-width:80%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+.tc-img .credit a{color:#FDBA74;text-decoration:none}
+.tc-body{padding:.82rem .92rem .95rem;display:flex;flex-direction:column;gap:.32rem;flex:1}
+.tc-word{font-family:"Fraunces",Georgia,serif;font-size:1.2rem;color:var(--ink);line-height:1.18}
+.tc-more{
+  display:none;margin-top:.38rem;padding:.58rem .72rem;border-radius:10px;
+  background:var(--teal-s);border:1px solid var(--teal-b);font-size:.88rem;line-height:1.45;
+}
+.tcard.open .tc-more{display:block}
+.tc-hint{margin-top:auto;padding-top:.25rem;font-size:.75rem;font-weight:800;color:var(--terra)}
+.tcard.open .tc-hint{display:none}
+
+/* Dialogue & Banner */
+.scene-banner{
+  position:relative;height:10.5rem;border-radius:14px;overflow:hidden;border:1.5px solid var(--line2);
+  background:var(--bg2);margin-bottom:.75rem;
+}
+.scene-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.scene-banner img.ok{opacity:1}
+.scene-banner .sb-cap{
+  position:absolute;left:.75rem;right:.75rem;bottom:.65rem;z-index:2;
+  background:rgba(28,25,23,.82);color:#FAF7F2;padding:.45rem .78rem;border-radius:10px;
+}
+.chat-wrap{display:flex;flex-direction:column;gap:.58rem;margin-top:.5rem}
+.chat-bub{
+  max-width:93%;padding:.74rem .96rem;border-radius:15px;border:1.5px solid var(--line);
+  cursor:pointer;display:flex;align-items:center;gap:.6rem;background:var(--surface);
+}
+.chat-bub.stu{align-self:flex-start;border-left:4px solid var(--terra);border-bottom-left-radius:4px}
+.chat-bub.loc{align-self:flex-end;border-right:4px solid var(--teal);border-bottom-right-radius:4px;flex-direction:row-reverse;text-align:right;background:var(--teal-s)}
+.chat-who{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.12rem}
+
+/* Mirror Lab Tokens */
+.tok-bar{
+  display:flex;flex-wrap:wrap;gap:.42rem;align-items:center;
+  background:var(--surface2);border:1.5px solid var(--line2);border-radius:13px;padding:.78rem .9rem;margin:.6rem 0;
+}
+.tok{padding:.36rem .72rem;border-radius:9px;font-weight:800;font-size:1.02rem;border:1.5px solid transparent}
+.tok.verb{background:var(--terra-s);border-color:var(--terra-b);color:var(--terra)}
+.tok.core{background:var(--teal-s);border-color:var(--teal-b);color:var(--teal)}
+.tok.bounce{background:var(--amber-s);border-color:var(--amber-b);color:var(--amber)}
+
+/* Trap / Upgrade Cards */
+.trap-card{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.48rem}
+.trap-card.solved{border-color:var(--sage);background:var(--sage-s)}
+.bad-strike{background:var(--rose-s);color:var(--rose);border-bottom:2px solid var(--rose);padding:.05rem .32rem;border-radius:5px;font-weight:800}
+
+/* Roleplay Checklist & Timer Ring */
+.step-slot{
+  display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;
+  padding:.68rem .85rem;border-radius:12px;background:var(--surface2);border:1.5px solid var(--line);
+}
+.step-slot.done{border-color:var(--sage);background:var(--sage-s)}
+.ring-wrap{position:relative;width:7.4rem;height:7.4rem;margin:.25rem auto;display:grid;place-items:center}
+.ring-wrap svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--line2);stroke-width:7}
+.ring-fg{fill:none;stroke:var(--teal);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .35s linear,stroke .25s ease}
+.ring-num{position:relative;font:700 1.75rem "Fraunces",serif;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Roadmap */
+.road-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem;margin-top:.65rem}
+.road-step{background:var(--surface);border:1.5px solid var(--line2);border-top:4px solid var(--teal);border-radius:13px;padding:.85rem .95rem}
+.road-step.cur{border-top-color:var(--terra);background:var(--terra-s)}
+
+/* Teacher Panel, Lightbox, Toast */
+#tp{
+  position:fixed;top:var(--hud-h);right:0;bottom:var(--cue-h);width:27.5rem;max-width:94vw;
+  background:var(--surface);color:var(--ink);border-left:2px solid var(--terra);
+  padding:1rem;overflow-y:auto;font-size:.88rem;z-index:42;box-shadow:-8px 0 26px rgba(28,25,23,.18);
+}
+.t-ahead{display:inline-block;background:var(--sage-s);color:var(--sage);border:1px solid var(--sage-b);padding:.1rem .48rem;border-radius:999px;font-weight:800;font-size:.76rem}
+.t-behind{display:inline-block;background:var(--rose-s);color:var(--rose);border:1px solid var(--rose-b);padding:.1rem .48rem;border-radius:999px;font-weight:800;font-size:.76rem}
+.tnr{display:flex;justify-content:space-between;align-items:center;gap:.4rem;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:.35rem .55rem;font-size:.8rem;margin-top:.32rem}
+
+#lb{position:fixed;inset:0;z-index:60;background:rgba(20,18,16,.95);display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;color:#FAF7F2}
+.lb-in{display:grid;grid-template-columns:1.1fr 1fr;gap:1.35rem;width:min(100%,78rem);align-items:center}
+.lb-img{position:relative;height:min(60vh,30rem);border-radius:16px;overflow:hidden;border:2px solid #FDBA74;background:#211C19;display:grid;place-items:center}
+.lb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lb-txt{display:flex;flex-direction:column;gap:.58rem}
+.lb-txt h2{color:#FDBA74;font-size:clamp(1.6rem,3.6vw,2.35rem)}
+#lbCredit{position:absolute;left:.5rem;bottom:.45rem;font-size:.66rem;background:rgba(20,18,16,.82);padding:.1rem .45rem;border-radius:6px}
+#lbCredit a{color:#99F6E4}
+
+#toast{
+  position:fixed;bottom:calc(var(--cue-h) + .75rem);left:50%;transform:translateX(-50%);z-index:100;
+  background:#1C1917;color:#FAF7F2;border:1.5px solid #FDBA74;border-radius:12px;
+  padding:.58rem 1.15rem;font-size:.9rem;font-weight:700;max-width:90vw;text-align:center;box-shadow:var(--shadow-lg);
+}
+
+@media(pointer:coarse){
+  .btn,.dock-btn,.rpip,.tc-icon{min-height:44px}
+}
+@media(max-width:1080px){
+  .brand-txt{display:none}
+  .meta-chips .mchip:nth-child(2){display:none}
+}
+@media(max-width:880px){
+  .has-hero{padding-right:1.35rem!important}
+  .has-hero>.ph{position:relative;top:auto;right:auto;width:100%;height:11rem;margin-top:.75rem}
+  .lb-in{grid-template-columns:1fr}
+  .lb-img{height:30vh}
+}
+@media(max-width:768px){
+  :root{--hud-h:3.9rem;--cue-h:3.85rem}
+  #hud{padding:0 .55rem;gap:.35rem}
+  .ribbon,.meta-chips,#hud .nav-btn{display:none}
+  .cue-nav,.cue-pill{display:inline-flex;align-items:center;justify-content:center}
+  #cue{padding:.36rem .5rem calc(.36rem + env(safe-area-inset-bottom,0px));font-size:.82rem}
+  .sd{padding:.8rem .7rem 5rem}
+  .row{flex-direction:column}
+  .card{padding:.95rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<header id="hud">
+  <div class="brand-wrap">
+    <div class="logo"><img src="https://browndavidlee.github.io/ESL/logo.jpeg" alt="BAA" onerror="this.style.display='none';this.nextSibling.style.display='grid'"><span style="display:none">BAA</span></div>
+    <div class="brand-txt">
+      <b>Brown American Academy</b>
+      <small id="hdrSub">Demo ELE · 20 Min · Nivel A1</small>
+    </div>
+  </div>
+
+  <div class="ribbon-wrap">
+    <nav class="ribbon" id="ribbon" aria-label="Etapas de la clase"></nav>
+    <div class="meta-chips">
+      <span class="mchip" id="clockChip">⏱️ <strong id="clock">00:00</strong> / 20:00</span>
+      <span class="mchip" id="slideNum">1 / 6</span>
+    </div>
+  </div>
+
+  <div class="hbtns">
+    <button type="button" class="dock-btn on" id="enQuickBtn" onclick="toggleEn()" title="Toggle English guide for student">🇬🇧 EN: ON</button>
+    <button type="button" class="dock-btn" onclick="toggleTutorPanel()" title="Guía en español para el tutor">👨‍🏫 Tutor (ES)</button>
+    <button type="button" class="nav-btn ghost" id="backBtn" onclick="go(-1)" aria-label="Diapositiva anterior">◀ Atrás</button>
+    <button type="button" class="nav-btn" id="nextBtn" onclick="go(1)" aria-label="Siguiente diapositiva">Sig ▶</button>
+    <button type="button" class="dock-btn" id="gearBtn" onclick="toggleSettingsPop()" aria-expanded="false" aria-controls="settingsPop" aria-label="Ajustes">⚙️</button>
+
+    <div class="pop" id="settingsPop" hidden role="region" aria-label="Ajustes de la clase">
+      <div class="prow">
+        <strong style="font-size:.82rem">Estudiante y Apoyo</strong>
+        <div class="row" style="gap:.35rem;flex:0 0 auto">
+          <input type="text" class="field" id="nameIn" style="width:7.4rem;min-height:36px;padding:.2rem .5rem;font-size:16px" maxlength="18" value="Estudiante" oninput="setLearnerName(this.value)" aria-label="Nombre del estudiante">
+          <div class="sgrp">
+            <button type="button" id="l1" onclick="setLevel(1)">A1-</button>
+            <button type="button" id="l2" onclick="setLevel(2)">A1</button>
+            <button type="button" id="l3" onclick="setLevel(3)">A1+</button>
+          </div>
+        </div>
+      </div>
+      <div class="prow">
+        <strong style="font-size:.82rem">Audio y Apariencia</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="slowBtn" onclick="toggleSlow()">🐢 Lento: Off</button>
+          <button type="button" class="dock-btn" id="sfxBtn" onclick="toggleSfx()">🔔 Sonido: On</button>
+          <button type="button" class="dock-btn" id="themeBtn" onclick="toggleEvening()">🌙 Noche</button>
+          <button type="button" class="dock-btn" id="calmBtn" onclick="toggleCalm()">🌿 Animación</button>
+        </div>
+      </div>
+      <div class="prow">
+        <strong style="font-size:.82rem">Puente / Tutor</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="enBtn" onclick="toggleEn()">🇬🇧 English Guide: On</button>
+          <button type="button" class="dock-btn" onclick="resetAll()">🔄 Reiniciar Demo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="bar"></div>
+<main id="deck"></main>
+
+<footer id="cue" aria-live="polite">
+  <button type="button" class="nav-btn ghost cue-nav" id="mBackBtn" onclick="go(-1)" aria-label="Anterior">◀</button>
+  <span class="cue-pill" id="mSlideNum">1/6</span>
+  <span id="cueText"></span>
+  <button type="button" class="nav-btn cue-nav" id="mNextBtn" onclick="go(1)" aria-label="Siguiente">▶</button>
+</footer>
+
+<aside id="tp" hidden aria-label="Consola del Tutor en Español"></aside>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Vista ampliada">
+  <div class="lb-in">
+    <div class="lb-img">
+      <span id="lbEmoji" style="font-size:4.8rem" aria-hidden="true">📷</span>
+      <img id="lbImg" alt="">
+      <span id="lbCredit"></span>
+    </div>
+    <div class="lb-txt">
+      <h2 id="lbTerm"></h2>
+      <div id="lbSyl" style="font-family:'JetBrains Mono',monospace;color:#99F6E4;font-weight:700"></div>
+      <div id="lbEn" style="color:#93C5FD;font-weight:700;font-size:1.05rem"></div>
+      <div id="lbDef" style="font-size:1.04rem;line-height:1.45"></div>
+      <div id="lbEx" style="padding:.68rem .9rem;border-radius:11px;background:#2A231F;border:1.5px solid #FDBA74;color:#FDE68A;font-style:italic"></div>
+      <div class="wrapbtns">
+        <button type="button" class="btn sm teal" id="lbSayBtn" onclick="speakLb()">🔊 Escuchar</button>
+        <span id="lbNav" style="display:contents">
+          <button type="button" class="btn sm" style="color:#1C1917" onclick="lbStep(-1)">◀ Ant</button>
+          <button type="button" class="btn sm" style="color:#1C1917" onclick="lbStep(1)">Sig ▶</button>
+        </span>
+        <button type="button" class="btn sm terra" onclick="closeLb()">✕ Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= CONFIGURACIÓN DEMO ELE 20 MIN (CELTA / MCER A1) ================= */
+const PEXELS_KEYS = [
+  "aRt9wdxpc76Ermz7SgTz6Elm6okhs12NLX2lIYptDtGbkv9S1y37Zxag",
+  "g3VqTyF72Ubuvp7Thl4tAemP85JH0fsl6A96Q7rmi1NKiv42YUjS7QVw"
+];
+const STORE = "baa_ele_demo_20m_v1";
+const STAGE_END_MIN = [3, 7, 11, 14, 18, 20];
+const PEXELS_TIMEOUT = 8000;
+const PEXELS_TTL = 7 * 24 * 60 * 60 * 1000;
+const STATE_TTL = 12 * 60 * 60 * 1000;
+
+const STAGES = [
+  { n:"1. Rompehielos (0–3m)", short:"1", slide:0 },
+  { n:"2. Escucha Real (3–7m)", short:"2", slide:1 },
+  { n:"3. Tarjetas y Lab (7–11m)", short:"3", slide:2 },
+  { n:"4. Práctica (11–14m)", short:"4", slide:3 },
+  { n:"5. Roleplay (14–18m)", short:"5", slide:4 },
+  { n:"6. Cierre y Plan (18–20m)", short:"6", slide:5 }
+];
+
+/* ================= SLIDE 1: 4 SITUACIONES VISUALES (DIAGNÓSTICO SIN INGLÉS) ================= */
+const ICE_CARDS = [
+  { id:"ice_cafe", emoji:"☕", es:"En el café", en:"At the coffee shop", prompt:"Un café negro, por favor.",
+    query:"espresso coffee cup wooden cafe counter", alt:["coffee shop barista pour","black coffee mug cafe"] },
+  { id:"ice_rest", emoji:"🍽️", es:"En el restaurante", en:"At a restaurant", prompt:"La cuenta, por favor.",
+    query:"latin american restaurant food table warm", alt:["tacos grilled meal restaurant","dining table restaurant"] },
+  { id:"ice_shop", emoji:"🛍️", es:"En la tienda", en:"At the shop / checkout", prompt:"¿Cuánto cuesta esto?",
+    query:"friendly local market checkout counter", alt:["grocery shop cashier smiling","local shop store"] },
+  { id:"ice_chat", emoji:"💬", es:"Conversación real", en:"Real conversation (Today's Goal!)", prompt:"¿Cómo estás? Vivo aquí desde junio.",
+    query:"two men friends talking coffee patio", alt:["friends laughing coffee table","adults conversation cafe"] }
+];
+
+const MOOD_OPTS = [
+  { id:"m0", es:"¡Muy bien!", en:"Very good!", say:"Hola, estoy muy bien, gracias." },
+  { id:"m1", es:"Bien, tranquilo.", en:"Good, relaxed.", say:"Estoy bien, tranquilo." },
+  { id:"m2", es:"Un poco ocupado.", en:"A little busy.", say:"Estoy un poco ocupado hoy." },
+  { id:"m3", es:"Un poco cansado.", en:"A little tired.", say:"Estoy un poco cansado, pero listo." }
+];
+
+/* ================= SLIDE 2: DIÁLOGO REAL — DEL MOSTRADOR A LA CONVERSACIÓN ================= */
+const CAFE_DIALOGUE = [
+  { who:"loc", tag:"Mateo (Local)", es:"¡Hola! Buenas tardes. ¿Cómo estás?", en:"Hi! Good afternoon. How are you?", say:"Hola, buenas tardes. ¿Cómo estás?", pitch:0.92 },
+  { who:"stu", tag:"{P}", es:"Hola, bien, gracias. Un café negro, por favor. ¿Y tú?", en:"Hi, good, thanks. A black coffee, please. And you?", say:"Hola, bien, gracias. Un café negro, por favor. ¿Y tú?", pitch:1.06 },
+  { who:"loc", tag:"Mateo", es:"Muy bien, gracias. ¿De dónde eres? ¿De Estados Unidos?", en:"Very well, thanks. Where are you from? From the US?", say:"Muy bien, gracias. ¿De dónde eres? ¿De Estados Unidos?", pitch:0.92 },
+  { who:"stu", tag:"{P}", es:"Sí, soy de Estados Unidos. Vivo aquí desde junio.", en:"Yes, I'm from the United States. I've lived here since June.", say:"Sí, soy de Estados Unidos. Vivo aquí desde junio.", pitch:1.06 },
+  { who:"loc", tag:"Mateo", es:"¡Qué bien! ¿Te gusta vivir aquí?", en:"Awesome! Do you like living here?", say:"¡Qué bien! ¿Te gusta vivir aquí?", pitch:0.92 },
+  { who:"stu", tag:"{P}", es:"Sí, me gusta mucho el café y me gustan los tacos. ¿Qué recomiendas para comer?", en:"Yes, I really like the coffee and I like tacos. What do you recommend to eat?", say:"Sí, me gusta mucho el café y me gustan los tacos. ¿Qué recomiendas para comer?", pitch:1.06 }
+];
+
+const LISTENING_QS = [
+  { id:"lq0", es:"1. ¿Dónde están Mateo y el cliente?", en:"Where are Mateo and the customer?",
+    opts:["En un café / restaurante","En un aeropuerto"], ok:0 },
+  { id:"lq1", es:"2. ¿Desde cuándo vive aquí el cliente?", en:"Since when has he lived here?",
+    opts:["Desde diciembre","Desde junio"], ok:1 },
+  { id:"lq2", es:"3. ¿Cómo mantiene viva la conversación?", en:"How does he keep the conversation going?",
+    opts:["Solo dice 'gracias'","Pregunta '¿Y tú?' y '¿Qué recomiendas?'"], ok:1 }
+];
+
+/* ================= SLIDE 3: 8 TARJETAS VISUALES (MFP — VOCABULARIO Y PUENTES) ================= */
+const VOCAB_CARDS = [
+  {
+    id:"vc_hola", num:1, emoji:"🤝", word:"¿Cómo estás? / ¿Cómo está?",
+    syl:"KOH-moh ehs-TAHS", en:"How are you? (casual / respectful)",
+    tag:"Saludo · Opening",
+    note:"Usa 'estás' con amigos o gente de tu edad; 'está' con mayores o trato formal.",
+    enNote:"Use 'estás' (tú) casually, 'está' (usted) formally.",
+    ex:"¡Hola! ¿Cómo estás hoy?",
+    query:"two men greeting handshake smiling cafe", alt:["friendly greeting coffee shop","smiling barista greeting"]
+  },
+  {
+    id:"vc_soy", num:2, emoji:"🌎", word:"Soy de Estados Unidos",
+    syl:"soy deh ehs-TAH-dohs oo-NEE-dohs", en:"I am from the United States",
+    tag:"SER · Origen permanente",
+    note:"Origen = siempre SER (Soy de...). Nunca uses 'Estoy de'.",
+    enNote:"Origin always uses SER (permanent identity), never ESTAR.",
+    ex:"Soy de Estados Unidos, pero ahora vivo aquí.",
+    query:"travel map passport coffee wooden table", alt:["passport notebook desk","world map coffee"]
+  },
+  {
+    id:"vc_estoy", num:3, emoji:"😌", word:"Estoy bien / ocupado",
+    syl:"ehs-TOY byehn / oh-koo-PAH-doh", en:"I am doing well / busy (right now)",
+    tag:"ESTAR · Estado temporal",
+    note:"Cómo te sientes hoy o dónde estás ahora = siempre ESTAR.",
+    enNote:"How you feel today or where you are = always ESTAR.",
+    ex:"Hoy estoy un poco ocupado, pero tranquilo.",
+    query:"man relaxing coffee mug morning sunlight", alt:["relaxed man cafe coffee","man smiling casual portrait"]
+  },
+  {
+    id:"vc_vivo", num:4, emoji:"🏡", word:"Vivo aquí desde junio",
+    syl:"BEE-boh ah-KEE DEHS-deh HOO-nyoh", en:"I have lived here since June",
+    tag:"Tiempo · Presente + desde",
+    note:"En español usamos el presente ('Vivo aquí desde...') para algo que empezó antes y sigue hoy.",
+    enNote:"Spanish uses present tense + 'desde' (since) — super clean and direct!",
+    ex:"Vivo aquí desde junio por trabajo.",
+    query:"sunny balcony apartment coffee morning", alt:["modern neighborhood street sunny","house patio morning"]
+  },
+  {
+    id:"vc_gusta", num:5, emoji:"🌮", word:"Me gusta / Me gustan",
+    syl:"meh GOOS-tah / GOOS-tahn", en:"I like (1 thing) / I like (plural)",
+    tag:"Gustos · Preferences",
+    note:"1 cosa o acción = Me gusta (el café / correr). Varias cosas = Me gustan (los tacos).",
+    enNote:"Singular/verb = Me gusta. Plural = Me gustan. Never 'Me gusto'!",
+    ex:"Me gusta mucho el café y me gustan los tacos.",
+    query:"fresh street tacos lime plate restaurant", alt:["delicious tacos food table","mexican central american meal"]
+  },
+  {
+    id:"vc_reco", num:6, emoji:"📋", word:"¿Qué recomiendas?",
+    syl:"keh reh-koh-MYEHN-dahs", en:"What do you recommend?",
+    tag:"Puente · Conversation Starter",
+    note:"La mejor pregunta en un bar, café o restaurante para empezar una charla real.",
+    enNote:"Instant icebreaker at any bar, café, or restaurant!",
+    ex:"Todo se ve rico. ¿Qué recomiendas aquí?",
+    query:"waiter holding menu coffee restaurant table", alt:["cafe menu board coffee","restaurant menu table"]
+  },
+  {
+    id:"vc_ytu", num:7, emoji:"🔄", word:"¿Y tú? / ¿Y usted?",
+    syl:"ee TOO? ↗ / ee oos-TEHD? ↗", en:"And you? (Bounce the ball back!)",
+    tag:"Regla #1 · Mantener la charla",
+    note:"Después de responder, devuelve la pregunta con tono hacia arriba (↗).",
+    enNote:"The #1 secret to turn a 5-second exchange into a real conversation.",
+    ex:"Estoy muy bien, gracias. ¿Y tú?",
+    query:"two friends talking laughing outdoor cafe", alt:["men chatting coffee shop","friends smiling drinks"]
+  },
+  {
+    id:"vc_despacio", num:8, emoji:"🛟", word:"Más despacio, por favor",
+    syl:"mahs dehs-PAH-syoh pohr fah-BOHR", en:"Slower, please (Zero-English lifeline!)",
+    tag:"Supervivencia · Control del ritmo",
+    note:"Úsalo con confianza cuando alguien habla rápido. También: '¿Cómo se dice...?'",
+    enNote:"Use this anytime in class or on the street to stay in 100% Spanish!",
+    ex:"Perdón, estoy aprendiendo español. Más despacio, por favor.",
+    query:"man smiling headphones video call laptop", alt:["adult man learning laptop","smiling man listening cafe"]
+  }
+];
+const VC_BY_ID = Object.fromEntries(VOCAB_CARDS.map(c => [c.id, c]));
+
+/* ================= SLIDE 3B: LABORATORIO INTERACTIVO DE CONVERSACIÓN ================= */
+const LAB_MOVES = [
+  {
+    id:"ser", label:"1. Origen (SER)", verb:"Soy de", enVerb:"I am from",
+    opts:[
+      { es:"Estados Unidos.", en:"the United States.", bounce:"¿Y tú? ¿De dónde eres?" },
+      { es:"Texas / California.", en:"Texas / California.", bounce:"¿Conoces Estados Unidos?" },
+      { es:"una ciudad pequeña.", en:"a small town.", bounce:"¿Y tú? ¿Eres de aquí?" }
+    ]
+  },
+  {
+    id:"estar", label:"2. Hoy (ESTAR)", verb:"Hoy estoy", enVerb:"Today I am",
+    opts:[
+      { es:"muy bien y tranquilo.", en:"very good and relaxed.", bounce:"¿Y tú, cómo estás?" },
+      { es:"un poco ocupado en el trabajo.", en:"a bit busy at work.", bounce:"¿Tienes mucho trabajo hoy?" },
+      { es:"listo para practicar español.", en:"ready to practice Spanish.", bounce:"¿Podemos hablar despacio?" }
+    ]
+  },
+  {
+    id:"gustar", label:"3. Gustos (GUSTAR)", verb:"Me gusta(n)", enVerb:"I like",
+    opts:[
+      { verbOver:"Me gusta", es:"mucho el café de aquí.", en:"the coffee here a lot.", bounce:"¿Cuál es tu café favorito?" },
+      { verbOver:"Me gusta", es:"la comida local.", en:"the local food.", bounce:"¿Qué recomiendas probar?" },
+      { verbOver:"Me gustan", es:"los tacos y la música.", en:"tacos and music.", bounce:"¿Y a ti, qué te gusta?" }
+    ]
+  },
+  {
+    id:"vivo", label:"4. Tiempo (DESDE)", verb:"Vivo aquí desde", enVerb:"I've lived here since",
+    opts:[
+      { es:"junio.", en:"June.", bounce:"¿Tú vives cerca de aquí?" },
+      { es:"el verano pasado.", en:"last summer.", bounce:"¿Qué lugar recomiendas visitar?" },
+      { es:"hace unos meses.", en:"a few months ago.", bounce:"¿Me puedes ayudar con una palabra?" }
+    ]
+  }
+];
+
+const PRON_DRILLS = [
+  { id:"pr0", title:"5 Vocales Puras: A-E-I-O-U", say:"Hola, café, vivo aquí, comida, mucho gusto.",
+    es:"Siempre suenan igual: ah · eh · ee · oh · oo (cortas y limpias).",
+    en:"Pure crisp vowels — never stretch them into diphthongs!" },
+  { id:"pr1", title:"La 'H' es Muda (Silent H)", say:"Hola, hoy, ahora, hablo un poco de español.",
+    es:"'Hola' = OH-lah · 'Hoy' = oy · 'Ahora' = ah-OH-rah.",
+    en:"Zero air on 'h' — completely silent!" },
+  { id:"pr2", title:"Tono de Pregunta (↗)", say:"¿Cómo estás? ¿Y tú? ¿Qué recomiendas?",
+    es:"Sube la voz al final para sonar amigable y natural.",
+    en:"Lift your voice at the end to invite a friendly reply!" }
+];
+
+/* ================= SLIDE 4: PRÁCTICA CONTROLADA (UPGRADES & 4 TRAMPAS EN→ES) ================= */
+const UPGRADES = [
+  {
+    id:"up0",
+    basic:"«Un café.»",
+    basicEn:"Basic survival order",
+    opts:[
+      { txt:"Hola, ¿cómo estás? Un café negro, por favor. ¿Qué recomiendas para comer?", ok:true },
+      { txt:"Café negro rápido.", ok:false }
+    ],
+    whyEs:"Saludo + pedido amable + pregunta abierta = ¡conversación instantánea!",
+    whyEn:"Greeting + polite order + open question = instant real chat!"
+  },
+  {
+    id:"up1",
+    basic:"«Bien.»",
+    basicEn:"Conversation stops here!",
+    opts:[
+      { txt:"Bien, tranquilo. Gracias. ¿Y tú, cómo estás hoy?", ok:true },
+      { txt:"Sí, bien.", ok:false }
+    ],
+    whyEs:"Con '¿Y tú?' devuelves la pelota y la otra persona sigue hablando.",
+    whyEn:"Adding '¿Y tú?' bounces the ball right back!"
+  },
+  {
+    id:"up2",
+    basic:"«Soy Estados Unidos. Junio.»",
+    basicEn:"Disconnected keywords",
+    opts:[
+      { txt:"Soy de Estados Unidos y vivo aquí desde junio. Me gusta mucho este lugar.", ok:true },
+      { txt:"Estoy Estados Unidos en junio.", ok:false }
+    ],
+    whyEs:"Conectamos 3 piezas limpias: Soy de + Vivo aquí desde + Me gusta.",
+    whyEn:"Clean 3-piece personal intro anyone understands immediately."
+  }
+];
+
+const TRAPS = [
+  {
+    id:"tr0",
+    bad:"Hoy <span class='bad-strike'>soy</span> un poco ocupado.",
+    en:"Trap #1: Temporary state today (SER vs. ESTAR)",
+    choices:["estoy","es","tengo"], ok:0,
+    fixed:"Hoy estoy un poco ocupado.",
+    whyEs:"Estado del día (bien, cansado, ocupado) = siempre ESTAR (estoy).",
+    whyEn:"How you feel right now always uses ESTAR (estoy), not SER!"
+  },
+  {
+    id:"tr1",
+    bad:"<span class='bad-strike'>Me gusto</span> mucho el café de aquí.",
+    en:"Trap #2: Literal English translation of 'I like'",
+    choices:["Me gusta","Yo gusto","Me gustan"], ok:0,
+    fixed:"Me gusta mucho el café de aquí.",
+    whyEs:"El café (1 cosa) te gusta a ti → 'Me gusta el café' (nunca 'Me gusto').",
+    whyEn:"Literally 'the coffee pleases me' → 'Me gusta' (singular)!"
+  },
+  {
+    id:"tr2",
+    bad:"<span class='bad-strike'>Me gusta</span> los tacos y las baleadas.",
+    en:"Trap #3: Liking plural items",
+    choices:["Me gustan","Me gusto","Gusta"], ok:0,
+    fixed:"Me gustan los tacos y las baleadas.",
+    whyEs:"Cuando son varias cosas (plural), agregamos -n: 'Me gustan'.",
+    whyEn:"Plural items take the -n ending: 'Me gustan los tacos!'"
+  },
+  {
+    id:"tr3",
+    bad:"Vivo aquí <span class='bad-strike'>por</span> junio.",
+    en:"Trap #4: Saying 'since' a specific month",
+    choices:["desde","para","en"], ok:0,
+    fixed:"Vivo aquí desde junio.",
+    whyEs:"Punto de inicio en el tiempo (junio, lunes, 2026) = 'desde'.",
+    whyEn:"'Since' a starting date/month is always 'desde'!"
+  }
+];
+
+/* ================= SLIDE 5: PRÁCTICA LIBRE (ROLEPLAY REAL) ================= */
+const ROLEPLAYS = {
+  cafe:{
+    title:"Escena A: En el café o restaurante",
+    en:"Scene A: Going from ordering to chatting with the staff",
+    query:"barista smiling espresso coffee counter cozy",
+    alt:["waiter coffee shop customer","restaurant cafe counter"],
+    tutorRole:"Tutor = Mesero / Barista amable",
+    stuRole:"{P} = Cliente habitual",
+    opener:"¡Buenas tardes! Bienvenido. ¿Cómo estás hoy? ¿Qué te gustaría pedir?",
+    steps:[
+      { id:"s0", es:"1. Saludar y responder cómo estás", en:"Greet & say how you're doing", hint:"¡Hola! Estoy bien, tranquilo. ¿Y tú?" },
+      { id:"s1", es:"2. Pedir una bebida o comida + preguntar recomendación", en:"Order + ask 'What do you recommend?'", hint:"Un café / una cerveza, por favor. ¿Qué recomiendas para comer?" },
+      { id:"s2", es:"3. Compartir de dónde eres y desde cuándo vives aquí", en:"Share origin & 'since June'", hint:"Soy de Estados Unidos y vivo aquí desde junio." },
+      { id:"s3", es:"4. Decir algo que te gusta + devolver una pregunta", en:"Say what you like + bounce a question back", hint:"Me gusta mucho la comida aquí. ¿Tú vives cerca?" }
+    ],
+    cues:["¿Cómo estás?","Un café, por favor","¿Qué recomiendas?","Soy de...","Vivo aquí desde junio","Me gusta / Me gustan","¿Y tú?","Más despacio, por favor"]
+  },
+  social:{
+    title:"Escena B: Conociendo a un vecino o amigo nuevo",
+    en:"Scene B: Meeting a local neighbor or friend for the first time",
+    query:"two men smiling outdoor patio cafe coffee",
+    alt:["friends talking sunny terrace","adults chatting cafe"],
+    tutorRole:"Tutor = Vecino / Amigo local",
+    stuRole:"{P} = Recién llegado en el vecindario",
+    opener:"¡Hola! Mucho gusto, soy Carlos. ¿Eres nuevo por aquí? ¿Cómo te llamas?",
+    steps:[
+      { id:"s0", es:"1. Saludar, decir tu nombre y cómo estás", en:"Greet, say your name & how you are", hint:"¡Hola! Mucho gusto, soy ___. Estoy muy bien." },
+      { id:"s1", es:"2. Decir de dónde eres y desde cuándo vives aquí", en:"Say where you're from & since when", hint:"Soy de Estados Unidos. Vivo aquí desde junio por trabajo." },
+      { id:"s2", es:"3. Contar 2 cosas que te gustan del lugar", en:"Share 2 things you like here", hint:"Me gusta el clima y me gustan los restaurantes." },
+      { id:"s3", es:"4. Hacer 2 preguntas al vecino", en:"Ask 2 questions back", hint:"¿Y tú, de dónde eres? ¿Qué restaurante recomiendas?" }
+    ],
+    cues:["Mucho gusto","Soy de Estados Unidos","Trabajo aquí","Vivo aquí desde junio","Estoy bien / ocupado","Me gusta el clima","¿Qué recomiendas?","¿Y tú?"]
+  }
+};
+
+/* ================= SLIDE 6: MINI-DIAGNÓSTICO FINAL (3 ÍTEMS) ================= */
+const FINAL_QS = [
+  { id:"fq0", es:"1. Un local te pregunta: «¿Cómo estás hoy?»", en:"Natural friendly answer + bounce-back:",
+    opts:["Soy bien.","Muy bien, tranquilo. ¿Y tú?","Vivo bien."], ok:1,
+    why:"¡Exacto! Estado + devolución de pregunta ('¿Y tú?')." },
+  { id:"fq1", es:"2. Quieres decir que te encantan los tacos:", en:"Liking a plural food item:",
+    opts:["Me gustan mucho los tacos.","Me gusto mucho los tacos.","Soy gusta los tacos."], ok:0,
+    why:"Plural ('los tacos') = 'Me gustan'." },
+  { id:"fq2", es:"3. Alguien habla muy rápido en español. ¿Qué dices?", en:"Staying in Spanish calmly:",
+    opts:["(Silencio total)","Perdón, más despacio, por favor.","¿Cuánto cuesta?"], ok:1,
+    why:"'Más despacio, por favor' te da control total sin cambiar a inglés." }
+];
+
+/* ================= GUÍA 100% EN ESPAÑOL PARA EL TUTOR (POR DIAPOSITIVA) ================= */
+const TUTOR_GUIDE = [
+  {
+    title:"Etapa 1 · Rompehielos (0–3 min)",
+    goal:"Crear confianza inmediata y medir cuánto español produce hoy sin presión.",
+    noEn:[
+      "Sonríe, saluda señalándote a ti mismo: «¡Hola! Soy [tu nombre]. ¿Cómo te llamas?»",
+      "Señala las 4 fotos y pregunta con gestos: «¿Café? ¿Restaurante? ¿Tienda? ¿Conversación?»",
+      "Pídele que toque cómo está hoy y repita la frase completa en voz alta."
+    ],
+    ccq:"Gestos simples: pulgar arriba (bien), manos relajadas (tranquilo), reloj (ocupado)."
+  },
+  {
+    title:"Etapa 2 · Escucha Real (3–7 min)",
+    goal:"Mostrarle cómo un pedido de café se convierte en una charla de 1 minuto.",
+    noEn:[
+      "NO muestres el texto primero. Dale clic a «Escuchar Audio» (o lee tú con voz natural y pausada).",
+      "Haz la pregunta 1 («¿Café o aeropuerto?») señalando la pantalla. Luego revela el texto.",
+      "Lean el diálogo una vez juntos: tú eres Mateo, él es el Cliente."
+    ],
+    ccq:"Señala «¿Y tú?» y haz un gesto pasando una pelota hacia él para mostrar que devuelve el turno."
+  },
+  {
+    title:"Etapa 3 · Tarjetas y Laboratorio (7–11 min)",
+    goal:"Fijar 4 herramientas clave (Ser, Estar, Me gusta/n, ¿Y tú?) con cero teoría pesada.",
+    noEn:[
+      "Abre 4–5 tarjetas clave (#2 Soy de, #3 Estoy, #4 Vivo aquí desde, #5 Me gusta/n, #7 ¿Y tú?).",
+      "En el Laboratorio, arma 3 frases sobre su vida real y pídele que las diga en voz alta.",
+      "Aplica la regla de oro CELTA: dale 4–5 segundos de silencio para pensar antes de ayudarlo."
+    ],
+    ccq:"CCQ visual: Señala el mapa → «¿Soy de o Estoy de?» (¡Soy de!). Señala 2 tacos → «¿Me gusta o Me gustan?» (¡Me gustan!)."
+  },
+  {
+    title:"Etapa 4 · Práctica Controlada (11–14 min)",
+    goal:"Corregir los 4 errores típicos de angloparlantes antes de hablar libremente.",
+    noEn:[
+      "Pídele que lea la frase en voz alta y elija la opción correcta.",
+      "Si duda, usa gestos: 1 dedo = «Me gusta», 2 dedos = «Me gustan». Calendario = «desde junio».",
+      "Refuerza cada acierto con una sonrisa y repite la frase limpia con ritmo natural."
+    ],
+    ccq:"Recast suave: si dice «Me gusto el café», sonríe y modela: «¡Ajá! Me GUSTA el café. Otra vez: Me gusta el café.»"
+  },
+  {
+    title:"Etapa 5 · Roleplay Real (14–18 min)",
+    goal:"El momento «¡Sí puedo conversar!»: 3 minutos de charla real sin guion.",
+    noEn:[
+      "Inicia el reloj de 3:00 y abre tú con la línea de Mateo o Carlos en voz amigable.",
+      "Cuando logre cada paso (saludo, origen, gusto, pregunta), marca el botón ✓ en pantalla.",
+      "NO lo interrumpas por errores pequeños aquí: anótalos en la pestaña «★ Notas DEC» para el final."
+    ],
+    ccq:"Si se queda en blanco, señala una ficha verde de ayuda abajo sin traducir nada."
+  },
+  {
+    title:"Etapa 6 · Cierre y Plan (18–20 min)",
+    goal:"Celebrar 2 logros reales, pulir 2 frases y dejarlo motivado para inscribirse.",
+    noEn:[
+      "Presiona «Llenar con mis notas» (o usa los ejemplos) para revisar 2 Estrellas y 2 Mejoras.",
+      "Haz el Mini-Chequeo de 3 preguntas (toma 45 segundos).",
+      "Muestra el Mapa de Progreso y despídete en español cálido: «¡Excelente trabajo hoy! ¡Hasta pronto!»"
+    ],
+    ccq:"Copia el resumen de WhatsApp al final para enviarlo al estudiante o a la academia."
+  }
+];
+
+/* ================= ESTADO Y PERSISTENCIA ================= */
+function freshState(){
+  return {
+    slide:0, lvl:1, name:"Estudiante",
+    enGuide:true, slow:false, sfx:true, calm:false, evening:false,
+    icePicked:{}, moodIdx:null,
+    chatShown:false, tScript:false, lqPick:{},
+    vcOpen:{}, labMove:0, labOpt:0,
+    upPick:{}, trPick:{},
+    rpScene:"cafe", rpSteps:{}, rpTimeLeft:180, rpTimerEnd:0, rpTimerRun:false,
+    stars:["",""], ups:[{bad:"",fix:"",done:false},{bad:"",fix:"",done:false}],
+    fqPick:{}, copied:false,
+    tTab:"guide", notes:{stars:[],ups:[]}, clkAcc:0, clkT0:Date.now()
+  };
+}
+function loadState(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORE) || "null");
+    if(!raw || !raw._t || (Date.now() - raw._t) > STATE_TTL) return null;
+    const base = freshState();
+    for(const k in base){
+      if(raw[k] !== undefined){
+        if(base[k] === null){ if(raw[k] === null || typeof raw[k] === "number") base[k] = raw[k]; continue; }
+        if(typeof raw[k] === typeof base[k] && Array.isArray(raw[k]) === Array.isArray(base[k])){
+          if(k === "notes" && (!raw[k] || !Array.isArray(raw[k].stars) || !Array.isArray(raw[k].ups))) continue;
+          base[k] = raw[k];
+        }
+      }
+    }
+    return base;
+  }catch(e){ return null; }
+}
+function save(){ try{ S._t = Date.now(); localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+
+let S = loadState() || freshState();
+if(S.rpTimerRun && S.slide !== 4){
+  S.rpTimeLeft = Math.max(0, Math.ceil((S.rpTimerEnd - Date.now())/1000));
+  S.rpTimerRun = false; S.rpTimerEnd = 0;
+}
+
+const pName = () => (S.name || "").trim() || "Estudiante";
+const subP = s => String(s == null ? "" : s).replace(/\{P\}/g, pName());
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmtT = sec => { const s = Math.max(0, Math.floor(sec)); return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); };
+
+/* ================= AUDIO (WEBAUDIO CHIMES + TTS ESPAÑOL LATAM) ================= */
+let audioCtx = null;
+function chime(kind){
+  if(!S.sfx) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    if(!audioCtx) audioCtx = new AC(); if(audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const seq = kind==="done" ? [440, 554.37, 659.25] : (kind==="err" ? [311.13, 277.18] : [440, 523.25]);
+    seq.forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, now + i*0.085);
+      g.gain.setValueAtTime(0.001, now + i*0.085);
+      g.gain.exponentialRampToValueAtTime(0.055, now + i*0.085 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i*0.085 + 0.24);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + i*0.085); o.stop(now + i*0.085 + 0.26);
+    });
+  }catch(e){}
+}
+
+const audioOK = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+let voices = [], actSpk = "", spkTm = null, spkDeb = null, seqIdx = -1, seqTm = null;
+function loadV(){ if(audioOK){ try{ voices = window.speechSynthesis.getVoices() || []; }catch(e){ voices = []; } } }
+if(audioOK){ loadV(); try{ window.speechSynthesis.addEventListener("voiceschanged", loadV); }catch(e){ window.speechSynthesis.onvoiceschanged = loadV; } }
+function pickEsVoice(){
+  const esVoices = voices.filter(v => (v.lang || "").toLowerCase().startsWith("es"));
+  const latam = esVoices.filter(v => /es-(mx|us|419|co|hn|gt|cr|pe|ar)/i.test(v.lang || "") || /Paulina|Dalia|Sabina|Google español de Estados Unidos|Mónica|Monica|Paloma/i.test(v.name || ""));
+  return latam[0] || esVoices[0] || null;
+}
+function clrSpk(){ actSpk = ""; clearTimeout(spkTm); document.querySelectorAll(".is-spk").forEach(e => e.classList.remove("is-spk")); }
+function mkSpk(id, ms){
+  clrSpk(); if(!id) return; actSpk = id;
+  document.querySelectorAll(`[data-spkid="${id}"]`).forEach(e => e.classList.add("is-spk"));
+  spkTm = setTimeout(clrSpk, ms || 5200);
+}
+function stopSeq(){
+  clearTimeout(seqTm); seqIdx = -1;
+  const b = document.getElementById("playAllBtn");
+  if(b) b.textContent = "🔊 Escuchar Diálogo (2 Voces)";
+}
+function speakEs(txt, id, cb, pitch){
+  if(!txt) return;
+  if(!audioOK){ showToast("Audio no disponible aquí — lean juntos en voz alta."); if(cb) cb(); return; }
+  const ss = window.speechSynthesis; if(!voices.length) loadV();
+  const u = new SpeechSynthesisUtterance(subP(txt));
+  u.lang = "es-MX";
+  const v = pickEsVoice();
+  if(v){ u.voice = v; u.lang = v.lang || "es-MX"; }
+  u.rate = S.slow ? 0.72 : 0.90;
+  u.pitch = pitch || 1;
+  mkSpk(id, Math.max(2200, txt.length * (S.slow ? 125 : 90)));
+  let done = false;
+  const fin = () => { if(done) return; done = true; clrSpk(); if(cb) cb(); };
+  u.onend = fin;
+  u.onerror = ev => { fin(); if(ev && ev.error && ev.error !== "interrupted" && ev.error !== "canceled") showToast("Revisa el volumen o el audio compartido en Zoom."); };
+  clearTimeout(spkDeb);
+  try{ if(ss.paused) ss.resume(); }catch(e){}
+  if(ss.speaking || ss.pending){ ss.cancel(); spkDeb = setTimeout(()=>{ try{ ss.speak(u); }catch(e){ fin(); } }, 75); }
+  else { try{ ss.speak(u); }catch(e){ fin(); } }
+}
+function playDialogueNext(){
+  if(seqIdx < 0 || seqIdx >= CAFE_DIALOGUE.length || S.slide !== 1){ stopSeq(); return; }
+  const c = CAFE_DIALOGUE[seqIdx], b = document.getElementById("playAllBtn");
+  if(b) b.textContent = `⏹️ Detener (${seqIdx+1}/${CAFE_DIALOGUE.length})`;
+  speakEs(c.say, "chat_" + seqIdx, () => {
+    if(seqIdx < 0 || S.slide !== 1) return;
+    seqIdx++; seqTm = setTimeout(playDialogueNext, 380);
+  }, c.pitch);
+}
+const wave = () => '<span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+/* ================= MOTOR DE FOTOS PEXELS (DUAL KEY + CACHÉ 7 DÍAS + SVG FALLBACK) ================= */
+const photoCache = {}, inflight = {};
+let pxKeyIdx = 0;
+
+function xmlEsc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c])); }
+function makePoster(label){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2ECE3"/><stop offset="1" stop-color="#E5DDD2"/></linearGradient></defs><rect width="360" height="220" fill="url(#g)"/><circle cx="180" cy="96" r="36" fill="none" stroke="#C2410C" stroke-width="2.5"/><circle cx="180" cy="96" r="25" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="4 4"/><text x="180" y="102" fill="#0F766E" font-family="Georgia,serif" font-weight="700" font-size="16" text-anchor="middle">ELE</text><text x="180" y="176" fill="#3F3A36" font-family="sans-serif" font-weight="800" font-size="12" text-anchor="middle">${xmlEsc(String(label).toUpperCase())}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+async function pexelsFetch(q){
+  const url = "https://api.pexels.com/v1/search?query=" + encodeURIComponent(q) + "&per_page=4&orientation=landscape&locale=en-US";
+  for(let attempt=0; attempt<2; attempt++){
+    const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = setTimeout(() => { if(ctl) ctl.abort(); }, PEXELS_TIMEOUT);
+    try{
+      const res = await fetch(url, { headers: { Authorization: PEXELS_KEYS[pxKeyIdx % PEXELS_KEYS.length] }, signal: ctl ? ctl.signal : undefined });
+      clearTimeout(timer);
+      if(res.status === 429 && attempt === 0){ pxKeyIdx++; continue; }
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      return Array.isArray(data.photos) ? data.photos : [];
+    }catch(e){
+      clearTimeout(timer);
+      if(attempt === 1) throw e;
+      await sleep(320);
+    }
+  }
+  return [];
+}
+
+async function resolvePhoto(primaryQuery, altQueries=[]){
+  const key = "pexels_baa_ele20:" + primaryQuery;
+  if(photoCache[key]) return photoCache[key];
+  try{
+    const saved = JSON.parse(localStorage.getItem(key) || "null");
+    if(saved && saved._t && (Date.now() - saved._t) < PEXELS_TTL && Array.isArray(saved.c) && saved.c.length){
+      photoCache[key] = saved.c; return saved.c;
+    }
+  }catch(e){}
+  if(inflight[key]) return inflight[key];
+  inflight[key] = (async () => {
+    const list = [primaryQuery, ...altQueries].filter((q,i,a) => q && a.indexOf(q) === i);
+    for(const q of list){
+      try{
+        const photos = await pexelsFetch(q);
+        const cands = [];
+        photos.slice(0,3).forEach(p => {
+          const s = p.src || {};
+          [s.medium, s.large, s.landscape].filter(Boolean).forEach(src => {
+            cands.push({ src, photographer: p.photographer || "Pexels", photographerUrl: p.photographer_url || "https://www.pexels.com" });
+          });
+        });
+        if(cands.length){
+          photoCache[key] = cands;
+          try{ localStorage.setItem(key, JSON.stringify({ _t: Date.now(), c: cands })); }catch(e){}
+          return cands;
+        }
+      }catch(e){ return null; }
+    }
+    return null;
+  })();
+  const out = await inflight[key];
+  delete inflight[key];
+  return out;
+}
+
+function paintImg(img, cands, creditEl){
+  let k = 0;
+  img.onload = () => {
+    img.classList.add("ok");
+    if(creditEl){ const p = cands[k]; creditEl.innerHTML = `📷 <a href="${esc(p.photographerUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.photographer)}</a> · Pexels`; }
+  };
+  img.onerror = () => { k++; if(k < cands.length) img.src = cands[k].src; };
+  img.referrerPolicy = "no-referrer";
+  img.src = cands[0].src;
+}
+
+function loadHeroPhoto(idx){
+  const s = SLIDES[idx];
+  const img = document.getElementById("hero-img-" + idx);
+  const cap = document.getElementById("hero-cap-" + idx);
+  if(!s || !s.query || !img) return;
+  if(!img.getAttribute("src")) img.src = makePoster(s.tag || "Demo ELE");
+  resolvePhoto(s.query, s.alt || []).then(cands => {
+    if(!cands){ if(cap) cap.textContent = "Brown American Academy · Español ELE"; return; }
+    let k = 0;
+    img.onload = () => { const p = cands[k]; if(cap) cap.innerHTML = `Foto: <a href="${esc(p.photographerUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.photographer)}</a> · Pexels`; };
+    img.onerror = () => { k++; if(k < cands.length) img.src = cands[k].src; else img.src = makePoster(s.tag); };
+    img.referrerPolicy = "no-referrer";
+    img.src = cands[0].src;
+  });
+}
+
+async function loadSlidePhotos(idx){
+  const el = slideEls[idx]; if(!el) return;
+  const imgs = [...el.querySelectorAll("img[data-pxq]")].filter(i => !i.classList.contains("ok") && !i.dataset.loading);
+  let cursor = 0;
+  const worker = async () => {
+    while(cursor < imgs.length){
+      const img = imgs[cursor++];
+      img.dataset.loading = "1";
+      const q = img.dataset.pxq;
+      const alts = (img.dataset.pxalt || "").split("|").filter(Boolean);
+      const cands = await resolvePhoto(q, alts);
+      if(cands){
+        const cr = img.parentElement ? img.parentElement.querySelector(".credit") : null;
+        paintImg(img, cands, cr);
+      }
+      await sleep(75);
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+}
+
+/* ================= COMPONENTES REUTILIZABLES ================= */
+function renderVocabCard(v){
+  const open = !!S.vcOpen[v.id];
+  return `
+    <article class="card tcard ${open?"open":""}" data-vid="${v.id}" tabindex="0" role="button" aria-label="${esc(v.word)}">
+      <div class="tc-img">
+        <span class="tc-emoji" aria-hidden="true">${v.emoji}</span>
+        <img data-pxq="${esc(v.query)}" data-pxalt="${esc(v.alt.join("|"))}" data-vimg="${v.id}" alt="${esc(v.word)}" decoding="async">
+        <span class="tc-num">#${v.num} · ${esc(v.tag.split("·")[0].trim())}</span>
+        <div class="tc-actbar">
+          <button type="button" class="tc-icon" data-act="say" title="Escuchar" aria-label="Escuchar ${esc(v.word)}">🔊</button>
+          <button type="button" class="tc-icon" data-act="zoom" title="Ampliar" aria-label="Ampliar ${esc(v.word)}">🔍</button>
+        </div>
+        <span class="credit"></span>
+      </div>
+      <div class="tc-body">
+        <div class="tc-word blur-target">${esc(v.word)}</div>
+        <div><span class="syl blur-target">${esc(v.syl)}</span></div>
+        <span class="en-gloss">${esc(v.en)}</span>
+        <div class="tc-more">
+          <div><b>Ejemplo:</b> <i>«${esc(v.ex)}»</i></div>
+          <div style="margin-top:.3rem;font-size:.83rem;color:var(--ink2)">💡 ${esc(v.note)}</div>
+          <span class="en-gloss" style="font-size:.8rem">🛡️ ${esc(v.enNote)}</span>
+        </div>
+        <div class="tc-hint">👆 Toca para ver ejemplo y nota</div>
+      </div>
+    </article>`;
+}
+
+function buildLabSentence(){
+  const m = LAB_MOVES[S.labMove] || LAB_MOVES[0];
+  const o = m.opts[S.labOpt] || m.opts[0];
+  const verb = o.verbOver || m.verb;
+  const fullEs = `${verb} ${o.es} ${o.bounce}`;
+  const coreEs = `${verb} ${o.es}`;
+  const fullEn = `${m.enVerb} ${o.en}`;
+  return { verb, tail:o.es, bounce:o.bounce, coreEs, fullEs, fullEn };
+}
+
+/* ================= 6 DIAPOSITIVAS (DEMO DE 20 MINUTOS) ================= */
+const SLIDES = [
+  /* 0: ETAPA 1 (0–3 min) — ROMPEHIELOS VISUAL Y DIAGNÓSTICO */
+  {
+    z:0, tag:"0–3 MIN · ROMPEHIELOS", query:"artisan coffee shop barista warm light counter", alt:["coffee shop morning warm","espresso machine cafe"],
+    cue:"Etapa 1 (0–3 min): Saluda en español, señala las 4 fotos para ver qué ya puede hacer y pregunta «¿Cómo estás hoy?».",
+    render(){
+      const pickedMood = S.moodIdx !== null ? MOOD_OPTS[S.moodIdx] : null;
+      return `
+        <div class="card tint-terra">
+          <div class="k">BROWN AMERICAN ACADEMY · CLASE DEMO ELE (20 MIN) <span class="pill pill-teal">Nivel A1 · Puente Conversacional</span> <span class="pill pill-terra">100% Inmersión Guiada</span></div>
+          <h1>¡Bienvenido! Del Café a la Conversación Real</h1>
+          <p class="sub">Hoy pasaremos de pedir en un café o tienda a mantener una conversación real y natural en español.</p>
+          <span class="en-gloss">Welcome! Today's 20-minute demo takes you from survival phrases (ordering &amp; checkout) straight into real conversation — with a native Spanish tutor and built-in visual bridges.</span>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm teal" data-spkid="hi_demo" onclick="speakDemoHi()">🔊 Escuchar Saludo ${wave()}</button>
+            <button type="button" class="btn sm amber" data-spkid="lifeline" onclick="speakLifeline()">🛟 «Más despacio, por favor» ${wave()}</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>1. ¿Dónde usas español hoy? <span class="en-gloss inline">(Tap the situations you already try!)</span></h3>
+          <div class="vgrid-4" style="margin-top:.7rem">
+            ${ICE_CARDS.map((ic, idx) => {
+              const on = !!S.icePicked[ic.id];
+              return `
+                <article class="card tcard ${on?"open":""}" onclick="toggleIce('${ic.id}',${idx})" role="button" tabindex="0">
+                  <div class="tc-img">
+                    <span class="tc-emoji" aria-hidden="true">${ic.emoji}</span>
+                    <img data-pxq="${esc(ic.query)}" data-pxalt="${esc(ic.alt.join("|"))}" alt="${esc(ic.es)}" decoding="async">
+                    <span class="tc-num">${on?"✓ Sí":"Toca"}</span>
+                    <span class="credit"></span>
+                  </div>
+                  <div class="tc-body">
+                    <div class="tc-word" style="font-size:1.06rem">${esc(ic.es)}</div>
+                    <span class="en-gloss" style="font-size:.8rem">${esc(ic.en)}</span>
+                    <div style="font-size:.82rem;color:var(--teal);font-weight:700;margin-top:.25rem">«${esc(ic.prompt)}»</div>
+                  </div>
+                </article>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="card tint-teal">
+          <h3>2. Pregunta Rápida: «¡Hola! ¿Cómo estás hoy?» <span class="en-gloss inline">(Tap &amp; say aloud!)</span></h3>
+          <div class="wrapbtns">
+            ${MOOD_OPTS.map((m, mi) => `
+              <button type="button" class="btn ${S.moodIdx===mi?"hit":""}" onclick="pickMood(${mi})">
+                <span>${esc(m.es)}</span>
+                <span class="en-gloss inline" style="font-size:.76rem;color:inherit;opacity:.85">(${esc(m.en)})</span>
+              </button>`).join("")}
+          </div>
+          ${pickedMood ? `
+            <div class="speak-prompt" style="margin-top:.7rem">
+              🗣️ Repite en voz alta y pregunta a tu tutor: <b>«${esc(pickedMood.say)} ¿Y tú, cómo estás?»</b>
+              <span class="en-gloss">Say it aloud and bounce the question back to your tutor!</span>
+            </div>` : ""}
+        </div>`;
+    }
+  },
+
+  /* 1: ETAPA 2 (3–7 min) — ESCUCHA REAL EN CONTEXTO (CELTA BLIND LISTENING) */
+  {
+    z:1, tag:"3–7 MIN · ESCUCHA REAL", query:"friends talking coffee shop smiling warm", alt:["cafe conversation adults","men coffee chat"],
+    cue:"Etapa 2 (3–7 min): Primero escuchen SIN texto (escucha ciega), respondan la pregunta 1, y luego revelen el diálogo para leerlo juntos.",
+    render(){
+      return `
+        <div class="card tint-amber">
+          <div class="k">ETAPA 2 · CONTEXTO REAL (INPUT) <span class="pill pill-teal">Escucha Primero · Sin Texto</span></div>
+          <h2>«En el café: más allá de pedir»</h2>
+          <p class="sub">Escucha cómo un pedido sencillo de café se convierte en una charla amigable de 30 segundos.</p>
+          <span class="en-gloss">Listen first with the text hidden (CELTA blind listening), answer #1, then reveal the script to spot the conversation bridges.</span>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm terra" id="playAllBtn" onclick="togglePlayAll()">${seqIdx>=0?"⏹️ Detener ("+(seqIdx+1)+"/"+CAFE_DIALOGUE.length+")":"🔊 Escuchar Diálogo (2 Voces)"}</button>
+            <button type="button" class="btn sm teal" onclick="S.chatShown=!S.chatShown;renderSlide(1)">${S.chatShown?"🙈 Ocultar Texto":"👁️ Revelar Diálogo"}</button>
+            <button type="button" class="btn sm ${S.tScript?"amber":""}" onclick="S.tScript=!S.tScript;renderSlide(1)">👨‍🏫 Guion para el Tutor</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="card">
+            <div class="scene-banner">
+              <img data-pxq="barista serving coffee smiling cafe counter" data-pxalt="coffee shop chat barista|espresso cafe table" alt="Escena en el café" decoding="async">
+              <div class="sb-cap">
+                <strong style="font-family:'Fraunces',serif;font-size:1.05rem">☕ Café Central · 4:30 PM</strong>
+                <div style="font-size:.78rem;color:#FDBA74">Mateo (Local) ↔ ${esc(pName())}</div>
+              </div>
+              <span class="credit"></span>
+            </div>
+
+            ${!S.chatShown ? `
+              <div class="box" style="border:1.5px dashed var(--teal-b)">
+                <b>🎧 Escucha sin leer primero:</b> Escucha el audio (o la voz de tu tutor) e identifica el lugar y el mes.
+                <span class="en-gloss">Listen for the big picture first — don't worry about every single word!</span>
+              </div>
+              ${S.tScript ? `<div class="box" style="font-size:.85rem"><b style="color:var(--terra)">Guion rápido (solo tutor):</b>${CAFE_DIALOGUE.map(c => `<div style="margin-top:.22rem"><b>${esc(subP(c.tag))}:</b> ${esc(c.es)}</div>`).join("")}</div>` : ""}`
+            : `<div class="chat-wrap">${CAFE_DIALOGUE.map((c, ci) => `
+                <div class="chat-bub ${c.who} ${actSpk==="chat_"+ci?"is-spk":""}" data-spkid="chat_${ci}" role="button" tabindex="0" onclick="speakDiagLine(${ci})">
+                  <div style="flex:1;min-width:0">
+                    <div class="chat-who">${esc(subP(c.tag))}</div>
+                    <div style="font-size:.95rem;font-weight:700">${esc(c.es)}</div>
+                    <span class="en-gloss" style="font-size:.79rem">${esc(c.en)}</span>
+                  </div>
+                  ${wave()}
+                </div>`).join("")}</div>`}
+          </div>
+
+          <div class="card tint-teal">
+            <h3>✅ Comprensión Rápida <span class="en-gloss inline">(Quick Check)</span></h3>
+            <div class="stack">${LISTENING_QS.map(q => {
+              const ch = S.lqPick[q.id], ok = ch === q.ok;
+              return `
+                <div class="box" style="margin-top:0;border-color:${ok?"var(--sage)":"var(--line)"}">
+                  <div style="font-weight:800;font-size:.92rem">${esc(q.es)}</div>
+                  <span class="en-gloss" style="font-size:.79rem">${esc(q.en)}</span>
+                  <div class="wrapbtns">${q.opts.map((o, oi) =>
+                    `<button type="button" class="btn sm ${ch===oi?(oi===q.ok?"hit":"miss"):""}" onclick="pickLq('${q.id}',${oi})">${esc(o)}</button>`
+                  ).join("")}</div>
+                </div>`;
+            }).join("")}</div>
+            <div class="speak-prompt" style="margin-top:.75rem">
+              👀 <b>Fíjate en las 4 llaves del diálogo:</b> <i>Soy de... · Vivo aquí desde... · Me gusta / Me gustan... · ¿Y tú?</i>
+              <span class="en-gloss">Notice the 4 keys that turned an order into a real chat!</span>
+            </div>
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 2: ETAPA 3 (7–11 min) — 8 TARJETAS VISUALES + LABORATORIO DE CONVERSACIÓN (MFP) */
+  {
+    z:2, tag:"7–11 MIN · HERRAMIENTAS", query:"notebook coffee cup wooden table warm study", alt:["study desk coffee notebook","pen journal espresso"],
+    cue:"Etapa 3 (7–11 min): Explora las tarjetas visuales (toca 🔊 o 🔍) y arma 3 frases reales sobre el estudiante en el Laboratorio.",
+    render(){
+      const lab = buildLabSentence();
+      const curMove = LAB_MOVES[S.labMove] || LAB_MOVES[0];
+      return `
+        <div class="card tint-navy">
+          <div class="k">ETAPA 3 · SIGNIFICADO, FORMA Y PRONUNCIACIÓN (MFP) <span class="pill pill-terra">8 Tarjetas Visuales</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <div>
+              <h2>Tu Caja de Herramientas para Conversar</h2>
+              <p class="sub">Toca cualquier foto para ver el ejemplo, escuchar la pronunciación o ampliarla (🔍).</p>
+              <span class="en-gloss">Tap any photo card to reveal the real-life example, listen in Latin American Spanish, or zoom in.</span>
+            </div>
+            <button type="button" class="btn sm amber" onclick="toggleBlind('vocabGrid',this)">🙈 Modo Reto: OFF</button>
+          </div>
+        </div>
+
+        <div class="vgrid" id="vocabGrid">${VOCAB_CARDS.map(renderVocabCard).join("")}</div>
+
+        <div class="card tint-terra">
+          <h3>🔧 Laboratorio Interactivo: Construye Tu Frase Real</h3>
+          <span class="en-gloss">Tap a conversation move + an ending to hear a full, natural response with a built-in bounce-back question.</span>
+          <div class="wrapbtns">${LAB_MOVES.map((m, mi) =>
+            `<button type="button" class="btn sm ${S.labMove===mi?"terra":""}" onclick="setLab('move',${mi})">${esc(m.label)}</button>`
+          ).join("")}</div>
+          <div class="wrapbtns">${curMove.opts.map((o, oi) =>
+            `<button type="button" class="btn sm ${S.labOpt===oi?"teal":""}" onclick="setLab('opt',${oi})">${esc(o.es)}</button>`
+          ).join("")}</div>
+
+          <div class="tok-bar">
+            <span class="tok verb">${esc(lab.verb)}</span>
+            <span class="tok core">${esc(lab.tail)}</span>
+            <span class="tok bounce">🔄 ${esc(lab.bounce)}</span>
+            <button type="button" class="btn sm teal" style="margin-left:auto" data-spkid="lab_say" onclick="speakLab()">🔊 Escuchar ${wave()}</button>
+          </div>
+          <span class="en-gloss">Meaning: "${esc(lab.fullEn)}" + bounce-back question!</span>
+        </div>
+
+        <div class="card tint-teal">
+          <h3>🎙️ Micro-Pronunciación (30 segundos)</h3>
+          <div class="row" style="margin-top:.55rem">${PRON_DRILLS.map((pr, pi) => `
+            <div class="box" style="margin-top:0;display:flex;flex-direction:column;gap:.4rem">
+              <button type="button" class="btn sm amber" data-spkid="pr_${pi}" onclick="speakPron(${pi})">🔊 ${esc(pr.title)} ${wave()}</button>
+              <div style="font-size:.83rem;font-weight:700">${esc(pr.es)}</div>
+              <span class="en-gloss" style="font-size:.79rem">${esc(pr.en)}</span>
+            </div>`).join("")}</div>
+        </div>`;
+    }
+  },
+
+  /* 3: ETAPA 4 (11–14 min) — PRÁCTICA CONTROLADA (UPGRADES & 4 TRAMPAS) */
+  {
+    z:3, tag:"11–14 MIN · PRÁCTICA", query:"smartphone coffee wooden table cafe morning", alt:["editing notebook coffee","cafe table morning"],
+    cue:"Etapa 4 (11–14 min): Pídele al estudiante que elija y lea en voz alta cada mejora y corrija las 4 trampas clásicas.",
+    render(){
+      const upSolved = UPGRADES.filter(u => S.upPick[u.id] !== undefined && u.opts[S.upPick[u.id]].ok).length;
+      const trSolved = TRAPS.filter(t => S.trPick[t.id] === t.ok).length;
+      return `
+        <div class="card tint-teal">
+          <div class="k">ETAPA 4 · PRÁCTICA CONTROLADA <span class="pill pill-sage">Mejoras: ${upSolved}/3 · Trampas: ${trSolved}/4</span></div>
+          <h2>De «Supervivencia» a «Conversación Real»</h2>
+          <p class="sub">Primero mejora 3 frases cortas; después corrige los 4 errores más comunes del inglés al español.</p>
+          <span class="en-gloss">Step 1: Upgrade 3 short survival replies into real conversation. Step 2: Spot and fix the 4 biggest English-to-Spanish traps!</span>
+        </div>
+
+        <div class="row">
+          <div class="card">
+            <h3>A. Mejora la Frase (${upSolved} / 3)</h3>
+            <div class="stack">${UPGRADES.map((u, ui) => {
+              const pick = S.upPick[u.id];
+              const solved = pick !== undefined && u.opts[pick].ok;
+              return `
+                <div class="trap-card ${solved?"solved":""}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap">
+                    <span class="pill pill-amber">Nivel básico: ${esc(u.basic)}</span>
+                    ${solved ? `<button type="button" class="btn sm teal" style="min-height:34px" data-spkid="up_${ui}" onclick="speakUpgrade(${ui})">🔊 Escuchar ${wave()}</button>` : ""}
+                  </div>
+                  <span class="en-gloss" style="font-size:.79rem">${esc(u.basicEn)} → Pick the conversational upgrade:</span>
+                  <div class="stack" style="margin-top:.2rem">${u.opts.map((o, oi) =>
+                    `<button type="button" class="btn sm ${pick===oi?(o.ok?"hit":"miss"):""}" style="justify-content:flex-start;text-align:left" ${solved?"disabled":""} onclick="pickUpgrade('${u.id}',${oi})">${esc(o.txt)}</button>`
+                  ).join("")}</div>
+                  ${solved ? `<div class="fb ok" style="margin-top:.15rem;font-size:.84rem">✓ ${esc(u.whyEs)}<span class="en-gloss" style="font-size:.79rem">${esc(u.whyEn)}</span></div>` : ""}
+                </div>`;
+            }).join("")}</div>
+          </div>
+
+          <div class="card">
+            <h3>B. 4 Trampas Clásicas (Inglés → Español) (${trSolved} / 4)</h3>
+            <div class="stack">${TRAPS.map((t, ti) => {
+              const pick = S.trPick[t.id];
+              const solved = pick === t.ok;
+              return `
+                <div class="trap-card ${solved?"solved":""}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap">
+                    <div style="font-weight:800;font-size:.96rem">${solved ? esc(t.fixed) : t.bad}</div>
+                    ${solved ? `<button type="button" class="btn sm teal" style="min-height:34px" data-spkid="tr_${ti}" onclick="speakTrap(${ti})">🔊 ${wave()}</button>` : ""}
+                  </div>
+                  <span class="en-gloss" style="font-size:.79rem">${esc(t.en)}</span>
+                  <div class="wrapbtns" style="margin-top:.2rem">${t.choices.map((ch, ci) =>
+                    `<button type="button" class="btn sm ${pick===ci?(ci===t.ok?"hit":"miss"):""}" ${solved?"disabled":""} onclick="pickTrap('${t.id}',${ci})">${esc(ch)}</button>`
+                  ).join("")}</div>
+                  ${solved ? `<div class="fb ok" style="margin-top:.1rem;font-size:.84rem">✓ ${esc(t.whyEs)}<span class="en-gloss" style="font-size:.79rem">${esc(t.whyEn)}</span></div>` : ""}
+                </div>`;
+            }).join("")}</div>
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 4: ETAPA 5 (14–18 min) — PRÁCTICA LIBRE: ROLEPLAY EN VIVO (EL MOMENTO "¡SÍ PUEDO!") */
+  {
+    z:4, tag:"14–18 MIN · ROLEPLAY", query:"outdoor cafe table sunny afternoon coffee", alt:["cozy terrace restaurant","friends coffee table"],
+    cue:"Etapa 5 (14–18 min): Inicia el reloj de 3:00 y conversen en vivo. Marca cada paso logrado (✓) y anota 2 Estrellas y 2 Mejoras en la consola.",
+    render(){
+      const rp = ROLEPLAYS[S.rpScene] || ROLEPLAYS.cafe;
+      const doneSteps = rp.steps.filter(st => !!S.rpSteps[S.rpScene + "_" + st.id]).length;
+      const rem = rpTimerRem(), off = (238.76 * (1 - rem / 180)).toFixed(2);
+      const tLbl = S.rpTimerRun ? "⏸️ Pausar" : (rem <= 0 ? "🔄 Reiniciar 3:00" : (rem === 180 ? "▶ Iniciar 3:00" : "▶ Seguir"));
+      return `
+        <div class="card tint-terra">
+          <div class="k">ETAPA 5 · PRÁCTICA LIBRE (PRODUCCIÓN REAL) <span class="pill pill-sage">Misión: ${doneSteps} / 4 Logrados</span></div>
+          <h2>Roleplay en Vivo: ¡Tu Primera Conversación Completa!</h2>
+          <p class="sub">Elige una situación real y conversa 3 minutos con tu tutor. No importa ser perfecto: ¡importa comunicar!</p>
+          <span class="en-gloss">Pick a real-life scenario and talk for 3 minutes! Aim for communication, not perfection — tap any green word chip if you want a hint.</span>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm ${S.rpScene==="cafe"?"terra":""}" onclick="setRpScene('cafe')">☕ Escena A: En el café / restaurante</button>
+            <button type="button" class="btn sm ${S.rpScene==="social"?"teal":""}" onclick="setRpScene('social')">🤝 Escena B: Nuevo vecino / amigo</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="card">
+            <div class="scene-banner">
+              <img data-pxq="${esc(rp.query)}" data-pxalt="${esc(rp.alt.join("|"))}" alt="${esc(rp.title)}" decoding="async">
+              <div class="sb-cap">
+                <strong style="font-family:'Fraunces',serif;font-size:1.05rem">${esc(rp.title)}</strong>
+                <div style="font-size:.77rem;color:#FDBA74">${esc(rp.tutorRole)} · ${esc(subP(rp.stuRole))}</div>
+              </div>
+              <span class="credit"></span>
+            </div>
+
+            <div class="box" style="border-color:var(--teal-b);background:var(--teal-s)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap">
+                <strong style="color:var(--teal);font-size:.82rem;text-transform:uppercase">Apertura del Tutor:</strong>
+                <button type="button" class="btn sm teal" style="min-height:34px" data-spkid="rp_open" onclick="speakRpOpen()">🔊 Escuchar ${wave()}</button>
+              </div>
+              <div style="font-weight:800;font-size:1rem;margin-top:.3rem">«${esc(rp.opener)}»</div>
+            </div>
+
+            <h3 style="margin-top:.85rem">Mapa de 4 Pasos (Toca ✓ al lograrlo)</h3>
+            <div class="stack">${rp.steps.map(st => {
+              const key = S.rpScene + "_" + st.id;
+              const ok = !!S.rpSteps[key];
+              return `
+                <div class="step-slot ${ok?"done":""}">
+                  <div style="flex:1;min-width:12rem">
+                    <div style="font-weight:800;font-size:.93rem">${esc(st.es)}</div>
+                    <span class="en-gloss" style="font-size:.78rem">${esc(st.en)}</span>
+                    ${S.lvl === 1 ? `<div style="font-size:.82rem;color:var(--terra);font-weight:700;margin-top:.18rem">💬 ${esc(st.hint)}</div>` : ""}
+                  </div>
+                  <button type="button" class="btn sm ${ok?"hit":"teal"}" onclick="toggleRpStep('${key}')">${ok?"✓ Logrado":"Marcar ✓"}</button>
+                </div>`;
+            }).join("")}</div>
+          </div>
+
+          <div class="card tint-teal" style="display:flex;flex-direction:column;justify-content:space-between;gap:.75rem">
+            <div style="text-align:center">
+              <h3>⏱️ Reloj de Conversación</h3>
+              <div class="ring-wrap">
+                <svg viewBox="0 0 92 92">
+                  <circle class="ring-bg" cx="46" cy="46" r="38"/>
+                  <circle class="ring-fg" id="rpRing" cx="46" cy="46" r="38" stroke-dasharray="238.76" stroke-dashoffset="${off}" style="stroke:${rem<=25?"#C2410C":"#0F766E"}"/>
+                </svg>
+                <span class="ring-num" id="rpClock">${fmtT(rem)}</span>
+              </div>
+              <div class="wrapbtns" style="justify-content:center">
+                <button type="button" class="btn sm terra" onclick="toggleRpTimer()">${tLbl}</button>
+                <button type="button" class="btn sm" onclick="resetRpTimer()">Reiniciar</button>
+              </div>
+            </div>
+
+            <div class="box" style="margin-top:0">
+              <strong style="font-size:.82rem;color:var(--teal);text-transform:uppercase">🛟 Fichas de Apoyo (Toca para escuchar):</strong>
+              <span class="en-gloss" style="font-size:.78rem">Tap any phrase to hear it — zero English needed!</span>
+              <div class="wrapbtns" style="margin-top:.45rem">${rp.cues.map((c, ci) =>
+                `<button type="button" class="btn sm" style="min-height:36px;font-size:.81rem" data-spkid="rpc_${ci}" onclick="speakRpCue(${ci})">🔊 ${esc(c)} ${wave()}</button>`
+              ).join("")}</div>
+            </div>
+
+            <div class="speak-prompt">
+              💡 <b>Regla de Oro:</b> Si no entiendes algo, sonríe y di: <b>«Más despacio, por favor»</b> o <b>«¿Puedes repetir?»</b>
+            </div>
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 5: ETAPA 6 (18–20 min) — CIERRE, RETROALIMENTACIÓN (DEC) Y PLAN DE PROGRESO */
+  {
+    z:5, tag:"18–20 MIN · CIERRE", query:"golden hour coffee cup notebook morning sunlight", alt:["warm journal coffee table","sunset coffee cafe"],
+    cue:"Etapa 6 (18–20 min): Celebra 2 Estrellas y 2 Mejoras, completa el Mini-Chequeo y copia el resumen para WhatsApp.",
+    render(){
+      const score = FINAL_QS.filter(q => S.fqPick[q.id] === q.ok).length;
+      const allAns = FINAL_QS.every(q => S.fqPick[q.id] !== undefined);
+      return `
+        <div class="card tint-sage">
+          <div class="k">ETAPA 6 · RETROALIMENTACIÓN Y PLAN <span class="pill pill-sage">¡Excelente Demo, ${esc(pName())}!</span></div>
+          <h2>2 Estrellas, 2 Mejoras y Tu Camino a la Fluidez</h2>
+          <p class="sub">Revisamos tus logros de hoy en 2 minutos y trazamos tus próximos pasos en español.</p>
+          <span class="en-gloss">Delayed Error Correction (CELTA standard): celebrate 2 wins, polish 2 phrases, and map your path to full conversations!</span>
+        </div>
+
+        <div class="card tint-amber">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h3>⭐ 2 Estrellas y ⬆️ 2 Mejoras (Corrección Suave)</h3>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm teal" onclick="fillDecFromNotes()">📋 Llenar con Notas del Tutor</button>
+              <button type="button" class="btn sm" onclick="loadSampleDec()">✨ Cargar Ejemplos</button>
+            </div>
+          </div>
+          <div class="row" style="margin-top:.65rem">
+            <div class="box" style="margin-top:0;border-color:var(--sage-b)">
+              <b style="color:var(--sage)">★ 2 Estrellas (¡Lo dijiste genial!)</b>
+              ${S.stars.map((st, i) => `
+                <div style="display:flex;gap:.35rem;margin-top:.45rem">
+                  <input type="text" class="field" value="${esc(st)}" placeholder="Frase excelente #${i+1}..." oninput="S.stars[${i}]=this.value;save()">
+                  <button type="button" class="btn sm teal" data-spkid="st_${i}" onclick="speakStar(${i})">🔊 ${wave()}</button>
+                </div>`).join("")}
+            </div>
+            <div class="box" style="margin-top:0;border-color:var(--amber-b)">
+              <b style="color:var(--amber)">⬆️ 2 Mejoras (Pulimos juntos)</b>
+              ${S.ups.map((u, i) => `
+                <div style="margin-top:.45rem;padding:.45rem;border-radius:10px;background:var(--surface);border:1px solid ${u.done?"var(--sage)":"var(--line)"}">
+                  <input type="text" class="field" style="min-height:38px;padding:.3rem .55rem" value="${esc(u.bad)}" placeholder="Frase original..." oninput="S.ups[${i}].bad=this.value;save()">
+                  <div style="display:flex;gap:.35rem;margin-top:.3rem">
+                    <input type="text" class="field ${u.done?"ok":""}" style="min-height:38px;padding:.3rem .55rem" value="${esc(u.fix)}" placeholder="Versión natural en español..." oninput="S.ups[${i}].fix=this.value;save()">
+                    <button type="button" class="btn sm ${u.done?"hit":"terra"}" onclick="toggleUpDone(${i})">${u.done?"✓":"Pulir"}</button>
+                    ${u.fix.trim() ? `<button type="button" class="btn sm teal" data-spkid="upf_${i}" onclick="speakUpFix(${i})">🔊 ${wave()}</button>` : ""}
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🎯 Mini-Chequeo Final (${score} / 3) <span class="en-gloss inline">(Quick 30-second check)</span></h3>
+          <div class="row" style="margin-top:.6rem">${FINAL_QS.map(q => {
+            const pick = S.fqPick[q.id];
+            return `
+              <div class="box" style="margin-top:0;display:flex;flex-direction:column;gap:.45rem;border-color:${pick===q.ok?"var(--sage)":"var(--line)"}">
+                <div style="font-weight:800;font-size:.9rem">${esc(q.es)}</div>
+                <span class="en-gloss" style="font-size:.78rem">${esc(q.en)}</span>
+                <div class="stack" style="margin-top:.15rem">${q.opts.map((o, oi) =>
+                  `<button type="button" class="btn sm ${pick===oi?(oi===q.ok?"hit":"miss"):""}" style="justify-content:flex-start;text-align:left" onclick="pickFinalQ('${q.id}',${oi})">${esc(o)}</button>`
+                ).join("")}</div>
+                ${pick !== undefined ? `<div class="fb ${pick===q.ok?"ok":"bad"}" style="margin-top:.1rem;font-size:.82rem">${pick===q.ok?"✓ ":"💡 "}${esc(q.why)}</div>` : ""}
+              </div>`;
+          }).join("")}</div>
+          ${allAns ? `<div class="fb ok" style="margin-top:.65rem">🌟 Nivel recomendado: <b>Español A1 — Ruta Conversacional Acelerada</b> (ya tienes base de supervivencia; ¡estás listo para construir conversaciones completas!).</div>` : ""}
+        </div>
+
+        <div class="card tint-teal">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h3>🗺️ Tu Mapa en Brown American Academy</h3>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm terra" onclick="copySummary()">${S.copied?"✓ ¡Copiado!":"📋 Copiar Resumen WhatsApp"}</button>
+            </div>
+          </div>
+          <div class="road-grid">
+            <div class="road-step cur">
+              <span class="pill pill-terra">Semanas 1–4 · A1 Base</span>
+              <h3 style="margin-top:.35rem">Conversación Social</h3>
+              <p style="font-size:.86rem;margin-top:.25rem">Ser/Estar, gustos, rutina diaria, restaurantes, tiendas y hacer preguntas naturales.</p>
+              <span class="en-gloss" style="font-size:.78rem">Turn survival phrases into relaxed 5–10 minute everyday chats.</span>
+            </div>
+            <div class="road-step">
+              <span class="pill pill-teal">Semanas 5–8 · A1+ → A2</span>
+              <h3 style="margin-top:.35rem">Planes y Vida Local</h3>
+              <p style="font-size:.86rem;margin-top:.25rem">Futuro cercano (<i>voy a...</i>), pasado simple (<i>fui / hice</i>), transporte, citas y hobbies.</p>
+              <span class="en-gloss" style="font-size:.78rem">Talk about your weekend, work routine, and local plans smoothly.</span>
+            </div>
+            <div class="road-step">
+              <span class="pill pill-sage">Semanas 9–12 · A2 Sólido</span>
+              <h3 style="margin-top:.35rem">Charla Fluida 1-a-1</h3>
+              <p style="font-size:.86rem;margin-top:.25rem">Historias personales, opiniones, cultura local y comprensión del español hablado rápido.</p>
+              <span class="en-gloss" style="font-size:.78rem">Hold full real-world conversations comfortably with native speakers.</span>
+            </div>
+          </div>
+        </div>`;
+    }
+  }
+];
+
+/* ================= MOTOR DE RENDERIZADO ================= */
+const deck = document.getElementById("deck");
+const slideEls = SLIDES.map((s, i) => {
+  const sec = document.createElement("section");
+  sec.className = "sd";
+  sec.id = "slide-" + i;
+  deck.appendChild(sec);
+  return sec;
+});
+
+function renderSlide(idx){
+  idx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  if(idx !== 1) stopSeq();
+  if(idx !== 4) stopRpTimer();
+  S.slide = idx;
+  const s = SLIDES[idx];
+  const el = slideEls[idx];
+  el.innerHTML = `<div class="body">${s.render()}</div>`;
+  const first = el.querySelector(".body > .card");
+  if(s.tag && first){
+    first.classList.add("has-hero");
+    const fig = document.createElement("figure");
+    fig.className = "ph";
+    fig.innerHTML = `<div class="img-card" onclick="openHeroLightbox(${idx})" role="button" tabindex="0" aria-label="Ampliar foto"><span class="badge-tag">${esc(s.tag)}</span><img id="hero-img-${idx}" alt="${esc(s.tag)}" decoding="async"></div><figcaption id="hero-cap-${idx}">Cargando foto...</figcaption>`;
+    first.appendChild(fig);
+  }
+  slideEls.forEach((sl, i) => sl.classList.toggle("on", i === idx));
+  document.getElementById("cueText").textContent = subP(s.cue);
+  updateHUD();
+  loadHeroPhoto(idx);
+  loadSlidePhotos(idx);
+  if(idx === 4 && S.rpTimerRun && !rpTimerId) rpTimerId = setInterval(tickRpTimer, 350);
+  if(!document.getElementById("tp").hidden) renderTutorPanel();
+  save();
+}
+
+function go(dir){
+  if(!document.getElementById("lb").hidden) return;
+  const next = Math.max(0, Math.min(SLIDES.length - 1, S.slide + dir));
+  if(next !== S.slide){
+    if(audioOK) try{ window.speechSynthesis.cancel(); }catch(e){}
+    clrSpk();
+    renderSlide(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+/* ================= EVENTOS INTERACTIVOS ================= */
+window.speakDemoHi = function(){ speakEs(`¡Hola ${pName()}! Bienvenido a Brown American Academy. ¿Cómo estás hoy?`, "hi_demo"); };
+window.speakLifeline = function(){ speakEs("Perdón, más despacio, por favor.", "lifeline"); };
+window.toggleIce = function(id, idx){
+  S.icePicked[id] = !S.icePicked[id];
+  chime("good");
+  const ic = ICE_CARDS[idx];
+  if(ic && S.icePicked[id]) speakEs(ic.prompt, "");
+  renderSlide(0);
+};
+window.pickMood = function(mi){
+  S.moodIdx = mi; chime("good");
+  const m = MOOD_OPTS[mi];
+  if(m) speakEs(m.say + " ¿Y tú, cómo estás?", "");
+  renderSlide(0);
+};
+
+/* Slide 2 */
+window.togglePlayAll = function(){
+  if(seqIdx >= 0){ stopSeq(); if(audioOK) try{ window.speechSynthesis.cancel(); }catch(e){} clrSpk(); }
+  else { seqIdx = 0; playDialogueNext(); }
+};
+window.speakDiagLine = function(ci){
+  const c = CAFE_DIALOGUE[ci]; if(!c) return;
+  stopSeq(); speakEs(c.say, "chat_" + ci, null, c.pitch);
+};
+window.pickLq = function(qid, oi){
+  S.lqPick[qid] = oi;
+  const q = LISTENING_QS.find(x => x.id === qid);
+  chime(q && q.ok === oi ? "good" : "err");
+  renderSlide(1);
+};
+
+/* Slide 3 */
+window.setLab = function(k, val){
+  if(k === "move"){ S.labMove = Number(val); S.labOpt = 0; }
+  else S.labOpt = Number(val);
+  chime("good"); renderSlide(2);
+};
+window.speakLab = function(){ speakEs(buildLabSentence().fullEs, "lab_say"); };
+window.speakPron = function(pi){ const p = PRON_DRILLS[pi]; if(p) speakEs(p.say, "pr_" + pi); };
+window.toggleBlind = function(id, btn){
+  const el = document.getElementById(id); if(!el) return;
+  const on = el.classList.toggle("blind-mode");
+  btn.textContent = on ? "👁️ Modo Reto: ON" : "🙈 Modo Reto: OFF";
+};
+
+/* Slide 4 */
+window.pickUpgrade = function(uid, oi){
+  const u = UPGRADES.find(x => x.id === uid); if(!u) return;
+  S.upPick[uid] = oi;
+  const ok = !!u.opts[oi].ok;
+  chime(ok ? "done" : "err");
+  if(ok) speakEs(u.opts[oi].txt, "");
+  renderSlide(3);
+};
+window.speakUpgrade = function(ui){ const u = UPGRADES[ui]; if(u) speakEs(u.opts[0].txt, "up_" + ui); };
+window.pickTrap = function(tid, ci){
+  const t = TRAPS.find(x => x.id === tid); if(!t) return;
+  S.trPick[tid] = ci;
+  const ok = ci === t.ok;
+  chime(ok ? "done" : "err");
+  if(ok) speakEs(t.fixed, "");
+  renderSlide(3);
+};
+window.speakTrap = function(ti){ const t = TRAPS[ti]; if(t) speakEs(t.fixed, "tr_" + ti); };
+
+/* Slide 5: Roleplay & Timer */
+let rpTimerId = null;
+function rpTimerRem(){ return S.rpTimerRun ? Math.max(0, Math.ceil((S.rpTimerEnd - Date.now())/1000)) : S.rpTimeLeft; }
+function stopRpTimer(){
+  if(S.rpTimerRun){ S.rpTimeLeft = rpTimerRem(); S.rpTimerRun = false; S.rpTimerEnd = 0; }
+  if(rpTimerId){ clearInterval(rpTimerId); rpTimerId = null; }
+}
+function tickRpTimer(){
+  const r = rpTimerRem(), cl = document.getElementById("rpClock"), rg = document.getElementById("rpRing");
+  if(cl) cl.textContent = fmtT(r);
+  if(rg){ rg.style.strokeDashoffset = (238.76 * (1 - r/180)).toFixed(2); rg.style.stroke = r <= 25 ? "#C2410C" : "#0F766E"; }
+  if(r <= 0){ S.rpTimerRun = false; S.rpTimeLeft = 0; S.rpTimerEnd = 0; stopRpTimer(); chime("done"); showToast("¡Tiempo completado! ¡Excelente conversación!"); renderSlide(4); }
+}
+window.toggleRpTimer = function(){
+  if(S.rpTimerRun) stopRpTimer();
+  else { if(S.rpTimeLeft <= 0) S.rpTimeLeft = 180; S.rpTimerEnd = Date.now() + S.rpTimeLeft * 1000; S.rpTimerRun = true; rpTimerId = setInterval(tickRpTimer, 350); }
+  renderSlide(4);
+};
+window.resetRpTimer = function(){ stopRpTimer(); S.rpTimeLeft = 180; renderSlide(4); };
+window.setRpScene = function(sc){ stopRpTimer(); S.rpScene = sc; S.rpTimeLeft = 180; renderSlide(4); };
+window.toggleRpStep = function(key){ S.rpSteps[key] = !S.rpSteps[key]; chime(S.rpSteps[key] ? "done" : "good"); renderSlide(4); };
+window.speakRpOpen = function(){ const rp = ROLEPLAYS[S.rpScene]; if(rp) speakEs(rp.opener, "rp_open", null, 0.92); };
+window.speakRpCue = function(ci){ const rp = ROLEPLAYS[S.rpScene]; if(rp && rp.cues[ci]) speakEs(rp.cues[ci], "rpc_" + ci); };
+
+/* Slide 6: DEC, Final Check & WhatsApp Summary */
+window.fillDecFromNotes = function(){
+  S.stars[0] = S.notes.stars[0] || ""; S.stars[1] = S.notes.stars[1] || "";
+  S.ups[0] = { bad: S.notes.ups[0] || "", fix:"", done:false };
+  S.ups[1] = { bad: S.notes.ups[1] || "", fix:"", done:false };
+  renderSlide(5);
+};
+window.loadSampleDec = function(){
+  S.stars = ["Soy de Estados Unidos y vivo aquí desde junio.", "Me gustan mucho los tacos. ¿Qué recomiendas?"];
+  S.ups = [
+    { bad:"Hoy soy un poco ocupado.", fix:"Hoy estoy un poco ocupado.", done:false },
+    { bad:"Me gusto el café.", fix:"Me gusta el café.", done:false }
+  ];
+  renderSlide(5);
+};
+window.speakStar = function(i){ if(S.stars[i]) speakEs(S.stars[i], "st_" + i); };
+window.speakUpFix = function(i){ if(S.ups[i] && S.ups[i].fix) speakEs(S.ups[i].fix, "upf_" + i); };
+window.toggleUpDone = function(i){
+  if(!S.ups[i].done && !S.ups[i].fix.trim()){ showToast("Escribe la versión natural primero."); return; }
+  S.ups[i].done = !S.ups[i].done; chime("good"); renderSlide(5);
+};
+window.pickFinalQ = function(qid, oi){
+  S.fqPick[qid] = oi;
+  const q = FINAL_QS.find(x => x.id === qid);
+  chime(q && q.ok === oi ? "done" : "err");
+  renderSlide(5);
+};
+
+function buildWhatsappSummary(){
+  const sc = FINAL_QS.filter(q => S.fqPick[q.id] === q.ok).length;
+  return `Brown American Academy — Resumen Clase Demo de Español (20 min)\nEstudiante: ${pName()}\nNivel Diagnóstico: Español A1 (Ruta Conversacional Acelerada)\n\nLo que practicamos hoy / What we practiced today:\n• Saludos y estado (ESTAR): Estoy bien / tranquilo / ocupado\n• Origen y tiempo aquí: Soy de Estados Unidos · Vivo aquí desde junio\n• Gustos: Me gusta (singular) / Me gustan (plural)\n• Mantener la charla viva: ¿Y tú? / ¿Qué recomiendas? / Más despacio, por favor\n• Mini-Chequeo: ${sc}/3\n\nMini-Misión antes de la Clase 1 / Quick Practice:\nUsa «¿Cómo estás?», «¿Qué recomiendas?» y «¿Y tú?» en un café o restaurante esta semana. ¡Excelente trabajo hoy!`;
+}
+window.copySummary = function(){
+  const txt = buildWhatsappSummary();
+  const done = ok => { S.copied = ok; if(ok){ chime("done"); showToast("¡Resumen copiado para WhatsApp!"); } else showToast("No se pudo copiar automáticamente."); renderSlide(5); };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(()=>done(true), ()=>done(false));
+  else {
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    let ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+    ta.remove(); done(ok);
+  }
+};
+
+/* ================= LIGHTBOX Y CLICS EN TARJETAS DE VOCABULARIO ================= */
+let lbList = [], lbI = 0, curLbEs = "";
+function openVocabLb(vid){
+  lbList = VOCAB_CARDS.map(v => v.id);
+  lbI = Math.max(0, lbList.indexOf(vid));
+  renderLb(); document.getElementById("lb").hidden = false;
+}
+function renderLb(){
+  const item = VC_BY_ID[lbList[lbI]]; if(!item) return;
+  S.vcOpen[item.id] = 1; save();
+  curLbEs = item.word + ". " + item.ex;
+  document.getElementById("lbTerm").textContent = item.word;
+  document.getElementById("lbSyl").textContent = item.syl;
+  document.getElementById("lbEn").textContent = item.en;
+  document.getElementById("lbDef").textContent = item.note;
+  const exEl = document.getElementById("lbEx"); exEl.textContent = `«${item.ex}»`; exEl.hidden = false;
+  document.getElementById("lbEmoji").textContent = item.emoji;
+  const cardImg = document.querySelector(`img[data-vimg="${item.id}"]`);
+  const lbImg = document.getElementById("lbImg"), lbCr = document.getElementById("lbCredit");
+  if(cardImg && cardImg.classList.contains("ok")){
+    lbImg.src = cardImg.currentSrc || cardImg.src; lbImg.hidden = false;
+    const cr = cardImg.parentElement.querySelector(".credit"); lbCr.innerHTML = cr ? cr.innerHTML : "";
+  }else{ lbImg.removeAttribute("src"); lbImg.hidden = true; lbCr.innerHTML = ""; }
+  document.getElementById("lbNav").hidden = lbList.length < 2;
+  document.getElementById("lbSayBtn").hidden = false;
+}
+window.openHeroLightbox = function(idx){
+  const s = SLIDES[idx], img = document.getElementById("hero-img-" + idx), cap = document.getElementById("hero-cap-" + idx);
+  lbList = []; curLbEs = "";
+  document.getElementById("lbTerm").textContent = s.tag;
+  document.getElementById("lbSyl").textContent = `Diapositiva ${idx + 1} de ${SLIDES.length}`;
+  document.getElementById("lbEn").textContent = "";
+  document.getElementById("lbDef").textContent = subP(s.cue);
+  document.getElementById("lbEx").hidden = true;
+  document.getElementById("lbEmoji").textContent = "📷";
+  const lbImg = document.getElementById("lbImg");
+  if(img && img.src && !img.src.startsWith("data:")){ lbImg.src = img.src; lbImg.hidden = false; } else { lbImg.removeAttribute("src"); lbImg.hidden = true; }
+  document.getElementById("lbCredit").innerHTML = cap ? cap.innerHTML : "";
+  document.getElementById("lbNav").hidden = true;
+  document.getElementById("lbSayBtn").hidden = true;
+  document.getElementById("lb").hidden = false;
+};
+window.speakLb = function(){ if(curLbEs) speakEs(curLbEs, "lb_say"); };
+window.lbStep = function(d){ if(lbList.length < 2) return; lbI = (lbI + d + lbList.length) % lbList.length; renderLb(); };
+window.closeLb = function(){ document.getElementById("lb").hidden = true; };
+document.getElementById("lb").addEventListener("click", e => { if(e.target.id === "lb") closeLb(); });
+
+deck.addEventListener("click", e => {
+  const act = e.target.closest("[data-act]");
+  if(act){
+    const card = act.closest(".tcard[data-vid]"); if(!card) return;
+    const vid = card.dataset.vid, item = VC_BY_ID[vid];
+    if(act.dataset.act === "say" && item) speakEs(item.word + ". " + item.ex, "v_" + vid);
+    else openVocabLb(vid);
+    return;
+  }
+  const card = e.target.closest(".tcard[data-vid]");
+  if(card && !e.target.closest("a")){
+    const open = card.classList.toggle("open");
+    S.vcOpen[card.dataset.vid] = open ? 1 : 0;
+    if(open){ const item = VC_BY_ID[card.dataset.vid]; if(item) speakEs(item.word, ""); }
+    save();
+  }
+});
+
+/* ================= CONSOLA DEL TUTOR (100% EN ESPAÑOL — CERO INGLÉS) ================= */
+let clkInterval = null;
+function clkElapsedMs(){ return S.clkAcc + (S.clkT0 ? (Date.now() - S.clkT0) : 0); }
+function clkSummary(){
+  const e = clkElapsedMs(), tg = STAGE_END_MIN[S.slide] || 20, diff = Math.round((tg*60000 - e)/1000);
+  return `<b>${fmtT(e/1000)} transcurridos</b> · Meta etapa ${S.slide+1}: ${tg}:00 · ` +
+    (diff >= 0 ? `<span class="t-ahead">A tiempo (+${fmtT(diff)})</span>` : `<span class="t-behind">Ajustar (-${fmtT(-diff)})</span>`);
+}
+function renderTutorPanel(){
+  const tp = document.getElementById("tp"); if(!tp || tp.hidden) return;
+  const run = !!S.clkT0, tb = S.tTab || "guide";
+  const g = TUTOR_GUIDE[S.slide] || TUTOR_GUIDE[0];
+  tp.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Consola del Tutor (Solo Español)</h3>
+      <button type="button" class="btn sm" onclick="toggleTutorPanel()">Cerrar</button>
+    </div>
+    <div class="wrapbtns" style="margin-top:.5rem">
+      <button type="button" class="btn sm ${tb==="guide"?"terra":""}" onclick="S.tTab='guide';renderTutorPanel()">🧭 Guía Diap. ${S.slide+1}</button>
+      <button type="button" class="btn sm ${tb==="clock"?"terra":""}" onclick="S.tTab='clock';renderTutorPanel()">⏱️ Reloj 20m</button>
+      <button type="button" class="btn sm ${tb==="notes"?"terra":""}" onclick="S.tTab='notes';renderTutorPanel()">★ Notas DEC</button>
+    </div>
+    ${tb === "guide" ? `
+      <div class="box" style="margin-top:.65rem;border-color:var(--teal-b);background:var(--teal-s)">
+        <div style="font-weight:800;color:var(--teal);font-size:.94rem">${esc(g.title)}</div>
+        <div style="font-size:.84rem;margin-top:.3rem"><b>Objetivo:</b> ${esc(g.goal)}</div>
+      </div>
+      <div class="box" style="margin-top:.55rem">
+        <b style="color:var(--terra)">Cómo enseñarlo SIN hablar inglés:</b>
+        <ul style="margin:.4rem 0 0 1.15rem;line-height:1.55;font-size:.84rem">${g.noEn.map(x => `<li style="margin-bottom:.3rem">${esc(x)}</li>`).join("")}</ul>
+      </div>
+      <div class="box" style="margin-top:.55rem;border-color:var(--amber-b);background:var(--amber-s);font-size:.83rem">
+        <b>Verificación visual (CCQ / Gesto):</b> ${esc(g.ccq)}
+      </div>`
+    : tb === "clock" ? `
+      <div class="box" style="margin-top:.65rem">
+        <div id="tClkLine" style="font-size:.86rem;margin-bottom:.5rem">${clkSummary()}</div>
+        <div class="wrapbtns" style="margin-top:.3rem">
+          <button type="button" class="btn sm teal" onclick="tToggleClk()">${run?"⏸️ Pausar":"▶ Iniciar"}</button>
+          <button type="button" class="btn sm" onclick="S.clkAcc=0;S.clkT0=0;save();renderTutorPanel()">Reiniciar Reloj</button>
+        </div>
+      </div>
+      <div class="box" style="margin-top:.6rem;border-color:var(--amber-b);background:var(--amber-s);font-size:.82rem;line-height:1.5">
+        <b>Plan de Recorte (Demo estricta de 20 min):</b><br>
+        • <b>0–3m (Diap. 1):</b> 1 saludo + 1 estado de ánimo.<br>
+        • <b>3–7m (Diap. 2):</b> 1 escucha ciega + 1 lectura juntos.<br>
+        • <b>7–11m (Diap. 3):</b> Solo 4 tarjetas clave (#2, #3, #5, #7) + 2 frases del Lab.<br>
+        • <b>11–14m (Diap. 4):</b> 2 Mejoras + Trampas #1 y #2.<br>
+        • <b>14–18m (Diap. 5):</b> ¡NUNCA CORTAR! Al menos 2:30 de Roleplay real.<br>
+        • <b>18–20m (Diap. 6):</b> 2 Estrellas + Mapa de Progreso.
+      </div>`
+    : `
+      <div class="box" style="margin-top:.65rem">
+        <label style="font-size:.8rem;font-weight:800">Anota frases reales del estudiante durante el Roleplay:</label>
+        <input type="text" class="field" id="tNoteIn" placeholder="Ej. Me gusto el café / Vivo aquí desde junio" style="min-height:38px;margin:.35rem 0">
+        <div class="wrapbtns" style="margin-top:.3rem">
+          <button type="button" class="btn sm teal" onclick="tAddNote('star')">★ Estrella</button>
+          <button type="button" class="btn sm terra" onclick="tAddNote('up')">⬆ Mejora</button>
+        </div>
+        ${S.notes.stars.map((n, i) => `<div class="tnr"><span>★ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:28px;padding:2px 8px" onclick="S.notes.stars.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+        ${S.notes.ups.map((n, i) => `<div class="tnr"><span>⬆ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:28px;padding:2px 8px" onclick="S.notes.ups.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+      </div>`}`;
+}
+window.toggleTutorPanel = function(){
+  const tp = document.getElementById("tp"); tp.hidden = !tp.hidden;
+  if(!tp.hidden){ renderTutorPanel(); if(!clkInterval) clkInterval = setInterval(()=>{ const el = document.getElementById("tClkLine"); if(el) el.innerHTML = clkSummary(); }, 1000); }
+  else if(clkInterval){ clearInterval(clkInterval); clkInterval = null; }
+};
+window.tToggleClk = function(){ if(S.clkT0){ S.clkAcc += (Date.now()-S.clkT0); S.clkT0 = 0; } else S.clkT0 = Date.now(); save(); renderTutorPanel(); };
+window.tAddNote = function(kind){
+  const el = document.getElementById("tNoteIn"); if(!el || !el.value.trim()) return;
+  const arr = kind==="star" ? S.notes.stars : S.notes.ups;
+  if(arr.length >= 8) arr.shift();
+  arr.push(el.value.trim()); el.value = ""; save(); renderTutorPanel();
+};
+
+/* ================= AJUSTES Y HUD ================= */
+window.toggleSettingsPop = function(){
+  const p = document.getElementById("settingsPop"), b = document.getElementById("gearBtn");
+  p.hidden = !p.hidden; b.setAttribute("aria-expanded", p.hidden ? "false" : "true");
+};
+window.setLearnerName = function(val){ S.name = val.slice(0,18); renderSlide(S.slide); };
+window.setLevel = function(lv){ S.lvl = lv; chime("good"); renderSlide(S.slide); };
+window.toggleSlow = function(){ S.slow = !S.slow; updateHUD(); save(); };
+window.toggleSfx = function(){ S.sfx = !S.sfx; if(S.sfx) chime("good"); updateHUD(); save(); };
+window.toggleEvening = function(){ S.evening = !S.evening; document.body.classList.toggle("evening", S.evening); updateHUD(); save(); };
+window.toggleCalm = function(){ S.calm = !S.calm; document.body.classList.toggle("calm", S.calm); updateHUD(); save(); };
+window.toggleEn = function(){ S.enGuide = !S.enGuide; document.body.classList.toggle("hide-en", !S.enGuide); updateHUD(); save(); };
+window.resetAll = function(){ if(!confirm("¿Reiniciar toda la clase demo de 20 minutos?")) return; localStorage.removeItem(STORE); location.reload(); };
+
+function updateHUD(){
+  document.getElementById("slideNum").textContent = `${S.slide+1} / ${SLIDES.length}`;
+  document.getElementById("mSlideNum").textContent = `${S.slide+1}/${SLIDES.length}`;
+  document.getElementById("bar").style.width = ((S.slide+1)/SLIDES.length*100) + "%";
+  document.getElementById("hdrSub").textContent = `${STAGES[S.slide].n} · ${pName()}`;
+  [1,2,3].forEach(n => document.getElementById("l"+n).classList.toggle("on", S.lvl===n));
+  const sb = document.getElementById("slowBtn"); sb.textContent = `🐢 Lento: ${S.slow?"On":"Off"}`; sb.classList.toggle("on", S.slow);
+  const xb = document.getElementById("sfxBtn"); xb.textContent = `🔔 Sonido: ${S.sfx?"On":"Off"}`; xb.classList.toggle("on", S.sfx);
+  const tb = document.getElementById("themeBtn"); tb.textContent = S.evening ? "☀️ Día" : "🌙 Noche"; tb.classList.toggle("on", S.evening);
+  const cb = document.getElementById("calmBtn"); cb.textContent = S.calm ? "🌿 Quieto" : "🌿 Animación"; cb.classList.toggle("on", S.calm);
+  const eb = document.getElementById("enBtn"); eb.textContent = `🇬🇧 English Guide: ${S.enGuide?"On":"Off"}`; eb.classList.toggle("on", S.enGuide);
+  const eq = document.getElementById("enQuickBtn"); eq.textContent = `🇬🇧 EN: ${S.enGuide?"ON":"OFF"}`; eq.classList.toggle("on", S.enGuide);
+
+  const atStart = S.slide === 0, atEnd = S.slide === SLIDES.length - 1;
+  ["backBtn","mBackBtn"].forEach(id => document.getElementById(id).disabled = atStart);
+  ["nextBtn","mNextBtn"].forEach(id => document.getElementById(id).disabled = atEnd);
+  document.getElementById("ribbon").innerHTML = STAGES.map((st, i) =>
+    `<button type="button" class="rpip ${i<S.slide?"done":(i===S.slide?"on":"")}" onclick="renderSlide(${st.slide})" title="${esc(st.n)}">${st.short}</button>`
+  ).join("");
+}
+
+let toastTm = null;
+function showToast(msg){
+  const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTm); toastTm = setTimeout(() => { t.hidden = true; }, 3200);
+}
+
+document.addEventListener("focusin", e => { if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) document.body.classList.add("typing"); });
+document.addEventListener("focusout", () => setTimeout(() => { if(!(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) document.body.classList.remove("typing"); }, 60));
+document.addEventListener("click", e => {
+  const pop = document.getElementById("settingsPop");
+  if(!pop.hidden && !e.target.closest("#settingsPop") && !e.target.closest("#gearBtn")){
+    pop.hidden = true; document.getElementById("gearBtn").setAttribute("aria-expanded", "false");
+  }
+});
+window.addEventListener("keydown", e => {
+  if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if(!document.getElementById("lb").hidden){
+    if(e.key === "Escape") closeLb();
+    else if(e.key === "ArrowRight") lbStep(1);
+    else if(e.key === "ArrowLeft") lbStep(-1);
+    return;
+  }
+  if(e.key === "Escape"){ const p = document.getElementById("settingsPop"); if(!p.hidden) toggleSettingsPop(); return; }
+  if(e.key === "ArrowRight" || e.key === "PageDown") go(1);
+  if(e.key === "ArrowLeft" || e.key === "PageUp") go(-1);
+});
+
+window.S = S;
+window.save = save;
+window.go = go;
+window.renderSlide = renderSlide;
+window.renderTutorPanel = renderTutorPanel;
+
+document.body.classList.toggle("calm", S.calm);
+document.body.classList.toggle("evening", S.evening);
+document.body.classList.toggle("hide-en", !S.enGuide);
+document.getElementById("nameIn").value = S.name;
+renderSlide(S.slide);
+
+setInterval(() => {
+  const sec = clkElapsedMs() / 1000;
+  document.getElementById("clock").textContent = fmtT(sec);
+  const chip = document.getElementById("clockChip");
+  if(chip) chip.classList.toggle("warn", sec >= 18 * 60);
+}, 1000);
+setInterval(save, 15000);
+window.addEventListener("beforeunload", save);
+
+})();
+</script>
+</body>
+</html>
