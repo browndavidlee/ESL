@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040711">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23fff' text-anchor='middle'%3EC9%3C/text%3E%3C/svg%3E">
+<title>Class 9: Ultimate Travel Showdown — 48 Hours: Tokyo vs. NYC!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.pexels.com">
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#040711;--night2:#091024;--night3:#131f3b;
+  --text:#f8fafc;--muted:#94a3b8;--ink:#050914;
+  --gold:#f59e0b;--gold2:#fbbf24;--am:#a855f7;--am2:#c084fc;
+  --em:#10b981;--em2:#34d399;--sky:#38bdf8;--sky2:#7dd3fc;--rose:#fb7185;--teal:#2dd4bf;
+  --glass:rgba(9,16,36,.88);--glass-b:rgba(56,189,248,.44);
+  --shadow:0 14px 36px rgba(0,0,0,.68);
+  --hud:4.35rem;--cue:3.7rem;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{font-size:clamp(15px,1.18vw,19px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;color:var(--text);overflow-x:hidden;overscroll-behavior-y:contain;
+  background:
+    radial-gradient(ellipse 75% 52% at 8% 0%,rgba(251,113,133,.20),transparent 70%),
+    radial-gradient(ellipse 65% 48% at 92% 8%,rgba(56,189,248,.24),transparent 70%),
+    radial-gradient(ellipse 70% 45% at 50% 100%,rgba(168,85,247,.18),transparent 75%),
+    linear-gradient(180deg,#040711 0%,#091024 52%,#040711 100%) fixed;
+}
+button{font:inherit;color:inherit;cursor:pointer;user-select:none;-webkit-user-select:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:.45rem}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;color:#fff;letter-spacing:.01em}
+
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+body.calm #fx,body.typing #cue,.hide-es .gl{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#fx{display:none}}
+
+/* ===== HUD & FOOTER ===== */
+#hud,#cue{position:fixed;left:0;right:0;z-index:35;display:flex;align-items:center}
+#hud{
+  top:0;height:var(--hud);justify-content:space-between;gap:.45rem;padding:0 .9rem;
+  padding-top:env(safe-area-inset-top,0px);
+  background:linear-gradient(180deg,rgba(4,7,17,.98),rgba(9,16,36,.95));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:3px solid var(--sky);box-shadow:0 6px 22px rgba(0,0,0,.65);
+}
+.brand-wrap,.hud-r{display:flex;align-items:center;gap:.4rem;flex-shrink:0;position:relative}
+.logo{width:2.2rem;height:2.2rem;border-radius:.58rem;overflow:hidden;border:2px solid var(--gold2);background:#0f172a;display:grid;place-items:center;font:800 .76rem Fredoka,sans-serif;color:var(--gold2);flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+#hud .brand{font:800 1rem/1.05 "Barlow Condensed",Fredoka,sans-serif;white-space:nowrap}
+#hud .brand small{display:block;font-size:.66rem;letter-spacing:.08em;color:var(--sky2);font-weight:800}
+
+.board{
+  display:flex;align-items:center;gap:.65rem;padding:.22rem .78rem;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  border:1.5px solid rgba(56,189,248,.48);border-radius:.7rem;
+}
+.board .cell{text-align:center;line-height:1.05;flex-shrink:0}
+.board .lab{font:.56rem/1 "Barlow Condensed",sans-serif;letter-spacing:.11em;color:var(--sky2);font-weight:800}
+.board .val{font:800 1.18rem/1.05 "Barlow Condensed",Fredoka,sans-serif;color:var(--gold2);font-variant-numeric:tabular-nums}
+.zn{font:700 .76rem/1.1 Fredoka,sans-serif;color:#fde047;max-width:11.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pips{display:flex;gap:.18rem;margin-top:.12rem;justify-content:center}
+.pip{min-width:1.4rem;height:1.05rem;padding:0 .26rem;border-radius:.28rem;background:#1e1b4b;border:1px solid #4338ca;font:800 .64rem/1 "Barlow Condensed",sans-serif;color:#e2e8f0;display:grid;place-items:center}
+.pip.done{background:#047857;border-color:var(--em2);color:#fff}
+.pip.on{background:var(--gold2);border-color:#fff;color:var(--ink);box-shadow:0 0 8px rgba(251,191,36,.8)}
+
+.lpill{display:inline-flex;align-items:center;gap:.28rem;padding:.2rem .58rem;border-radius:999px;font:900 .75rem/1 Nunito,sans-serif;border:1.5px solid rgba(255,255,255,.28);background:rgba(19,31,59,.9);min-height:36px}
+.lpill.a{border-color:var(--am2);color:#f3e8ff}.lpill.b{border-color:var(--sky);color:#e0f2fe}
+.pdot{width:.48rem;height:.48rem;border-radius:50%}.pdot.a{background:var(--am2)}.pdot.b{background:var(--sky)}
+.nav-btn{background:linear-gradient(180deg,#38bdf8,#0284c7);color:#fff;border:2px solid #fff;border-radius:.58rem;padding:.26rem .68rem;font-weight:900;font-size:.84rem;min-height:38px;box-shadow:0 3px 0 #0c4a6e}
+.nav-btn:disabled{opacity:.36;cursor:not-allowed}
+.dock-btn{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.28);color:#e2e8f0;padding:.24rem .58rem;border-radius:.55rem;font-weight:800;font-size:.78rem;min-height:36px;white-space:nowrap}
+.dock-btn.on{background:var(--gold2);color:var(--ink);border-color:#fff}
+
+.pop{
+  position:absolute;top:calc(100% + .45rem);right:0;width:min(92vw,21rem);
+  background:rgba(4,7,17,.98);backdrop-filter:blur(16px);
+  border:2px solid var(--sky);border-radius:.95rem;padding:.75rem;box-shadow:var(--shadow);z-index:55;
+  display:flex;flex-direction:column;gap:.48rem;
+}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:.4rem;background:rgba(255,255,255,.06);padding:.44rem .55rem;border-radius:.6rem;flex-wrap:wrap}
+.sgrp{display:flex;gap:.2rem}.sgrp button{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);color:#e2e8f0;padding:.18rem .46rem;border-radius:.4rem;font-size:.74rem;font-weight:900;min-height:30px}
+.sgrp button.on{background:var(--sky);border-color:#fff;color:var(--ink)}
+
+#bar{position:fixed;top:var(--hud);left:0;height:4px;z-index:34;background:linear-gradient(90deg,var(--rose),var(--gold2),var(--sky),var(--em2));transition:width .3s}
+#cue{
+  bottom:0;min-height:var(--cue);padding:.32rem .9rem calc(.32rem + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(0deg,rgba(4,7,17,.99),rgba(9,16,36,.96));
+  border-top:3px solid var(--sky);justify-content:space-between;gap:.5rem;font-size:.86rem;font-weight:800;color:#fde68a;
+}
+#cueText{flex:1;text-align:center;line-height:1.25}
+.cue-nav,.cue-pill{display:none}
+.cue-pill{font:800 .78rem/1 "JetBrains Mono",monospace;background:rgba(56,189,248,.22);border:1px solid var(--sky);border-radius:.4rem;padding:.18rem .42rem;color:var(--gold2)}
+
+/* ===== DECK & CARDS ===== */
+#deck{width:100%;min-height:100vh}
+.sd{display:none;min-height:calc(100vh - var(--hud) - var(--cue));padding:calc(var(--hud) + .9rem) 1.15rem calc(var(--cue) + 1.4rem)}
+.sd.on{display:block;animation:fadeIn .22s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.body{position:relative;max-width:74rem;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:.8rem;font-size:1rem;line-height:1.45}
+
+.has-hero{padding-right:17rem!important;min-height:10.4rem}
+.has-hero>.ph{position:absolute;top:.8rem;right:.85rem;width:15.2rem;height:min(calc(100% - 1.6rem),11.5rem);border-radius:.85rem;overflow:hidden;border:2px solid var(--glass-b);background:#0f172a;cursor:zoom-in;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .badge-tag{position:absolute;top:.4rem;left:.4rem;background:rgba(4,7,17,.88);border:1px solid rgba(56,189,248,.65);color:var(--gold2);font:800 .7rem/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;padding:.18rem .46rem;border-radius:.34rem}
+.ph .cap{position:absolute;left:0;right:0;bottom:0;padding:.18rem .4rem;background:linear-gradient(transparent,rgba(4,7,17,.94));font-size:.58rem;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .cap a{color:var(--sky2)}
+
+.card{
+  position:relative;background:linear-gradient(135deg,var(--c1,rgba(255,255,255,.06)),rgba(9,16,36,.88));
+  border:1.5px solid var(--c2,rgba(255,255,255,.16));border-radius:1rem;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.15);padding:.95rem 1.15rem;
+}
+.amethyst{--c1:rgba(168,85,247,.22);--c2:rgba(192,132,252,.55)}
+.emerald{--c1:rgba(16,185,129,.2);--c2:rgba(52,211,153,.52)}
+.blue{--c1:rgba(56,189,248,.18);--c2:rgba(125,211,252,.52)}
+.gold{--c1:rgba(251,191,36,.2);--c2:rgba(251,191,36,.55)}
+.rose{--c1:rgba(251,113,133,.2);--c2:rgba(253,164,175,.52)}
+.teal{--c1:rgba(45,212,191,.18);--c2:rgba(94,234,212,.52)}
+
+.k{font-size:.74rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:.38rem;margin-bottom:.22rem;flex-wrap:wrap}
+.kdot{width:.5rem;height:.5rem;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold2)}
+.pill{display:inline-flex;align-items:center;gap:.24rem;font-size:.72rem;font-weight:900;padding:.14rem .52rem;border-radius:999px;border:1.5px solid transparent}
+.p-em,.cal-mastery{background:rgba(16,185,129,.22);border-color:var(--em2);color:#a7f3d0}
+.p-gold,.cal-gap,.assist-pill{background:rgba(245,158,11,.22);border-color:var(--gold2);color:#fde68a}
+.p-am,.sp-a{background:rgba(168,85,247,.24);border-color:var(--am2);color:#f3e8ff}
+.p-sky,.sp-b,.cal-under{background:rgba(56,189,248,.24);border-color:var(--sky);color:#e0f2fe}
+.p-rose,.cal-illusion{background:rgba(251,113,133,.24);border-color:var(--rose);color:#fecdd3}
+.p-teal{background:rgba(45,212,191,.22);border-color:var(--teal);color:#ccfbf1}
+
+h1{font-size:clamp(1.42rem,2.55vw,2.04rem);line-height:1.12}
+h2{font-size:clamp(1.18rem,2vw,1.58rem);line-height:1.16}
+h3{font-size:clamp(.98rem,1.45vw,1.16rem);line-height:1.2}
+.mu{color:var(--muted)}.c{text-align:center}.fs8{font-size:.86rem}.mt1{margin-top:.45rem}
+.row{display:flex;gap:.75rem;align-items:stretch}.row>*{flex:1;min-width:0}
+.fsb{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.45rem}
+.box{background:rgba(0,0,0,.38);padding:.6rem .82rem;border-radius:.65rem;margin-top:.42rem;font-size:.92rem}
+.stack{display:flex;flex-direction:column;gap:.48rem;margin-top:.5rem}
+.wrapbtns{display:flex;gap:.45rem;margin-top:.48rem;flex-wrap:wrap;align-items:center}
+.fb{margin-top:.45rem;font-weight:800;min-height:1.15em;font-size:.92rem}.fb.ok{color:var(--em2)}.fb.bad{color:var(--rose)}
+.gl{font-style:italic;color:#fde68a;font-size:.86em;font-weight:700}
+.stt-prompt{border:2px dashed var(--em2);background:rgba(16,185,129,.12);border-radius:.78rem;padding:.52rem .82rem;font-size:.9rem;color:#d1fae5;font-weight:800}
+.conf-bar{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;background:rgba(0,0,0,.42);border:1.5px dashed rgba(56,189,248,.55);border-radius:.75rem;padding:.5rem .72rem;margin:.42rem 0}
+
+/* ===== BUTTONS & AUDIO WAVE ===== */
+.btn{
+  background:var(--b1,linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05)));
+  color:var(--bt,#fff);border:2px solid var(--bc,rgba(255,255,255,.45));
+  border-radius:.75rem;padding:.45rem .86rem;font-weight:800;font-size:.9rem;min-height:42px;
+  display:inline-flex;align-items:center;gap:.38rem;box-shadow:0 3px 0 rgba(0,0,0,.45);
+  transition:transform .12s,box-shadow .12s;text-align:left;
+}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+.btn:disabled{opacity:.52;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:.28rem .64rem;font-size:.82rem;border-radius:.58rem}
+.btn.gold{--b1:linear-gradient(180deg,#fde68a,#fbbf24);--bc:#fff;--bt:var(--ink)}
+.btn.amethyst{--b1:linear-gradient(180deg,#e9d5ff,#c084fc);--bc:#fff;--bt:#3b0764}
+.btn.emerald,.btn.hit{--b1:linear-gradient(180deg,#6ee7b7,#10b981)!important;--bc:#fff!important;--bt:var(--ink)!important}
+.btn.blue{--b1:linear-gradient(180deg,#7dd3fc,#0ea5e9);--bc:#fff;--bt:var(--ink)}
+.btn.rose,.btn.miss{--b1:linear-gradient(180deg,#fecdd3,#fb7185)!important;--bc:#fff!important;--bt:#4c0519!important}
+.btn.teal{--b1:linear-gradient(180deg,#99f6e4,#2dd4bf);--bc:#fff;--bt:var(--ink)}
+.op{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}.op .btn{flex:1;min-width:11rem;justify-content:center;text-align:center}
+
+.wave{display:none;align-items:flex-end;gap:2px;height:.9em;margin-left:.15rem}
+.is-spk .wave{display:inline-flex}
+.wave i{width:3px;border-radius:2px;background:currentColor;animation:wv .58s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.14s}.wave i:nth-child(3){animation-delay:.28s}
+@keyframes wv{0%,100%{height:26%}50%{height:96%}}
+.is-spk{box-shadow:0 0 0 3px rgba(251,191,36,.7)!important}
+
+.spell-input,.ta{
+  width:100%;font-size:16px;font-weight:700;padding:.48rem .72rem;border-radius:.65rem;
+  border:2px solid rgba(56,189,248,.58);background:#030612;color:#fff;outline:none;
+}
+.spell-input:focus,.ta:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(251,191,36,.25)}
+.ta{min-height:5.4rem;resize:vertical;line-height:1.48;font-family:Nunito,sans-serif}
+
+/* ===== CLASS 9 GAME COMPONENTS ===== */
+.bluff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.65rem;margin-top:.5rem}
+.bluff-card{background:rgba(4,7,17,.65);border:2px solid rgba(255,255,255,.22);border-radius:.85rem;padding:.75rem;display:flex;flex-direction:column;gap:.45rem;transition:border-color .2s,transform .15s}
+.bluff-card.sel{border-color:var(--gold2);box-shadow:0 0 18px rgba(251,191,36,.32)}
+.bluff-card.glitch{border-color:var(--rose);background:rgba(251,113,133,.14)}
+.bluff-card.truth{border-color:var(--em2);background:rgba(16,185,129,.12)}
+.dice-chip{display:inline-flex;align-items:center;gap:.3rem;padding:.35rem .72rem;border-radius:.6rem;font-weight:900;font-size:.86rem;background:#030612;border:2px solid var(--sky);color:var(--gold2)}
+
+.art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:.7rem;margin-top:.5rem}
+.art-card{padding:0;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,border-color .15s}
+.art-card:hover{transform:translateY(-2px);border-color:var(--gold2)}
+.art-card.opened{border-color:var(--em2);box-shadow:0 0 0 2px rgba(52,211,153,.4),var(--shadow)}
+.art-photo{position:relative;height:7.8rem;background:linear-gradient(135deg,#1e1b4b,#0f172a);display:grid;place-items:center;overflow:hidden}
+.art-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.art-photo img.ok{opacity:1}
+.art-stamp{position:absolute;top:.42rem;left:.42rem;background:rgba(4,7,17,.88);border:1.5px solid var(--gold2);color:var(--gold2);font:800 .7rem/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;padding:.2rem .48rem;border-radius:.36rem;z-index:2}
+.art-body{padding:.7rem .85rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.art-credit{position:absolute;right:.35rem;bottom:.25rem;font-size:.56rem;background:rgba(4,7,17,.82);padding:.05rem .32rem;border-radius:.25rem;z-index:2;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:.55rem;margin-top:.5rem}
+.cmp-cell{background:rgba(4,7,17,.72);border:1.5px solid rgba(56,189,248,.38);border-radius:.72rem;padding:.58rem .72rem;font-size:.86rem}
+.cmp-cell strong{color:var(--gold2);display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.18rem}
+
+.vault-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr));gap:.65rem;margin-top:.5rem}
+.vault-lock{background:rgba(4,7,17,.68);border:2px solid rgba(192,132,252,.4);border-radius:.9rem;padding:.8rem;display:flex;flex-direction:column;gap:.45rem}
+.vault-lock.unlocked{border-color:var(--em2);background:rgba(16,185,129,.12)}
+
+.cam-stage{
+  position:relative;border-radius:1rem;overflow:hidden;border:3px solid var(--cam-col,var(--sky));
+  background:#030612;box-shadow:0 0 28px rgba(56,189,248,.22);transition:border-color .25s;
+}
+.cam-view{position:relative;height:14.8rem;background:linear-gradient(135deg,#1e1b4b,#040711);display:grid;place-items:center;overflow:hidden}
+.cam-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.cam-view img.ok{opacity:.82}
+.cam-hud{position:absolute;inset:0;padding:.75rem;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(4,7,17,.75),transparent 42%,rgba(4,7,17,.92));z-index:2}
+.cam-rec{display:inline-flex;align-items:center;gap:.38rem;background:rgba(4,7,17,.85);border:1.5px solid var(--cam-col,var(--sky));color:#fff;padding:.24rem .62rem;border-radius:.45rem;font:800 .8rem/1 "JetBrains Mono",monospace}
+.cam-dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--cam-col,var(--rose));animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.lens-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;padding:.7rem;background:rgba(9,16,36,.95)}
+.lens-btn{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22);border-radius:.7rem;padding:.48rem .4rem;text-align:center;font-weight:900;font-size:.82rem;display:flex;flex-direction:column;align-items:center;gap:.16rem}
+.lens-btn.on{border-color:#fff;background:var(--cam-col,var(--am));color:var(--ink)}
+.lens-btn.stamped{border-color:var(--em2)}
+
+.radar-box{background:radial-gradient(circle at center,rgba(56,189,248,.22),rgba(4,7,17,.95) 70%);border:2px solid var(--sky);border-radius:1rem;padding:1.1rem;text-align:center}
+.radar-btn{width:6.8rem;height:6.8rem;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b);color:var(--ink);font:800 1rem/1.1 Fredoka,sans-serif;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;box-shadow:0 0 28px rgba(251,191,36,.5);margin:.5rem auto}
+
+.bank-bar{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:.45rem}
+.bank-card{background:rgba(4,7,17,.75);border:2px solid var(--am2);border-radius:.85rem;padding:.6rem .85rem;display:flex;align-items:center;justify-content:space-between}
+.bank-card.b{border-color:var(--sky)}
+.coin-val{font:800 1.48rem/1 "Barlow Condensed",sans-serif;color:var(--gold2)}
+.exhibit-box{background:#030612;border:2px solid var(--gold2);border-radius:.95rem;padding:1rem 1.15rem;margin-top:.55rem;text-align:center}
+.exhibit-quote{font:700 clamp(1.08rem,2vw,1.42rem)/1.35 Fredoka,sans-serif;color:#fff;margin:.45rem 0}
+
+.crisis-shield{background:repeating-linear-gradient(135deg,#0f172a,#0f172a 14px,#1e1b4b 14px,#1e1b4b 28px);border:2px dashed var(--gold2);border-radius:.85rem;padding:1.2rem .8rem;text-align:center;color:var(--gold2);font-weight:900}
+.siren-banner{background:linear-gradient(135deg,rgba(225,29,72,.28),rgba(9,16,36,.95));border:2px solid var(--rose);border-radius:.95rem;padding:.85rem 1rem}
+.ring{width:5.4rem;height:5.4rem;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.ring span{font:800 1.32rem/1 "Barlow Condensed",sans-serif;background:#040711;width:4.1rem;height:4.1rem;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.24)}
+
+.pitch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:.7rem;margin-top:.5rem}
+.pitch-panel{background:rgba(4,7,17,.74);border:2px solid rgba(255,255,255,.2);border-radius:.9rem;overflow:hidden;display:flex;flex-direction:column}
+.pitch-thumb{position:relative;height:6.4rem;background:#0f172a;display:grid;place-items:center;overflow:hidden}
+.pitch-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.pitch-thumb img.ok{opacity:.85}
+.pitch-num{position:absolute;top:.35rem;left:.35rem;background:rgba(4,7,17,.88);border:1px solid var(--gold2);color:var(--gold2);font:800 .72rem/1 "Barlow Condensed",sans-serif;padding:.18rem .45rem;border-radius:.32rem;z-index:2}
+.pitch-body{padding:.68rem .78rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.gbadge{padding:.18rem .55rem;border-radius:999px;font-size:.74rem;font-weight:900;border:1.5px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:var(--muted)}
+.gbadge.on{background:rgba(16,185,129,.25);border-color:var(--em2);color:#a7f3d0}
+
+.buzz-btn{
+  background:radial-gradient(circle at 35% 30%,#fda4af,#e11d48 70%,#881337);
+  color:#fff;border:3px solid #fff;border-radius:999px;padding:.55rem 1.35rem;
+  font:800 1rem/1 Fredoka,sans-serif;box-shadow:0 5px 0 #4c0519,0 0 22px rgba(225,29,72,.55);
+  min-height:48px;display:inline-flex;align-items:center;gap:.4rem;
+}
+.buzz-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #4c0519}
+.rev-card{background:rgba(4,7,17,.7);border:2px solid rgba(255,255,255,.2);border-radius:.9rem;padding:.85rem;display:flex;flex-direction:column;gap:.45rem}
+.rev-card.caught{border-color:var(--em2);background:rgba(16,185,129,.12)}
+
+/* ===== OVERLAYS, LIGHTBOX, CONSOLE ===== */
+#ov,#lb{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}
+#ov{z-index:80;background:rgba(4,7,17,.9);backdrop-filter:blur(8px)}
+#lb{z-index:65;background:rgba(4,7,17,.96)}
+.ovbox{max-width:44rem;width:100%;max-height:90vh;overflow-y:auto;background:#fff;color:var(--ink);border-radius:1.1rem;padding:1.25rem;border:4px solid var(--sky)}
+.cert{background:radial-gradient(circle at top right,#fef3c7,#fff 55%,#e0f2fe);border:6px double #0369a1;border-radius:1rem;padding:1.1rem;text-align:center}
+.cert h2{color:#0369a1}.cert *{color:var(--ink)}
+.seal{margin:.8rem auto 0;width:6.6rem;height:6.6rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bae6fd,#0ea5e9 60%,#0369a1);border:4px solid #0c4a6e;display:grid;place-items:center;font:800 .72rem/1.1 Fredoka,sans-serif;color:#fff!important;transform:rotate(-6deg)}
+.lb-in{display:grid;grid-template-columns:1.15fr 1fr;gap:1.2rem;width:min(100%,80rem);align-items:center}
+.lb-img{position:relative;height:min(58vh,30rem);border-radius:1rem;overflow:hidden;border:3px solid var(--sky);background:#0f172a;display:grid;place-items:center}
+.lb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#lbCredit{position:absolute;left:.45rem;bottom:.35rem;font-size:.66rem;background:rgba(4,7,17,.84);padding:.08rem .4rem;border-radius:.32rem}
+#lbCredit a{color:var(--sky2)}
+.lb-txt{display:flex;flex-direction:column;gap:.55rem}
+.lb-txt h2{color:var(--gold2);font-size:clamp(1.5rem,3vw,2.2rem)}
+
+#tp{position:fixed;top:var(--hud);right:0;bottom:var(--cue);width:26.5rem;max-width:94vw;background:#fff;color:var(--ink);border-left:4px solid var(--sky);padding:.95rem;overflow-y:auto;font-size:.86rem;z-index:45;box-shadow:-8px 0 24px rgba(0,0,0,.5)}
+#tp h3{color:var(--ink)}
+.t-badge-ahead{background:#dcfce7;color:#166534;padding:.08rem .45rem;border-radius:999px;font-weight:900;font-size:.74rem}
+.t-badge-behind{background:#fee2e2;color:#991b1b;padding:.08rem .45rem;border-radius:999px;font-weight:900;font-size:.74rem}
+.tnr{display:flex;justify-content:space-between;align-items:center;gap:.35rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:.45rem;padding:.28rem .48rem;font-size:.78rem;margin-top:.25rem;color:#0f172a}
+.t-export-box{background:#f0fdf4;border:1.5px solid #10b981;border-radius:.65rem;padding:.7rem;margin-top:.55rem;color:#065f46;font-size:.8rem;line-height:1.45}
+
+#toast{position:fixed;bottom:calc(var(--cue) + .7rem);left:50%;transform:translateX(-50%);z-index:100;background:rgba(4,7,17,.96);color:#fff;border:2.5px solid var(--sky);border-radius:.85rem;padding:.55rem 1.15rem;font-size:.9rem;font-weight:800;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:99}
+
+@media(max-width:1180px){#hud .brand,.board .cell:nth-child(4){display:none}}
+@media(max-width:920px){
+  .has-hero{padding-right:1.15rem!important}
+  .has-hero>.ph{position:relative;top:auto;right:auto;width:100%;height:10.5rem;margin-top:.65rem}
+  .lb-in{grid-template-columns:1fr}.lb-img{height:28vh}
+  .lens-bar{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  :root{--hud:3.8rem;--cue:3.8rem}
+  #hud{padding:0 .45rem}
+  .board .cell:nth-child(3),.board .cell:nth-child(5),.lpill,#hud .nav-btn{display:none}
+  .cue-nav,.cue-pill{display:inline-flex;align-items:center;justify-content:center}
+  .sd{padding:calc(var(--hud) + .65rem) .6rem calc(var(--cue) + 1.2rem)}
+  .row,.bank-bar{flex-direction:column;grid-template-columns:1fr}
+  .op .btn{min-width:100%}
+  .cam-view{height:17.5rem}
+}
+@media print{body>*:not(#ov){display:none!important}#ov{position:static;background:none}.ovbox{box-shadow:none;border:none}.no-print{display:none!important}}
+</style>
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header id="hud">
+  <div class="brand-wrap">
+    <div class="logo"><span>C9</span></div>
+    <div class="brand">ESL · CLASS 9<small id="hdrSub">STUDENT A &amp; STUDENT B</small></div>
+  </div>
+  <div class="board" role="region" aria-label="Lesson Progress">
+    <div class="cell"><div class="lab">XP</div><div class="val" id="goals">★ 0</div></div>
+    <div class="cell"><div class="lab">SLIDE</div><div class="val" id="slideNum">1 / 9</div></div>
+    <div class="cell"><div class="lab">CLOCK</div><div class="val" id="clock">0:00</div></div>
+    <div class="cell"><div class="lab">COINS</div><div class="val" id="hudCoins">1000</div></div>
+    <div class="cell" style="text-align:left">
+      <div class="zn" id="zoneName">1. Myth Bluff &amp; Spin</div>
+      <div class="pips" id="pips"></div>
+    </div>
+  </div>
+  <div class="hud-r">
+    <button type="button" class="lpill a" id="pillA" onclick="toggleSettingsPop()"><span class="pdot a"></span><span id="pillATxt">Student A · L1</span></button>
+    <button type="button" class="lpill b" id="pillB" onclick="toggleSettingsPop()"><span class="pdot b"></span><span id="pillBTxt">Student B · L2</span></button>
+    <button type="button" class="nav-btn" id="backBtn" onclick="go(-1)" aria-label="Previous slide">◀</button>
+    <button type="button" class="nav-btn" id="nextBtn" onclick="go(1)" aria-label="Next slide">▶</button>
+    <button type="button" class="dock-btn" id="gearBtn" onclick="toggleSettingsPop()" aria-expanded="false" aria-controls="settingsPop">⚙️ Tools</button>
+
+    <div class="pop" id="settingsPop" hidden role="region" aria-label="Lesson Settings">
+      <div class="prow">
+        <strong class="fs8" style="color:#f3e8ff" id="popLblA">Student A</strong>
+        <div class="row" style="gap:.3rem;flex:0 0 auto;flex-direction:row">
+          <input type="text" class="spell-input" id="nameAIn" style="width:5.8rem;min-height:34px;padding:.18rem .42rem" maxlength="18" value="Student A" oninput="setLearnerName('a',this.value)" aria-label="Learner A name">
+          <div class="sgrp">
+            <button type="button" id="la1" onclick="setLevel('a',1)">L1</button>
+            <button type="button" id="la2" onclick="setLevel('a',2)">L2</button>
+            <button type="button" id="la3" onclick="setLevel('a',3)">L3</button>
+          </div>
+        </div>
+      </div>
+      <div class="prow">
+        <strong class="fs8" style="color:#e0f2fe" id="popLblB">Student B</strong>
+        <div class="row" style="gap:.3rem;flex:0 0 auto;flex-direction:row">
+          <input type="text" class="spell-input" id="nameBIn" style="width:5.8rem;min-height:34px;padding:.18rem .42rem" maxlength="18" value="Student B" oninput="setLearnerName('b',this.value)" aria-label="Learner B name">
+          <div class="sgrp">
+            <button type="button" id="lb1" onclick="setLevel('b',1)">L1</button>
+            <button type="button" id="lb2" onclick="setLevel('b',2)">L2</button>
+            <button type="button" id="lb3" onclick="setLevel('b',3)">L3</button>
+          </div>
+        </div>
+      </div>
+      <div class="prow">
+        <strong class="fs8">Audio &amp; Motion</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="slowBtn" onclick="toggleSlow()">🐢 Slow: Off</button>
+          <button type="button" class="dock-btn" id="sfxBtn" onclick="toggleSfx()">🔔 SFX: On</button>
+          <button type="button" class="dock-btn" id="calmBtn" onclick="toggleCalm()">🌿 Motion</button>
+        </div>
+      </div>
+      <div class="prow">
+        <strong class="fs8">Support &amp; Teacher</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="esBtn" onclick="toggleEs()">🌐 Español: Off</button>
+          <button type="button" class="dock-btn" onclick="toggleTutorPanel();toggleSettingsPop()">👨‍🏫 Teacher Console</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="bar"></div>
+<main id="deck"></main>
+
+<footer id="cue" aria-live="polite">
+  <button type="button" class="nav-btn cue-nav" id="mBackBtn" onclick="go(-1)" aria-label="Previous slide">◀</button>
+  <span class="cue-pill" id="mSlideNum">1/9</span>
+  <span id="cueText"></span>
+  <button type="button" class="nav-btn cue-nav" id="mNextBtn" onclick="go(1)" aria-label="Next slide">▶</button>
+</footer>
+
+<aside id="tp" hidden aria-label="Teacher Console"></aside>
+<div id="ov" hidden><div class="ovbox" id="ovbox" tabindex="-1" role="dialog" aria-modal="true"></div></div>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo Spotlight">
+  <div class="lb-in">
+    <div class="lb-img">
+      <span id="lbEmoji" style="font-size:4.5rem">📷</span>
+      <img id="lbImg" alt="">
+      <span id="lbCredit"></span>
+    </div>
+    <div class="lb-txt">
+      <h2 id="lbTitle"></h2>
+      <p id="lbDesc" style="font-size:1.05rem;line-height:1.45"></p>
+      <div class="box" id="lbExtra" style="color:var(--gold2);font-style:italic"></div>
+      <div class="wrapbtns">
+        <button type="button" class="btn sm gold" onclick="speakLb()">🔊 Listen</button>
+        <button type="button" class="btn sm rose" onclick="closeLb()">✕ Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= PEXELS API & CLASS 9 CONFIG ================= */
+const PEXELS_KEYS = [
+  "aRt9wdxpc76Ermz7SgTz6Elm6okhs12NLX2lIYptDtGbkv9S1y37Zxag",
+  "g3VqTyF72Ubuvp7Thl4tAemP85JH0fsl6A96Q7rmi1NKiv42YUjS7QVw"
+];
+const TEACHER = "Teacher";
+const DELIVER_DEFAULT = "Send to Teacher before Class 10";
+const STORE = "class9_tokyo_vs_nyc_showdown_v1";
+const C8_KEYS = ["class8a_festival_rescue_v1", "c8_festival_rescue_v1"];
+const STAGE_END_MIN = [6, 16, 25, 34, 44, 53, 60];
+const PEXELS_TIMEOUT = 8000;
+const PEXELS_TTL = 7 * 86400000;
+const STATE_TTL = 12 * 3600000;
+
+const ZONES = [
+  { n: "1. Myth Bluff & Spin", p: "S1", slide: 0 },
+  { n: "2. City Dossier & Vault", p: "S2", slide: 1 },
+  { n: "3. Stat Arena & Sound", p: "S3", slide: 3 },
+  { n: "4. Travel Courtroom", p: "S4", slide: 5 },
+  { n: "5. 48-Hour HQ", p: "S5", slide: 6 },
+  { n: "6. 4-Panel Showdown", p: "S6", slide: 7 },
+  { n: "7. Buzz & Mission", p: "S7", slide: 8 }
+];
+
+/* ================= CLASS 9 CONTENT DATA ================= */
+/* Stage 1: Teacher's 3 Statements (2 TRUE travel facts + 1 BLUFF!) */
+const TEACHER_BLUFFS = [
+  {
+    id: 0, badge: "🔁 FACT CHECK (Tokyo)", isGlitch: false,
+    text: "In Tokyo, bullet trains are usually cleaner and faster than city buses — and if a train is 1 minute late, the company actually apologizes!",
+    truth: "TRUE! Clean comparative ('cleaner and faster than') + C7 'if' clause — Tokyo's rail network is famously punctual!"
+  },
+  {
+    id: 1, badge: "🚨 WILD MYTH? (NYC)", isGlitch: true,
+    text: "Two years ago I rode NYC's underwater purple submarine taxi, which is the fastest taxi under the Hudson River!",
+    truth: "TRAVEL MYTH BLUFF! Awesome superlative ('the fastest'), and good past grammar ('two years ago, rode') — but totally invented!"
+  },
+  {
+    id: 2, badge: "🚀 FUTURE & RULE (Showdown)", isGlitch: false,
+    text: "Next summer I'm going to compare both cities myself — remember, you don't have to pay to walk across the Brooklyn Bridge, and you should wear comfortable shoes!",
+    truth: "TRUE! C7 'going to' + no 'the' before 'next summer' + C9 'don't have to' + C8 'should wear'!"
+  }
+];
+const BLUFF_QS = [
+  "Did you really ride a purple submarine in NYC?!",
+  "Is the bullet train faster than a city bus?",
+  "What do you have to pay for in New York?",
+  "Which city is more exciting to you — Tokyo or NYC?"
+];
+const DICE_A = [
+  ["pizza vs. ramen (better)", "morning vs. night (quieter)", "subway vs. bus (faster)"],
+  ["cat vs. dog (friendlier)", "summer vs. winter (hotter)", "beach vs. city (more fun)"],
+  ["math vs. English (easier)", "book vs. movie (longer)", "coffee vs. juice (sweeter)"]
+];
+const DICE_B = [
+  ["Tokyo vs. NYC (more exciting than...)", "If you had 48 hours, you should...", "the best / the worst thing about..."],
+  ["not as expensive as...", "you don't have to..., but you have to...", "Three days ago I compared..."],
+  ["farther than / closer than...", "In my opinion, the most unforgettable...", "We won't forget to... next trip"]
+];
+
+/* Stage 2A: 4-Card City Dossier */
+const ARTIFACTS = [
+  {
+    id: "tokyo_speed", stamp: "DOSSIER A · TOKYO EXPRESS", title: "Bullet Trains & Escalator Rules", emoji: "🚅", color: "gold",
+    query: "tokyo bullet train shinkansen station", alt: ["japan bullet train", "tokyo subway station"],
+    text: "Tokyo's Shinkansen bullet train zooms at 320 km/h — faster, quieter, and cleaner than most city transport! On Tokyo escalators, you have to stand on the left side so people in a hurry can walk on the right.",
+    clue: "C9 Compare + Rule: faster/cleaner/quieter than · you have to stand (+ base V1)."
+  },
+  {
+    id: "nyc_energy", stamp: "DOSSIER B · NYC STREETS", title: "Central Park & Times Square", emoji: "🗽", color: "blue",
+    query: "new york times square yellow taxi night", alt: ["new york skyline night", "central park manhattan"],
+    text: "Central Park is bigger than the entire country of Monaco! Times Square is brighter and more colorful at night than almost any street on Earth. Best secret: you don't have to pay a dollar to enjoy Central Park or the Staten Island Ferry!",
+    clue: "C9 Compare + Optional: bigger/brighter/more colorful than · you don't have to pay (FREE!)."
+  },
+  {
+    id: "food_clash", stamp: "DOSSIER C · STREET FOOD CLASH", title: "Ramen Bowls vs. NY Pizza Slices", emoji: "🍜", color: "emerald",
+    query: "japanese ramen bowl chopsticks neon", alt: ["street food night market", "new york pizza slice"],
+    text: "In Tokyo, a steaming bowl of ramen costs about $8 and is one of the tastiest comfort meals after a long flight. In New York, a giant $1.50 cheese slice is cheaper and quicker — some travelers say it's the most iconic late-night snack!",
+    clue: "C9 Superlatives: the tastiest · cheaper & quicker · the most iconic!"
+  },
+  {
+    id: "agent_vm", stamp: "DOSSIER D · AUDIO VOICEMAIL", title: "Travel Agent's Voice Note (25s)", emoji: "🎙️", color: "amethyst",
+    query: "travel agent map passport headphones desk", alt: ["passport map coffee desk", "headphones travel notebook"],
+    text: "Hey {P1} and {P2}! Big travel showdown! Tokyo is cleaner and faster than New York, and the food is often cheaper than Midtown prices. New York is more diverse and isn't as quiet as Tokyo — Broadway is the best show in the world! Remember: you have to bring comfortable shoes, you don't have to buy a taxi everywhere, and you should use the subway map so you could save hours!",
+    clue: "LISTEN FOR: faster/cheaper than · more diverse · isn't as quiet as · the best · have to / don't have to · should/could!"
+  }
+];
+const JIGSAW_A = [
+  "Shinkansen hits 320 km/h — faster & cleaner than most city transport.",
+  "Tokyo rule: you have to stand on the left side of the escalator.",
+  "Ramen is about $8 — one of the tastiest comfort meals after a flight."
+];
+const JIGSAW_B = [
+  "Central Park is bigger than Monaco; Times Square is brighter & more colorful at night.",
+  "Free NYC secret: you don't have to pay for Central Park or the Staten Island Ferry!",
+  "NY pizza ($1.50) is cheaper & quicker — maybe the most iconic late-night snack!"
+];
+
+/* Stage 2B: Compare & Rules Vault (4 Locks) */
+const VAULT_LOCKS = [
+  {
+    id: 0, title: "Lock 1: Double Comparative Firewall",
+    prompt: "Fix the classic Spanish-to-English double comparative bug:",
+    opts: [
+      "The bullet train is more faster than the bus.",
+      "The bullet train is faster than the bus.",
+      "The bullet train is more better than the bus."
+    ],
+    ok: 1,
+    rule: "One comparative marker ONLY! Never mix 'more' with '-er' or 'better'!",
+    es: "¡Nunca juntes 'more' + '-er' ni 'more better'! Usa solo 'faster' o 'better'."
+  },
+  {
+    id: 1, title: "Lock 2: THAN vs. THAT Trap",
+    prompt: "Compare Tokyo and New York using the exact bridge word:",
+    opts: [
+      "NYC pizza is cheaper that a sit-down dinner.",
+      "NYC pizza is cheaper what a sit-down dinner.",
+      "NYC pizza is cheaper than a sit-down dinner."
+    ],
+    ok: 2,
+    rule: "ALWAYS use THAN (ending in -n) for comparisons — NEVER 'that'!",
+    es: "Para comparar ('que'), siempre es THAN (con N), jamás 'that'."
+  },
+  {
+    id: 2, title: "Lock 3: Irregular Superlative VIP",
+    prompt: "Crown the #1 food spot of the whole 48-hour trip:",
+    opts: [
+      "This ramen bar is the most best place in Tokyo!",
+      "This ramen bar is the best place in Tokyo!",
+      "This ramen bar is best place in Tokyo!"
+    ],
+    ok: 1,
+    rule: "Irregular VIP: good → better → THE BEST! Keep 'THE' and drop 'most'!",
+    es: "VIP irregular: good → better → THE BEST. ¡Siempre con 'the' y sin 'most'!"
+  },
+  {
+    id: 3, title: "Lock 4: don't have to vs. shouldn't",
+    prompt: "Central Park is 100% free! Pick the accurate rule sentence:",
+    opts: [
+      "You don't have to pay to enter Central Park!",
+      "You don't have to paying to enter Central Park!",
+      "You shouldn't ever enter Central Park because it's illegal."
+    ],
+    ok: 0,
+    rule: "don't have to + pure V1 = OPTIONAL / FREE (not forbidden!).",
+    es: "'don't have to' significa 'no tienes que' (opcional/gratis), NO significa prohibido."
+  }
+];
+
+/* Stage 3A: Head-to-Head Stat Arena (3 Scenes × 4 Lenses = 12 Shots) */
+const CAM_SCENES = [
+  {
+    id: "trans", title: "🚅 Shinkansen vs. 🚕 NYC Yellow Cab", emoji: "🚅",
+    query: "yellow taxi new york city street", alt: ["tokyo train station night", "new york traffic taxi"],
+    lenses: [
+      { id: "cmp", name: "Compare", icon: "⚖️", col: "#38bdf8", cue: "-er / more + than", hintA: "faster than / cleaner than", model: "The Shinkansen is faster and smoother than a yellow taxi stuck in Midtown traffic!", tip: "Use '-er than' for 1-syllable adjectives (fast → faster than)!" },
+      { id: "sup", name: "Superlative", icon: "🏆", col: "#fbbf24", cue: "the -est / most", hintA: "the fastest train", model: "Many travelers say the bullet train is the most reliable ride in the world!", tip: "Keep 'THE' in front of every superlative ('the most reliable', 'the fastest')!" },
+      { id: "eql", name: "Equal Check", icon: "🤝", col: "#c084fc", cue: "(not) as ... as", hintA: "not as cheap as", model: "A private taxi isn't as cheap as the subway, and traffic isn't as predictable as rail.", tip: "Base adjective ONLY between 'as ... as' — never 'as faster as'!" },
+      { id: "rul", name: "Rule / Advice", icon: "📜", col: "#34d399", cue: "have to / should", hintA: "have to buy / should leave", model: "You have to check your platform early, and you shouldn't hail a cab during rush hour!", tip: "Pure V1 after 'have to', 'don't have to', 'should', and 'shouldn't'!" }
+    ]
+  },
+  {
+    id: "food", title: "🍜 Tokyo Ramen Bar vs. 🍕 Brooklyn Pizza", emoji: "🍜",
+    query: "new york pepperoni pizza slice neon", alt: ["ramen restaurant japan", "street food neon"],
+    lenses: [
+      { id: "cmp", name: "Compare", icon: "⚖️", col: "#38bdf8", cue: "-er / more + than", hintA: "cheaper than / warmer than", model: "A hot bowl of ramen is warmer and more filling than a single cheese slice.", tip: "Double-check: NEVER say 'more warmer' — just 'warmer'!" },
+      { id: "sup", name: "Superlative", icon: "🏆", col: "#fbbf24", cue: "the -est / most", hintA: "the tastiest / the best", model: "Brooklyn pizza is the quickest late-night meal, and spicy ramen is the tastiest on rainy days!", tip: "Change -y to -iest for tasty → the tastiest, busy → the busiest!" },
+      { id: "eql", name: "Equal Check", icon: "🤝", col: "#c084fc", cue: "(not) as ... as", hintA: "as delicious as", model: "Dollar pizza is just as iconic as Tokyo ramen — both feed millions of hungry fans!", tip: "Equal = 'as + base adj + as' ('as iconic as', 'as famous as')!" },
+      { id: "rul", name: "Rule / Advice", icon: "📜", col: "#34d399", cue: "don't have to / could", hintA: "don't have to tip / could try", model: "In Japan you don't have to leave a tip, and in NYC you could fold your pizza slice in half!", tip: "In Japan tipping isn't required — 'don't have to' = optional!" }
+    ]
+  },
+  {
+    id: "plaza", title: "🏮 Shibuya Crossing vs. 🎭 Times Square", emoji: "🏮",
+    query: "tokyo shibuya crossing crowd neon", alt: ["times square crowd night", "city neon lights night"],
+    lenses: [
+      { id: "cmp", name: "Compare", icon: "⚖️", col: "#38bdf8", cue: "-er / more + than", hintA: "brighter than / noisier than", model: "Times Square is noisier than Shibuya Crossing, though Shibuya looks even more organized!", tip: "2-syllable -y adjectives take -ier (noisy → noisier than)!" },
+      { id: "sup", name: "Superlative", icon: "🏆", col: "#fbbf24", cue: "the -est / most", hintA: "the busiest crossing", model: "Shibuya is the busiest pedestrian crossing on Earth, while Times Square has the brightest billboards!", tip: "Short + -est: bright → the brightest, busy → the busiest!" },
+      { id: "eql", name: "Equal Check", icon: "🤝", col: "#c084fc", cue: "(not) as ... as", hintA: "as crowded as", model: "At midnight, Shibuya is almost as crowded as Times Square on a Saturday night!", tip: "Zero '-er' inside 'as ... as' — keep the pure base adjective!" },
+      { id: "rul", name: "Rule / Advice", icon: "📜", col: "#34d399", cue: "have to / shouldn't", hintA: "have to watch / shouldn't stop", model: "You have to follow the green crosswalk light, and you shouldn't stop in the middle for selfies!", tip: "Compare safety rules: 'have to' (required) vs. 'shouldn't' (bad idea)!" }
+    ]
+  }
+];
+
+/* Stage 3B: Sound-Trap Speed Duel (8 Audio Radar Rounds) */
+const DUEL_ITEMS = [
+  { id: "d0", tag: "C9 Compare Trap", say: "Tokyo trains are faster than city buses.", focus: "than vs. that", opts: ["Ends with soft nose /n/ ('ðæn')", "Ends with sharp stop /t/ ('ðæt')"], ok: 0, why: "Comparative 'than' ends with /n/, NEVER /t/ ('that')!" },
+  { id: "d1", tag: "C9 3-Beat Trap", say: "You should wear comfortable shoes all day.", focus: "comfortable", opts: ["3 beats: KUMF-ter-bul", "4 beats: com-FOR-ta-ble"], ok: 0, why: "Skip the middle 'or' syllable in natural English: KUMF-ter-bul (3 crisp beats)!" },
+  { id: "d2", tag: "C9 Final /t/ Check", say: "Traffic was worse yesterday, actually the worst all week!", focus: "worse vs. worst", opts: ["'worse' has NO /t/ · 'worst' ends with crisp /t/", "Both sound 100% identical"], ok: 0, why: "Tap that final /t/ on superlative 'wors-T' so listeners hear the difference!" },
+  { id: "d3", tag: "C9 Connected Speech", say: "You have to show your passport at the gate.", focus: "have to", opts: ["Blends naturally to 'HAFF-tə'", "Separate 'haa-ve TOOH' with heavy /v/"], ok: 0, why: "In fast speech, 'have to' voices /v/ → /f/ and reduces 'to' → /tə/: 'haff-tə'!" },
+  { id: "d4", tag: "C4 Spiral Snake /s/", say: "Go straight down the street to the station.", focus: "straight / street / station", opts: ["Clean snake /s/ (zero 'e-' prefix!)", "Add Spanish 'e-' ('e-street / e-station')"], ok: 0, why: "Hiss straight into /s/ — zero 'e-' before str / st / sp!" },
+  { id: "d5", tag: "C9 Stress Radar", say: "Midtown hotels are more expensive and exciting.", focus: "expensive", opts: ["2nd syllable BIG: ex-PEN-sive", "1st syllable BIG: EX-pen-sive"], ok: 0, why: "Punch the middle syllable: ex-PEN-sive, ex-CI-ting!" },
+  { id: "d6", tag: "C8 Spiral Silent L", say: "We shouldn't panic — we could take the express!", focus: "shouldn't / could", opts: ["Silent 'L' (SHUD-nt / KUD)", "Pronounce the 'L' loudly"], ok: 0, why: "Never sound the 'L' in should / shouldn't / could!" },
+  { id: "d7", tag: "C7 Spiral Vowel", say: "I promise I won't miss the last subway!", focus: "won't vs. want", opts: ["Round /oʊ/ (rhymes with 'go')", "Open /ɑː/ (like 'want')"], ok: 0, why: "Round your lips tightly for 'won't' (/woʊnt/) so it never sounds like 'want'!" }
+];
+
+/* Stage 4: Travel Courtroom & Coin Auction (4 GUILTY + 2 INNOCENT!) */
+const COURT_CASES = [
+  {
+    id: "c0", label: "Exhibit #1 · Train Blog",
+    quote: "Tokyo's bullet train is more faster that a New York taxi!",
+    verdict: "guilty",
+    clue: "DOUBLE CRIME! Check 'more faster' AND the comparison bridge word 'that'!",
+    fix: "Tokyo's bullet train is faster than a New York taxi!",
+    why: "DOUBLE GUILTY! Never mix 'more + -er', and ALWAYS compare with THAN (never 'that')!"
+  },
+  {
+    id: "c1", label: "Exhibit #2 · Central Park Postcard",
+    quote: "Central Park is one of the biggest parks in the world, and you don't have to pay to walk inside.",
+    verdict: "innocent",
+    clue: "Check 'the biggest', double-g spelling, and 'don't have to + base V1'!",
+    fix: "100% CLEAN — INNOCENT!",
+    why: "INNOCENT! Textbook superlative ('the biggest') + accurate optional rule ('don't have to pay')!"
+  },
+  {
+    id: "c2", label: "Exhibit #3 · Ramen Review",
+    quote: "In my opinion, ramen is the more best food, so we should to eat it tonight!",
+    verdict: "guilty",
+    clue: "Check the irregular superlative ('best') AND the word after 'should'!",
+    fix: "In my opinion, ramen is the best food, so we should eat it tonight!",
+    why: "DOUBLE GUILTY! Drop 'more' before 'best', and ZERO 'to' after 'should'!"
+  },
+  {
+    id: "c3", label: "Exhibit #4 · Subway Diary",
+    quote: "Yesterday we didn't took the subway because was too crowded and noisy.",
+    verdict: "guilty",
+    clue: "Class 5–6 Spiral! Check the verb after 'didn't' AND the missing subject after 'because'!",
+    fix: "Yesterday we didn't take the subway because it was too crowded and noisy.",
+    why: "DOUBLE GUILTY! Past Magnet ('didn't take', never 'took') + NEVER drop 'it' ('because it was')!"
+  },
+  {
+    id: "c4", label: "Exhibit #5 · Travel Vlog Script",
+    quote: "New York isn't as quiet as Kyoto, but Times Square is way more colorful at night!",
+    verdict: "innocent",
+    clue: "Check 'as + base adj + as' AND long comparative 'more colorful'!",
+    fix: "100% CLEAN — INNOCENT!",
+    why: "INNOCENT! Spotless 'isn't as quiet as' + 'way more colorful' contrast!"
+  },
+  {
+    id: "c5", label: "Exhibit #6 · Airport Sign",
+    quote: "At the airport you have to showing your passport, and you shouldn't to lose your boarding pass!",
+    verdict: "guilty",
+    clue: "Check the verb form after 'have to' AND the extra word after 'shouldn't'!",
+    fix: "At the airport you have to show your passport, and you shouldn't lose your boarding pass!",
+    why: "DOUBLE GUILTY! Pure base V1 after BOTH 'have to show' AND 'shouldn't lose'!"
+  }
+];
+
+/* Stage 5: Asymmetric 48-Hour Crisis & Direction HQ */
+const CRISIS_TWISTS = [
+  {
+    id: 0, code: "TWIST 1 · $600 48-HOUR BUDGET CLASH", emoji: "💸",
+    alert: "Your sponsor just sent ONE $600 voucher for 48 hours: 'Convince me which city gives the BETTER deal — and keep at least $100 for souvenirs!'",
+    goalA: "{P1} (Tokyo Budget): Share Tokyo's total cost ($255 base + free Meiji Shrine!) and argue why Tokyo is cheaper/cleaner!",
+    goalB: "{P2} (NYC Budget): Share NYC's total cost ($299 base + free Central Park & Ferry!) and compare what's more iconic or not as expensive!",
+    intelA: [
+      { k: "🏨 Capsule Hotel (2 nights)", v: "$180 total (super clean, quieter than Midtown!)" },
+      { k: "🍜 Ramen & Street Snacks", v: "$45 total + $30 IC subway pass = <b>$255 total!</b>" },
+      { k: "✨ Free Bonus", v: "Meiji Shrine & Shibuya Crossing = $0 (you <b>don't have to</b> pay!)" }
+    ],
+    intelB: [
+      { k: "🏨 Midtown Hotel (2 nights)", v: "$240 total (closer to Times Square & Broadway!)" },
+      { k: "🍕 Pizza & Bagels", v: "$25 total + $34 MetroCard = <b>$299 total!</b>" },
+      { k: "✨ Free Bonus", v: "Central Park & Staten Island Ferry = $0 (you <b>don't have to</b> buy a ticket!)" }
+    ],
+    checks: ["Used comparative (-er/more + than)", "Compared total math ($255 vs $299)", "Used don't have to (free bonus)", "Agreed on best souvenir budget"]
+  },
+  {
+    id: 1, code: "TWIST 2 · LOST AT SHINJUKU / GRAND CENTRAL!", emoji: "🧭",
+    alert: "EMERGENCY: The express train leaves in 6 minutes! You're separated on opposite sides of the giant station — guide each other to Platform 4!",
+    goalA: "{P1} (Map & Landmarks): Read the step-by-step directions aloud so {P2} reaches Platform 4 without getting lost!",
+    goalB: "{P2} (Rules & Express Train): Share the card rule + compare Express vs. Local train times, then confirm the route!",
+    intelA: [
+      { k: "🗺️ Landmark Path", v: "<b>Go straight past</b> the bakery and <b>turn left</b> at the red ticket machine." },
+      { k: "🚪 Final Turn", v: "Walk <b>across from</b> the coffee shop and go <b>down the stairs next to</b> Platform 4!" },
+      { k: "⏱️ Warning", v: "Don't take the elevator — the stairs are <b>faster than</b> waiting!" }
+    ],
+    intelB: [
+      { k: "💳 Gate Rule", v: "You <b>have to</b> tap your IC/Metro card — you <b>don't have to</b> buy a paper ticket!" },
+      { k: "🚄 Express vs. Local", v: "The Express is <b>15 minutes faster than</b> the Local train (it's <b>the quickest</b> route!)." },
+      { k: "🛡️ C8 Advice", v: "We <b>should</b> stay on the right side of the hallway and we <b>shouldn't</b> run on wet stairs!" }
+    ],
+    checks: ["Gave direction (straight/left/next to)", "Said have to / don't have to rule", "Compared Express vs. Local", "Confirmed Platform 4 meetup"]
+  },
+  {
+    id: 2, code: "TWIST 3 · SUDDEN STORM ON DAY 2!", emoji: "⛈️",
+    alert: "WEATHER ALERT: Heavy rain is hitting your outdoor plans in 20 minutes! Pick THE BEST indoor Plan B backup right now!",
+    goalA: "{P1} (Tokyo Indoor Picks): Pitch Pokémon Center vs. TeamLab Digital Art using 1 comparative + 1 superlative!",
+    goalB: "{P2} (NYC Indoor Picks): Pitch Natural History Museum vs. Chelsea Market and decide using 'If it rains, we'll...' + 'should/could'!",
+    intelA: [
+      { k: "⚡ Pokémon Center", v: "<b>Free to browse</b> (don't have to buy!) — noisier, more colorful, best for fans!" },
+      { k: "🎨 TeamLab Digital Art", v: "$28 ticket — darker, quieter, <b>the most unforgettable</b> neon light photos!" },
+      { k: "🌧️ Weather Check", v: "Both are connected to the subway, so we <b>won't</b> get soaked!" }
+    ],
+    intelB: [
+      { k: "🦕 Natural History Museum", v: "Bigger & quieter than a mall — giant dinosaurs, awesome rainy-day shelter!" },
+      { k: "🌮 Chelsea Market", v: "Tastier & livelier — tons of indoor street food stalls (cheaper than Midtown!)." },
+      { k: "🛡️ Team Call", v: "Use: <i>If it pours, we'll...</i> + <i>We should/could...</i>!" }
+    ],
+    checks: ["Compared 2 indoor spots", "Used superlative (the most.../the best)", "Used If it rains, we'll...", "Locked 1 winning Plan B"]
+  }
+];
+
+/* Stage 6: 4-Panel 48-Hour Showdown Pitch */
+const PITCH_PANELS = [
+  { id: "p0", who: "a", num: "PANEL 1 · WINNER & COMPARE", title: "Winning City & Top Comparison", emoji: "🏙️",
+    query: "tokyo tower night cityscape", alt: ["new york skyline sunset"],
+    cue: "{P1} (2–3 sentences): Pick your winning city and compare it with 2 comparatives ('faster/cheaper/brighter than', 'more exciting than')!" },
+  { id: "p1", who: "a", num: "PANEL 2 · #1 SUPERLATIVE", title: "The #1 Food & Must-See Spot", emoji: "🏆",
+    query: "street food market colorful lights", alt: ["colorful ramen bowl neon"],
+    cue: "{P1} (2–3 sentences): Crown 'the best', 'the tastiest', or 'the most iconic' spot — plus 1 'as ... as' comparison!" },
+  { id: "p2", who: "b", num: "PANEL 3 · RULES & DIRECTIONS", title: "48-Hour Rules & Route", emoji: "🧭",
+    query: "subway train station sign map", alt: ["city subway map signs"],
+    cue: "{P2} (3 sentences): Include 1 'have to', 1 'don't have to', and quick directions ('go straight past', 'turn left', 'next to')!" },
+  { id: "p3", who: "b", num: "PANEL 4 · PLAN B & VERDICT", title: "Rainy Plan B & Final Pitch", emoji: "🛡️",
+    query: "friends smiling cafe airport travel", alt: ["happy travelers airport"],
+    cue: "{P2} (3 sentences): Use 'If it rains, we'll...', 'should/shouldn't/could', and convince the judge why your trip is the best!" }
+];
+const SPONSOR_QS = [
+  "Why is your winning city BETTER than the other city for a 48-hour trip?",
+  "Tell me one rule we HAVE to follow and one thing we DON'T have to pay for!",
+  "If it starts pouring rain at 3:00 PM on Day 2, where should we go and how do we get there?"
+];
+
+/* Stage 7: Buzz-the-Teacher Reverse Boss (4 Multi-Class Traps!) */
+const REV_TRAPS = [
+  {
+    id: "rv0", area: "C9 Double Comp + THAT",
+    say: "I think Tokyo is more cleaner that New York, and the trains are more better!",
+    bug: "more cleaner that / more better",
+    fix: "I think Tokyo is cleaner than New York, and the trains are better!",
+    rule: "One comparative marker ONLY ('cleaner', 'better' — NEVER 'more') + ALWAYS 'than' (never 'that')!"
+  },
+  {
+    id: "rv1", area: "C9 Rules + C8 Modal",
+    say: "At the museum you don't have to touching the art, and you should to whisper!",
+    bug: "don't have to touching / should to whisper",
+    fix: "At the museum you shouldn't touch the art (you don't have to pay extra!), and you should whisper!",
+    rule: "'don't have to' = optional (NOT forbidden!), plus pure base V1 after 'have to', 'should', and 'shouldn't'!"
+  },
+  {
+    id: "rv2", area: "C5–C7 Spiral Firewall",
+    say: "The next Saturday we going to fly to Japan, and yesterday I didn't packed my jacket!",
+    bug: "The next Saturday / we going to / didn't packed",
+    fix: "Next Saturday we are going to fly to Japan, and yesterday I didn't pack my jacket!",
+    rule: "Drop 'the' before 'next Saturday', keep 'are' before 'going to', and Past Magnet 'didn't pack' (base V1)!"
+  },
+  {
+    id: "rv3", area: "C9 Superlative + Pro-Drop",
+    say: "Ramen is most deliciousest meal in Tokyo because is warm and cheap!",
+    bug: "most deliciousest / missing 'the' / because is",
+    fix: "Ramen is the most delicious meal in Tokyo because it is warm and cheap!",
+    rule: "Keep 'the', use 'most delicious' (never 'most + -est'), and NEVER drop 'it' ('because it is')!"
+  }
+];
+const CANDOS = [
+  "Compare cities, food & travel cleanly with -er/more/better/worse + THAN (never 'that' or 'more better')",
+  "Crown winners with THE + -est / most / best / worst & equalize with (not) as ... as",
+  "Explain required vs. optional rules using have to / don't have to + pure base V1",
+  "Give clear station directions & pitch a 48-hour travel showdown from memory"
+];
+const C10_CHOICES = [
+  { id: "shark", title: "Option A: Shark Tank Invention Lab!", desc: "Present Perfect ('Have you ever...? / I've created...') + pitching wild teen inventions" },
+  { id: "mystery", title: "Option B: Midnight Mystery Escape!", desc: "Past Continuous ('was/were -ing' vs. Past Simple 'when...') + solving a whodunnit" }
+];
+
+/* ================= STATE, AUTO-DELAY & IDEMPOTENT XP ================= */
+function detectC8Info(){
+  let delayDays = 2, prevVoteA = "", prevVoteB = "";
+  for(const k of C8_KEYS){
+    try{
+      const c = JSON.parse(localStorage.getItem(k) || "null");
+      if(c){
+        if(c._t > 0) delayDays = Math.max(0, Math.round((Date.now() - c._t) / 86400000));
+        if(c.c9VoteA) prevVoteA = String(c.c9VoteA);
+        if(c.c9VoteB) prevVoteB = String(c.c9VoteB);
+        break;
+      }
+    }catch(e){}
+  }
+  return { delayDays, prevVoteA, prevVoteB };
+}
+const C8_INFO = detectC8Info();
+
+function freshState(){
+  return {
+    slide: 0, xp: 0, xpAwarded: {},
+    lvlA: 1, lvlB: 2, nameA: "Student A", nameB: "Student B",
+    slow: false, sfx: true, calm: false, es: false,
+    delayDays: C8_INFO.delayDays,
+    /* S0: Stage 1 */
+    bluffConf: null, bluffPick: null, bluffRev: false, bluffQLog: [], diceA: 0, diceB: 0,
+    /* S1: Stage 2A */
+    artOpen: {}, vmShow: false, jigA: [], jigB: [], caseVerdict: "",
+    /* S2: Stage 2B */
+    locks: {},
+    /* S3: Stage 3A */
+    camScene: 0, camLens: 0, camBlind: false, camRev: false, camStamped: {},
+    /* S4: Stage 3B */
+    duelIdx: 0, duelPick: {},
+    /* S5: Stage 4 */
+    coinsA: 500, coinsB: 500, courtIdx: 0,
+    courtBetA: null, courtBetB: null, courtVoteA: "", courtVoteB: "",
+    courtClue: {}, courtDone: {}, courtAssisted: {}, courtHist: [],
+    /* S6: Stage 5 */
+    crisisView: "split", hideA: false, hideB: false, twistIdx: 0, twistChk: {},
+    cTimerLeft: 150, cTimerEnd: 0, cTimerRun: false,
+    /* S7: Stage 6 */
+    pitchText: ["", "", "", ""], pitchCurtain: false, pitchApproved: false, sponsorQ: 0,
+    pTimerLeft: 90, pTimerEnd: 0, pTimerRun: false,
+    /* S8: Stage 7 */
+    revConf: null, revBuzzed: {}, revDone: {}, revAssisted: {}, revCustom: [{ say:"", fix:"", done:false }, { say:"", fix:"", done:false }],
+    stars: ["", ""], rateA: 0, rateB: 0, canA: [], canB: [], c10VoteA: "", c10VoteB: "",
+    deliverTo: DELIVER_DEFAULT, hwCopied: false, hwFail: false,
+    /* Console */
+    tTab: "clock", notes: { stars: [], ups: [] }, clkAcc: 0, clkT0: Date.now()
+  };
+}
+function loadState(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORE) || "null");
+    if(!raw || !raw._t || (Date.now() - raw._t) > STATE_TTL) return null;
+    const b = freshState();
+    for(const k in b){
+      if(raw[k] !== undefined){
+        if(b[k] === null){ if(raw[k] === null || typeof raw[k] === "number") b[k] = raw[k]; continue; }
+        if(typeof raw[k] === typeof b[k] && Array.isArray(raw[k]) === Array.isArray(b[k])) b[k] = raw[k];
+      }
+    }
+    return b;
+  }catch(e){ return null; }
+}
+function save(){ try{ S._t = Date.now(); localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+
+let S = loadState() || freshState();
+if(S.cTimerRun && S.slide !== 6){ S.cTimerLeft = Math.max(0, Math.ceil((S.cTimerEnd - Date.now())/1000)); S.cTimerRun = false; S.cTimerEnd = 0; }
+if(S.pTimerRun && S.slide !== 7){ S.pTimerLeft = Math.max(0, Math.ceil((S.pTimerEnd - Date.now())/1000)); S.pTimerRun = false; S.pTimerEnd = 0; }
+
+function awardXp(k, pts){ if(!k || !pts || S.xpAwarded[k]) return false; S.xpAwarded[k] = 1; S.xp += pts; return true; }
+function classifyCal(c, a){
+  if(c == null || a == null) return { code:"UNRATED", cls:"cal-gap", label:"Unrated", note:"Pick confidence before checking." };
+  if(c >= 60 && a >= 75) return { code:"CALIBRATED_MASTERY", cls:"cal-mastery", label:"Calibrated Mastery", note:"Confidence matched real accuracy!" };
+  if(c >= 60 && a < 75) return { code:"FLUENCY_ILLUSION", cls:"cal-illusion", label:"Fluency Illusion", note:"Felt sure, but a sneaky trap slipped past — check the rule!" };
+  if(c < 60 && a >= 75) return { code:"UNDERCONFIDENT_SUCCESS", cls:"cal-under", label:"Underconfident Success", note:"You nailed it — trust your instincts!" };
+  return { code:"CALIBRATED_GAP", cls:"cal-gap", label:"Calibrated Gap", note:"Honest check! You spotted exactly what to strengthen." };
+}
+
+const p1 = () => (S.nameA || "").trim() || "Student A";
+const p2 = () => (S.nameB || "").trim() || "Student B";
+const lvl = w => w === "b" ? S.lvlB : S.lvlA;
+const subP = s => String(s == null ? "" : s).replace(/\{P1\}/g, p1()).replace(/\{P2\}/g, p2());
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmtT = sec => { const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };
+const wave = () => '<span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+/* ================= AUDIO SFX, TTS & CONFETTI ================= */
+let audioCtx = null;
+function chime(kind){
+  if(!S.sfx) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    if(!audioCtx) audioCtx = new AC(); if(audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const seq = kind === "done" ? [523.25, 659.25, 783.99, 1046.5]
+      : kind === "coin" ? [880, 1174.66]
+      : kind === "buzz" ? [220, 185]
+      : kind === "err" ? [311.13, 261.63]
+      : [523.25, 659.25];
+    seq.forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = kind === "buzz" ? "sawtooth" : "sine";
+      o.frequency.setValueAtTime(f, now + i * 0.08);
+      g.gain.setValueAtTime(0.001, now + i * 0.08);
+      g.gain.exponentialRampToValueAtTime(kind === "buzz" ? 0.055 : 0.075, now + i * 0.08 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.24);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.26);
+    });
+  }catch(e){}
+}
+
+const audioOK = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+let voices = [], spkTm = null, spkDeb = null;
+function loadV(){ if(audioOK) try{ voices = window.speechSynthesis.getVoices() || []; }catch(e){ voices = []; } }
+if(audioOK){ loadV(); try{ window.speechSynthesis.addEventListener("voiceschanged", loadV); }catch(e){ window.speechSynthesis.onvoiceschanged = loadV; } }
+function pickV(){
+  const en = voices.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+  return en.find(v => /Samantha|Ava|Allison|Aria|Jenny|Google US English/i.test(v.name)) || en[0] || null;
+}
+function clrSpk(){ clearTimeout(spkTm); document.querySelectorAll(".is-spk").forEach(e => e.classList.remove("is-spk")); }
+function mkSpk(id, ms){ clrSpk(); if(!id) return; document.querySelectorAll(`[data-spkid="${id}"]`).forEach(e => e.classList.add("is-spk")); spkTm = setTimeout(clrSpk, ms || 5500); }
+function speak(txt, id, cb, pitch){
+  if(!txt) return;
+  if(!audioOK){ showToast("Audio unavailable on this browser — read aloud together!"); if(cb) cb(); return; }
+  const ss = window.speechSynthesis; if(!voices.length) loadV();
+  const u = new SpeechSynthesisUtterance(subP(txt));
+  u.lang = "en-US"; const v = pickV(); if(v) u.voice = v;
+  u.rate = S.slow ? 0.74 : 0.95; u.pitch = pitch || 1;
+  mkSpk(id, Math.max(2400, txt.length * (S.slow ? 120 : 85)));
+  let done = false; const fin = () => { if(done) return; done = true; clrSpk(); if(cb) cb(); };
+  u.onend = fin; u.onerror = fin;
+  clearTimeout(spkDeb); try{ if(ss.paused) ss.resume(); }catch(e){}
+  if(ss.speaking || ss.pending){ ss.cancel(); spkDeb = setTimeout(() => { try{ ss.speak(u); }catch(e){ fin(); } }, 75); }
+  else { try{ ss.speak(u); }catch(e){ fin(); } }
+}
+
+const FX = {
+  c: null, x: null, p: [], on: false, last: 0,
+  init(){ this.c = document.getElementById("fx"); this.x = this.c.getContext ? this.c.getContext("2d") : null; this.size(); window.addEventListener("resize", () => this.size()); },
+  size(){ if(!this.x) return; const d = window.devicePixelRatio || 1; this.c.width = window.innerWidth * d; this.c.height = window.innerHeight * d; this.x.setTransform(d, 0, 0, d, 0, 0); },
+  confetti(n = 36){
+    if(!this.x || S.calm || (window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches)) return;
+    const cols = ["#a855f7", "#38bdf8", "#fbbf24", "#34d399", "#fb7185", "#ffffff"];
+    for(let i = 0; i < n; i++) this.p.push({ x: Math.random()*window.innerWidth, y: -15, vx: (Math.random()-.5)*150, vy: 130+Math.random()*180, s: 6+Math.random()*5, c: cols[i%6], life: 2.2+Math.random(), a: Math.random()*6.28 });
+    if(!this.on){ this.on = true; this.last = performance.now(); requestAnimationFrame(t => this.step(t)); }
+  },
+  step(t){
+    const dt = Math.min(0.05, (t - this.last)/1000); this.last = t;
+    this.x.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    this.p = this.p.filter(k => (k.life -= dt) > 0);
+    for(const k of this.p){
+      k.x += k.vx*dt; k.y += k.vy*dt; k.vy += 170*dt; k.a += 4*dt;
+      this.x.save(); this.x.translate(k.x, k.y); this.x.rotate(k.a);
+      this.x.globalAlpha = Math.min(1, k.life); this.x.fillStyle = k.c;
+      this.x.fillRect(-k.s/2, -k.s/2, k.s, k.s*0.65); this.x.restore();
+    }
+    if(this.p.length) requestAnimationFrame(nt => this.step(nt));
+    else this.on = false;
+  }
+};
+
+/* ================= PEXELS PHOTO ENGINE (DUAL-KEY ROTATION + 7D CACHE) ================= */
+let pexelsKeyIdx = 0;
+const photoMem = new Map(), inflight = {};
+const xmlEsc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;" }[c]));
+const makeSvgPoster = lbl => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#0c4a6e'/><stop offset='0.5' stop-color='#4c1d95'/><stop offset='1' stop-color='#091024'/></linearGradient></defs><rect width='640' height='360' fill='url(#g)'/><text x='320' y='168' font-family='Arial' font-size='26' font-weight='800' fill='#fbbf24' text-anchor='middle'>${xmlEsc(lbl || "CLASS 9 · Tokyo vs. NYC")}</text><text x='320' y='208' font-family='Arial' font-size='15' fill='#bae6fd' text-anchor='middle'>Class 9 · 48 Hours Showdown</text></svg>`);
+
+async function pexelsFetch(q){
+  for(let a = 0; a < PEXELS_KEYS.length; a++){
+    const k = PEXELS_KEYS[(pexelsKeyIdx + a) % PEXELS_KEYS.length];
+    if(!k) continue;
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const tm = setTimeout(() => { if(ctrl) ctrl.abort(); }, PEXELS_TIMEOUT);
+    try{
+      const r = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=3&orientation=landscape&locale=en-US`, {
+        headers: { Authorization: k }, signal: ctrl ? ctrl.signal : undefined
+      });
+      clearTimeout(tm);
+      if(r.status === 401 || r.status === 429){ pexelsKeyIdx = (pexelsKeyIdx + 1) % PEXELS_KEYS.length; continue; }
+      if(!r.ok) return null;
+      const d = await r.json();
+      if(d && Array.isArray(d.photos) && d.photos.length){
+        return d.photos.map(p => ({
+          src: (p.src && (p.src.medium || p.src.large || p.src.landscape)) || "",
+          large: (p.src && (p.src.large2x || p.src.large || p.src.medium)) || "",
+          photographer: p.photographer || "Pexels",
+          photographerUrl: p.photographer_url || "https://www.pexels.com"
+        })).filter(x => x.src);
+      }
+      return null;
+    }catch(e){ clearTimeout(tm); }
+  }
+  return null;
+}
+
+async function resolvePhoto(pq, alt = []){
+  const key = "px_c9_v1_" + pq.toLowerCase();
+  if(photoMem.has(key)) return photoMem.get(key);
+  try{
+    const c = JSON.parse(localStorage.getItem(key) || "null");
+    if(c && c.t && (Date.now() - c.t) < PEXELS_TTL && Array.isArray(c.cands) && c.cands.length){
+      photoMem.set(key, c.cands); return c.cands;
+    }
+  }catch(e){}
+  if(inflight[key]) return inflight[key];
+  inflight[key] = (async () => {
+    for(const q of [pq, ...alt].filter(Boolean)){
+      const c = await pexelsFetch(q);
+      if(c && c.length){
+        photoMem.set(key, c);
+        try{ localStorage.setItem(key, JSON.stringify({ t: Date.now(), cands: c })); }catch(e){}
+        return c;
+      }
+    }
+    return null;
+  })();
+  const out = await inflight[key];
+  delete inflight[key];
+  return out;
+}
+
+function hydrateImg(imgEl, query, alt, creditEl, fallbackLabel){
+  if(!imgEl) return;
+  resolvePhoto(query, alt || []).then(cands => {
+    if(!cands || !cands.length){
+      if(fallbackLabel) imgEl.src = makeSvgPoster(fallbackLabel);
+      if(creditEl) creditEl.textContent = "Class 9 · Visual";
+      return;
+    }
+    let k = 0;
+    imgEl.onload = () => {
+      imgEl.classList.add("ok");
+      if(creditEl){
+        const p = cands[k];
+        creditEl.innerHTML = `📷 <a href="${esc(p.photographerUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.photographer)}</a> · Pexels`;
+      }
+    };
+    imgEl.onerror = () => { k++; if(k < cands.length) imgEl.src = cands[k].src; else if(fallbackLabel) imgEl.src = makeSvgPoster(fallbackLabel); };
+    imgEl.referrerPolicy = "no-referrer";
+    imgEl.src = cands[0].src;
+  });
+}
+
+function loadHeroPhoto(idx){
+  const s = SLIDES[idx], img = document.getElementById("hero-img-" + idx), cap = document.getElementById("hero-cap-" + idx);
+  if(!s || !s.query || !img) return;
+  if(!img.getAttribute("src")) img.src = makeSvgPoster(s.tag || "CLASS 9 · Tokyo vs. NYC");
+  hydrateImg(img, s.query, s.alt, cap, s.tag);
+}
+
+async function hydrateSlidePhotos(idx){
+  const el = slideEls[idx]; if(!el) return;
+  const imgs = [...el.querySelectorAll("img[data-pq]")];
+  let cur = 0;
+  const worker = async () => {
+    while(cur < imgs.length){
+      const img = imgs[cur++];
+      if(img.dataset.loading || img.classList.contains("ok")) continue;
+      img.dataset.loading = "1";
+      const pq = img.dataset.pq;
+      const alt = img.dataset.palt ? img.dataset.palt.split("|") : [];
+      const cr = img.parentElement ? img.parentElement.querySelector(".art-credit") : null;
+      hydrateImg(img, pq, alt, cr, null);
+      await sleep(75);
+    }
+  };
+  await Promise.all([worker(), worker()]);
+}
+
+/* ================= 9 FRESH SLIDES ACROSS 7 ZONES ================= */
+const SLIDES = [
+  /* 0: Stage 1 — Travel Myth Bluff & Showdown Spinners */
+  {
+    z: 0, tag: "STAGE 1 · TRAVEL MYTH BLUFF", query: "tokyo shibuya neon street night skyline", alt: ["new york times square night", "city travel friends"],
+    cue: "Stage 1 (0–6 min): Interrogate {TEACHER} to spot the Travel Myth Bluff, then spin the Showdown prompts for {P1} & {P2}!",
+    render(){
+      const bluffAcc = S.bluffRev ? (S.bluffPick === 1 ? 100 : 0) : null;
+      const cal = classifyCal(S.bluffConf, bluffAcc);
+      const dA = DICE_A[S.diceA % DICE_A.length], dB = DICE_B[S.diceB % DICE_B.length];
+      const prevVoteNote = (C8_INFO.prevVoteA || C8_INFO.prevVoteB)
+        ? `<span class="pill p-teal">C8 Vote: ${esc(p1())}=${esc(C8_INFO.prevVoteA || "—")} · ${esc(p2())}=${esc(C8_INFO.prevVoteB || "—")}</span>`
+        : "";
+      return `
+        <div class="card blue">
+          <div class="k"><span class="kdot"></span>ENGLISH CLASS · CLASS 9 <span class="pill p-gold">Comparatives + City Rules</span> <span class="pill sp-a">${esc(p1())} · L${S.lvlA}</span> <span class="pill sp-b">${esc(p2())} · L${S.lvlB}</span> ${prevVoteNote}</div>
+          <h1>Ultimate Travel Showdown — 48 Hours: Tokyo vs. NYC!</h1>
+          <p class="fs8 mt1" style="color:var(--sky2)">Both Class 8 tracks fused! Compare &amp; defend choices (<i>-er/more, -est/most, better/best, as...as</i>) + survival rules (<i>have to / don't have to</i>) + C4–C8 spiral!</p>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm blue" data-spkid="wlc" onclick="speakWelcome()">🔊 Test Sound ${wave()}</button>
+            <label class="fs8" style="color:var(--sky2);font-weight:800;display:inline-flex;align-items:center;gap:.35rem">
+              Days since Class 8:
+              <input type="number" min="0" max="60" value="${esc(S.delayDays)}" onchange="setDelayDays(this.value)" class="spell-input" style="width:4.1rem;min-height:34px;padding:.16rem .4rem">
+            </label>
+          </div>
+        </div>
+
+        <div class="card amethyst">
+          <div class="fsb">
+            <h3>🕵️ Round 1: Catch ${esc(TEACHER)}'s Travel Myth Bluff!</h3>
+            <span class="mu fs8">2 statements are TRUE · 1 is a WILD MYTH</span>
+          </div>
+          <div class="bluff-grid">${TEACHER_BLUFFS.map((b, i) => {
+            const cls = S.bluffRev ? (b.isGlitch ? "glitch" : "truth") : (S.bluffPick === i ? "sel" : "");
+            return `
+              <div class="bluff-card ${cls}">
+                <div class="fsb">
+                  <span class="pill p-gold">${esc(b.badge)}</span>
+                  <button type="button" class="btn sm blue" data-spkid="tb_${i}" onclick="speakTeacherBluff(${i})">🔊 ${wave()}</button>
+                </div>
+                <p style="font-weight:800;font-size:.95rem">"${esc(b.text)}"</p>
+                <div class="wrapbtns" style="margin-top:auto">
+                  <button type="button" class="btn sm ${S.bluffPick===i?"gold":""}" ${S.bluffRev?"disabled":""} onclick="voteTeacherBluff(${i})">${S.bluffPick===i?"🎯 Suspected Myth":"Mark as Myth"}</button>
+                </div>
+                ${S.bluffRev ? `<div class="fb ${b.isGlitch?"bad":"ok"}" style="font-size:.82rem">${esc(b.truth)}</div>` : ""}
+              </div>`;
+          }).join("")}</div>
+
+          <div class="box mt1">
+            <b class="fs8" style="color:var(--sky2)">Ask 2 Interrogation Questions Aloud Before Revealing:</b>
+            <div class="wrapbtns">${BLUFF_QS.map((q, qi) => `<button type="button" class="btn sm ${S.bluffQLog.includes(qi)?"emerald":""}" data-spkid="bq_${qi}" onclick="askBluffQ(${qi})">🎤 ${esc(q)} ${wave()}</button>`).join("")}</div>
+          </div>
+
+          <div class="conf-bar">
+            <strong class="fs8" style="color:var(--gold2)">Pre-Reveal Confidence:</strong>
+            ${[[25,"25% Guessing"],[60,"60% Pretty Sure"],[90,"90% 100% Sure"]].map(c =>
+              `<button type="button" class="btn sm ${S.bluffConf===c[0]?"amethyst":""}" ${S.bluffRev?"disabled":""} onclick="setBluffConf(${c[0]})">${c[1]}</button>`
+            ).join("")}
+            <button type="button" class="btn sm gold" style="margin-left:auto" ${S.bluffRev || S.bluffPick===null || S.bluffConf===null ? "disabled" : ""} onclick="revealTeacherBluff()">🎭 Reveal the Myth!</button>
+          </div>
+          ${S.bluffRev ? `<div class="box fsb"><span><b>Calibration:</b> Confidence <b>${S.bluffConf}%</b> · Hit: <b>${bluffAcc}%</b> — ${esc(cal.note)}</span><span class="pill ${cal.cls}">${esc(cal.label)}</span></div>` : ""}
+        </div>
+
+        <div class="row">
+          <div class="card amethyst">
+            <div class="fsb"><h3>🎲 ${esc(p1())}'s Showdown Spinner (L${S.lvlA})</h3><button type="button" class="btn sm gold" onclick="rollDice('a')">🎲 Spin 3 Matchups</button></div>
+            <p class="fs8 mu mt1">Compare aloud using <b>"-er / better + than"</b>! ${esc(p2())} asks "Why?" once:</p>
+            <div class="wrapbtns">${dA.map(x => `<span class="dice-chip">${esc(x)}</span>`).join("")}</div>
+          </div>
+          <div class="card emerald">
+            <div class="fsb"><h3>🎲 ${esc(p2())}'s Showdown Spinner (L${S.lvlB})</h3><button type="button" class="btn sm gold" onclick="rollDice('b')">🎲 Spin 3 Challenges</button></div>
+            <p class="fs8 mu mt1">Build 1 spicy opinion or rule using these 3 showdown chips:</p>
+            <div class="wrapbtns">${dB.map(x => `<span class="dice-chip" style="border-color:var(--em2)">${esc(x)}</span>`).join("")}</div>
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 1: Stage 2A — City Dossier (4 Interactive Cards + Jigsaw) */
+  {
+    z: 1, tag: "STAGE 2A · CITY DOSSIER", query: "airport departure board suitcase travel map", alt: ["travel map passport suitcase", "airport terminal sunset"],
+    cue: "Stage 2 (6–13 min): Inspect all 4 Tokyo vs. NYC Dossier cards (play Dossier D's voicemail BLIND first!), share Jigsaw briefs, and cast your Team Vote!",
+    render(){
+      const openedN = Object.keys(S.artOpen).length;
+      return `
+        <div class="card blue">
+          <div class="k"><span class="kdot"></span>STAGE 2 · THE TOKYO vs. NYC DOSSIER <span class="pill p-sky">Jigsaw Intel Wall · ${openedN}/4 Inspected</span></div>
+          <h2>48 Hours, Two Mega-Cities — Pick Your Champion!</h2>
+          <p class="fs8 mt1">Tap every dossier card to uncover real stats, food prices, and city rules. On <b>Dossier D</b>, hit <b>Play Voicemail</b> first before showing the script!</p>
+        </div>
+
+        <div class="art-grid">${ARTIFACTS.map(a => {
+          const isOpen = !!S.artOpen[a.id];
+          const isVm = a.id === "agent_vm";
+          return `
+            <article class="card ${a.color} art-card ${isOpen?"opened":""}" onclick="openArtifact('${a.id}')">
+              <div class="art-photo">
+                <span style="font-size:2.6rem">${a.emoji}</span>
+                <img data-pq="${esc(a.query)}" data-palt="${esc(a.alt.join("|"))}" alt="${esc(a.title)}" decoding="async">
+                <span class="art-stamp">${esc(a.stamp)}</span>
+                <span class="art-credit"></span>
+              </div>
+              <div class="art-body">
+                <h3>${esc(a.title)}</h3>
+                ${isVm ? `
+                  <div class="wrapbtns" style="margin-top:.2rem" onclick="event.stopPropagation()">
+                    <button type="button" class="btn sm gold" data-spkid="vm_play" onclick="toggleVoicemail()">🔊 Play Voicemail ${wave()}</button>
+                    <button type="button" class="btn sm" onclick="toggleVmTranscript()">${S.vmShow ? "🙈 Hide Text" : "📜 Show Script"}</button>
+                  </div>
+                  ${S.vmShow ? `<p class="fs8 mt1">"${esc(subP(a.text))}"</p>` : `<p class="fs8 mu mt1">🎧 Blind Listening! Catch 2 comparatives (<b>than</b>), 1 superlative (<b>the best</b>), and <b>have to / don't have to</b>!</p>`}`
+                : isOpen ? `<p class="fs8">${esc(a.text)}</p><div class="pill p-gold" style="margin-top:auto">${esc(a.clue)}</div>`
+                : `<p class="fs8 mu">👆 Tap to open city dossier...</p>`}
+              </div>
+            </article>`;
+        }).join("")}</div>
+
+        <div class="row">
+          <div class="card amethyst">
+            <h3>🧩 ${esc(p1())}'s Tokyo Intel Brief</h3>
+            <p class="fs8 mu">Report these 3 facts aloud to ${esc(p2())} and check them off:</p>
+            <div class="stack">${JIGSAW_A.map((t, i) => {
+              const on = S.jigA.includes(i);
+              return `<button type="button" class="btn sm ${on?"hit":""}" onclick="toggleJigsaw('a',${i})">${on?"✓ ":"○ "}${esc(t)}</button>`;
+            }).join("")}</div>
+          </div>
+          <div class="card blue">
+            <h3>🧩 ${esc(p2())}'s NYC Intel Brief</h3>
+            <p class="fs8 mu">Report these 3 facts aloud to ${esc(p1())} and check them off:</p>
+            <div class="stack">${JIGSAW_B.map((t, i) => {
+              const on = S.jigB.includes(i);
+              return `<button type="button" class="btn sm ${on?"hit":""}" onclick="toggleJigsaw('b',${i})">${on?"✓ ":"○ "}${esc(t)}</button>`;
+            }).join("")}</div>
+          </div>
+        </div>
+
+        <div class="card gold">
+          <div class="fsb">
+            <div>
+              <h3>🗳️ First-Impression Vote: Where Are We Flying?</h3>
+              <p class="fs8 mu">Say 1 reason aloud with <i>"I think ___ is better / more exciting than ___!"</i></p>
+            </div>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm ${S.caseVerdict==="tokyo"?"hit":""}" onclick="castCaseVerdict('tokyo')">🗼 Team Tokyo</button>
+              <button type="button" class="btn sm ${S.caseVerdict==="nyc"?"hit":""}" onclick="castCaseVerdict('nyc')">🗽 Team NYC</button>
+            </div>
+          </div>
+          ${S.caseVerdict ? `<div class="fb ok">✓ ${S.caseVerdict==="tokyo" ? "Team Tokyo locked in! Let's prove it with bulletproof grammar inside the Vault!" : "Team NYC locked in! Let's defend the Big Apple inside the Compare & Rules Vault!"}</div>` : ""}
+        </div>`;
+    }
+  },
+
+  /* 2: Stage 2B — Compare & Rules Vault (Inductive Chart + 4 Locks) */
+  {
+    z: 1, tag: "STAGE 2B · COMPARE & RULES VAULT", query: "glowing neon compass map travel adventure", alt: ["compass world map desk", "notebook travel planning"],
+    cue: "Stage 2 (13–16 min): Review the Comparatives/Superlatives chart + have to vs. don't have to, then crack all 4 Vault Locks!",
+    render(){
+      const unlockedN = VAULT_LOCKS.filter(l => S.locks[l.id] === l.ok).length;
+      return `
+        <div class="card amethyst">
+          <div class="k"><span class="kdot"></span>STAGE 2 · COMPARE &amp; RULES VAULT <span class="pill p-em">Class 9 Core Upgrade · ${unlockedN}/4 Unlocked</span></div>
+          <h2>Two Power Tools Win Any Travel Debate!</h2>
+          <div class="cmp-grid">
+            <div class="cmp-cell"><strong>Short (1 syllable / -y)</strong>fast → <b>faster than</b> / <b>the fastest</b><br>big → <b>bigger</b> / <b>the biggest</b><br>busy → <b>busier</b> / <b>the busiest</b></div>
+            <div class="cmp-cell"><strong>Long (2+ syllables)</strong><b>more exciting than</b><br><b>the most exciting</b><br>(more expensive / the most iconic)</div>
+            <div class="cmp-cell"><strong>Irregular VIPs ⭐</strong>good → <b>better</b> → <b>the best</b><br>bad → <b>worse</b> → <b>the worst</b><br>far → <b>farther</b> → <b>the farthest</b></div>
+            <div class="cmp-cell"><strong>Equal / Opposite</strong><b>as fun as</b><br><b>not as cheap as</b><br>(Pure base adj inside as...as!)</div>
+          </div>
+          <div class="box" style="border:2px solid var(--gold2);margin-top:.55rem">
+            <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;font-weight:900;font-size:.94rem">
+              <span class="pill p-rose">🚫 NO "more better" / "more faster"</span>
+              <span class="pill p-sky">✅ ALWAYS "than" (never "that")</span>
+              <span class="pill p-gold">✅ KEEP "the" (the best!)</span>
+              <span class="pill p-em">have to + V1 = REQUIRED</span>
+              <span class="pill p-teal">don't have to + V1 = OPTIONAL (FREE!)</span>
+            </div>
+            <div class="gl c mt1" lang="es">"don't have to" = no tienes que (opcional/gratis), ¡NO significa prohibido! Para prohibido o mal consejo usa "shouldn't" o "mustn't".</div>
+          </div>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm gold" data-spkid="m_ex0" onclick="speakModalEx(0)">🔊 "Tokyo is cleaner than New York." ${wave()}</button>
+            <button type="button" class="btn sm blue" data-spkid="m_ex1" onclick="speakModalEx(1)">🔊 "Central Park is the best free park!" ${wave()}</button>
+            <button type="button" class="btn sm emerald" data-spkid="m_ex2" onclick="speakModalEx(2)">🔊 "You don't have to tip in Japan." ${wave()}</button>
+          </div>
+        </div>
+
+        <div class="vault-grid">${VAULT_LOCKS.map(l => {
+          const pk = S.locks[l.id], ok = pk === l.ok;
+          return `
+            <div class="vault-lock ${ok?"unlocked":""}">
+              <div class="fsb">
+                <h3>${ok ? "🔓" : "🔒"} ${esc(l.title)}</h3>
+                ${ok ? `<span class="pill p-em">OPEN</span>` : ""}
+              </div>
+              <p class="fs8">${esc(l.prompt)}</p>
+              <div class="stack">${l.opts.map((o, oi) =>
+                `<button type="button" class="btn sm ${pk===oi?(oi===l.ok?"hit":"miss"):""}" ${ok?"disabled":""} onclick="toggleLock(${l.id},${oi})">${esc(o)}</button>`
+              ).join("")}</div>
+              ${ok ? `<div class="fb ok fs8">✓ ${esc(l.rule)}</div><div class="gl fs8" lang="es">${esc(l.es)}</div>` : (pk !== undefined ? `<div class="fb bad fs8">Locked! Check: NO double comparatives, use THAN, keep THE, and pure V1!</div>` : "")}
+            </div>`;
+        }).join("")}</div>`;
+    }
+  },
+
+  /* 3: Stage 3A — Head-to-Head Stat Arena (4 Lenses × 3 Matchups) */
+  {
+    z: 2, tag: "STAGE 3A · STAT ARENA", query: "tokyo skyline mount fuji sunset", alt: ["manhattan skyline sunset", "city skyline neon"],
+    cue: "Stage 3 (16–22 min): Compare all 3 Tokyo vs. NYC matchups across the 4 Lenses! Turn Director Blind ON to build sentences from memory!",
+    render(){
+      const sc = CAM_SCENES[S.camScene] || CAM_SCENES[0];
+      const ln = sc.lenses[S.camLens] || sc.lenses[0];
+      const skey = sc.id + "_" + ln.id;
+      const stamped = !!S.camStamped[skey];
+      const hideModel = S.camBlind && !S.camRev;
+      const totalStamps = Object.keys(S.camStamped).length;
+      return `
+        <div class="card blue">
+          <div class="k"><span class="kdot"></span>STAGE 3 · HEAD-TO-HEAD STAT ARENA <span class="pill p-gold">Live Comparison · ${totalStamps}/12 Shots Filmed</span></div>
+          <div class="fsb">
+            <h2>Same Matchup — 4 Power Lenses!</h2>
+            <div class="wrapbtns" style="margin-top:0">
+              ${CAM_SCENES.map((c, ci) => `<button type="button" class="btn sm ${S.camScene===ci?"gold":""}" onclick="setCamScene(${ci})">${c.emoji} Matchup ${ci+1}</button>`).join("")}
+              <button type="button" class="btn sm ${S.camBlind?"rose":"blue"}" onclick="toggleCamBlind()">${S.camBlind ? "🙈 Blind Mode: ON" : "👁️ Blind Mode: OFF"}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cam-stage" style="--cam-col:${ln.col}">
+          <div class="cam-view">
+            <span style="font-size:4.5rem">${sc.emoji}</span>
+            <img data-pq="${esc(sc.query)}" data-palt="${esc(sc.alt.join("|"))}" alt="${esc(sc.title)}" decoding="async">
+            <div class="cam-hud">
+              <div class="fsb">
+                <span class="cam-rec"><span class="cam-dot"></span>${ln.icon} ${esc(ln.name.toUpperCase())} · ${esc(ln.cue)}</span>
+                <span class="pill p-gold">${esc(sc.title)}</span>
+              </div>
+              <div>
+                ${hideModel ? `
+                  <div class="box" style="border:2px dashed ${ln.col};background:rgba(4,7,17,.92)">
+                    <div class="fsb">
+                      <div>
+                        <b style="color:${ln.col}">🎬 ACTION! Say a full sentence using ${esc(ln.name)} (${esc(ln.cue)})!</b>
+                        <div class="fs8 mt1" style="color:var(--sky2)">${S.lvlA === 1 ? `${esc(p1())} (L1) Cue: <b>${esc(ln.hintA)}</b> · ` : ""}${esc(p2())} (L${S.lvlB}): Add a second clause with <i>because / while / so</i>!</div>
+                      </div>
+                      <button type="button" class="btn sm gold" onclick="revealCamModel()">👁️ Reveal Model</button>
+                    </div>
+                  </div>`
+                : `
+                  <div class="box" style="border:2px solid ${ln.col};background:rgba(4,7,17,.92)">
+                    <div style="font:700 clamp(1.02rem,1.78vw,1.28rem)/1.3 Fredoka,sans-serif;color:#fff">"${esc(ln.model)}"</div>
+                    <div class="fs8 mt1" style="color:var(--gold2)">🛡️ ${esc(ln.tip)}</div>
+                    <div class="wrapbtns">
+                      <button type="button" class="btn sm blue" data-spkid="cam_say" onclick="speakCamModel()">🔊 Listen &amp; Shadow ${wave()}</button>
+                      <button type="button" class="btn sm ${stamped?"hit":"emerald"}" onclick="stampCamLens()">${stamped ? "🎬 Filmed ✓" : "🎬 Clapboard: Said It Aloud!"}</button>
+                    </div>
+                  </div>`}
+              </div>
+            </div>
+            <span class="art-credit"></span>
+          </div>
+          <div class="lens-bar">${sc.lenses.map((x, li) => {
+            const st = !!S.camStamped[sc.id + "_" + x.id];
+            return `<button type="button" class="lens-btn ${S.camLens===li?"on":""} ${st?"stamped":""}" style="--cam-col:${x.col}" onclick="setCamLens(${li})"><span>${x.icon} ${esc(x.name)} ${st?"✓":""}</span><span style="font-size:.7rem;opacity:.85">${esc(x.cue)}</span></button>`;
+          }).join("")}</div>
+        </div>
+        <div class="stt-prompt">🗣️ Relay Rule: ${esc(p1())} takes Compare &amp; Equal Check aloud, ${esc(p2())} takes Superlative &amp; Rule/Advice aloud — then SWAP on the next matchup!</div>`;
+    }
+  },
+
+  /* 4: Stage 3B — Sound-Trap Audio Radar (8 Pronunciation Firewalls) */
+  {
+    z: 2, tag: "STAGE 3B · SOUND-TRAP RADAR", query: "neon headphones audio mixer studio", alt: ["music studio headphones", "audio mixing board"],
+    cue: "Stage 3 (22–25 min): Fast 3-minute Audio Radar Sprint! Hit PLAY CLIP, echo the natural rhythm, and smash all 8 sound traps!",
+    render(){
+      const item = DUEL_ITEMS[S.duelIdx] || DUEL_ITEMS[0];
+      const pk = S.duelPick[item.id];
+      const ok = pk === item.ok;
+      const score = DUEL_ITEMS.filter(d => S.duelPick[d.id] === d.ok).length;
+      const doneN = Object.keys(S.duelPick).length;
+      return `
+        <div class="card blue">
+          <div class="k"><span class="kdot"></span>STAGE 3 · SOUND-TRAP SPEED DUEL <span class="pill p-sky">Audio Radar · ${score}/${DUEL_ITEMS.length} Clean Hits</span></div>
+          <div class="fsb">
+            <h2>Beat the 8 Travel Pronunciation Firewalls!</h2>
+            <div class="wrapbtns" style="margin-top:0">
+              ${DUEL_ITEMS.map((d, di) => {
+                const st = S.duelPick[d.id];
+                const cls = S.duelIdx === di ? "gold" : (st === d.ok ? "hit" : (st !== undefined ? "miss" : ""));
+                return `<button type="button" class="btn sm ${cls}" onclick="S.duelIdx=${di};renderSlide(4)">#${di+1}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="radar-box">
+          <span class="pill p-am">ROUND ${S.duelIdx + 1} OF ${DUEL_ITEMS.length} · ${esc(item.tag)}</span>
+          <h3 class="mt1" style="font-size:1.3rem">Focus Sound: <span style="color:var(--gold2)">${esc(item.focus)}</span></h3>
+          <div>
+            <button type="button" class="radar-btn" data-spkid="duel_p" onclick="playDuelClip(${S.duelIdx})">
+              <span style="font-size:1.75rem">🔊</span>
+              <span>PLAY CLIP</span>
+              ${wave()}
+            </button>
+          </div>
+          <p class="fs8 mu">Listen first, echo aloud together, then smash the exact sound rule below!</p>
+          <div class="op" style="max-width:44rem;margin:.7rem auto 0">${item.opts.map((o, oi) =>
+            `<button type="button" class="btn ${pk===oi?(oi===item.ok?"hit":"miss"):""}" ${pk!==undefined?"disabled":""} onclick="pickDuelOpt(${S.duelIdx},${oi})">${esc(o)}</button>`
+          ).join("")}</div>
+          ${pk !== undefined ? `
+            <div class="box mt1" style="max-width:44rem;margin:.7rem auto 0;border:1.5px solid ${ok?"var(--em2)":"var(--rose)"}">
+              <div class="fb ${ok?"ok":"bad"}" style="margin-top:0">${ok ? "🎯 CLEAN RADAR HIT!" : "⚡ CLOSE!"} Sentence: <i>"${esc(item.say)}"</i></div>
+              <p class="fs8 mt1">${esc(item.why)}</p>
+              <div class="wrapbtns" style="justify-content:center">
+                ${S.duelIdx < DUEL_ITEMS.length - 1 ? `<button type="button" class="btn sm gold" onclick="nextDuel()">Next Sound Trap ▶</button>` : `<button type="button" class="btn sm emerald" onclick="go(1)">Enter Travel Courtroom ▶</button>`}
+              </div>
+            </div>` : ""}
+        </div>
+        ${doneN === DUEL_ITEMS.length ? `<div class="card emerald c"><b>🎉 RADAR COMPLETE: ${score} / ${DUEL_ITEMS.length}!</b> <button type="button" class="btn sm blue" style="margin-left:.6rem" onclick="resetDuel()">🔄 Replay Duel</button></div>` : ""}`;
+    }
+  },
+
+  /* 5: Stage 4 — Travel Courtroom & Coin Auction */
+  {
+    z: 3, tag: "STAGE 4 · TRAVEL COURTROOM", query: "judge gavel wooden courtroom golden", alt: ["wooden gavel law books", "gold coins stack desk"],
+    cue: "Stage 4 (25–34 min): Bet your Challenge Coins (50 / 150 / 300), vote GUILTY or INNOCENT on each Travel Exhibit, say clean fixes aloud, and slam the gavel!",
+    render(){
+      const c = COURT_CASES[S.courtIdx] || COURT_CASES[0];
+      const done = !!S.courtDone[c.id];
+      const clued = !!S.courtClue[c.id];
+      const canSlam = !done && S.courtBetA && S.courtBetB && S.courtVoteA && S.courtVoteB;
+      const doneN = Object.keys(S.courtDone).length;
+      const lastRes = S.courtHist.find(h => h.id === c.id);
+      return `
+        <div class="card gold">
+          <div class="k"><span class="kdot"></span>STAGE 4 · TRAVEL COURTROOM &amp; COIN AUCTION <span class="pill p-gold">Confidence Betting · ${doneN}/${COURT_CASES.length} Cases Closed</span></div>
+          <div class="fsb">
+            <h2>Guilty or Innocent? Bet Your Challenge Coins!</h2>
+            <div class="wrapbtns" style="margin-top:0">
+              ${COURT_CASES.map((cs, ci) => `<button type="button" class="btn sm ${S.courtIdx===ci?"amethyst":(S.courtDone[cs.id]?"hit":"")}" onclick="setCourtCase(${ci})">#${ci+1}</button>`).join("")}
+            </div>
+          </div>
+          <div class="bank-bar">
+            <div class="bank-card"><div><span class="pill sp-a">${esc(p1())}'s Bank</span></div><div class="coin-val">🪙 ${S.coinsA}</div></div>
+            <div class="bank-card b"><div><span class="pill sp-b">${esc(p2())}'s Bank</span></div><div class="coin-val">🪙 ${S.coinsB}</div></div>
+          </div>
+        </div>
+
+        <div class="exhibit-box">
+          <div class="fsb">
+            <span class="pill p-gold">${esc(c.label)}</span>
+            ${clued ? `<span class="pill assist-pill">Judge's Clue Used (½ Payout · Assisted)</span>` : `<span class="pill p-em">Full Payout · Unassisted</span>`}
+          </div>
+          <div class="exhibit-quote">"${esc(c.quote)}"</div>
+          <p class="fs8 mu">Watch carefully! 4 exhibits are <b>GUILTY</b> (grammar bug) and 2 are <b>100% INNOCENT</b>! Say your fix aloud before slamming the gavel!</p>
+          ${clued ? `<div class="box" style="border:1.5px dashed var(--gold2);color:#fde68a">👨‍⚖️ <b>Judge's Clue:</b> ${esc(c.clue)}</div>` : ""}
+        </div>
+
+        <div class="row">
+          <div class="card amethyst">
+            <h3>⚖️ ${esc(p1())}'s Bet &amp; Verdict</h3>
+            <div class="fs8 mu mt1">1. Bet Confidence:</div>
+            <div class="wrapbtns">${[[50,"🪙 50 (Guess)"],[150,"🪙 150 (Sure)"],[300,"🪙 300 (100%!)"]].map(b =>
+              `<button type="button" class="btn sm ${S.courtBetA===b[0]?"gold":""}" ${done?"disabled":""} onclick="setCourtBet('a',${b[0]})">${b[1]}</button>`
+            ).join("")}</div>
+            <div class="fs8 mu mt1">2. Vote:</div>
+            <div class="wrapbtns">
+              <button type="button" class="btn sm ${S.courtVoteA==="guilty"?"rose":""}" ${done?"disabled":""} onclick="setCourtVote('a','guilty')">⚖️ GUILTY (Bug!)</button>
+              <button type="button" class="btn sm ${S.courtVoteA==="innocent"?"emerald":""}" ${done?"disabled":""} onclick="setCourtVote('a','innocent')">✅ INNOCENT (Clean!)</button>
+            </div>
+          </div>
+
+          <div class="card blue">
+            <h3>⚖️ ${esc(p2())}'s Bet &amp; Verdict</h3>
+            <div class="fs8 mu mt1">1. Bet Confidence:</div>
+            <div class="wrapbtns">${[[50,"🪙 50 (Guess)"],[150,"🪙 150 (Sure)"],[300,"🪙 300 (100%!)"]].map(b =>
+              `<button type="button" class="btn sm ${S.courtBetB===b[0]?"gold":""}" ${done?"disabled":""} onclick="setCourtBet('b',${b[0]})">${b[1]}</button>`
+            ).join("")}</div>
+            <div class="fs8 mu mt1">2. Vote:</div>
+            <div class="wrapbtns">
+              <button type="button" class="btn sm ${S.courtVoteB==="guilty"?"rose":""}" ${done?"disabled":""} onclick="setCourtVote('b','guilty')">⚖️ GUILTY (Bug!)</button>
+              <button type="button" class="btn sm ${S.courtVoteB==="innocent"?"emerald":""}" ${done?"disabled":""} onclick="setCourtVote('b','innocent')">✅ INNOCENT (Clean!)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="op">
+          <button type="button" class="btn gold" ${canSlam?"":"disabled"} onclick="slamGavel()">🔨 Slam Gavel &amp; Reveal Verdict!</button>
+          ${!done && !clued ? `<button type="button" class="btn" onclick="useJudgeClue()">👨‍⚖️ Ask Judge for Clue (½ Coins)</button>` : ""}
+          ${done && S.courtIdx < COURT_CASES.length - 1 ? `<button type="button" class="btn emerald" onclick="setCourtCase(${S.courtIdx + 1})">Next Exhibit ▶</button>` : ""}
+        </div>
+
+        ${done && lastRes ? `
+          <div class="card ${c.verdict==="innocent"?"emerald":"rose"}">
+            <div class="fsb">
+              <h3>🔨 VERDICT: ${c.verdict.toUpperCase()}!</h3>
+              <button type="button" class="btn sm blue" data-spkid="cfix" onclick="speakCourtFix()">🔊 Hear Clean Sentence ${wave()}</button>
+            </div>
+            <p class="mt1" style="font-weight:900;color:#fff">Clean Model: "${esc(c.fix)}"</p>
+            <p class="fs8 mt1">${esc(c.why)}</p>
+            <div class="box fs8">
+              <b>Payouts:</b> ${esc(p1())} (${lastRes.okA ? "+" : "-"}${lastRes.deltaA} coins · <span class="pill ${lastRes.calA.cls}">${esc(lastRes.calA.label)}</span>) &nbsp;|&nbsp;
+              ${esc(p2())} (${lastRes.okB ? "+" : "-"}${lastRes.deltaB} coins · <span class="pill ${lastRes.calB.cls}">${esc(lastRes.calB.label)}</span>)
+            </div>
+          </div>` : ""}`;
+    }
+  },
+
+  /* 6: Stage 5 — Asymmetric 48-Hour Crisis & Direction HQ */
+  {
+    z: 4, tag: "STAGE 5 · 48-HOUR HQ", query: "friends reading city travel map subway", alt: ["tourists reading city map", "subway station map sign"],
+    cue: "Stage 5 (34–44 min): Asymmetric negotiation! {P1} & {P2} hold different private intel to solve Budget, Directions, and Rainy Day twists! ({TEACHER} stays silent & logs DEC!)",
+    render(){
+      const tw = CRISIS_TWISTS[S.twistIdx] || CRISIS_TWISTS[0];
+      const rem = cTimerRem(), pct = Math.min(100, (rem / 150) * 100);
+      return `
+        <div class="card amethyst">
+          <div class="k"><span class="kdot"></span>STAGE 5 · 48-HOUR CRISIS &amp; DIRECTION HQ <span class="pill p-em">Cooperative Negotiation · ≥80% STT</span></div>
+          <div class="fsb">
+            <h2>Solve 3 Live Travel Twists Together!</h2>
+            <div class="wrapbtns" style="margin-top:0">
+              ${CRISIS_TWISTS.map((t, ti) => `<button type="button" class="btn sm ${S.twistIdx===ti?"rose":""}" onclick="setTwist(${ti})">${t.emoji} Twist ${ti+1}</button>`).join("")}
+              <button type="button" class="btn sm ${S.crisisView==="split"?"gold":""}" onclick="setCrisisView('split')">Split View</button>
+              <button type="button" class="btn sm ${S.crisisView==="a"?"amethyst":""}" onclick="setCrisisView('a')">${esc(p1())} Only</button>
+              <button type="button" class="btn sm ${S.crisisView==="b"?"blue":""}" onclick="setCrisisView('b')">${esc(p2())} Only</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="siren-banner">
+          <div class="fsb">
+            <div style="flex:1;min-width:15rem">
+              <div class="k" style="color:#fecdd3">${tw.emoji} ${esc(tw.code)}</div>
+              <h3 style="font-size:1.15rem">"${esc(tw.alert)}"</h3>
+              <div class="wrapbtns">
+                <button type="button" class="btn sm gold" data-spkid="tw_s" onclick="speakTwistAlert()">🔊 Play Alert ${wave()}</button>
+                <button type="button" class="btn sm emerald" onclick="toggleCrisisTimer()">${S.cTimerRun ? "⏸️ Pause" : "▶️ Start 2:30 Clock"}</button>
+                <button type="button" class="btn sm" onclick="resetCrisisTimer()">↺ Reset</button>
+              </div>
+            </div>
+            <div class="ring" id="cRing" style="background:conic-gradient(var(--rose) ${pct*3.6}deg,rgba(255,255,255,.15) 0)"><span id="cClock">${fmtT(rem)}</span></div>
+          </div>
+        </div>
+
+        <div class="row">
+          ${S.crisisView !== "b" ? `
+            <div class="card amethyst">
+              <div class="fsb">
+                <h3>🗼 ${esc(p1())}'s Private Intel</h3>
+                <button type="button" class="btn sm" onclick="toggleCrisisShield('a')">${S.hideA ? "👁️ Show" : "🙈 Shield"}</button>
+              </div>
+              ${S.hideA ? `<div class="crisis-shield mt1">🔒 ${esc(p1())}'S PRIVATE PANEL<br><span class="fs8" style="color:#e2e8f0">Only ${esc(p1())} peeks!</span></div>` : `
+                <div class="stack fs8">
+                  ${tw.intelA.map(it => `<div class="box"><b>${esc(it.k)}:</b> ${it.v}</div>`).join("")}
+                  <div class="box" style="border:1.5px solid var(--am2)"><b>🎯 ${esc(p1())}'s Mission Now:</b> ${esc(subP(tw.goalA))}</div>
+                </div>`}
+            </div>` : ""}
+
+          ${S.crisisView !== "a" ? `
+            <div class="card blue">
+              <div class="fsb">
+                <h3>🗽 ${esc(p2())}'s Private Intel</h3>
+                <button type="button" class="btn sm" onclick="toggleCrisisShield('b')">${S.hideB ? "👁️ Show" : "🙈 Shield"}</button>
+              </div>
+              ${S.hideB ? `<div class="crisis-shield mt1">🔒 ${esc(p2())}'S PRIVATE PANEL<br><span class="fs8" style="color:#e2e8f0">Only ${esc(p2())} peeks!</span></div>` : `
+                <div class="stack fs8">
+                  ${tw.intelB.map(it => `<div class="box"><b>${esc(it.k)}:</b> ${it.v}</div>`).join("")}
+                  <div class="box" style="border:1.5px solid var(--sky)"><b>🎯 ${esc(p2())}'s Mission Now:</b> ${esc(subP(tw.goalB))}</div>
+                </div>`}
+            </div>` : ""}
+        </div>
+
+        <div class="card emerald">
+          <div class="fsb">
+            <h3>✅ Live Showdown Checklist (Tap as You Negotiate Aloud!)</h3>
+            <span class="mu fs8">${esc(TEACHER)} listens silently &amp; logs DEC notes</span>
+          </div>
+          <div class="wrapbtns">${tw.checks.map((ch, ci) => {
+            const k = tw.id + "_" + ci, on = !!S.twistChk[k];
+            return `<button type="button" class="btn sm ${on?"hit":""}" onclick="toggleTwistCheck(${tw.id},${ci})">${on?"✓ ":"○ "}${esc(ch)}</button>`;
+          }).join("")}</div>
+        </div>`;
+    }
+  },
+
+  /* 7: Stage 6 — 4-Panel 48-Hour Showdown Pitch -> 90s Curtain-Up Pitch */
+  {
+    z: 5, tag: "STAGE 6 · 4-PANEL SHOWDOWN", query: "travel journal polaroid photos passport map", alt: ["travel diary map coffee", "microphone stage spotlight"],
+    cue: "Stage 6 (44–53 min): Co-build ONE 4-Panel Travel Pitch ({P1} = Panels 1–2; {P2} = Panels 3–4), light 3+ Grammar Badges, then hit Curtain Up for your 90s Judge Pitch!",
+    render(){
+      const badges = evalPitchBadges();
+      const litCount = badges.filter(b => b.on).length;
+      const rem = pTimerRem(), pct = Math.min(100, (rem / 90) * 100);
+      const spQ = SPONSOR_QS[S.sponsorQ % SPONSOR_QS.length];
+      return `
+        <div class="card gold">
+          <div class="k"><span class="kdot"></span>STAGE 6 · 4-PANEL 48-HOUR SHOWDOWN PITCH <span class="pill p-em">Co-Authored Production · ${litCount}/5 Grammar Badges</span></div>
+          <div class="fsb">
+            <h2>Pitch Your Winning 48-Hour Trip to Judge ${esc(TEACHER)}!</h2>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm ${S.pitchCurtain?"rose":"amethyst"}" onclick="toggleCurtain()">${S.pitchCurtain ? "👁️ Open Drafts (Edit)" : "🎬 Curtain Up! (T8 Zeroed-Context Pitch)"}</button>
+            </div>
+          </div>
+          <div class="wrapbtns" id="pitchBadgeRow">${badges.map(b => `<span class="gbadge ${b.on?"on":""}">${b.on?"✓ ":""}${esc(b.label)}</span>`).join("")}</div>
+        </div>
+
+        ${S.pitchCurtain ? `
+          <div class="card amethyst">
+            <div class="fsb">
+              <div style="flex:1;min-width:15rem">
+                <span class="pill p-gold">🎬 T8 ZEROED-CONTEXT LIVE PITCH (DRAFTS HIDDEN!)</span>
+                <h2 class="mt1">90-Second Travel Showdown Pitch!</h2>
+                <p class="fs8 mt1"><b>${esc(p1())}</b> pitches Panels 1 &amp; 2 (Comparison + #1 Superlative) → <b>${esc(p2())}</b> pitches Panels 3 &amp; 4 (Rules/Directions + Plan B) &amp; answers the Judge!</p>
+                <div class="wrapbtns">
+                  <button type="button" class="btn sm emerald" onclick="togglePitchTimer()">${S.pTimerRun ? "⏸️ Pause" : "▶️ Start 90s Pitch"}</button>
+                  <button type="button" class="btn sm" onclick="resetPitchTimer()">↺ Reset</button>
+                </div>
+              </div>
+              <div class="ring" id="pRing" style="background:conic-gradient(var(--gold2) ${pct*3.6}deg,rgba(255,255,255,.15) 0)"><span id="pClock">${fmtT(rem)}</span></div>
+            </div>
+            <div class="pitch-grid mt1">${PITCH_PANELS.map(p => `
+              <div class="box c" style="border:2px solid ${p.who==="a"?"var(--am2)":"var(--sky)"}">
+                <div style="font-size:2rem">${p.emoji}</div>
+                <div class="pill ${p.who==="a"?"sp-a":"sp-b"} mt1">${esc(p.who==="a"?p1():p2())}</div>
+                <h3 class="mt1">${esc(p.title)}</h3>
+                <div class="fs8 mu">${esc(p.num)}</div>
+              </div>`).join("")}</div>
+            <div class="box mt1" style="border:2px dashed var(--gold2)">
+              <div class="fsb">
+                <div><b style="color:var(--gold2)">💼 Travel Judge Question (${esc(p2())} Leads Reply):</b><div class="mt1" style="font-weight:800">"${esc(spQ)}"</div></div>
+                <div class="wrapbtns" style="margin-top:0">
+                  <button type="button" class="btn sm blue" data-spkid="spq_s" onclick="speakSponsorQ()">🔊 Ask ${wave()}</button>
+                  <button type="button" class="btn sm gold" onclick="pickSponsorQ(${(S.sponsorQ+1)%SPONSOR_QS.length})">Next Q ▶</button>
+                </div>
+              </div>
+            </div>
+          </div>`
+        : `
+          <div class="pitch-grid">${PITCH_PANELS.map((p, i) => `
+            <div class="pitch-panel" style="border-color:${p.who==="a"?"rgba(192,132,252,.55)":"rgba(56,189,248,.55)"}">
+              <div class="pitch-thumb">
+                <span style="font-size:2.3rem">${p.emoji}</span>
+                <img data-pq="${esc(p.query)}" data-palt="${esc(p.alt.join("|"))}" alt="${esc(p.title)}" decoding="async">
+                <span class="pitch-num">${esc(p.num)}</span>
+                <span class="art-credit"></span>
+              </div>
+              <div class="pitch-body">
+                <div class="fsb"><h3>${esc(p.title)}</h3><span class="pill ${p.who==="a"?"sp-a":"sp-b"}">${esc(p.who==="a"?p1():p2())}</span></div>
+                <p class="fs8 mu">${esc(subP(p.cue))}</p>
+                <textarea class="ta" style="min-height:5rem" placeholder="Write ${esc(p.title)}..." oninput="updatePitchText(${i},this.value)">${esc(S.pitchText[i])}</textarea>
+              </div>
+            </div>`).join("")}</div>
+          <div class="wrapbtns">
+            <button type="button" class="btn emerald" onclick="approvePitch()">⭐ Verify Pitch (+80 XP) &amp; Launch Curtain!</button>
+          </div>
+          <div class="fb" id="fb-pitch">${S.pitchApproved ? "🌟 Pitch Approved! Tap Curtain Up to deliver your 90-second pitch from memory!" : ""}</div>`}`;
+    }
+  },
+
+  /* 8: Stage 7 — Buzz-the-Teacher Reverse Boss + Class 10 Vote + Fresh Mission */
+  {
+    z: 6, tag: "STAGE 7 · BUZZ & MISSION", query: "gold medal fireworks celebration stage", alt: ["gold trophy fireworks", "celebration sparklers"],
+    cue: "Stage 7 (53–60 min): Slam BUZZ to catch {TEACHER}'s 4 planted mistakes, celebrate 2 Stars, vote on Class 10, and claim your Class 9 Certificate!",
+    render(){
+      const caughtUnassisted = REV_TRAPS.filter(t => S.revDone[t.id] === "caught" && !S.revAssisted[t.id]).length;
+      const doneN = REV_TRAPS.filter(t => !!S.revDone[t.id]).length;
+      const accPct = doneN === REV_TRAPS.length ? Math.round((caughtUnassisted / REV_TRAPS.length) * 100) : null;
+      const cal = classifyCal(S.revConf, accPct);
+
+      return `
+        <div class="card rose">
+          <div class="k"><span class="kdot"></span>STAGE 7 · "BUZZ THE TEACHER!" REVERSE BOSS <span class="pill p-gold">Protégé Effect · ${doneN}/${REV_TRAPS.length} Caught</span></div>
+          <div class="fsb">
+            <h2>Stop ${esc(TEACHER)} &amp; Teach the Travel Rule!</h2>
+            <button type="button" class="btn sm blue" onclick="importNotesToRev()">📋 Pull Live DEC from Teacher Notes</button>
+          </div>
+          <p class="fs8 mt1">${esc(TEACHER)} is recapping your Tokyo vs. NYC trip — with sneaky mistakes from Classes 5–9! Listen closely, slam <b>BUZZ!</b>, fix the sentence aloud, and teach <b>why</b>!</p>
+
+          <div class="conf-bar">
+            <strong class="fs8" style="color:var(--gold2)">Pre-Challenge Team Confidence:</strong>
+            ${[[25,"25% Nervous"],[60,"60% Ready"],[90,"90% Eagle-Eyed!"]].map(c =>
+              `<button type="button" class="btn sm ${S.revConf===c[0]?"amethyst":""}" onclick="setRevConf(${c[0]})">${c[1]}</button>`
+            ).join("")}
+          </div>
+
+          <div class="bluff-grid">${REV_TRAPS.map((t, i) => {
+            const buzzed = !!S.revBuzzed[t.id];
+            const done = !!S.revDone[t.id];
+            const ast = !!S.revAssisted[t.id];
+            return `
+              <div class="rev-card ${done?"caught":""}">
+                <div class="fsb">
+                  <span class="pill p-sky">#${i+1} · ${esc(t.area)}</span>
+                  ${ast ? `<span class="pill assist-pill">Assisted</span>` : (done ? `<span class="pill p-em">Unassisted ✓</span>` : "")}
+                </div>
+                <div class="wrapbtns" style="margin-top:.1rem">
+                  <button type="button" class="btn sm blue" data-spkid="rv_${i}" onclick="speakRevLine(${i})">🔊 Hear ${esc(TEACHER)} ${wave()}</button>
+                  ${!buzzed && !done ? `<button type="button" class="buzz-btn" onclick="slamBuzzer('${t.id}')">🚨 BUZZ!</button>` : ""}
+                </div>
+                ${buzzed || done ? `
+                  <div class="box fs8">
+                    <div style="color:#fecdd3"><b>Teacher said:</b> "${esc(t.say)}"</div>
+                    ${done ? `<div style="color:var(--em2);margin-top:.35rem"><b>✓ Clean Fix:</b> "${esc(t.fix)}"</div><div style="color:#fde68a;margin-top:.25rem">💡 <b>Rule:</b> ${esc(t.rule)}</div>`
+                      : `<div class="wrapbtns"><button type="button" class="btn sm emerald" onclick="markRevTaught('${t.id}')">✓ We Fixed &amp; Taught It!</button><button type="button" class="btn sm" onclick="revealRevAssisted('${t.id}')">🔓 Reveal Rule (Assisted)</button></div>`}
+                  </div>` : `<div class="fs8 mu">🎧 Listen first — slam BUZZ when you hear the error!</div>`}
+              </div>`;
+          }).join("")}</div>
+
+          ${S.revCustom.some(c => c.say.trim()) ? `
+            <div class="box mt1" style="border:1.5px solid var(--gold2)">
+              <b style="color:var(--gold2)">⬆️ Live Class 9 DEC Bonus (From Today's Showdown):</b>
+              ${S.revCustom.map((c, ci) => c.say.trim() ? `
+                <div class="wrapbtns">
+                  <span class="fs8" style="flex:1"><b>Upgrade ${ci+1}:</b> "${esc(c.say)}"</span>
+                  <input type="text" class="spell-input" style="flex:1;min-width:10rem" value="${esc(c.fix)}" placeholder="Type clean upgrade..." oninput="S.revCustom[${ci}].fix=this.value;save()">
+                  <button type="button" class="btn sm ${c.done?"hit":"gold"}" onclick="S.revCustom[${ci}].done=!S.revCustom[${ci}].done;chime('done');renderSlide(8)">${c.done?"✓ Fixed":"Fix"}</button>
+                </div>` : "").join("")}
+            </div>` : ""}
+
+          ${doneN === REV_TRAPS.length ? `
+            <div class="box fsb mt1" style="border:1.5px solid var(--em2)">
+              <span><b>Reverse Boss Calibration:</b> Confidence <b>${S.revConf !== null ? S.revConf + "%" : "—"}</b> · Unassisted Catches: <b>${caughtUnassisted}/${REV_TRAPS.length} (${accPct}%)</b></span>
+              <span class="pill ${cal.cls}">${esc(cal.label)}</span>
+            </div>` : ""}
+        </div>
+
+        <div class="card emerald">
+          <h3>★ Today's 2 Star Sentences (From ${esc(p1())} &amp; ${esc(p2())})</h3>
+          <div class="row mt1">
+            ${[0, 1].map(i => `
+              <div style="display:flex;gap:.35rem">
+                <input type="text" class="spell-input" value="${esc(S.stars[i])}" placeholder="${esc(i===0?p1():p2())}'s Star Sentence today..." oninput="S.stars[${i}]=this.value;save()">
+                <button type="button" class="btn sm gold" data-spkid="st_${i}" onclick="speakStar(${i})">🔊 ${wave()}</button>
+              </div>`).join("")}
+          </div>
+        </div>
+
+        <div class="row">
+          ${[{ k:"a", nm:p1(), cls:"amethyst", rt:S.rateA, can:S.canA, c10:S.c10VoteA },
+             { k:"b", nm:p2(), cls:"blue", rt:S.rateB, can:S.canB, c10:S.c10VoteB }].map(st => `
+            <div class="card ${st.cls}">
+              <h3>🎓 ${esc(st.nm)} (L${lvl(st.k)}) Check-Out &amp; Class 10 Vote</h3>
+              <div class="wrapbtns"><span class="fs8 mu">How did Class 9 feel?</span>${[1,2,3,4,5].map(n => `<button type="button" class="btn sm ${st.rt===n?"gold":""}" onclick="setRate('${st.k}',${n})">${n}</button>`).join("")}</div>
+              <div class="wrapbtns">${CANDOS.map((c, ci) => `<button type="button" class="btn sm ${st.can.includes(ci)?"hit":""}" style="font-size:.76rem" onclick="toggleCan('${st.k}',${ci})">${st.can.includes(ci)?"✓ ":""}${esc(c)}</button>`).join("")}</div>
+              <div class="fs8 mt1" style="color:var(--gold2);font-weight:900">🗳️ Vote for Class 10's Next Adventure:</div>
+              <div class="stack">${C10_CHOICES.map(op => `<button type="button" class="btn sm ${st.c10===op.id?"gold":""}" onclick="voteC10('${st.k}','${op.id}')"><span><b>${esc(op.title)}</b> — ${esc(op.desc)}</span></button>`).join("")}</div>
+            </div>`).join("")}
+        </div>
+
+        <div class="card blue">
+          <div class="fsb">
+            <h3>📋 Fresh Independent Home Mission (Before Class 10)</h3>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm gold" onclick="copyMission()">${S.hwCopied ? "✓ Copied!" : "📋 Copy Mission"}</button>
+              ${navigator.share ? `<button type="button" class="btn sm emerald" onclick="shareMission()">📤 Share</button>` : ""}
+              <button type="button" class="btn sm amethyst" onclick="claimCert()">🏆 Class 9 Certificate</button>
+            </div>
+          </div>
+          <div class="box fs8" style="line-height:1.65">
+            <b>Delivery:</b> ${esc(S.deliverTo)}<br><br>
+            <b>📸 ${esc(p1())} (Track A · "Best vs. Better" Photo Battle + Directions):</b><br>
+            &bull; Snap or pick <b>2 favorite foods/places</b> at home and write 3 sentences: 1 comparative (<i>___ is better / cheaper than ___</i>), 1 superlative (<i>the best / the tastiest</i>), and 1 <i>as ... as</i>.<br>
+            &bull; Send a <b>40-sec voice note</b> giving directions from your front door to the nearest park or store (<i>Go straight past..., turn left at...</i>)!<br><br>
+            <b>🎙️ ${esc(p2())} (Track B · "48-Hour City Guide" Voice Memo):</b><br>
+            &bull; Record a <b>60-sec voice memo</b> pitching your hometown OR your dream city to ${esc(TEACHER)}!<br>
+            &bull; Include: (1) 2 comparisons (<i>more ... than / isn't as ... as</i>), (2) 1 <i>have to</i> + 1 <i>don't have to</i> rule, and (3) 1 rainy Plan B (<i>If it rains, we'll... / you should...</i>)!
+          </div>
+          ${S.hwFail ? `<div class="box fs8" style="user-select:text;white-space:pre-line">${esc(missionTxt())}</div>` : ""}
+        </div>`;
+    }
+  }
+];
+
+/* ================= BUILD DECK & RENDER ================= */
+const deck = document.getElementById("deck");
+const slideEls = SLIDES.map((s, i) => {
+  const sec = document.createElement("section");
+  sec.className = "sd";
+  sec.id = "s" + i;
+  sec.setAttribute("aria-label", s.tag);
+  deck.appendChild(sec);
+  return sec;
+});
+
+function cueSub(txt){
+  return subP(txt).replace(/\{TEACHER\}/g, TEACHER);
+}
+
+function renderSlide(idx){
+  idx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  if(S.slide !== idx){
+    if(S.cTimerRun) stopCrisisTimer();
+    if(S.pTimerRun) stopPitchTimer();
+  }
+  S.slide = idx;
+  const s = SLIDES[idx], el = slideEls[idx];
+  el.innerHTML = `<div class="body">${s.render()}</div>`;
+  const first = el.querySelector(".body > .card");
+  if(first && s.query){
+    first.classList.add("has-hero");
+    const fig = document.createElement("figure");
+    fig.className = "ph";
+    fig.onclick = () => openHeroLightbox(idx);
+    fig.innerHTML = `<span class="badge-tag">${esc(s.tag)}</span><img id="hero-img-${idx}" alt="${esc(s.tag)}" decoding="async"><figcaption class="cap" id="hero-cap-${idx}">Loading…</figcaption>`;
+    first.appendChild(fig);
+  }
+  slideEls.forEach((sl, i) => sl.classList.toggle("on", i === idx));
+  document.getElementById("cueText").textContent = cueSub(s.cue);
+  updateHUD();
+  loadHeroPhoto(idx);
+  hydrateSlidePhotos(idx);
+  if(idx === 6 && S.cTimerRun && !cTimerId) cTimerId = setInterval(tickCrisisTimer, 300);
+  if(idx === 7 && S.pTimerRun && !pTimerId) pTimerId = setInterval(tickPitchTimer, 300);
+  save();
+}
+
+function go(d){
+  if(!document.getElementById("ov").hidden || !document.getElementById("lb").hidden) return;
+  const n = Math.max(0, Math.min(SLIDES.length - 1, S.slide + d));
+  if(n === S.slide) return;
+  if(audioOK) try{ window.speechSynthesis.cancel(); }catch(e){}
+  clrSpk();
+  renderSlide(n);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ================= INTERACTIVE HANDLERS ================= */
+/* Stage 1 */
+window.speakWelcome = () => speak(`Welcome to Class 9, ${p1()} and ${p2()}! Today is the Ultimate Travel Showdown: 48 hours in Tokyo versus New York City!`, "wlc");
+window.setDelayDays = v => { S.delayDays = Math.max(0, Math.min(60, parseInt(v, 10) || 0)); save(); };
+window.speakTeacherBluff = i => { if(TEACHER_BLUFFS[i]) speak(TEACHER_BLUFFS[i].text, "tb_" + i); };
+window.askBluffQ = i => {
+  if(!S.bluffQLog.includes(i)) S.bluffQLog.push(i);
+  awardXp("bluff_q_" + i, 10);
+  speak(BLUFF_QS[i], "bq_" + i);
+  renderSlide(0);
+};
+window.voteTeacherBluff = i => { if(!S.bluffRev){ S.bluffPick = i; chime("good"); renderSlide(0); } };
+window.setBluffConf = p => { if(!S.bluffRev){ S.bluffConf = p; chime("good"); renderSlide(0); } };
+window.revealTeacherBluff = () => {
+  if(S.bluffRev || S.bluffPick === null || S.bluffConf === null) return;
+  S.bluffRev = true;
+  if(S.bluffPick === 1){ awardXp("bluff_hit", 40); chime("done"); FX.confetti(30); }
+  else chime("err");
+  renderSlide(0);
+};
+window.rollDice = w => {
+  if(w === "a") S.diceA = (S.diceA + 1) % DICE_A.length;
+  else S.diceB = (S.diceB + 1) % DICE_B.length;
+  awardXp("dice_" + w, 20);
+  chime("good"); renderSlide(0);
+};
+
+/* Stage 2A */
+window.openArtifact = id => {
+  S.artOpen[id] = 1;
+  awardXp("art_" + id, 15);
+  chime("good"); renderSlide(1);
+};
+window.toggleVoicemail = () => {
+  S.artOpen["agent_vm"] = 1; awardXp("art_agent_vm", 20);
+  speak(ARTIFACTS[3].text, "vm_play");
+  updateHUD(); save();
+};
+window.toggleVmTranscript = () => { S.vmShow = !S.vmShow; S.artOpen["agent_vm"] = 1; renderSlide(1); };
+window.toggleJigsaw = (w, i) => {
+  const arr = w === "a" ? S.jigA : S.jigB, pos = arr.indexOf(i);
+  if(pos >= 0) arr.splice(pos, 1); else { arr.push(i); awardXp(`jig_${w}_${i}`, 12); }
+  chime("good"); renderSlide(1);
+};
+window.castCaseVerdict = v => {
+  S.caseVerdict = v;
+  awardXp("case_vote", 25);
+  chime("done"); FX.confetti(24);
+  renderSlide(1);
+};
+
+/* Stage 2B: Vault */
+window.speakModalEx = i => {
+  const ex = ["Tokyo is cleaner than New York.", "Central Park is the best free park!", "You don't have to tip in Japan."];
+  speak(ex[i], "m_ex" + i);
+};
+window.toggleLock = (lid, oi) => {
+  const l = VAULT_LOCKS.find(x => x.id === lid); if(!l || S.locks[lid] === l.ok) return;
+  S.locks[lid] = oi;
+  if(oi === l.ok){ awardXp("lock_" + lid, 30); chime("done"); if(VAULT_LOCKS.every(x => S.locks[x.id] === x.ok)) FX.confetti(32); }
+  else chime("err");
+  renderSlide(2);
+};
+
+/* Stage 3A: Stat Arena */
+window.setCamScene = i => { S.camScene = i; S.camLens = 0; S.camRev = false; chime("good"); renderSlide(3); };
+window.setCamLens = i => { S.camLens = i; S.camRev = false; chime("good"); renderSlide(3); };
+window.toggleCamBlind = () => { S.camBlind = !S.camBlind; S.camRev = false; renderSlide(3); };
+window.revealCamModel = () => { S.camRev = true; chime("good"); renderSlide(3); };
+window.speakCamModel = () => {
+  const sc = CAM_SCENES[S.camScene], ln = sc.lenses[S.camLens];
+  if(ln) speak(ln.model, "cam_say");
+};
+window.stampCamLens = () => {
+  const sc = CAM_SCENES[S.camScene], ln = sc.lenses[S.camLens];
+  const k = sc.id + "_" + ln.id;
+  S.camStamped[k] = 1;
+  awardXp("cam_" + k, 20);
+  chime("done"); renderSlide(3);
+};
+
+/* Stage 3B: Sound Duel */
+window.playDuelClip = i => { if(DUEL_ITEMS[i]) speak(DUEL_ITEMS[i].say, "duel_p"); };
+window.pickDuelOpt = (i, oi) => {
+  const it = DUEL_ITEMS[i]; if(!it || S.duelPick[it.id] !== undefined) return;
+  S.duelPick[it.id] = oi;
+  if(oi === it.ok){ awardXp("duel_" + it.id, 20); chime("done"); }
+  else chime("err");
+  renderSlide(4);
+};
+window.nextDuel = () => { S.duelIdx = Math.min(DUEL_ITEMS.length - 1, S.duelIdx + 1); renderSlide(4); };
+window.resetDuel = () => { S.duelIdx = 0; S.duelPick = {}; renderSlide(4); };
+
+/* Stage 4: Travel Courtroom */
+window.setCourtCase = i => {
+  S.courtIdx = i;
+  if(!S.courtDone[COURT_CASES[i].id]){ S.courtBetA = null; S.courtBetB = null; S.courtVoteA = ""; S.courtVoteB = ""; }
+  renderSlide(5);
+};
+window.setCourtBet = (w, amt) => { if(w === "a") S.courtBetA = amt; else S.courtBetB = amt; chime("good"); renderSlide(5); };
+window.setCourtVote = (w, v) => { if(w === "a") S.courtVoteA = v; else S.courtVoteB = v; chime("good"); renderSlide(5); };
+window.useJudgeClue = () => {
+  const c = COURT_CASES[S.courtIdx]; if(!c) return;
+  S.courtClue[c.id] = 1; S.courtAssisted[c.id] = 1;
+  chime("good"); renderSlide(5);
+};
+window.slamGavel = () => {
+  const c = COURT_CASES[S.courtIdx];
+  if(!c || S.courtDone[c.id] || !S.courtBetA || !S.courtBetB || !S.courtVoteA || !S.courtVoteB) return;
+  S.courtDone[c.id] = 1;
+  const mult = S.courtClue[c.id] ? 0.5 : 1;
+  const okA = S.courtVoteA === c.verdict, okB = S.courtVoteB === c.verdict;
+  const dA = Math.round(S.courtBetA * mult), dB = Math.round(S.courtBetB * mult);
+  S.coinsA = Math.max(0, S.coinsA + (okA ? dA : -S.courtBetA));
+  S.coinsB = Math.max(0, S.coinsB + (okB ? dB : -S.courtBetB));
+  const confA = S.courtBetA === 50 ? 25 : (S.courtBetA === 150 ? 60 : 90);
+  const confB = S.courtBetB === 50 ? 25 : (S.courtBetB === 150 ? 60 : 90);
+  const calA = classifyCal(confA, okA ? 100 : 0);
+  const calB = classifyCal(confB, okB ? 100 : 0);
+  S.courtHist.push({ id: c.id, okA, okB, deltaA: okA ? dA : S.courtBetA, deltaB: okB ? dB : S.courtBetB, confA, confB, calA, calB, assisted: !!S.courtClue[c.id] });
+  if((okA || okB) && !S.courtClue[c.id]) awardXp("court_" + c.id, 35);
+  if(okA && okB){ chime("coin"); FX.confetti(28); } else chime(okA || okB ? "good" : "err");
+  renderSlide(5);
+};
+window.speakCourtFix = () => {
+  const c = COURT_CASES[S.courtIdx]; if(!c) return;
+  speak(c.verdict === "innocent" ? c.quote : c.fix, "cfix");
+};
+
+/* Stage 5: Split-Screen 48-Hour HQ */
+let cTimerId = null;
+const cTimerRem = () => S.cTimerRun ? Math.max(0, Math.ceil((S.cTimerEnd - Date.now())/1000)) : S.cTimerLeft;
+function stopCrisisTimer(){ if(S.cTimerRun){ S.cTimerLeft = cTimerRem(); S.cTimerRun = false; S.cTimerEnd = 0; } if(cTimerId){ clearInterval(cTimerId); cTimerId = null; } }
+function tickCrisisTimer(){
+  const r = cTimerRem(), cl = document.getElementById("cClock"), rg = document.getElementById("cRing");
+  if(cl) cl.textContent = fmtT(r);
+  if(rg) rg.style.background = `conic-gradient(var(--rose) ${Math.min(100,(r/150)*100)*3.6}deg,rgba(255,255,255,.15) 0)`;
+  if(r <= 0){ stopCrisisTimer(); chime("done"); showToast("2:30 Twist Clock Done! Lock your decision or trigger the next Twist!"); }
+}
+window.toggleCrisisTimer = () => {
+  if(S.cTimerRun) stopCrisisTimer();
+  else { if(S.cTimerLeft <= 0) S.cTimerLeft = 150; S.cTimerRun = true; S.cTimerEnd = Date.now() + S.cTimerLeft*1000; cTimerId = setInterval(tickCrisisTimer, 300); }
+  renderSlide(6);
+};
+window.resetCrisisTimer = () => { stopCrisisTimer(); S.cTimerLeft = 150; renderSlide(6); };
+window.setCrisisView = v => { S.crisisView = v; renderSlide(6); };
+window.toggleCrisisShield = w => { if(w === "a") S.hideA = !S.hideA; else S.hideB = !S.hideB; renderSlide(6); };
+window.setTwist = i => { S.twistIdx = i; resetCrisisTimer(); };
+window.speakTwistAlert = () => { const tw = CRISIS_TWISTS[S.twistIdx]; if(tw) speak(tw.alert, "tw_s"); };
+window.toggleTwistCheck = (ti, ci) => {
+  const k = ti + "_" + ci;
+  S.twistChk[k] = !S.twistChk[k];
+  if(S.twistChk[k]){ awardXp("tw_" + k, 15); chime("good"); }
+  renderSlide(6);
+};
+
+/* Stage 6: 4-Panel Pitch Board */
+let pTimerId = null;
+const pTimerRem = () => S.pTimerRun ? Math.max(0, Math.ceil((S.pTimerEnd - Date.now())/1000)) : S.pTimerLeft;
+function stopPitchTimer(){ if(S.pTimerRun){ S.pTimerLeft = pTimerRem(); S.pTimerRun = false; S.pTimerEnd = 0; } if(pTimerId){ clearInterval(pTimerId); pTimerId = null; } }
+function tickPitchTimer(){
+  const r = pTimerRem(), cl = document.getElementById("pClock"), rg = document.getElementById("pRing");
+  if(cl) cl.textContent = fmtT(r);
+  if(rg) rg.style.background = `conic-gradient(var(--gold2) ${Math.min(100,(r/90)*100)*3.6}deg,rgba(255,255,255,.15) 0)`;
+  if(r <= 0){ stopPitchTimer(); chime("done"); FX.confetti(35); showToast("90-Second Pitch Complete! Time for the Travel Judge Question!"); }
+}
+window.togglePitchTimer = () => {
+  if(S.pTimerRun) stopPitchTimer();
+  else { if(S.pTimerLeft <= 0) S.pTimerLeft = 90; S.pTimerRun = true; S.pTimerEnd = Date.now() + S.pTimerLeft*1000; pTimerId = setInterval(tickPitchTimer, 300); }
+  renderSlide(7);
+};
+window.resetPitchTimer = () => { stopPitchTimer(); S.pTimerLeft = 90; renderSlide(7); };
+function evalPitchBadges(){
+  const combo = S.pitchText.join(" ");
+  return [
+    { label: "1. Comparative (-er/more/better + than)", on: /\b(better|worse|farther|more\s+[a-z]+|[a-z]+er)\s+than\b/i.test(combo) },
+    { label: "2. Superlative (the -est/most/best)", on: /\bthe\s+(best|worst|farthest|most\s+[a-z]+|[a-z]+est)\b/i.test(combo) },
+    { label: "3. Rules (have to / don't have to)", on: /\b(have\s+to|don't\s+have\s+to|doesn't\s+have\s+to)\b/i.test(combo) },
+    { label: "4. Directions / Equal (as...as / turn / past)", on: /\b(as\s+[a-z]+\s+as|go\s+straight|turn\s+(left|right)|next\s+to|across\s+from|past\s+the)\b/i.test(combo) },
+    { label: "5. Spiral (should/could/going to/will/if)", on: /\b(should|shouldn't|could|going\s+to|will|won't|'ll|if)\b/i.test(combo) }
+  ];
+}
+window.updatePitchText = (i, val) => {
+  S.pitchText[i] = val;
+  const row = document.getElementById("pitchBadgeRow");
+  if(row){
+    const bs = evalPitchBadges();
+    row.innerHTML = bs.map(b => `<span class="gbadge ${b.on?"on":""}">${b.on?"✓ ":""}${esc(b.label)}</span>`).join("");
+  }
+  save();
+};
+window.toggleCurtain = () => { if(S.pitchCurtain) stopPitchTimer(); S.pitchCurtain = !S.pitchCurtain; renderSlide(7); };
+window.approvePitch = () => {
+  const lit = evalPitchBadges().filter(b => b.on).length;
+  const fb = document.getElementById("fb-pitch");
+  if(lit < 3){ chime("err"); if(fb){ fb.className = "fb bad"; fb.textContent = `${lit}/5 badges lit — weave at least 3 tools (comparative, superlative, have to / don't have to, directions, or Plan B)!`; } return; }
+  S.pitchApproved = true; awardXp("pitch_ok", 80); chime("done"); FX.confetti(38);
+  S.pitchCurtain = true;
+  renderSlide(7);
+};
+window.pickSponsorQ = i => { S.sponsorQ = i; renderSlide(7); };
+window.speakSponsorQ = () => speak(SPONSOR_QS[S.sponsorQ % SPONSOR_QS.length], "spq_s");
+
+/* Stage 7: Buzz-the-Teacher Reverse Boss & Check-Out */
+window.setRevConf = p => { S.revConf = p; chime("good"); renderSlide(8); };
+window.speakRevLine = i => { if(REV_TRAPS[i]) speak(REV_TRAPS[i].say, "rv_" + i); };
+window.slamBuzzer = id => {
+  if(S.revConf === null){ showToast("Pick your Pre-Challenge Team Confidence first!"); return; }
+  S.revBuzzed[id] = 1; chime("buzz"); renderSlide(8);
+};
+window.markRevTaught = id => {
+  S.revDone[id] = "caught";
+  if(!S.revAssisted[id]) awardXp("rev_" + id, 40);
+  chime("done");
+  if(REV_TRAPS.every(t => !!S.revDone[t.id])) FX.confetti(50);
+  renderSlide(8);
+};
+window.revealRevAssisted = id => {
+  S.revAssisted[id] = 1; S.revDone[id] = "assisted";
+  chime("good"); renderSlide(8);
+};
+window.importNotesToRev = () => {
+  if(S.notes.stars.length){ S.stars[0] = S.notes.stars[0] || S.stars[0]; S.stars[1] = S.notes.stars[1] || S.stars[1]; }
+  S.notes.ups.slice(0, 2).forEach((u, i) => { S.revCustom[i].say = u; });
+  chime("good"); showToast("Imported Stars & Live Upgrades from Teacher Console!"); renderSlide(8);
+};
+window.speakStar = i => { if(S.stars[i]) speak(S.stars[i], "st_" + i); };
+window.setRate = (w, n) => { if(w === "a") S.rateA = n; else S.rateB = n; chime("good"); renderSlide(8); };
+window.toggleCan = (w, ci) => { const a = w === "a" ? S.canA : S.canB, i = a.indexOf(ci); if(i >= 0) a.splice(i, 1); else a.push(ci); chime("good"); renderSlide(8); };
+window.voteC10 = (w, opt) => { if(w === "a") S.c10VoteA = opt; else S.c10VoteB = opt; awardXp("c10_vote_" + w, 15); chime("good"); renderSlide(8); };
+
+function missionTxt(){
+  return `Class 9 Independent Mission (${p1()} & ${p2()}):\nDELIVERY: ${S.deliverTo}\n\n1. ${p1()} (Track A · "Best vs. Better" Photo Battle + Directions):\n• Snap or pick 2 favorite foods/places and write 3 sentences: 1 comparative (... than ...), 1 superlative (the best / the tastiest), and 1 as ... as.\n• Send a 40-sec voice note giving directions from your front door to the nearest park or store (Go straight past..., turn left at...).\n\n2. ${p2()} (Track B · "48-Hour City Guide" Voice Memo):\n• Record a 60-sec voice memo pitching your hometown OR your dream city to ${TEACHER}!\n• Include: (1) 2 comparisons (more ... than / isn't as ... as), (2) 1 have to + 1 don't have to rule, and (3) 1 rainy Plan B (If it rains, we'll... / you should...)!`;
+}
+window.copyMission = () => {
+  const txt = missionTxt();
+  const done = ok => { S.hwCopied = ok; S.hwFail = !ok; if(ok){ chime("done"); showToast("Mission copied!"); } renderSlide(8); };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(() => done(true), () => done(false));
+  else {
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    let ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+    ta.remove(); done(ok);
+  }
+};
+window.shareMission = () => { if(navigator.share) navigator.share({ title: "Class 9 Mission", text: missionTxt() }).catch(() => {}); };
+
+window.claimCert = () => {
+  FX.confetti(60);
+  const dt = new Date().toLocaleDateString("en-US", { year:"numeric", month:"long", day:"numeric" });
+  const caught = REV_TRAPS.filter(t => S.revDone[t.id] === "caught" && !S.revAssisted[t.id]).length;
+  const pickCity = S.caseVerdict === "tokyo" ? "Team Tokyo 🗼" : (S.caseVerdict === "nyc" ? "Team NYC 🗽" : "Both Mega-Cities");
+  document.getElementById("ovbox").innerHTML = `
+    <div class="cert">
+      <h2>CLASS 9 COMPLETION CERTIFICATE</h2>
+      <p style="font-size:1.15rem;margin:.45rem 0">Awarded to <b>${esc(p1())} &amp; ${esc(p2())}</b></p>
+      <div style="text-align:left;line-height:1.68;margin:.7rem 0;font-size:.96rem">
+        &bull; <b>Showdown Champion:</b> ${esc(pickCity)} — 48 Hours: Tokyo vs. NYC!<br>
+        &bull; <b>New Powers Unlocked:</b> Comparatives &amp; Superlatives (<i>-er/more, -est/most, better/best, as...as</i>) + City Rules (<i>have to / don't have to</i>) + Station Directions<br>
+        &bull; <b>Courtroom Vault:</b> ${esc(p1())} 🪙 ${S.coinsA} &middot; ${esc(p2())} 🪙 ${S.coinsB} &middot; Reverse Boss Unassisted: <b>${caught}/4</b> &middot; Total XP: <b>★ ${S.xp}</b>
+      </div>
+      <p>Earned on ${esc(dt)} &middot; ${esc(TEACHER)}</p>
+      <div class="seal">CLASS 9<br>TRAVEL<br>MASTERS ★</div>
+      <div class="no-print wrapbtns" style="justify-content:center;margin-top:.9rem">
+        <button type="button" class="btn sm amethyst" onclick="window.print()">🖨️ Print</button>
+        <button type="button" class="btn sm rose" onclick="closeOv()">Close</button>
+      </div>
+    </div>`;
+  document.getElementById("ov").hidden = false;
+};
+window.closeOv = () => { document.getElementById("ov").hidden = true; };
+document.getElementById("ov").addEventListener("click", e => { if(e.target.id === "ov") closeOv(); });
+
+/* ================= LIGHTBOX, DERIVED EXPORT & TEACHER CONSOLE ================= */
+let curLbText = "";
+window.openHeroLightbox = idx => {
+  const s = SLIDES[idx], img = document.getElementById("hero-img-" + idx), cap = document.getElementById("hero-cap-" + idx);
+  curLbText = cueSub(s.cue);
+  document.getElementById("lbTitle").textContent = s.tag;
+  document.getElementById("lbDesc").textContent = cueSub(s.cue);
+  document.getElementById("lbExtra").textContent = `Slide ${idx + 1} of ${SLIDES.length} · Ultimate Travel Showdown: Tokyo vs. NYC!`;
+  const lbImg = document.getElementById("lbImg");
+  if(img && img.src && !img.src.startsWith("data:")){ lbImg.src = img.src; lbImg.hidden = false; } else { lbImg.removeAttribute("src"); lbImg.hidden = true; }
+  document.getElementById("lbCredit").innerHTML = cap ? cap.innerHTML : "";
+  document.getElementById("lb").hidden = false;
+};
+window.speakLb = () => speak(curLbText, "lb_say");
+window.closeLb = () => { document.getElementById("lb").hidden = true; };
+document.getElementById("lb").addEventListener("click", e => { if(e.target.id === "lb") closeLb(); });
+
+function buildDerivedPayload(){
+  const caughtUn = REV_TRAPS.filter(t => S.revDone[t.id] === "caught" && !S.revAssisted[t.id]).length;
+  const revDoneN = REV_TRAPS.filter(t => !!S.revDone[t.id]).length;
+  const revAcc = revDoneN === REV_TRAPS.length ? Math.round((caughtUn / REV_TRAPS.length) * 100) : null;
+  return {
+    schema: "CLASS9A-DERIVED-PROGRESS-1",
+    governance: "GCB-001(d) derived-only · zero raw learner prose or names",
+    exported_at: new Date().toISOString(),
+    class_id: "CLASS-9A",
+    delay_days_since_c8: Number(S.delayDays) || 0,
+    elapsed_sec: Math.floor(clkElapsedMs() / 1000),
+    xp_idempotent: S.xp,
+    learner_levels: { a: S.lvlA, b: S.lvlB },
+    stage1_bluff: { pre_conf_pct: S.bluffConf, revealed: S.bluffRev, hit: S.bluffRev ? (S.bluffPick === 1) : null },
+    stage2_dossier_opened: Object.keys(S.artOpen).length,
+    stage2_team_vote: S.caseVerdict || null,
+    stage2_vault_unlocked: VAULT_LOCKS.filter(l => S.locks[l.id] === l.ok).length,
+    stage3_arena_stamped: Object.keys(S.camStamped).length,
+    stage3_sound_duel_hits: DUEL_ITEMS.filter(d => S.duelPick[d.id] === d.ok).length,
+    stage4_courtroom: {
+      cases_closed: Object.keys(S.courtDone).length,
+      coins_a: S.coinsA, coins_b: S.coinsB,
+      assisted_cases: Object.keys(S.courtAssisted).length,
+      hits_a: S.courtHist.filter(h => h.okA).length,
+      hits_b: S.courtHist.filter(h => h.okB).length
+    },
+    stage5_hq_checks_completed: Object.values(S.twistChk).filter(Boolean).length,
+    stage6_pitch_badges_lit: evalPitchBadges().filter(b => b.on).length,
+    stage7_reverse_boss: {
+      pre_conf_pct: S.revConf,
+      unassisted_caught: caughtUn,
+      assisted_count: Object.keys(S.revAssisted).length,
+      total: REV_TRAPS.length,
+      calibration: classifyCal(S.revConf, revAcc).code
+    },
+    checkout: {
+      a: { rating: S.rateA, candos: S.canA.length, c10_vote: S.c10VoteA },
+      b: { rating: S.rateB, candos: S.canB.length, c10_vote: S.c10VoteB }
+    }
+  };
+}
+window.exportDerivedJson = () => {
+  const b = new Blob([JSON.stringify(buildDerivedPayload(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "class9a_derived_progress.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+  chime("done"); showToast("Exported derived progress JSON (zero raw learner text).");
+};
+
+/* Settings & Teacher Console */
+window.toggleSettingsPop = () => { const p = document.getElementById("settingsPop"); p.hidden = !p.hidden; document.getElementById("gearBtn").setAttribute("aria-expanded", String(!p.hidden)); };
+window.setLearnerName = (w, v) => { if(w === "a") S.nameA = v.slice(0, 18); else S.nameB = v.slice(0, 18); updateHUD(); renderSlide(S.slide); };
+window.setLevel = (w, n) => { if(w === "a") S.lvlA = n; else S.lvlB = n; chime("good"); renderSlide(S.slide); };
+window.toggleSlow = () => { S.slow = !S.slow; updateHUD(); save(); };
+window.toggleSfx = () => { S.sfx = !S.sfx; if(S.sfx) chime("good"); updateHUD(); save(); };
+window.toggleCalm = () => { S.calm = !S.calm; document.body.classList.toggle("calm", S.calm); updateHUD(); save(); };
+window.toggleEs = () => { S.es = !S.es; document.body.classList.toggle("hide-es", !S.es); updateHUD(); save(); };
+
+let clkInterval = null;
+const clkElapsedMs = () => S.clkAcc + (S.clkT0 ? (Date.now() - S.clkT0) : 0);
+function clkSummary(){
+  const m = Math.floor(clkElapsedMs() / 60000), zn = SLIDES[S.slide].z, tg = STAGE_END_MIN[zn] || 60, df = tg - m;
+  return `Elapsed <b>${fmtT(clkElapsedMs()/1000)}</b> · ${ZONES[zn].p} target <b>${tg}:00</b> (${df >= 0 ? `<span class="t-badge-ahead">+${df}m ahead</span>` : `<span class="t-badge-behind">${-df}m behind</span>`})`;
+}
+function renderTutorPanel(){
+  const tp = document.getElementById("tp"); if(!tp || tp.hidden) return;
+  const tb = S.tTab || "clock", snap = buildDerivedPayload();
+  tp.innerHTML = `
+    <div class="fsb" style="border-bottom:2px solid #cbd5e1;padding-bottom:.4rem">
+      <h3>👨‍🏫 Teacher Console · Class 9</h3>
+      <button type="button" class="btn sm rose" onclick="toggleTutorPanel()">✕</button>
+    </div>
+    <div class="wrapbtns">
+      ${[["clock","⏱️ Clock"],["notes","★ DEC"],["balance","⚖️ Pair"],["export","📊 Export"]].map(t =>
+        `<button type="button" class="btn sm ${tb===t[0]?"amethyst":"blue"}" onclick="S.tTab='${t[0]}';renderTutorPanel()">${t[1]}</button>`
+      ).join("")}
+    </div>
+    ${tb === "clock" ? `
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:.6rem;padding:.6rem;margin-top:.55rem;color:#0f172a">
+        <div id="tClkLine">${clkSummary()}</div>
+        <div class="wrapbtns">
+          <button type="button" class="btn sm emerald" onclick="tToggleClk()">${S.clkT0 ? "⏸️ Pause" : "▶️ Resume"}</button>
+          <button type="button" class="btn sm rose" onclick="resetAll()">↺ Reset Class 9</button>
+        </div>
+      </div>
+      <div style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:.6rem;padding:.6rem;margin-top:.55rem;color:#78350f;font-size:.8rem;line-height:1.45">
+        <b>Class 9 Cut Order (If Running Behind):</b><br>
+        1) Stage 1: Do Teacher's Bluff + 1 spinner round each.<br>
+        2) Stage 3: Film 2 Stat Arena matchups (skip Matchup 3); keep 3-min Sound Duel.<br>
+        3) Stage 4: Auction 4 Exhibits (3 Guilty + 1 Innocent).<br>
+        4) Stage 5: Run Twists 1 &amp; 2 (skip Twist 3 if tight).<br>
+        <b>NEVER CUT:</b> Stage 6 90s Curtain-Up Pitch + Stage 7 Buzz-the-Teacher &amp; Class 10 Vote!
+      </div>`
+    : tb === "notes" ? `
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:.6rem;padding:.6rem;margin-top:.55rem;color:#0f172a">
+        <label class="fs8"><b>Delivery Note:</b></label>
+        <input type="text" value="${esc(S.deliverTo)}" oninput="S.deliverTo=this.value;save()" style="width:100%;padding:5px 8px;border:1.5px solid #cbd5e1;border-radius:6px;margin:.2rem 0 .45rem;color:#0f172a;font-size:16px">
+        <label class="fs8"><b>Capture Live Star or Upgrade (injects into Stage 7!):</b></label>
+        <input type="text" id="tNoteIn" placeholder="Type live sentence from 48-Hour HQ or Pitch..." style="width:100%;padding:5px 8px;border:1.5px solid #cbd5e1;border-radius:6px;margin:.2rem 0;color:#0f172a;font-size:16px">
+        <div class="wrapbtns">
+          <button type="button" class="btn sm emerald" onclick="tAddNote('star')">★ Add Star</button>
+          <button type="button" class="btn sm rose" onclick="tAddNote('up')">⬆ Add Upgrade</button>
+        </div>
+        ${S.notes.stars.map((n, i) => `<div class="tnr"><span>★ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:24px;padding:1px 6px;color:#0f172a" onclick="S.notes.stars.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+        ${S.notes.ups.map((n, i) => `<div class="tnr"><span>⬆ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:24px;padding:1px 6px;color:#0f172a" onclick="S.notes.ups.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+      </div>`
+    : tb === "balance" ? `
+      <div style="background:#ecfdf5;border:1.5px solid #10b981;border-radius:.6rem;padding:.65rem;margin-top:.55rem;color:#065f46;font-size:.82rem;line-height:1.5">
+        <b>Parallel Level Balance (${esc(p1())} · ${esc(p2())}):</b><br>
+        &bull; <b>Zero Peer-Tutoring Burden:</b> ${esc(p2())} never teaches rules to ${esc(p1())}. Instead, ${esc(p2())} drives multi-clause comparisons, rules/directions (Panels 3–4), and the live Travel Judge Question!<br>
+        &bull; <b>${esc(p1())}'s Full Agency:</b> Owns Tokyo intel, Landmark Map directions, Panels 1–2, and plays equally in the Coin Auction &amp; Buzzer!<br>
+        &bull; <b>Key Distinction:</b> Emphasize <i>don't have to</i> = OPTIONAL/FREE (not forbidden!).
+      </div>`
+    : `
+      <div class="t-export-box">
+        <b>GCB-001(d) Derived-Only Progress Export</b><br>
+        Symbolic metrics ONLY — zero raw prose or student names.<br><br>
+        &bull; <b>Delay:</b> ${snap.delay_days_since_c8}d &middot; <b>XP:</b> ★ ${snap.xp_idempotent}<br>
+        &bull; <b>Vault Locks:</b> ${snap.stage2_vault_unlocked}/4 &middot; <b>Team Vote:</b> ${esc(snap.stage2_team_vote||"—")}<br>
+        &bull; <b>Courtroom Coins:</b> A=${snap.stage4_courtroom.coins_a} / B=${snap.stage4_courtroom.coins_b} (${snap.stage4_courtroom.cases_closed}/6 closed)<br>
+        &bull; <b>Reverse Boss:</b> ${snap.stage7_reverse_boss.unassisted_caught}/4 unassisted (${esc(snap.stage7_reverse_boss.calibration)})<br>
+        &bull; <b>Class 10 Votes:</b> A=${esc(snap.checkout.a.c10_vote||"—")} / B=${esc(snap.checkout.b.c10_vote||"—")}<br>
+        <div class="mt1"><button type="button" class="btn sm emerald" onclick="exportDerivedJson()">⬇️ Export Derived JSON</button></div>
+      </div>`}`;
+}
+window.toggleTutorPanel = () => {
+  const tp = document.getElementById("tp"); tp.hidden = !tp.hidden;
+  if(!tp.hidden){ renderTutorPanel(); if(!clkInterval) clkInterval = setInterval(() => { const el = document.getElementById("tClkLine"); if(el) el.innerHTML = clkSummary(); }, 1000); }
+  else if(clkInterval){ clearInterval(clkInterval); clkInterval = null; }
+};
+window.tToggleClk = () => { if(S.clkT0){ S.clkAcc += (Date.now() - S.clkT0); S.clkT0 = 0; } else S.clkT0 = Date.now(); save(); renderTutorPanel(); };
+window.tAddNote = k => {
+  const el = document.getElementById("tNoteIn"); if(!el || !el.value.trim()) return;
+  const a = k === "star" ? S.notes.stars : S.notes.ups;
+  if(a.length >= 10) a.shift();
+  a.push(el.value.trim()); el.value = ""; save(); renderTutorPanel();
+};
+window.resetAll = () => { if(!confirm(`Reset all Class 9 progress for ${p1()} & ${p2()}?`)) return; localStorage.removeItem(STORE); location.reload(); };
+
+/* ================= HUD & GLOBAL EVENTS ================= */
+function updateHUD(){
+  document.getElementById("goals").textContent = "★ " + S.xp;
+  document.getElementById("hudCoins").textContent = S.coinsA + S.coinsB;
+  document.getElementById("slideNum").textContent = `${S.slide + 1} / ${SLIDES.length}`;
+  document.getElementById("mSlideNum").textContent = `${S.slide + 1}/${SLIDES.length}`;
+  document.getElementById("zoneName").textContent = ZONES[SLIDES[S.slide].z].n;
+  document.getElementById("bar").style.width = ((S.slide + 1) / SLIDES.length * 100) + "%";
+  document.getElementById("hdrSub").textContent = `${p1().toUpperCase()} & ${p2().toUpperCase()}`;
+  document.getElementById("pillATxt").textContent = `${p1()} · L${S.lvlA}`;
+  document.getElementById("pillBTxt").textContent = `${p2()} · L${S.lvlB}`;
+  document.getElementById("popLblA").textContent = p1();
+  document.getElementById("popLblB").textContent = p2();
+  [1, 2, 3].forEach(n => {
+    document.getElementById("la" + n).classList.toggle("on", S.lvlA === n);
+    document.getElementById("lb" + n).classList.toggle("on", S.lvlB === n);
+  });
+  const sb = document.getElementById("slowBtn"); sb.textContent = `🐢 Slow: ${S.slow ? "On" : "Off"}`; sb.classList.toggle("on", S.slow);
+  const xb = document.getElementById("sfxBtn"); xb.textContent = `🔔 SFX: ${S.sfx ? "On" : "Off"}`; xb.classList.toggle("on", S.sfx);
+  const cb = document.getElementById("calmBtn"); cb.textContent = S.calm ? "🌿 Calm" : "🌿 Motion"; cb.classList.toggle("on", S.calm);
+  const eb = document.getElementById("esBtn"); eb.textContent = `🌐 Español: ${S.es ? "On" : "Off"}`; eb.classList.toggle("on", S.es);
+
+  ["backBtn", "mBackBtn"].forEach(id => document.getElementById(id).disabled = S.slide === 0);
+  ["nextBtn", "mNextBtn"].forEach(id => document.getElementById(id).disabled = S.slide === SLIDES.length - 1);
+  const curZ = SLIDES[S.slide].z;
+  document.getElementById("pips").innerHTML = ZONES.map((zn, i) =>
+    `<button type="button" class="pip ${i < curZ ? "done" : (i === curZ ? "on" : "")}" onclick="renderSlide(${zn.slide})" title="${esc(zn.n)}">${zn.p}</button>`
+  ).join("");
+}
+
+let toastTm = null;
+function showToast(m){ const t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(toastTm); toastTm = setTimeout(() => { t.hidden = true; }, 3200); }
+
+document.addEventListener("focusin", e => { if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) document.body.classList.add("typing"); });
+document.addEventListener("focusout", () => setTimeout(() => { if(!(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) document.body.classList.remove("typing"); }, 60));
+document.addEventListener("click", e => {
+  const p = document.getElementById("settingsPop");
+  if(!p.hidden && !e.target.closest("#settingsPop") && !e.target.closest("#gearBtn") && !e.target.closest("#pillA") && !e.target.closest("#pillB")){
+    p.hidden = true; document.getElementById("gearBtn").setAttribute("aria-expanded", "false");
+  }
+});
+window.addEventListener("keydown", e => {
+  if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if(!document.getElementById("lb").hidden){ if(e.key === "Escape") closeLb(); return; }
+  if(e.key === "Escape"){ closeOv(); const p = document.getElementById("settingsPop"); if(!p.hidden) toggleSettingsPop(); return; }
+  if(e.key === "ArrowRight" || e.key === "PageDown") go(1);
+  if(e.key === "ArrowLeft" || e.key === "PageUp") go(-1);
+});
+
+/* Expose globals cleanly & Boot */
+Object.assign(window, { S, save, go, renderSlide, renderTutorPanel, speak, chime });
+document.body.classList.toggle("calm", S.calm);
+document.body.classList.toggle("hide-es", !S.es);
+document.getElementById("nameAIn").value = S.nameA;
+document.getElementById("nameBIn").value = S.nameB;
+FX.init();
+renderSlide(S.slide);
+
+setInterval(() => { document.getElementById("clock").textContent = fmtT(clkElapsedMs() / 1000); }, 1000);
+setInterval(save, 15000);
+window.addEventListener("beforeunload", save);
+
+})();
+</script>
+</body>
+</html>
