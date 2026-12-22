@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b1a">
+<title>Skyline Showdown — Comparatives &amp; Superlatives Game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c084fc'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='28' font-weight='800' fill='%23070b1a' text-anchor='middle'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b1a;--bg2:#0f172a;--panel:rgba(15,23,42,.9);
+  --line:rgba(148,163,184,.25);--text:#f8fafc;--soft:#cbd5e1;--muted:#94a3b8;--ink:#060a17;
+  --gold:#fbbf24;--gold2:#f59e0b;--em:#34d399;--em2:#10b981;--rose:#fb7185;--rose2:#e11d48;
+  --sky:#38bdf8;--lav:#c084fc;
+  --shadow:0 16px 40px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{font-size:clamp(14px,1.08vw,17px)}
+body{
+  min-height:100vh;color:var(--text);overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 70% 50% at 10% 0%,rgba(192,132,252,.22),transparent 70%),
+    radial-gradient(ellipse 65% 48% at 90% 5%,rgba(56,189,248,.22),transparent 70%),
+    radial-gradient(ellipse 65% 45% at 50% 100%,rgba(52,211,153,.14),transparent 72%),
+    linear-gradient(180deg,#070b1a 0%,#0d142b 55%,#070b1a 100%) fixed;
+}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer;user-select:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hide-es .es-hint{display:none!important}
+
+/* TOP BAR */
+#topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;
+  padding:.55rem 1rem;background:rgba(7,11,26,.94);backdrop-filter:blur(12px);
+  border-bottom:2px solid rgba(56,189,248,.35);box-shadow:0 6px 20px rgba(0,0,0,.45);
+}
+.brand{display:flex;align-items:center;gap:.55rem;font:700 1.12rem/1 Fredoka,sans-serif;color:#fff;cursor:pointer}
+.brand-dot{width:2rem;height:2rem;border-radius:.6rem;background:linear-gradient(135deg,#c084fc,#38bdf8);display:grid;place-items:center;color:var(--ink);font-size:1.1rem}
+.mode-pills{display:flex;gap:.3rem;background:rgba(255,255,255,.06);padding:.22rem;border-radius:.75rem;border:1px solid var(--line)}
+.mode-btn{border:none;background:transparent;padding:.34rem .72rem;border-radius:.55rem;font-weight:800;font-size:.82rem;color:var(--soft);transition:all .15s}
+.mode-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
+.mode-btn.on{background:var(--gold);color:var(--ink)}
+.tb-right{display:flex;align-items:center;gap:.38rem;flex-wrap:wrap}
+.chip-btn{
+  background:rgba(255,255,255,.08);border:1.5px solid var(--line);color:var(--soft);
+  padding:.3rem .62rem;border-radius:.55rem;font-weight:800;font-size:.78rem;min-height:34px;
+}
+.chip-btn.on{background:var(--gold);border-color:#fff;color:var(--ink)}
+
+/* MAIN SHELL */
+#app{max-width:74rem;margin:0 auto;padding:1rem 1rem 2.5rem;display:flex;flex-direction:column;gap:1rem}
+
+.card{
+  background:var(--panel);border:1.5px solid var(--line);border-radius:1.15rem;
+  padding:1.1rem 1.25rem;box-shadow:var(--shadow);backdrop-filter:blur(10px);
+}
+.card.gold{border-color:rgba(251,191,36,.55);background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(15,23,42,.92))}
+.card.em{border-color:rgba(52,211,153,.5);background:linear-gradient(135deg,rgba(16,185,129,.14),rgba(15,23,42,.92))}
+.card.lav{border-color:rgba(192,132,252,.5);background:linear-gradient(135deg,rgba(168,85,247,.15),rgba(15,23,42,.92))}
+.card.warn{border-color:rgba(251,113,133,.7);background:rgba(225,29,72,.14)}
+
+.flex-b{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.grid-players{display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr));gap:.75rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.38rem;
+  min-height:44px;padding:.5rem 1.05rem;border-radius:.8rem;font-weight:800;font-size:.94rem;
+  background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.28);color:#fff;
+  box-shadow:0 4px 0 rgba(0,0,0,.38);transition:transform .1s,box-shadow .1s,background .15s;
+}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.38)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:.3rem .72rem;font-size:.82rem;border-radius:.62rem;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.btn.gold{background:linear-gradient(180deg,#fde68a,#f59e0b);border-color:#fff;color:var(--ink)}
+.btn.lav{background:linear-gradient(180deg,#e9d5ff,#a855f7);border-color:#fff;color:#2e1065}
+.btn.em{background:linear-gradient(180deg,#a7f3d0,#10b981);border-color:#fff;color:var(--ink)}
+.btn.rose{background:linear-gradient(180deg,#fecdd3,#e11d48);border-color:#fff;color:#fff}
+
+.count-pill{
+  padding:.42rem .92rem;border-radius:.72rem;border:2px solid var(--line);
+  background:rgba(255,255,255,.07);color:var(--soft);font-weight:800;font-size:.88rem;
+  transition:all .15s;
+}
+.count-pill:hover{border-color:var(--gold);color:#fff}
+.count-pill.on{background:var(--gold);border-color:#fff;color:var(--ink)}
+
+.badge{
+  display:inline-flex;align-items:center;gap:.25rem;padding:.18rem .58rem;border-radius:999px;
+  font-size:.74rem;font-weight:900;border:1.5px solid var(--line);background:rgba(255,255,255,.07);
+}
+.badge.gold{border-color:var(--gold);color:#fde68a;background:rgba(251,191,36,.15)}
+.badge.em{border-color:var(--em);color:#d1fae5;background:rgba(52,211,153,.18)}
+.badge.rose{border-color:var(--rose);color:#ffe4e6;background:rgba(251,113,133,.18)}
+
+.name-in{
+  background:#050814;border:2px solid var(--line);border-radius:.62rem;color:#fff;
+  padding:.4rem .68rem;font-weight:800;font-size:.94rem;width:100%;outline:none;
+}
+.name-in:focus{border-color:var(--gold)}
+.name-in.missing{border-color:var(--rose)!important;box-shadow:0 0 0 3px rgba(251,113,133,.28)}
+.lvl-grp{display:flex;gap:.22rem;flex-shrink:0}
+.lvl-grp button{
+  border:1.5px solid var(--line);background:rgba(255,255,255,.07);color:var(--soft);
+  padding:.22rem .48rem;border-radius:.45rem;font-weight:900;font-size:.74rem;
+}
+.lvl-grp button.on{background:var(--gold);border-color:#fff;color:var(--ink)}
+
+/* SCORE STRIP (1..8 PLAYERS) */
+.score-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.6rem}
+.p-card{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  padding:.58rem .82rem;border-radius:.9rem;border:2px solid var(--line);background:rgba(7,11,26,.8);
+  transition:transform .15s,box-shadow .15s;
+}
+.p-card.active-turn{box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(251,191,36,.32);transform:scale(1.015)}
+.p-avatar{width:2.35rem;height:2.35rem;border-radius:.7rem;display:grid;place-items:center;font-size:1.25rem;flex-shrink:0;border:1.5px solid rgba(255,255,255,.55)}
+.p-stats{font-family:"JetBrains Mono",monospace;font-size:.86rem;font-weight:700;color:var(--gold);white-space:nowrap}
+
+/* BOARD TRACK */
+.board-wrap{position:relative;overflow:hidden;padding:.85rem;border-radius:1.05rem;background:rgba(5,8,20,.78);border:2px solid rgba(56,189,248,.3)}
+.board-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.46rem}
+.tile{
+  position:relative;min-height:4.55rem;border-radius:.78rem;border:2px solid rgba(148,163,184,.22);
+  background:rgba(30,41,59,.55);padding:.3rem .4rem 1.95rem;display:flex;flex-direction:column;justify-content:flex-start;gap:.1rem;
+  transition:transform .15s,border-color .2s;
+}
+.tile .tnum{font-family:"JetBrains Mono",monospace;font-size:.66rem;color:var(--muted);font-weight:700}
+.tile .ticon{font-size:1rem;opacity:.88}
+.tile.start{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.55)}
+.tile.finish{background:linear-gradient(135deg,rgba(251,191,36,.32),rgba(168,85,247,.25));border-color:var(--gold)}
+.tile.boost{background:rgba(14,165,233,.2);border-color:rgba(56,189,248,.6)}
+.tile.trap{background:rgba(244,63,94,.18);border-color:rgba(251,113,133,.55)}
+.tile.duel{background:rgba(168,85,247,.2);border-color:rgba(192,132,252,.6)}
+.tokens{position:absolute;left:.28rem;right:.28rem;bottom:.26rem;display:flex;flex-wrap:wrap;gap:.18rem;align-items:center}
+.tok{
+  width:1.42rem;height:1.42rem;border-radius:50%;display:grid;place-items:center;font-size:.76rem;
+  border:1.8px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6);animation:bob 1.9s ease-in-out infinite;
+}
+.tok.crowded{width:1.18rem;height:1.18rem;font-size:.64rem}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+
+/* VISUAL STAT BARS */
+.stat-bars{display:flex;flex-direction:column;gap:.4rem;margin:.6rem 0;padding:.65rem .8rem;background:rgba(5,8,20,.62);border-radius:.75rem;border:1px solid var(--line)}
+.sbar-row{display:grid;grid-template-columns:6.2rem 1fr 4.2rem;gap:.5rem;align-items:center;font-size:.82rem;font-weight:800}
+.sbar-track{height:.78rem;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.sbar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#c084fc);transition:width .5s ease}
+
+/* QUESTION OPTIONS */
+.q-prompt{font:700 clamp(1.16rem,2vw,1.56rem)/1.3 Fredoka,sans-serif;color:#fff;margin:.35rem 0 .6rem}
+.opts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.55rem}
+.opt-btn{
+  padding:.75rem .95rem;border-radius:.85rem;border:2px solid rgba(148,163,184,.35);
+  background:rgba(7,11,26,.72);color:#fff;font-weight:800;font-size:.98rem;text-align:left;
+  transition:transform .1s,border-color .15s,background .15s;min-height:54px;
+}
+.opt-btn:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px);background:rgba(251,191,36,.12)}
+.opt-btn.correct{border-color:var(--em)!important;background:rgba(16,185,129,.26)!important;color:#ecfdf5}
+.opt-btn.wrong{border-color:var(--rose)!important;background:rgba(225,29,72,.26)!important;color:#fff1f2}
+.opt-btn:disabled{cursor:default}
+
+.fb-banner{margin-top:.7rem;padding:.75rem .95rem;border-radius:.82rem;font-weight:800;line-height:1.42}
+.fb-banner.ok{background:rgba(16,185,129,.2);border:2px solid var(--em);color:#d1fae5}
+.fb-banner.bad{background:rgba(225,29,72,.18);border:2px solid var(--rose);color:#ffe4e6}
+.fb-banner.steal{background:rgba(251,191,36,.2);border:2px solid var(--gold);color:#fef3c7}
+.es-hint{font-style:italic;color:#fde68a;font-size:.86rem;font-weight:700;margin-top:.32rem}
+
+/* DICE */
+.dice-face{
+  width:4.4rem;height:4.4rem;border-radius:.95rem;background:linear-gradient(135deg,#fff,#e2e8f0);
+  color:var(--ink);font:800 2rem/1 Fredoka,sans-serif;display:grid;place-items:center;
+  border:3px solid var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.45);
+}
+.dice-face.rolling{animation:spin .42s ease-in-out}
+@keyframes spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
+
+/* TILE FORGE */
+.drop-zone{
+  min-height:4rem;padding:.65rem;border-radius:.85rem;border:2.5px dashed rgba(56,189,248,.55);
+  background:rgba(5,8,20,.68);display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.55rem 0;
+}
+.word-bank{display:flex;flex-wrap:wrap;gap:.45rem;margin:.55rem 0}
+.w-tile{
+  padding:.48rem .85rem;border-radius:.68rem;border:2px solid rgba(192,132,252,.55);
+  background:rgba(30,41,59,.92);color:#fff;font-weight:900;font-size:.98rem;
+  box-shadow:0 3px 0 rgba(0,0,0,.4);transition:transform .1s,border-color .15s;
+}
+.w-tile:hover{border-color:var(--gold);transform:translateY(-2px)}
+.w-tile.placed{background:linear-gradient(180deg,#bae6fd,#38bdf8);border-color:#fff;color:var(--ink)}
+.w-tile.used{opacity:.28;pointer-events:none}
+
+/* BLITZ TIMER */
+.blitz-clock{font-family:"JetBrains Mono",monospace;font-size:2.1rem;font-weight:700;color:var(--gold);text-align:center}
+.blitz-clock.urgent{color:var(--rose);animation:pulse .6s infinite}
+@keyframes pulse{50%{opacity:.45}}
+
+/* CHEAT SHEET DRAWER */
+#cheatDrawer{
+  position:fixed;right:0;top:3.6rem;bottom:0;width:min(92vw,22rem);z-index:55;
+  background:#0b1224;border-left:3px solid var(--gold);padding:1rem;overflow-y:auto;
+  box-shadow:-10px 0 32px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:.7rem;
+}
+.cheat-box{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:.75rem;padding:.65rem .75rem;font-size:.86rem;line-height:1.48}
+.cheat-box strong{color:var(--gold);display:block;margin-bottom:.2rem}
+
+/* VICTORY MODAL */
+#modal{
+  position:fixed;inset:0;z-index:80;background:rgba(5,8,20,.88);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;
+}
+.modal-card{
+  max-width:38rem;width:100%;max-height:90vh;overflow-y:auto;
+  background:radial-gradient(circle at top,#1e1b4b,#0b1224 70%);
+  border:3px solid var(--gold);border-radius:1.3rem;padding:1.5rem;text-align:center;box-shadow:var(--shadow);
+}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90}
+
+@media(max-width:860px){
+  .grid-3{grid-template-columns:1fr}
+  .board-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .opts-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .board-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sbar-row{grid-template-columns:4.8rem 1fr 3.4rem;font-size:.76rem}
+}
+</style>
+</head>
+<body class="hide-es">
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header id="topbar">
+  <div class="brand" onclick="setMode('home')" title="Back to Lobby">
+    <span class="brand-dot">⚡</span>
+    <span>Skyline Showdown</span>
+  </div>
+  <nav class="mode-pills" aria-label="Game Modes">
+    <button type="button" class="mode-btn on" data-mode="home" onclick="setMode('home')">🏠 Lobby</button>
+    <button type="button" class="mode-btn" data-mode="race" onclick="setMode('race')">🏁 Board Race</button>
+    <button type="button" class="mode-btn" data-mode="blitz" onclick="setMode('blitz')">⚡ 60s Blitz</button>
+    <button type="button" class="mode-btn" data-mode="forge" onclick="setMode('forge')">🛠️ Tile Forge</button>
+  </nav>
+  <div class="tb-right">
+    <button type="button" class="chip-btn" id="esBtn" onclick="toggleEs()">🌐 ES</button>
+    <button type="button" class="chip-btn" id="slowBtn" onclick="toggleSlow()">🐢 Slow</button>
+    <button type="button" class="chip-btn on" id="sfxBtn" onclick="toggleSfx()">🔊 SFX</button>
+    <button type="button" class="chip-btn" onclick="toggleCheat()">📖 Rules</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<aside id="cheatDrawer" hidden aria-label="Quick Grammar Cheat Sheet">
+  <div class="flex-b">
+    <h3>⚡ Power Rules</h3>
+    <button type="button" class="btn sm rose" onclick="toggleCheat()">✕</button>
+  </div>
+  <div class="cheat-box">
+    <strong>Short Words (1 syllable)</strong>
+    fast → <b>faster than</b> / <b>the fastest</b><br>
+    big → <b>bigger</b> / <b>the biggest</b> (double g!)<br>
+    hot → <b>hotter</b> / <b>the hottest</b> (double t!)
+  </div>
+  <div class="cheat-box">
+    <strong>Ending in -y</strong>
+    busy → <b>busier than</b> / <b>the busiest</b><br>
+    happy → <b>happier</b> / <b>the happiest</b><br>
+    noisy → <b>noisier</b> / <b>the noisiest</b>
+  </div>
+  <div class="cheat-box">
+    <strong>Long Words (2+ syllables)</strong>
+    <b>more</b> exciting <b>than</b> / <b>the most</b> exciting<br>
+    <b>more</b> delicious <b>than</b> / <b>the most</b> delicious
+  </div>
+  <div class="cheat-box">
+    <strong>Irregular VIPs ⭐</strong>
+    good → <b>better</b> → <b>the best</b><br>
+    bad → <b>worse</b> → <b>the worst</b><br>
+    far → <b>farther</b> → <b>the farthest</b>
+  </div>
+  <div class="cheat-box">
+    <strong>Equal Check</strong>
+    <b>as</b> + base adj + <b>as</b><br>
+    <i>"Pizza is just <b>as tasty as</b> ramen!"</i><br>
+    <i>"A bus isn't <b>as fast as</b> a train."</i>
+  </div>
+  <div class="cheat-box" style="border-color:rgba(251,113,133,.5)">
+    <strong>🚫 Trap Firewalls</strong>
+    ❌ more better → ✅ <b>better</b><br>
+    ❌ more faster → ✅ <b>faster</b><br>
+    ❌ faster that → ✅ <b>faster than</b><br>
+    ❌ most best → ✅ <b>the best</b><br>
+    ❌ as faster as → ✅ <b>as fast as</b>
+  </div>
+</aside>
+
+<div id="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-card" id="modalBody"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= PLAYER THEMES (UP TO 8 PLAYERS) ================= */
+const THEMES = [
+  { icon: "🚀", hex: "#c084fc", bg: "linear-gradient(135deg,#e9d5ff,#9333ea)" },
+  { icon: "⭐", hex: "#38bdf8", bg: "linear-gradient(135deg,#bae6fd,#0284c7)" },
+  { icon: "⚡", hex: "#34d399", bg: "linear-gradient(135deg,#a7f3d0,#059669)" },
+  { icon: "🔥", hex: "#fbbf24", bg: "linear-gradient(135deg,#fef08a,#d97706)" },
+  { icon: "💎", hex: "#fb7185", bg: "linear-gradient(135deg,#fecdd3,#e11d48)" },
+  { icon: "🌟", hex: "#2dd4bf", bg: "linear-gradient(135deg,#99f6e4,#0d9488)" },
+  { icon: "🛸", hex: "#818cf8", bg: "linear-gradient(135deg,#c7d2fe,#4f46e5)" },
+  { icon: "🎯", hex: "#fb923c", bg: "linear-gradient(135deg,#fed7aa,#ea580c)" }
+];
+const MAX_PLAYERS = 8;
+
+function makePlayer(idx, existing){
+  const t = THEMES[idx % THEMES.length];
+  return {
+    id: idx,
+    name: existing ? existing.name : "",
+    lvl: existing ? existing.lvl : (idx === 0 ? 1 : 2),
+    icon: t.icon,
+    hex: t.hex,
+    bg: t.bg,
+    pos: 0, score: 0, streak: 0, right: 0, tries: 0, blitzScore: 0
+  };
+}
+
+/* ================= BOARD & QUESTION BANK ================= */
+const BOARD_TILES = Array.from({length: 24}, (_, i) => {
+  if(i === 0) return { type: "start", icon: "🚀", label: "START" };
+  if(i === 23) return { type: "finish", icon: "🏆", label: "GOAL" };
+  if([4, 10, 16, 20].includes(i)) return { type: "boost", icon: "⚡", label: "+1" };
+  if([7, 13, 19].includes(i)) return { type: "trap", icon: "🔥", label: "TRAP" };
+  if([6, 12, 18].includes(i)) return { type: "duel", icon: "👑", label: "VIP" };
+  return { type: "normal", icon: "", label: "" };
+});
+
+const QUESTIONS = [
+  /* LEVEL 1 — crisp core comparatives, superlatives, spelling, irregulars */
+  { lvl: 1, tag: "Short Adj", q: "A cheetah is ___ than a lion.", opts: ["faster", "more fast", "fastest", "fast"], ok: 0, why: "Short 1-syllable word: fast → faster than!", es: "Adjetivo corto: usa '-er than', nunca 'more fast'.", bars: [["Cheetah", 100, "110 km/h"], ["Lion", 72, "80 km/h"]] },
+  { lvl: 1, tag: "Superlative", q: "Mount Everest is ___ mountain on Earth.", opts: ["the highest", "higher", "the most high", "highest"], ok: 0, why: "Superlatives ALWAYS keep 'THE' + '-est'!", es: "Superlativo: siempre usa 'the' + '-est'.", bars: [["Everest", 100, "8,849 m"], ["K2", 97, "8,611 m"], ["Fuji", 43, "3,776 m"]] },
+  { lvl: 1, tag: "Double Letter", q: "Tokyo is much ___ than my hometown.", opts: ["bigger", "biger", "more big", "biggest"], ok: 0, why: "CVC word (big): double the 'g' → bigger!", es: "big → bigger (doble 'g')." },
+  { lvl: 1, tag: "Irregular VIP", q: "Homemade ramen tastes ___ than instant noodles!", opts: ["better", "more better", "gooder", "more good"], ok: 0, why: "Irregular VIP: good → better → the best! Never 'more better'!", es: "Irregular: good → better (nunca 'more better' ni 'gooder')." },
+  { lvl: 1, tag: "Long Adj", q: "Roller coasters are ___ than merry-go-rounds.", opts: ["more exciting", "excitinger", "most exciting", "more excited"], ok: 0, why: "Long adjective (3 syllables): use 'more + adjective'!", es: "Adjetivo largo: usa 'more + adjetivo'." },
+  { lvl: 1, tag: "Bridge Word", q: "Today is colder ___ yesterday!", opts: ["than", "that", "what", "from"], ok: 0, why: "Always bridge comparisons with THAN (ends in -n)!", es: "Para comparar siempre se usa THAN (con N), jamás 'that'." },
+  { lvl: 1, tag: "Ending in -y", q: "Friday is ___ day of the week!", opts: ["the happiest", "the happyest", "happier", "most happy"], ok: 0, why: "Change -y to -iest for superlatives: the happiest!", es: "Termina en -y → cambia a '-iest': the happiest." },
+  { lvl: 1, tag: "Irregular VIP", q: "Rain during a beach picnic is ___ weather!", opts: ["the worst", "the baddest", "most bad", "worse"], ok: 0, why: "Irregular VIP: bad → worse → the worst!", es: "Irregular: bad → worse → the worst." },
+  { lvl: 1, tag: "Double Letter", q: "August is usually ___ month of the year.", opts: ["the hottest", "the hotest", "more hot", "hotter"], ok: 0, why: "CVC word (hot): double the 't' → the hottest!", es: "hot → the hottest (doble 't')." },
+  { lvl: 1, tag: "Superlative", q: "That bakery sells ___ chocolate cake in town!", opts: ["the most delicious", "the deliciousest", "more delicious", "most delicious"], ok: 0, why: "Long superlative: KEEP 'the' + 'most' + adjective!", es: "Superlativo largo: 'the most' + adjetivo." },
+  { lvl: 1, tag: "Ending in -y", q: "Shibuya Station is ___ than a quiet park.", opts: ["noisier", "more noisy", "noisyer", "the noisiest"], ok: 0, why: "2-syllable '-y' word: noisy → noisier than!", es: "Termina en -y → noisier." },
+  { lvl: 1, tag: "Equal Check", q: "Is a cat ___ friendly ___ a dog?", opts: ["as / as", "more / as", "as / than", "the / as"], ok: 0, why: "Equal comparisons use: as + base adjective + as!", es: "Comparación de igualdad: as + adjetivo base + as." },
+
+  /* LEVEL 2/3 — traps, as...as, bug hunts, irregulars, nuanced comparisons */
+  { lvl: 2, tag: "Bug Hunt", q: "Which sentence is 100% CLEAN (zero bugs)?", opts: ["This movie is way funnier than the first one!", "This movie is more funnier than the first one!", "This movie is funnier that the first one!", "This movie is the funniest than the first one!"], ok: 0, why: "Only one marker ('funnier') + THAN!", es: "Solo una marca comparativa ('funnier') + THAN." },
+  { lvl: 2, tag: "Equal Trap", q: "The local bus isn't ___ as the express train.", opts: ["as fast", "as faster", "so faster", "more fast"], ok: 0, why: "Always keep the pure BASE adjective inside 'as ... as'!", es: "Adjetivo base dentro de 'as ... as' (nunca 'as faster as').", bars: [["Express", 100, "18 min"], ["Local Bus", 46, "40 min"]] },
+  { lvl: 2, tag: "Irregular VIP", q: "Mars is much ___ from Earth than the Moon.", opts: ["farther", "more far", "farer", "the farthest"], ok: 0, why: "Irregular VIP: far → farther (or further) → the farthest!", es: "Irregular: far → farther / further." },
+  { lvl: 2, tag: "Bug Hunt", q: "Spot the CLEAN superlative sentence:", opts: ["It was the most unforgettable trip of my life!", "It was most unforgettable trip of my life!", "It was the most unforgettableest trip!", "It was the more unforgettable trip of my life!"], ok: 0, why: "Keep 'the', use 'most', and never add '-est' on long adjectives!", es: "Mantén 'the most' y no agregues '-est'." },
+  { lvl: 2, tag: "Double Trap", q: "Fix: 'This cafe is more cleaner that the mall!'", opts: ["This cafe is cleaner than the mall!", "This cafe is more clean that the mall!", "This cafe is cleanest than the mall!", "This cafe is cleaner that the mall!"], ok: 0, why: "Drop 'more' AND swap 'that' → 'than'!", es: "Quita 'more' y cambia 'that' por 'than'." },
+  { lvl: 2, tag: "Superlative", q: "Of the three bags, this backpack is ___.", opts: ["the least expensive", "the less expensive", "least expensive", "less expensive than"], ok: 0, why: "3+ items + opposite superlative = THE LEAST + adjective!", es: "Con 3 o más cosas: 'the least' + adjetivo." },
+  { lvl: 2, tag: "Bug Hunt", q: "Pick the sentence with ZERO grammar errors:", opts: ["Playing board games is just as exciting as video games!", "Playing board games is just as more exciting as video games!", "Playing board games is just as exciting than video games!", "Playing board games is the best as video games!"], ok: 0, why: "'just as + base adj + as' is spotless!", es: "'just as + adjetivo base + as' está perfecto." },
+  { lvl: 2, tag: "Nuance", q: "My second try was ___ than my first — huge progress!", opts: ["far better", "more better", "the best", "much gooder"], ok: 0, why: "'far / much / way' can boost comparatives, NEVER 'more better'!", es: "Usa 'far / much better', jamás 'more better'." },
+  { lvl: 2, tag: "Worse vs Worst", q: "Traffic was bad Monday, ___ Tuesday, and the ___ Friday!", opts: ["worse / worst", "worst / worse", "badder / baddest", "more bad / most bad"], ok: 0, why: "2nd = comparative 'worse' (no -t); 3rd = superlative 'worst' (crisp -t)!", es: "worse (comparativo sin t) / worst (superlativo con t)." },
+  { lvl: 2, tag: "Bug Hunt", q: "Fix: 'She is the more creative artist in class.'", opts: ["She is the most creative artist in class.", "She is more creative artist in class.", "She is the creativest artist in class.", "She is most creativest artist in class."], ok: 0, why: "In a whole group ('in class'), use superlative: THE MOST creative!", es: "Para todo el grupo usa 'the most creative'." },
+  { lvl: 2, tag: "Compare 2", q: "Between Tokyo and NYC, Tokyo is ___ crowded in parks.", opts: ["less", "least", "the least", "fewer"], ok: 0, why: "Comparing 2 items uses 'less + adj' (not 'least')!", es: "Al comparar 2 cosas usa 'less'." },
+  { lvl: 2, tag: "Pron Trap", q: "Which word ends with a crisp final /t/ sound?", opts: ["worst", "worse", "more", "than"], ok: 0, why: "Superlative 'wors-T' ends with a crisp /t/ tap!", es: "'worst' termina con un sonido /t/ claro." },
+  { lvl: 2, tag: "Visual Bars", q: "Compare all 3 rides accurately!", opts: ["The bike is the slowest of the three.", "The bus is faster than the train.", "The train is slower than the bus.", "The bike is the most fast."], ok: 0, why: "Out of 3 items, bike (20 km/h) = THE SLOWEST!", es: "Entre 3 cosas, la bicicleta es 'the slowest'.", bars: [["Bullet Train", 100, "320 km/h"], ["City Bus", 22, "60 km/h"], ["Bicycle", 9, "20 km/h"]] },
+  { lvl: 2, tag: "Equal Trap", q: "Winter in Miami isn't ___ cold ___ winter in New York.", opts: ["as / as", "so / than", "more / as", "the / than"], ok: 0, why: "Negative equal check: isn't AS + base adj + AS!", es: "Negativo de igualdad: isn't as + adjetivo + as." }
+];
+
+/* TILE FORGE SENTENCE BUILDER (WITH DISTRACTOR TRAP TILES!) */
+const FORGE_ROUNDS = [
+  { target: ["Tokyo", "is", "cleaner", "than", "New York."], distract: ["more", "that"], cue: "Compare Tokyo & NYC (clean)", es: "Compara Tokio y Nueva York (sin 'more', usa 'than')." },
+  { target: ["Ramen", "is", "the", "best", "rainy-day", "food!"], distract: ["most", "goodest"], cue: "Irregular VIP superlative (good)", es: "Superlativo irregular de 'good'." },
+  { target: ["A", "taxi", "isn't", "as", "cheap", "as", "the", "subway."], distract: ["cheaper", "than"], cue: "Equal check (negative, cheap)", es: "Usa 'as + adjetivo base + as'." },
+  { target: ["Summer", "is", "hotter", "than", "spring."], distract: ["more", "hoter"], cue: "CVC double letter (hot)", es: "Doble 't' en hotter." },
+  { target: ["This", "park", "is", "the", "most", "peaceful", "spot."], distract: ["peacefulest", "more"], cue: "Long superlative (peaceful)", es: "Superlativo largo: the most peaceful." },
+  { target: ["Today's", "traffic", "is", "worse", "than", "yesterday."], distract: ["badder", "worst"], cue: "Irregular comparative (bad)", es: "Comparativo irregular de 'bad' (sin 't')." },
+  { target: ["Shibuya", "is", "busier", "than", "my", "street."], distract: ["busyer", "that"], cue: "Ending in -y (busy)", es: "busy → busier than." },
+  { target: ["She", "told", "the", "funniest", "joke", "today!"], distract: ["most", "funnyest"], cue: "Ending in -y superlative (funny)", es: "funny → the funniest." },
+  { target: ["The", "express", "train", "is", "far", "faster."], distract: ["more", "fastest"], cue: "Booster + comparative (fast)", es: "Usa 'far faster' (nunca 'more faster')." },
+  { target: ["That", "hotel", "is", "the", "least", "expensive."], distract: ["less", "expensivest"], cue: "Opposite superlative (expensive)", es: "the least expensive." },
+  { target: ["My", "dog", "is", "friendlier", "than", "before."], distract: ["more", "that"], cue: "Compare dog (friendly)", es: "friendly → friendlier than." },
+  { target: ["Health", "is", "more", "important", "than", "coins!"], distract: ["importanter", "that"], cue: "Long comparative (important)", es: "more important than." }
+];
+
+/* ================= SOUND FX, TTS & CONFETTI ================= */
+let audioCtx = null;
+function playSfx(kind){
+  if(!G.sfx) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    if(!audioCtx) audioCtx = new AC();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    const t = audioCtx.currentTime;
+    const seq = kind === "win" ? [523, 659, 784, 1046]
+      : kind === "ok" ? [587, 880]
+      : kind === "boost" ? [523, 659, 988]
+      : kind === "steal" ? [740, 587, 880]
+      : kind === "dice" ? [340, 440, 520]
+      : [260, 200];
+    seq.forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = kind === "bad" ? "sawtooth" : "triangle";
+      o.frequency.setValueAtTime(f, t + i * 0.065);
+      g.gain.setValueAtTime(0.001, t + i * 0.065);
+      g.gain.exponentialRampToValueAtTime(kind === "bad" ? 0.05 : 0.08, t + i * 0.065 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.065 + 0.22);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t + i * 0.065); o.stop(t + i * 0.065 + 0.24);
+    });
+  }catch(e){}
+}
+
+const ttsOK = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+function speak(txt){
+  if(!ttsOK || !txt) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(txt));
+    u.lang = "en-US"; u.rate = G.slow ? 0.74 : 0.96;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+const FX = {
+  c: null, x: null, p: [], on: false, last: 0,
+  init(){ this.c = document.getElementById("fx"); this.x = this.c.getContext ? this.c.getContext("2d") : null; this.size(); window.addEventListener("resize", () => this.size()); },
+  size(){ if(!this.x) return; const d = window.devicePixelRatio || 1; this.c.width = window.innerWidth * d; this.c.height = window.innerHeight * d; this.x.setTransform(d, 0, 0, d, 0, 0); },
+  boom(n = 36){
+    if(!this.x) return;
+    const cols = ["#c084fc", "#38bdf8", "#fbbf24", "#34d399", "#fb7185", "#ffffff"];
+    for(let i = 0; i < n; i++) this.p.push({ x: Math.random()*window.innerWidth, y: -10, vx: (Math.random()-.5)*180, vy: 150+Math.random()*200, s: 6+Math.random()*5, c: cols[i%6], life: 2.1+Math.random(), a: Math.random()*6 });
+    if(!this.on){ this.on = true; this.last = performance.now(); requestAnimationFrame(t => this.step(t)); }
+  },
+  step(t){
+    const dt = Math.min(0.05, (t - this.last)/1000); this.last = t;
+    this.x.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    this.p = this.p.filter(k => (k.life -= dt) > 0);
+    for(const k of this.p){
+      k.x += k.vx*dt; k.y += k.vy*dt; k.vy += 200*dt; k.a += 4*dt;
+      this.x.save(); this.x.translate(k.x, k.y); this.x.rotate(k.a);
+      this.x.globalAlpha = Math.min(1, k.life); this.x.fillStyle = k.c;
+      this.x.fillRect(-k.s/2, -k.s/2, k.s, k.s*0.6); this.x.restore();
+    }
+    if(this.p.length) requestAnimationFrame(nt => this.step(nt)); else this.on = false;
+  }
+};
+
+/* ================= GAME STATE ================= */
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const shuffle = arr => { const a = [...arr]; for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+const G = {
+  mode: "home",
+  players: [makePlayer(0), makePlayer(1)],
+  nameErr: "",
+  missingIds: [],
+  es: false, slow: false, sfx: true,
+  /* Board Race */
+  turnIdx: 0, stealIdx: -1,
+  dice: 0, rolled: false, rolling: false,
+  curQ: null, shuffledOpts: [], locked: false, pickedIdx: -1, speakBonusGiven: false,
+  fbMsg: "", fbKind: "", usedQs: [], missedRules: [],
+  /* 60s Blitz */
+  blitzOn: false, blitzLeft: 60, blitzTimer: null, blitzTurnIdx: 0, blitzCombo: 0,
+  blitzQ: null, blitzOpts: [], blitzLocked: false, blitzPick: -1, blitzFb: "", blitzBest: 0,
+  /* Tile Forge */
+  forgeIdx: 0, forgePool: [], forgePlaced: [], forgeTurnIdx: 0, forgeDone: false, forgeOk: false, forgeScore: 0
+};
+try{ G.blitzBest = Number(localStorage.getItem("skyline_blitz_best") || 0); }catch(e){}
+
+const activeRaceIdx = () => (G.stealIdx >= 0 ? G.stealIdx : G.turnIdx);
+const curPlayer = idx => G.players[idx] || G.players[0];
+const nextIdx = idx => (idx + 1) % G.players.length;
+const pName = p => (p && p.name.trim()) ? p.name.trim() : `Player ${(p ? p.id : 0) + 1}`;
+
+function validateNames(){
+  G.missingIds = G.players.filter(p => !p.name.trim()).map(p => p.id);
+  if(G.missingIds.length){
+    G.nameErr = `Please enter a name for every player (${G.missingIds.map(i => `Player ${i + 1}`).join(", ")}) before starting!`;
+    G.mode = "home";
+    render();
+    const firstEl = document.getElementById("pname_" + G.missingIds[0]);
+    if(firstEl) firstEl.focus();
+    playSfx("bad");
+    return false;
+  }
+  G.nameErr = "";
+  G.missingIds = [];
+  return true;
+}
+
+function pickQuestion(forLvl){
+  const pool = QUESTIONS.filter((q, i) => !G.usedQs.includes(i) && (forLvl === 1 ? q.lvl === 1 : true));
+  let candidates = pool;
+  if(!candidates.length){
+    G.usedQs = [];
+    candidates = QUESTIONS.filter(q => (forLvl === 1 ? q.lvl === 1 : true));
+  }
+  const preferred = forLvl >= 2 ? candidates.filter(q => q.lvl === 2) : candidates;
+  const pickFrom = preferred.length ? preferred : candidates;
+  const q = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+  G.usedQs.push(QUESTIONS.indexOf(q));
+  const opts = q.opts.map((text, idx) => ({ text, ok: idx === q.ok }));
+  return { q, opts: shuffle(opts) };
+}
+
+/* ================= RENDER HELPERS ================= */
+function renderBars(bars){
+  if(!bars || !bars.length) return "";
+  return `<div class="stat-bars">${bars.map(([lbl, pct, val]) => `
+    <div class="sbar-row">
+      <span>${esc(lbl)}</span>
+      <div class="sbar-track"><div class="sbar-fill" style="width:${pct}%"></div></div>
+      <span style="text-align:right;color:var(--gold)">${esc(val)}</span>
+    </div>`).join("")}</div>`;
+}
+
+function renderScoreStrip(activeIdx){
+  return `
+    <div class="score-strip">
+      ${G.players.map((p, i) => `
+        <div class="p-card ${i === activeIdx ? "active-turn" : ""}" style="border-color:${i === activeIdx ? "#fbbf24" : p.hex + "88"}">
+          <div style="display:flex;align-items:center;gap:.55rem;min-width:0">
+            <div class="p-avatar" style="background:${p.bg}">${p.icon}</div>
+            <div style="min-width:0">
+              <div style="font:700 .98rem/1.1 Fredoka,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(pName(p))} <span class="badge" style="border-color:${p.hex};color:${p.hex}">L${p.lvl}</span></div>
+              <div style="font-size:.72rem;color:var(--soft)">${G.mode === "race" ? `Tile ${p.pos + 1}/24` : "Score"}${p.streak >= 2 ? ` · 🔥${p.streak}` : ""}</div>
+            </div>
+          </div>
+          <div class="p-stats">★ ${G.mode === "blitz" ? p.blitzScore : p.score}</div>
+        </div>`).join("")}
+    </div>`;
+}
+
+/* ================= SCREENS ================= */
+function renderHome(){
+  const n = G.players.length;
+  return `
+    <section class="card gold" style="text-align:center;padding:1.45rem 1.2rem">
+      <span class="badge gold">1 TO 8 PLAYERS · ANY LEVEL</span>
+      <h1 style="font-size:clamp(1.75rem,3.2vw,2.6rem);margin:.4rem 0">⚡ Skyline Showdown</h1>
+      <p style="color:var(--soft);max-width:42rem;margin:0 auto;font-size:.98rem">Choose how many players are joining, enter everyone's name, and race using <b>Comparatives</b>, <b>Superlatives</b>, and <b>as ... as</b>!</p>
+    </section>
+
+    <section class="card">
+      <div class="flex-b">
+        <div>
+          <h2>1. Choose Players (${n})</h2>
+          <p style="font-size:.84rem;color:var(--soft)">Pick 1 player (solo), 2 players, or add more up to ${MAX_PLAYERS} players!</p>
+        </div>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">
+          ${[1,2,3,4].map(k => `<button type="button" class="count-pill ${n === k ? "on" : ""}" onclick="setPlayerCount(${k})">${k === 1 ? "1 Player (Solo)" : k + " Players"}</button>`).join("")}
+          ${n < MAX_PLAYERS ? `<button type="button" class="btn sm em" onclick="addPlayer()">+ Add Player</button>` : ""}
+        </div>
+      </div>
+
+      ${G.nameErr ? `<div class="fb-banner bad" style="margin-top:.75rem">⚠️ ${esc(G.nameErr)}</div>` : ""}
+
+      <div class="grid-players" style="margin-top:.85rem">
+        ${G.players.map((p, i) => `
+          <div class="card" style="padding:.85rem .95rem;border-color:${G.missingIds.includes(p.id) ? "var(--rose)" : p.hex + "88"}">
+            <div class="flex-b" style="gap:.4rem">
+              <div style="display:flex;align-items:center;gap:.45rem">
+                <div class="p-avatar" style="background:${p.bg};width:2rem;height:2rem;font-size:1rem">${p.icon}</div>
+                <strong style="font-size:.92rem">Player ${i + 1}</strong>
+              </div>
+              <div style="display:flex;align-items:center;gap:.3rem">
+                <div class="lvl-grp">${[1,2,3].map(lv => `<button type="button" class="${p.lvl === lv ? "on" : ""}" onclick="setPlayerLvl(${i},${lv})">L${lv}</button>`).join("")}</div>
+                ${n > 1 ? `<button type="button" class="chip-btn" style="min-height:28px;padding:.1rem .42rem" title="Remove Player ${i + 1}" onclick="removePlayer(${i})">×</button>` : ""}
+              </div>
+            </div>
+            <input
+              id="pname_${p.id}"
+              type="text"
+              class="name-in ${G.missingIds.includes(p.id) ? "missing" : ""}"
+              style="margin-top:.6rem"
+              maxlength="16"
+              placeholder="Enter Player ${i + 1} name..."
+              value="${esc(p.name)}"
+              oninput="setPlayerName(${i}, this.value)"
+              aria-label="Player ${i + 1} name"
+            >
+            <div style="font-size:.74rem;color:var(--muted);margin-top:.32rem">${p.lvl === 1 ? "L1 = Core rules + visual bars" : "L" + p.lvl + " = Traps, bug hunts & as...as"}</div>
+          </div>`).join("")}
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="card em" style="display:flex;flex-direction:column;gap:.55rem">
+        <h3>🏁 Board Race</h3>
+        <p style="font-size:.88rem;color:var(--soft);flex:1">24-tile neon race! ${n === 1 ? "Solo climb with streaks & accuracy stats" : "Includes Boost tiles, VIP tiles, opponent Steals"}, and a <b>+1 Speak Aloud</b> bonus!</p>
+        <button type="button" class="btn em" onclick="startRace()">▶ Play Board Race</button>
+      </div>
+
+      <div class="card gold" style="display:flex;flex-direction:column;gap:.55rem">
+        <h3>⚡ 60-Second Blitz</h3>
+        <p style="font-size:.88rem;color:var(--soft);flex:1">Rapid-fire speed challenge with combo multipliers (<b>x2 / x3</b>) before time hits zero. Best team/solo score: <b>★ ${G.blitzBest}</b></p>
+        <button type="button" class="btn gold" onclick="startBlitz()">▶ Start 60s Blitz</button>
+      </div>
+
+      <div class="card lav" style="display:flex;flex-direction:column;gap:.55rem">
+        <h3>🛠️ Tile Forge</h3>
+        <p style="font-size:.88rem;color:var(--soft);flex:1">Build 12 clean comparative &amp; superlative sentences by tapping word tiles while dodging sneaky traps like <i>"more"</i>, <i>"that"</i>, and <i>"most"</i>!</p>
+        <button type="button" class="btn lav" onclick="startForge()">▶ Open Tile Forge</button>
+      </div>
+    </section>`;
+}
+
+function renderRace(){
+  const aIdx = activeRaceIdx();
+  const ap = curPlayer(aIdx);
+  const isSolo = G.players.length === 1;
+  const stealNext = curPlayer(nextIdx(G.turnIdx));
+  const crowded = G.players.length >= 3;
+
+  const tileMarkup = BOARD_TILES.map((t, i) => `
+    <div class="tile ${t.type}">
+      <div class="flex-b" style="gap:0"><span class="tnum">${i+1}</span><span class="ticon">${t.icon}</span></div>
+      ${t.label ? `<span style="font-size:.6rem;font-weight:900;color:var(--soft)">${t.label}</span>` : ""}
+      <div class="tokens">
+        ${G.players.filter(p => p.pos === i).map(p =>
+          `<span class="tok ${crowded ? "crowded" : ""}" style="background:${p.hex}" title="${esc(pName(p))}">${p.icon}</span>`
+        ).join("")}
+      </div>
+    </div>`).join("");
+
+  return `
+    ${renderScoreStrip(aIdx)}
+    <section class="board-wrap">
+      <div class="board-grid">${tileMarkup}</div>
+    </section>
+
+    <section class="card" style="border-color:${ap.hex}99">
+      <div class="flex-b">
+        <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+          <span class="badge" style="border-color:${ap.hex};color:${ap.hex}">${G.stealIdx >= 0 ? "⚡ STEAL: " + esc(pName(ap)) : "🎯 " + esc(pName(ap)) + "'s TURN"}</span>
+          ${G.curQ ? `<span class="badge gold">${esc(G.curQ.tag)}</span>` : ""}
+        </div>
+        <button type="button" class="btn sm" onclick="startRace()">↺ New Race</button>
+      </div>
+
+      ${!G.rolled ? `
+        <div style="display:flex;align-items:center;justify-content:center;gap:1.2rem;padding:1.2rem 0;flex-wrap:wrap">
+          <div class="dice-face ${G.rolling?"rolling":""}">${G.dice || "🎲"}</div>
+          <div style="text-align:left">
+            <h3>Ready, ${esc(pName(ap))}?</h3>
+            <p style="font-size:.88rem;color:var(--soft)">Roll 1–4 spaces and answer a Level ${ap.lvl} challenge!</p>
+            <div style="margin-top:.55rem"><button type="button" class="btn gold" ${G.rolling?"disabled":""} onclick="rollDice()">🎲 Roll Dice!</button></div>
+          </div>
+        </div>` : `
+        <div style="margin-top:.5rem">
+          <div class="flex-b">
+            <span style="font-size:.85rem;color:var(--soft)">${G.stealIdx >= 0 ? "Steal worth +2 tiles & +40 pts!" : `Rolled a <b style="color:var(--gold)">${G.dice}</b> — answer correctly to move!`}</span>
+            <button type="button" class="btn sm" onclick="speak(G.curQ.q.replace('___','blank'))">🔊 Read</button>
+          </div>
+          ${renderBars(G.curQ.bars)}
+          <div class="q-prompt">${esc(G.curQ.q)}</div>
+          <div class="es-hint">💡 ${esc(G.curQ.es)}</div>
+          <div class="opts-grid">
+            ${G.shuffledOpts.map((o, idx) => {
+              let cls = "";
+              if(G.locked){
+                if(idx === G.pickedIdx) cls = o.ok ? "correct" : "wrong";
+                else if(o.ok && G.stealIdx < 0 && G.fbKind !== "steal") cls = "correct";
+              }
+              return `<button type="button" class="opt-btn ${cls}" ${G.locked?"disabled":""} onclick="answerRace(${idx})">${String.fromCharCode(65+idx)}. ${esc(o.text)}</button>`;
+            }).join("")}
+          </div>
+          ${G.fbMsg ? `
+            <div class="fb-banner ${G.fbKind}">
+              <div>${esc(G.fbMsg)}</div>
+              <div style="margin-top:.55rem;display:flex;gap:.45rem;flex-wrap:wrap">
+                ${G.fbKind === "steal" && !isSolo ? (
+                  G.players.length === 2
+                    ? `<button type="button" class="btn sm gold" onclick="activateSteal(${nextIdx(G.turnIdx)})">⚡ ${esc(pName(stealNext))} Steal!</button>`
+                    : G.players.map((p, pi) => pi === G.turnIdx ? "" : `<button type="button" class="btn sm gold" onclick="activateSteal(${pi})">⚡ ${esc(pName(p))} Steals</button>`).join("")
+                ) : ""}
+                ${G.fbKind === "ok" && !G.speakBonusGiven ? `<button type="button" class="btn sm em" onclick="giveSpeakBonus()">🎤 +1 Speak Aloud Bonus</button>` : ""}
+                <button type="button" class="btn sm ${G.fbKind==="steal"?"":"gold"}" onclick="nextTurn()">${G.fbKind==="steal" ? "Skip → Next Turn" : (isSolo ? "Next Roll →" : "Next Turn →")}</button>
+              </div>
+            </div>` : ""}
+        </div>`}
+    </section>`;
+}
+
+function renderBlitz(){
+  const ap = curPlayer(G.blitzTurnIdx);
+  return `
+    ${renderScoreStrip(G.blitzTurnIdx)}
+    <section class="card gold">
+      <div class="flex-b">
+        <div>
+          <span class="badge gold">60-SECOND SPEED DUEL</span>
+          <h2 style="margin-top:.25rem">Combo: <span style="color:var(--em)">x${Math.min(3, 1 + Math.floor(G.blitzCombo / 2))}</span> (${G.blitzCombo} streak)</h2>
+        </div>
+        <div class="blitz-clock ${G.blitzLeft <= 12 && G.blitzOn ? "urgent" : ""}" id="bClock">${G.blitzLeft}s</div>
+        <button type="button" class="btn ${G.blitzOn?"rose":"em"}" onclick="${G.blitzOn?"stopBlitz(true)":"startBlitz()"}">${G.blitzOn ? "⏹ Stop" : "▶ Restart"}</button>
+      </div>
+    </section>
+
+    <section class="card" style="border-color:${ap.hex}99">
+      ${!G.blitzQ ? `<div style="text-align:center;padding:1.5rem"><button type="button" class="btn gold" onclick="startBlitz()">⚡ Launch 60-Second Blitz!</button></div>` : `
+        <div class="flex-b">
+          <span class="badge" style="border-color:${ap.hex};color:${ap.hex}">🎯 ${esc(pName(ap))}'s Speed Shot</span>
+          <button type="button" class="btn sm" onclick="speak(G.blitzQ.q.replace('___','blank'))">🔊 Read</button>
+        </div>
+        ${renderBars(G.blitzQ.bars)}
+        <div class="q-prompt">${esc(G.blitzQ.q)}</div>
+        <div class="es-hint">💡 ${esc(G.blitzQ.es)}</div>
+        <div class="opts-grid">
+          ${G.blitzOpts.map((o, idx) => {
+            let cls = "";
+            if(G.blitzLocked){
+              if(idx === G.blitzPick) cls = o.ok ? "correct" : "wrong";
+              else if(o.ok) cls = "correct";
+            }
+            return `<button type="button" class="opt-btn ${cls}" ${G.blitzLocked?"disabled":""} onclick="answerBlitz(${idx})">${String.fromCharCode(65+idx)}. ${esc(o.text)}</button>`;
+          }).join("")}
+        </div>
+        ${G.blitzFb ? `<div class="fb-banner ${G.blitzOpts[G.blitzPick]?.ok?"ok":"bad"}">${esc(G.blitzFb)}</div>` : ""}`}
+    </section>`;
+}
+
+function renderForge(){
+  const r = FORGE_ROUNDS[G.forgeIdx];
+  const ap = curPlayer(G.forgeTurnIdx);
+  return `
+    ${renderScoreStrip(G.forgeTurnIdx)}
+    <section class="card" style="border-color:${ap.hex}99">
+      <div class="flex-b">
+        <div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap">
+          <span class="badge" style="border-color:${ap.hex};color:${ap.hex}">🛠️ ${esc(pName(ap))} Builds</span>
+          <span class="badge gold">Round ${G.forgeIdx + 1} / ${FORGE_ROUNDS.length}</span>
+          <span class="badge em">Built: ${G.forgeScore}</span>
+        </div>
+        <button type="button" class="btn sm" onclick="resetForgeRound()">↺ Clear Tiles</button>
+      </div>
+      <h2 style="margin-top:.55rem">Goal: ${esc(r.cue)}</h2>
+      <div class="es-hint">💡 ${esc(r.es)}</div>
+
+      <div class="drop-zone" id="dropZone">
+        ${G.forgePlaced.length
+          ? G.forgePlaced.map((tileIdx, slot) => `<button type="button" class="w-tile placed" onclick="unplaceTile(${slot})">${esc(G.forgePool[tileIdx])}</button>`).join("")
+          : `<span style="color:var(--muted);font-weight:700">Tap word tiles below in exact order (ignore the sneaky trap tiles!)...</span>`}
+      </div>
+
+      <div class="word-bank">
+        ${G.forgePool.map((w, idx) => `<button type="button" class="w-tile ${G.forgePlaced.includes(idx)?"used":""}" onclick="placeTile(${idx})">${esc(w)}</button>`).join("")}
+      </div>
+
+      <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.65rem">
+        <button type="button" class="btn em" ${G.forgePlaced.length < 3 || G.forgeDone ? "disabled" : ""} onclick="checkForge()">✓ Check Sentence</button>
+        <button type="button" class="btn sm" onclick="speakForgeModel()">🔊 Hear Model</button>
+        ${G.forgeDone ? `<button type="button" class="btn gold" onclick="nextForge()">Next Sentence →</button>` : ""}
+      </div>
+
+      ${G.forgeDone ? `
+        <div class="fb-banner ${G.forgeOk?"ok":"bad"}">
+          ${G.forgeOk ? `🎉 SPOTLESS! "${esc(r.target.join(" "))}"` : `⚡ Close! Clean sentence: "${esc(r.target.join(" "))}" (watch out for the trap tiles!)`}
+        </div>` : ""}
+    </section>`;
+}
+
+function render(){
+  document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("on", b.dataset.mode === G.mode));
+  document.body.classList.toggle("hide-es", !G.es);
+  document.getElementById("esBtn").classList.toggle("on", G.es);
+  document.getElementById("slowBtn").classList.toggle("on", G.slow);
+  document.getElementById("sfxBtn").classList.toggle("on", G.sfx);
+  const app = document.getElementById("app");
+  if(G.mode === "home") app.innerHTML = renderHome();
+  else if(G.mode === "race") app.innerHTML = renderRace();
+  else if(G.mode === "blitz") app.innerHTML = renderBlitz();
+  else app.innerHTML = renderForge();
+}
+
+/* ================= LOBBY / ROSTER ACTIONS ================= */
+window.setPlayerCount = k => {
+  const prev = G.players;
+  G.players = Array.from({length: Math.max(1, Math.min(MAX_PLAYERS, k))}, (_, i) => makePlayer(i, prev[i]));
+  G.nameErr = ""; G.missingIds = [];
+  playSfx("ok"); render();
+};
+window.addPlayer = () => {
+  if(G.players.length >= MAX_PLAYERS) return;
+  G.players.push(makePlayer(G.players.length));
+  G.nameErr = ""; G.missingIds = [];
+  playSfx("ok"); render();
+};
+window.removePlayer = idx => {
+  if(G.players.length <= 1) return;
+  G.players.splice(idx, 1);
+  G.players = G.players.map((p, i) => makePlayer(i, p));
+  G.nameErr = ""; G.missingIds = [];
+  render();
+};
+window.setPlayerName = (idx, val) => {
+  if(!G.players[idx]) return;
+  G.players[idx].name = String(val || "").slice(0, 16);
+  if(G.players[idx].name.trim()){
+    const el = document.getElementById("pname_" + G.players[idx].id);
+    if(el) el.classList.remove("missing");
+    G.missingIds = G.missingIds.filter(id => id !== G.players[idx].id);
+  }
+};
+window.setPlayerLvl = (idx, lv) => {
+  if(!G.players[idx]) return;
+  G.players[idx].lvl = lv;
+  playSfx("ok"); render();
+};
+
+/* ================= MODE & GLOBAL ACTIONS ================= */
+window.setMode = m => {
+  if(G.mode === "blitz" && m !== "blitz" && G.blitzTimer){ clearInterval(G.blitzTimer); G.blitzTimer = null; G.blitzOn = false; }
+  if(m !== "home" && !validateNames()) return;
+  G.mode = m;
+  if(m === "race" && !G.curQ && !G.rolled) render();
+  else if(m === "blitz" && !G.blitzQ) startBlitz();
+  else if(m === "forge" && !G.forgePool.length) loadForgeRound(0);
+  else render();
+};
+window.toggleEs = () => { G.es = !G.es; render(); };
+window.toggleSlow = () => { G.slow = !G.slow; render(); };
+window.toggleSfx = () => { G.sfx = !G.sfx; if(G.sfx) playSfx("ok"); render(); };
+window.toggleCheat = () => { const d = document.getElementById("cheatDrawer"); d.hidden = !d.hidden; };
+window.closeModal = () => { document.getElementById("modal").hidden = true; };
+window.speakForgeModel = () => { const r = FORGE_ROUNDS[G.forgeIdx]; if(r) speak(r.target.join(" ")); };
+
+/* ================= BOARD RACE ================= */
+window.startRace = () => {
+  if(!validateNames()) return;
+  G.players.forEach(p => { p.pos = 0; p.score = 0; p.streak = 0; p.right = 0; p.tries = 0; });
+  Object.assign(G, {
+    mode: "race", turnIdx: 0, stealIdx: -1,
+    dice: 0, rolled: false, rolling: false, curQ: null, shuffledOpts: [], locked: false, pickedIdx: -1,
+    speakBonusGiven: false, fbMsg: "", fbKind: "", usedQs: [], missedRules: []
+  });
+  document.getElementById("modal").hidden = true;
+  render();
+};
+window.rollDice = () => {
+  if(G.rolling || G.rolled) return;
+  G.rolling = true; playSfx("dice"); render();
+  setTimeout(() => {
+    const ap = curPlayer(G.turnIdx);
+    G.dice = 1 + Math.floor(Math.random() * 4);
+    G.rolling = false; G.rolled = true; G.locked = false; G.pickedIdx = -1;
+    G.stealIdx = -1; G.speakBonusGiven = false; G.fbMsg = ""; G.fbKind = "";
+    const pack = pickQuestion(ap.lvl);
+    G.curQ = pack.q; G.shuffledOpts = pack.opts;
+    render();
+  }, 380);
+};
+function movePlayer(p, delta){ p.pos = Math.max(0, Math.min(23, p.pos + delta)); }
+function checkRaceWin(winner){
+  if(winner.pos >= 23){
+    playSfx("win"); FX.boom(70);
+    const ranked = [...G.players].sort((a, b) => b.pos - a.pos || b.score - a.score);
+    document.getElementById("modalBody").innerHTML = `
+      <div style="font-size:3rem">🏆</div>
+      <h2 style="font-size:1.85rem;color:var(--gold);margin:.25rem 0">${esc(pName(winner))} Wins the Skyline Crown!</h2>
+      <p style="color:var(--soft);margin:.4rem 0">Awesome run on Comparatives &amp; Superlatives!</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.55rem;margin:.9rem 0;text-align:left">
+        ${ranked.map((p, ri) => {
+          const acc = p.tries ? Math.round((p.right / p.tries) * 100) : 100;
+          return `<div class="cheat-box" style="border-color:${p.hex}"><strong>#${ri + 1} ${p.icon} ${esc(pName(p))}</strong>★ ${p.score} pts · ${acc}%<br>Tile ${p.pos + 1}/24</div>`;
+        }).join("")}
+      </div>
+      ${G.missedRules.length ? `<div class="cheat-box" style="text-align:left;border-color:var(--rose)"><strong>🔍 Quick Review:</strong>${G.missedRules.slice(-3).map(m => `<br>&bull; ${esc(m)}`).join("")}</div>` : ""}
+      <div style="display:flex;gap:.55rem;justify-content:center;margin-top:1rem;flex-wrap:wrap">
+        <button type="button" class="btn gold" onclick="startRace()">↺ Play Again</button>
+        <button type="button" class="btn" onclick="setMode('home');closeModal()">🏠 Lobby</button>
+      </div>`;
+    document.getElementById("modal").hidden = false;
+    return true;
+  }
+  return false;
+}
+window.answerRace = idx => {
+  if(G.locked) return;
+  G.locked = true; G.pickedIdx = idx;
+  const isSteal = G.stealIdx >= 0;
+  const ap = curPlayer(activeRaceIdx());
+  const hit = G.shuffledOpts[idx].ok;
+  ap.tries++;
+  if(hit){
+    ap.right++; ap.streak++;
+    ap.score += (isSteal ? 40 : 25 + ap.streak * 5);
+    const step = isSteal ? 2 : G.dice;
+    movePlayer(ap, step);
+    const tile = BOARD_TILES[ap.pos];
+    let extra = "";
+    if(tile.type === "boost" && ap.pos < 23){
+      movePlayer(ap, 1); extra = " ⚡ BOOST TILE (+1 bonus space)!"; playSfx("boost");
+    } else if(tile.type === "duel"){
+      ap.score += 20; extra = " 👑 VIP TILE (+20 bonus pts)!"; playSfx("boost");
+    } else {
+      playSfx(isSteal ? "steal" : "ok");
+    }
+    FX.boom(24);
+    G.fbKind = "ok";
+    G.fbMsg = `✓ ${pName(ap)} nailed it! Moved +${step} spaces.${extra} ${G.curQ.why}`;
+    checkRaceWin(ap);
+  } else {
+    ap.streak = 0;
+    G.missedRules.push(G.curQ.why);
+    playSfx("bad");
+    if(!isSteal && G.players.length > 1){
+      G.fbKind = "steal";
+      G.fbMsg = `⚡ Almost, ${pName(ap)}! Another player can STEAL +2 spaces right now!`;
+    } else {
+      G.fbKind = "bad";
+      G.fbMsg = `Keep climbing! Rule: ${G.curQ.why}`;
+    }
+  }
+  render();
+};
+window.activateSteal = targetIdx => {
+  G.stealIdx = targetIdx; G.locked = false; G.pickedIdx = -1; G.fbMsg = ""; G.fbKind = "";
+  const pack = pickQuestion(curPlayer(targetIdx).lvl);
+  G.curQ = pack.q; G.shuffledOpts = pack.opts;
+  playSfx("dice"); render();
+};
+window.giveSpeakBonus = () => {
+  if(G.speakBonusGiven) return;
+  G.speakBonusGiven = true;
+  const ap = curPlayer(activeRaceIdx());
+  movePlayer(ap, 1);
+  ap.score += 15;
+  G.fbMsg += ` 🎤 +1 Speak-Aloud tile awarded to ${pName(ap)}!`;
+  playSfx("boost"); render();
+  checkRaceWin(ap);
+};
+window.nextTurn = () => {
+  G.turnIdx = nextIdx(G.turnIdx);
+  G.stealIdx = -1; G.rolled = false; G.locked = false; G.curQ = null; G.fbMsg = ""; G.fbKind = "";
+  render();
+};
+
+/* ================= 60-SECOND BLITZ ================= */
+window.startBlitz = () => {
+  if(!validateNames()) return;
+  if(G.blitzTimer) clearInterval(G.blitzTimer);
+  G.players.forEach(p => { p.blitzScore = 0; });
+  Object.assign(G, {
+    mode: "blitz", blitzOn: true, blitzLeft: 60, blitzTurnIdx: 0,
+    blitzCombo: 0, blitzLocked: false, blitzPick: -1, blitzFb: ""
+  });
+  loadNextBlitz();
+  G.blitzTimer = setInterval(() => {
+    G.blitzLeft--;
+    const el = document.getElementById("bClock");
+    if(el){ el.textContent = G.blitzLeft + "s"; el.classList.toggle("urgent", G.blitzLeft <= 12); }
+    if(G.blitzLeft <= 0) stopBlitz(false);
+  }, 1000);
+};
+function loadNextBlitz(){
+  const pack = pickQuestion(curPlayer(G.blitzTurnIdx).lvl);
+  G.blitzQ = pack.q; G.blitzOpts = pack.opts; G.blitzLocked = false; G.blitzPick = -1; G.blitzFb = "";
+  render();
+}
+window.stopBlitz = manual => {
+  if(G.blitzTimer){ clearInterval(G.blitzTimer); G.blitzTimer = null; }
+  G.blitzOn = false;
+  const total = G.players.reduce((sum, p) => sum + p.blitzScore, 0);
+  if(total > G.blitzBest){ G.blitzBest = total; try{ localStorage.setItem("skyline_blitz_best", String(total)); }catch(e){} }
+  if(!manual){
+    playSfx("win"); FX.boom(55);
+    const ranked = [...G.players].sort((a, b) => b.blitzScore - a.blitzScore);
+    const headline = G.players.length === 1
+      ? `${pName(ranked[0])} Scored ★ ${ranked[0].blitzScore}!`
+      : (ranked[0].blitzScore === ranked[1].blitzScore ? "Tie Game!" : `${pName(ranked[0])} Wins!`);
+    document.getElementById("modalBody").innerHTML = `
+      <div style="font-size:2.8rem">⚡</div>
+      <h2 style="font-size:1.75rem;color:var(--gold)">Time's Up — ${esc(headline)}</h2>
+      <p style="color:var(--soft);margin:.4rem 0">Total Score: <b>★ ${total}</b> (Best: ★ ${G.blitzBest})</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.55rem;margin:.9rem 0">
+        ${ranked.map((p, ri) => `<div class="cheat-box" style="border-color:${p.hex}"><strong>#${ri + 1} ${p.icon} ${esc(pName(p))}</strong>★ ${p.blitzScore}</div>`).join("")}
+      </div>
+      <div style="display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap">
+        <button type="button" class="btn gold" onclick="closeModal();startBlitz()">⚡ Play Again</button>
+        <button type="button" class="btn" onclick="setMode('home');closeModal()">🏠 Lobby</button>
+      </div>`;
+    document.getElementById("modal").hidden = false;
+  }
+  render();
+};
+window.answerBlitz = idx => {
+  if(G.blitzLocked) return;
+  G.blitzLocked = true; G.blitzPick = idx;
+  const ap = curPlayer(G.blitzTurnIdx);
+  if(G.blitzOpts[idx].ok){
+    G.blitzCombo++;
+    const mult = Math.min(3, 1 + Math.floor(G.blitzCombo / 2));
+    const pts = 20 * mult;
+    ap.blitzScore += pts;
+    G.blitzFb = `✓ +${pts} pts (x${mult})! ${G.blitzQ.why}`;
+    playSfx("ok");
+  } else {
+    G.blitzCombo = 0;
+    G.blitzFb = `✕ ${G.blitzQ.why}`;
+    playSfx("bad");
+  }
+  render();
+  if(G.blitzOn){
+    setTimeout(() => {
+      if(!G.blitzOn) return;
+      G.blitzTurnIdx = nextIdx(G.blitzTurnIdx);
+      loadNextBlitz();
+    }, 950);
+  }
+};
+
+/* ================= TILE FORGE ================= */
+function loadForgeRound(idx){
+  G.forgeIdx = idx % FORGE_ROUNDS.length;
+  const r = FORGE_ROUNDS[G.forgeIdx];
+  G.forgePool = shuffle([...r.target, ...r.distract]);
+  G.forgePlaced = []; G.forgeDone = false; G.forgeOk = false;
+  render();
+}
+window.startForge = () => {
+  if(!validateNames()) return;
+  G.mode = "forge"; G.forgeScore = 0; G.forgeTurnIdx = 0;
+  loadForgeRound(0);
+};
+window.placeTile = idx => { if(G.forgeDone || G.forgePlaced.includes(idx)) return; G.forgePlaced.push(idx); playSfx("dice"); render(); };
+window.unplaceTile = slot => { if(G.forgeDone) return; G.forgePlaced.splice(slot, 1); render(); };
+window.resetForgeRound = () => { G.forgePlaced = []; G.forgeDone = false; render(); };
+window.checkForge = () => {
+  const r = FORGE_ROUNDS[G.forgeIdx];
+  const built = G.forgePlaced.map(i => G.forgePool[i]).join(" ");
+  G.forgeDone = true;
+  G.forgeOk = built === r.target.join(" ");
+  if(G.forgeOk){
+    G.forgeScore++;
+    curPlayer(G.forgeTurnIdx).score += 30;
+    playSfx("boost"); FX.boom(26);
+    speak(r.target.join(" "));
+  } else {
+    playSfx("bad");
+  }
+  render();
+};
+window.nextForge = () => {
+  G.forgeTurnIdx = nextIdx(G.forgeTurnIdx);
+  loadForgeRound(G.forgeIdx + 1);
+};
+
+Object.assign(window, { G, speak });
+FX.init();
+render();
+})();
+</script>
+</body>
+</html>
