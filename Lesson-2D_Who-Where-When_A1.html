@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F766E'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-weight='700' font-size='22' fill='%23FAF8F5' text-anchor='middle'%3EBAA%3C/text%3E%3C/svg%3E">
+<title>Brown American Academy — Lesson 2D: Core Question Words (Who, Where &amp; When)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.pexels.com">
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF8F5;--bg2:#F3EFE9;--surface:#FFFFFF;--surface2:#F7F4EE;
+  --ink:#1C1917;--ink2:#44403C;--muted:#57534E;--line:#E7E2DA;--line2:#D6CFC4;
+  --rust:#C2410C;--rust-d:#9A3412;--rust-s:#FFF4ED;--rust-b:#FDBA74;
+  --teal:#0F766E;--teal-d:#115E59;--teal-s:#F0FDFA;--teal-b:#99F6E4;
+  --amber:#B45309;--amber-s:#FFFBEB;--amber-b:#FCD34D;
+  --sage:#15803D;--sage-s:#F0FDF4;--sage-b:#86EFAC;
+  --rose:#BE123C;--rose-s:#FFF1F2;--rose-b:#FDA4AF;
+  --shadow:0 10px 28px rgba(28,25,23,.06),0 2px 6px rgba(28,25,23,.04);
+  --shadow-lg:0 20px 44px rgba(28,25,23,.14);
+  --hud-h:4.3rem;--cue-h:3.6rem;--r:18px;
+}
+body.evening{
+  --bg:#161311;--bg2:#1E1916;--surface:#221D1A;--surface2:#2B2420;
+  --ink:#F5F0EB;--ink2:#E7DFD6;--muted:#B8AEA3;--line:#3A312B;--line2:#4D423A;
+  --rust:#EA580C;--rust-d:#FB923C;--rust-s:rgba(234,88,12,.16);--rust-b:rgba(251,146,60,.45);
+  --teal:#14B8A6;--teal-d:#2DD4BF;--teal-s:rgba(20,184,166,.15);--teal-b:rgba(45,212,191,.42);
+  --amber:#F59E0B;--amber-s:rgba(245,158,11,.15);--amber-b:rgba(251,191,36,.42);
+  --sage:#22C55E;--sage-s:rgba(34,197,94,.16);--sage-b:rgba(134,239,172,.42);
+  --rose:#FB7185;--rose-s:rgba(251,113,133,.16);--rose-b:rgba(253,164,175,.45);
+  --shadow:0 12px 30px rgba(0,0,0,.45);--shadow-lg:0 22px 48px rgba(0,0,0,.62);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{font-size:clamp(16px,1.2vw,19px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;background:var(--bg);color:var(--ink);line-height:1.6;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 6% 0%,rgba(194,65,12,.05),transparent 65%),
+    radial-gradient(ellipse 65% 45% at 94% 4%,rgba(15,118,110,.06),transparent 65%);
+}
+button{font:inherit;color:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:2px;border-radius:8px}
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;color:var(--ink);letter-spacing:-.015em;font-weight:700}
+
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+body.typing #cue{display:none}
+body.no-cues .cue-icon{display:none!important}
+body.no-cues .wh-badge{background:var(--surface2)!important;border-color:var(--line2)!important;color:var(--ink)!important}
+
+/* ===== TOP BAR ===== */
+#hud{
+  position:fixed;top:0;left:0;right:0;height:var(--hud-h);z-index:35;
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:0 1.1rem;padding-top:env(safe-area-inset-top,0px);
+  background:var(--surface);border-bottom:1.5px solid var(--line);
+  box-shadow:0 4px 16px rgba(28,25,23,.05);
+}
+.brand-wrap{display:flex;align-items:center;gap:.6rem;min-width:0;flex-shrink:0}
+.logo{
+  width:2.3rem;height:2.3rem;border-radius:.65rem;overflow:hidden;
+  border:1.5px solid var(--line2);background:var(--surface2);
+  display:grid;place-items:center;font:800 .78rem "Fraunces",serif;color:var(--rust);flex-shrink:0;
+}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-txt{line-height:1.15;white-space:nowrap}
+.brand-txt b{display:block;font-size:.94rem;color:var(--ink)}
+.brand-txt small{display:block;font-size:.69rem;font-weight:700;color:var(--teal);letter-spacing:.04em;text-transform:uppercase}
+
+.ribbon-wrap{flex:1;display:flex;align-items:center;justify-content:center;gap:.8rem;min-width:0}
+.ribbon{display:flex;align-items:center;gap:.3rem}
+.rpip{
+  min-width:2.1rem;min-height:32px;padding:.15rem .5rem;border-radius:999px;
+  border:1.5px solid var(--line2);background:var(--surface2);color:var(--muted);
+  font-size:.75rem;font-weight:800;transition:all .15s;
+}
+.rpip:hover{border-color:var(--rust);color:var(--ink)}
+.rpip.done{background:var(--sage-s);border-color:var(--sage-b);color:var(--sage)}
+.rpip.on{background:var(--rust);border-color:var(--rust);color:#fff;box-shadow:0 2px 8px rgba(194,65,12,.28)}
+
+.meta-chips{display:flex;align-items:center;gap:.45rem;flex-shrink:0}
+.mchip{
+  display:inline-flex;align-items:center;gap:.3rem;padding:.24rem .62rem;border-radius:999px;
+  background:var(--surface2);border:1px solid var(--line);font-size:.76rem;font-weight:800;color:var(--ink2);white-space:nowrap;
+}
+.mchip strong{color:var(--sage)}
+
+.hbtns{display:flex;gap:.38rem;align-items:center;flex-shrink:0;position:relative}
+.lpill{
+  display:inline-flex;align-items:center;gap:.35rem;padding:.26rem .68rem;border-radius:999px;
+  background:var(--teal-s);border:1.5px solid var(--teal-b);color:var(--teal);
+  font-size:.78rem;font-weight:800;min-height:38px;
+}
+.lpill .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.nav-btn{
+  background:var(--rust);color:#fff;border:1.5px solid var(--rust-d);border-radius:.65rem;
+  padding:.35rem .85rem;font-weight:800;font-size:.85rem;min-height:40px;
+  transition:transform .12s,background .15s;
+}
+.nav-btn:hover:not(:disabled){background:var(--rust-d);transform:translateY(-1px)}
+.nav-btn:disabled{opacity:.38;cursor:not-allowed}
+.nav-btn.ghost{background:var(--surface2);color:var(--ink);border-color:var(--line2)}
+.nav-btn.ghost:hover:not(:disabled){background:var(--bg2)}
+.dock-btn{
+  background:var(--surface2);border:1.5px solid var(--line2);color:var(--ink);
+  padding:.3rem .65rem;border-radius:.62rem;font-weight:700;font-size:.79rem;min-height:38px;white-space:nowrap;
+}
+.dock-btn:hover{border-color:var(--rust)}
+.dock-btn.on{background:var(--teal);color:#fff;border-color:var(--teal-d)}
+
+/* Settings Popover */
+.pop{
+  position:absolute;top:calc(100% + .55rem);right:0;z-index:55;width:min(385px,calc(100vw - 24px));
+  background:var(--surface);border:1.5px solid var(--line2);border-radius:1rem;
+  box-shadow:var(--shadow-lg);padding:.9rem 1rem;
+}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.prow:last-child{border-bottom:0;padding-bottom:.1rem}
+
+#bar{position:fixed;top:var(--hud-h);left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--rust));z-index:34;transition:width .35s ease}
+#deck{position:relative;margin-top:calc(var(--hud-h) + .6rem);margin-bottom:calc(var(--cue-h) + 1rem);min-height:calc(100vh - 9.2rem)}
+
+/* Bottom Cue Bar */
+#cue{
+  position:fixed;bottom:0;left:0;right:0;min-height:var(--cue-h);z-index:35;
+  background:var(--surface);border-top:1.5px solid var(--line);color:var(--ink2);
+  font-size:.88rem;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:.55rem;
+  padding:.4rem 1rem calc(.4rem + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -4px 16px rgba(28,25,23,.04);
+}
+#cueText{flex:1;text-align:center;line-height:1.35}
+.cue-nav{display:none;flex-shrink:0}
+.cue-pill{display:none;font:700 .76rem "JetBrains Mono",monospace;background:var(--rust-s);border:1px solid var(--rust-b);border-radius:.45rem;padding:.15rem .45rem;color:var(--rust);flex-shrink:0}
+
+/* ===== SLIDES & CARDS ===== */
+.sd{display:none;padding:1.05rem 1.25rem 4.8rem;max-width:1100px;margin:0 auto}
+.sd.on{display:block;animation:fadeIn .22s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.body{display:flex;flex-direction:column;gap:1.05rem;min-width:0}
+
+.card{
+  position:relative;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:var(--r);box-shadow:var(--shadow);padding:1.25rem 1.4rem;
+}
+.card.tint-rust{background:linear-gradient(135deg,var(--rust-s),var(--surface) 60%);border-color:var(--rust-b)}
+.card.tint-teal{background:linear-gradient(135deg,var(--teal-s),var(--surface) 60%);border-color:var(--teal-b)}
+.card.tint-amber{background:linear-gradient(135deg,var(--amber-s),var(--surface) 60%);border-color:var(--amber-b)}
+.card.tint-sage{background:linear-gradient(135deg,var(--sage-s),var(--surface) 60%);border-color:var(--sage-b)}
+
+.has-hero{padding-right:calc(27% + 1.5rem)!important;min-height:10rem}
+.has-hero>.ph{position:absolute;top:.9rem;right:.9rem;width:27%;height:min(calc(100% - 1.8rem),13rem);margin:0}
+.ph .img-card{position:relative;height:100%;border:1.5px solid var(--line2);border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--bg2)}
+.ph .img-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph .badge-tag{position:absolute;top:.45rem;left:.45rem;z-index:2;background:rgba(28,25,23,.82);color:#FAF8F5;font:700 .68rem "JetBrains Mono",monospace;letter-spacing:.05em;padding:.16rem .48rem;border-radius:.38rem}
+.ph figcaption{position:absolute;left:.35rem;bottom:.35rem;right:.35rem;font-size:.58rem;color:#FAF8F5;font-weight:600;background:rgba(28,25,23,.74);border-radius:.3rem;padding:.06rem .35rem;pointer-events:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ph figcaption a{color:#FDBA74;pointer-events:auto}
+
+.k{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--rust);display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-bottom:.3rem}
+.pill{display:inline-flex;align-items:center;gap:.28rem;font-size:.73rem;font-weight:800;padding:.18rem .58rem;border-radius:999px;letter-spacing:.02em;text-transform:none}
+.pill-teal{background:var(--teal-s);border:1px solid var(--teal-b);color:var(--teal)}
+.pill-rust{background:var(--rust-s);border:1px solid var(--rust-b);color:var(--rust)}
+.pill-amber{background:var(--amber-s);border:1px solid var(--amber-b);color:var(--amber)}
+.pill-sage{background:var(--sage-s);border:1px solid var(--sage-b);color:var(--sage)}
+
+/* 3-Word Color & Icon Anchors (WHO / WHERE / WHEN ONLY) */
+.wh-badge{
+  display:inline-flex;align-items:center;gap:.32rem;padding:.28rem .7rem;border-radius:999px;
+  font-weight:800;font-size:.86rem;border:1.5px solid transparent;white-space:nowrap;
+}
+.wh-who{background:var(--rust-s);border-color:var(--rust-b);color:var(--rust)}
+.wh-where{background:var(--amber-s);border-color:var(--amber-b);color:var(--amber)}
+.wh-when{background:var(--sage-s);border-color:var(--sage-b);color:var(--sage)}
+
+.legend-strip{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;
+  background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:.55rem .8rem;
+}
+
+h1{font-size:clamp(1.5rem,2.6vw,2.15rem);line-height:1.18;margin-top:.15rem}
+h2{font-size:clamp(1.24rem,2vw,1.62rem);line-height:1.22}
+h3{font-size:clamp(1.04rem,1.45vw,1.22rem);line-height:1.25}
+.sub{color:var(--muted);font-size:.98rem;margin-top:.25rem}
+.row{display:flex;gap:.95rem;align-items:stretch}.row>*{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:.65rem;margin-top:.65rem}
+.wrapbtns{display:flex;gap:.55rem;margin-top:.65rem;flex-wrap:wrap;align-items:center}
+.box{background:var(--surface2);border:1px solid var(--line);padding:.8rem 1rem;border-radius:13px;margin-top:.55rem;font-size:.96rem}
+.syl{font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--teal);background:var(--teal-s);border:1px solid var(--teal-b);padding:.14rem .48rem;border-radius:6px;display:inline-block}
+.es-note{font-style:italic;color:var(--amber);font-size:.9rem;font-weight:700;margin-top:.28rem}
+.fb{margin-top:.45rem;font-weight:800;min-height:1.2em;font-size:.94rem}
+.fb.ok{color:var(--sage)}.fb.bad{color:var(--rose)}
+.speak-prompt{border:1.5px dashed var(--teal);background:var(--teal-s);border-radius:12px;padding:.7rem .95rem;font-size:.95rem;color:var(--teal-d);font-weight:700}
+
+/* Buttons & Audio Wave */
+.btn{
+  background:var(--surface);color:var(--ink);border:1.5px solid var(--line2);border-radius:12px;
+  padding:.56rem 1rem;font-weight:700;font-size:.95rem;min-height:46px;
+  display:inline-flex;align-items:center;justify-content:center;gap:.44rem;
+  box-shadow:0 2px 0 rgba(28,25,23,.06);transition:transform .12s,border-color .15s,background .15s;
+}
+.btn:hover:not(:disabled){border-color:var(--rust);transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.btn:disabled{opacity:.48;cursor:not-allowed}
+.btn.sm{min-height:42px;padding:.38rem .78rem;font-size:.86rem;border-radius:10px}
+.btn.rust{background:var(--rust);border-color:var(--rust-d);color:#fff}
+.btn.teal{background:var(--teal);border-color:var(--teal-d);color:#fff}
+.btn.amber{background:var(--amber-s);border-color:var(--amber-b);color:var(--amber)}
+.btn.hit,.btn.hit:disabled{opacity:1;background:var(--sage);border-color:var(--sage);color:#fff}
+.btn.miss,.btn.miss:disabled{opacity:.92;background:var(--rose-s);border-color:var(--rose);color:var(--rose)}
+
+.wave{display:none;align-items:flex-end;gap:2px;height:13px;width:13px;flex-shrink:0}
+.is-spk .wave{display:inline-flex}
+.wave i{display:block;width:3px;border-radius:2px;background:currentColor;height:4px;animation:eq .7s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.18s}.wave i:nth-child(3){animation-delay:.34s}
+@keyframes eq{0%,100%{height:4px}50%{height:13px}}
+.is-spk{box-shadow:0 0 0 3px var(--rust-b)!important}
+
+.field{
+  width:100%;background:var(--surface);color:var(--ink);border:1.5px solid var(--line2);border-radius:11px;
+  padding:.58rem .85rem;font-size:16px;font-weight:600;min-height:46px;outline:none;
+  transition:border-color .15s,box-shadow .15s;scroll-margin-bottom:130px;
+}
+.field:focus{border-color:var(--rust);box-shadow:0 0 0 3px var(--rust-s)}
+.field.ok{border-color:var(--sage);background:var(--sage-s);color:var(--sage)}
+
+/* ===== MOOD CARDS ===== */
+.mood-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr));gap:.7rem;margin-top:.7rem}
+.mood-btn{
+  background:var(--surface);border:2px solid var(--line2);border-radius:15px;padding:.85rem .9rem;
+  display:flex;flex-direction:column;align-items:center;gap:.35rem;text-align:center;
+  transition:transform .12s,border-color .15s,background .15s;
+}
+.mood-btn:hover{border-color:var(--teal);transform:translateY(-2px)}
+.mood-btn.on{border-color:var(--teal);background:var(--teal-s);box-shadow:0 0 0 3px var(--teal-s)}
+.mood-emoji{font-size:2rem;line-height:1}
+
+/* ===== MFP BIG CARDS (3 ONLY) ===== */
+.mfp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));gap:.95rem;margin-top:.75rem}
+.m-card{
+  background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:1.05rem 1.15rem;
+  display:flex;flex-direction:column;gap:.5rem;transition:transform .15s,box-shadow .15s;
+}
+.m-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.m-card.t-who{border-top:6px solid var(--rust)}
+.m-card.t-where{border-top:6px solid var(--amber)}
+.m-card.t-when{border-top:6px solid var(--sage)}
+.m-word{font-family:"Fraunces",Georgia,serif;font-size:1.75rem;letter-spacing:.01em}
+.m-hl{display:inline-block;padding:0 .22rem;border-radius:6px;background:var(--amber-s);border:1px solid var(--amber-b);color:var(--ink)}
+.m-hook{font-size:.9rem;font-weight:700;color:var(--ink2);background:var(--surface2);border:1px solid var(--line);padding:.48rem .7rem;border-radius:10px}
+.m-qa{padding:.6rem .78rem;border-radius:10px;background:var(--teal-s);border:1.5px solid var(--teal-b);font-size:.94rem}
+
+/* ===== CCQ ROWS ===== */
+.ccq-row{
+  background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:.85rem 1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;
+}
+.ccq-row.solved{border-color:var(--sage);background:var(--sage-s)}
+
+/* ===== 3-BLOCK FORMULA BUILDER ===== */
+.mirror-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:.85rem;align-items:stretch;margin-top:.8rem}
+.mirror-panel{background:var(--surface2);border:1.5px solid var(--line2);border-radius:15px;padding:1rem;display:flex;flex-direction:column;justify-content:space-between;gap:.6rem}
+.mirror-panel.qside{border-top:5px solid var(--rust)}
+.mirror-panel.aside{border-top:5px solid var(--teal)}
+.mirror-bridge{display:grid;place-items:center;font-size:1.5rem;font-weight:800;color:var(--rust)}
+.tok-row{display:flex;flex-wrap:wrap;gap:.42rem;align-items:center}
+.tok{padding:.38rem .75rem;border-radius:9px;font-weight:800;font-size:1.05rem;border:1.5px solid transparent}
+.tok.be{background:var(--teal-s);border-color:var(--teal-b);color:var(--teal)}
+.tok.subj{background:var(--surface);border-color:var(--line2);color:var(--ink)}
+.tok.ans{background:var(--sage-s);border-color:var(--sage-b);color:var(--sage)}
+.tok.mel{background:var(--amber-s);border-color:var(--amber-b);color:var(--amber);font-family:"JetBrains Mono",monospace;font-size:.82rem}
+
+/* ===== PHOTO MEANING MATCH ===== */
+.drill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.9rem;margin-top:.75rem}
+.d-card{
+  background:var(--surface);border:1.5px solid var(--line2);border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);transition:border-color .18s;
+}
+.d-card.solved{border-color:var(--sage);background:var(--sage-s)}
+.d-media{position:relative;height:8.8rem;background:var(--bg2);display:grid;place-items:center;overflow:hidden}
+.d-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.d-media img.ok{opacity:1}
+.d-media .d-emoji{font-size:2.7rem}
+.d-media .d-cap{position:absolute;left:.4rem;bottom:.35rem;right:.4rem;font-size:.58rem;background:rgba(28,25,23,.74);color:#FAF8F5;padding:.05rem .35rem;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-media .d-cap a{color:#FDBA74}
+.d-body{padding:.9rem 1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.d-ans{font-weight:800;font-size:1.06rem;color:var(--ink)}
+.d-choices{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:auto}
+
+/* ===== SHORT LISTENING DIALOGUE ===== */
+.chat-wrap{display:flex;flex-direction:column;gap:.6rem;margin-top:.6rem}
+.chat-bub{
+  max-width:92%;padding:.78rem 1rem;border-radius:15px;border:1.5px solid var(--line);
+  cursor:pointer;display:flex;align-items:center;gap:.6rem;background:var(--surface);
+}
+.chat-bub.stu{align-self:flex-start;border-left:4px solid var(--rust);border-bottom-left-radius:4px}
+.chat-bub.frn{align-self:flex-end;border-right:4px solid var(--teal);border-bottom-right-radius:4px;flex-direction:row-reverse;text-align:right;background:var(--teal-s)}
+.chat-who{font-size:.73rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.12rem}
+
+/* ===== ROLEPLAY BOARD ===== */
+.ticket{
+  background:var(--surface);border:2px dashed var(--rust);border-radius:18px;padding:1.15rem 1.25rem;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.7rem;
+}
+.ticket-slot{
+  display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;
+  padding:.75rem .9rem;border-radius:13px;background:var(--surface2);border:1.5px solid var(--line);
+}
+.ticket-slot.stamped{border-color:var(--sage);background:var(--sage-s)}
+
+/* ===== 3-ITEM FINAL CHECK ===== */
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.85rem;margin-top:.75rem}
+.exam-item{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:.95rem;display:flex;flex-direction:column;gap:.55rem}
+.exam-fb{font-size:.88rem;font-weight:700;min-height:1.15em}
+
+/* ===== TEACHER CONSOLE, MODAL, LIGHTBOX, TOAST ===== */
+#tp{
+  position:fixed;top:var(--hud-h);right:0;bottom:var(--cue-h);width:28rem;max-width:94vw;
+  background:var(--surface);color:var(--ink);border-left:2px solid var(--rust);
+  padding:1rem;overflow-y:auto;font-size:.88rem;z-index:42;box-shadow:-8px 0 26px rgba(28,25,23,.18);
+}
+.t-ahead{display:inline-block;background:var(--sage-s);color:var(--sage);border:1px solid var(--sage-b);padding:.1rem .48rem;border-radius:999px;font-weight:800;font-size:.76rem}
+.t-behind{display:inline-block;background:var(--rose-s);color:var(--rose);border:1px solid var(--rose-b);padding:.1rem .48rem;border-radius:999px;font-weight:800;font-size:.76rem}
+.tnr{display:flex;justify-content:space-between;align-items:center;gap:.4rem;background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:.35rem .55rem;font-size:.8rem;margin-top:.32rem}
+
+#ov{position:fixed;top:var(--hud-h);bottom:var(--cue-h);left:0;right:0;background:rgba(28,25,23,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:45;padding:.85rem}
+.ovbox{background:#FAF8F5;color:#1C1917;border:2px solid #C2410C;border-radius:18px;padding:1.4rem;max-width:min(46rem,96vw);max-height:88vh;overflow-y:auto;width:100%}
+.cert{border:4px double #0F766E;border-radius:14px;padding:1.35rem 1.45rem;background:#FFFFFF;color:#1C1917}
+.cert h2{color:#0F766E;margin-bottom:.3rem}.cert *{color:#1C1917}
+
+#lb{position:fixed;inset:0;z-index:60;background:rgba(22,19,17,.94);display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;color:#FAF8F5}
+.lb-in{display:grid;grid-template-columns:1.1fr 1fr;gap:1.3rem;width:min(100%,74rem);align-items:center}
+.lb-img{position:relative;height:min(58vh,28rem);border-radius:16px;overflow:hidden;border:2px solid #FDBA74;background:#221D1A;display:grid;place-items:center}
+.lb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lb-txt{display:flex;flex-direction:column;gap:.55rem}
+.lb-txt h2{color:#FDBA74;font-size:clamp(1.5rem,3.2vw,2.2rem)}
+#lbCredit{position:absolute;left:.5rem;bottom:.45rem;font-size:.66rem;background:rgba(22,19,17,.8);padding:.1rem .45rem;border-radius:6px}
+#lbCredit a{color:#99F6E4}
+
+#toast{
+  position:fixed;bottom:calc(var(--cue-h) + .75rem);left:50%;transform:translateX(-50%);z-index:100;
+  background:#1C1917;color:#FAF8F5;border:1.5px solid #FDBA74;border-radius:12px;
+  padding:.58rem 1.15rem;font-size:.9rem;font-weight:700;max-width:90vw;text-align:center;box-shadow:var(--shadow-lg);
+}
+
+@media(pointer:coarse){
+  .btn,.dock-btn,.lpill,.rpip{min-height:44px}
+}
+@media(max-width:1040px){
+  .brand-txt{display:none}
+  .meta-chips .mchip:nth-child(2){display:none}
+}
+@media(max-width:860px){
+  .has-hero{padding-right:1.4rem!important}
+  .has-hero>.ph{position:relative;top:auto;right:auto;width:100%;height:10.5rem;margin-top:.75rem}
+  .mirror-grid{grid-template-columns:1fr}
+  .mirror-bridge{transform:rotate(90deg);padding:.1rem 0}
+  .lb-in{grid-template-columns:1fr}
+  .lb-img{height:30vh}
+}
+@media(max-width:768px){
+  :root{--hud-h:3.9rem;--cue-h:3.85rem}
+  #hud{padding:0 .55rem;gap:.35rem}
+  .ribbon,.meta-chips,.lpill,#hud .nav-btn{display:none}
+  .cue-nav,.cue-pill{display:inline-flex;align-items:center;justify-content:center}
+  #cue{padding:.36rem .5rem calc(.36rem + env(safe-area-inset-bottom,0px));font-size:.82rem}
+  .sd{padding:.85rem .7rem 5rem}
+  .row{flex-direction:column}
+  .card{padding:1rem}
+}
+@media print{
+  body>*:not(#ov){display:none!important}
+  #ov{position:static;background:none;backdrop-filter:none}
+  .ovbox{box-shadow:none;border:none;max-height:none}
+  .no-print{display:none!important}
+}
+</style>
+<style id="mobile-opt-patch">
+html,body{max-width:100vw;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{min-height:100dvh}
+img{max-width:100%}
+button,a,.chat-bub,.img-card,.mood-btn,.rpip,.dock-btn,.nav-btn,.lpill{touch-action:manipulation}
+#hud{
+  height:calc(var(--hud-h) + env(safe-area-inset-top,0px));
+  padding-top:env(safe-area-inset-top,0px);
+  padding-left:max(.75rem,env(safe-area-inset-left,0px));
+  padding-right:max(.75rem,env(safe-area-inset-right,0px));
+}
+#bar{top:calc(var(--hud-h) + env(safe-area-inset-top,0px))}
+#deck{
+  margin-top:calc(var(--hud-h) + env(safe-area-inset-top,0px) + .6rem);
+  margin-bottom:calc(var(--cue-h) + env(safe-area-inset-bottom,0px) + 1rem);
+  min-height:calc(100dvh - var(--hud-h) - var(--cue-h) - 2rem);
+}
+#cue{
+  padding-left:max(.75rem,env(safe-area-inset-left,0px));
+  padding-right:max(.75rem,env(safe-area-inset-right,0px));
+  padding-bottom:calc(.4rem + env(safe-area-inset-bottom,0px));
+}
+#tp{
+  top:calc(var(--hud-h) + env(safe-area-inset-top,0px));
+  bottom:calc(var(--cue-h) + env(safe-area-inset-bottom,0px));
+  width:min(28rem,100vw);
+  -webkit-overflow-scrolling:touch;
+}
+#ov{
+  top:calc(var(--hud-h) + env(safe-area-inset-top,0px));
+  bottom:calc(var(--cue-h) + env(safe-area-inset-bottom,0px));
+  -webkit-overflow-scrolling:touch;
+}
+.ovbox{max-height:calc(100dvh - var(--hud-h) - var(--cue-h) - 2.5rem);-webkit-overflow-scrolling:touch}
+#lb{-webkit-overflow-scrolling:touch;padding:max(1rem,env(safe-area-inset-top,0px)) max(1rem,env(safe-area-inset-right,0px)) max(1rem,env(safe-area-inset-bottom,0px)) max(1rem,env(safe-area-inset-left,0px))}
+#toast{bottom:calc(var(--cue-h) + env(safe-area-inset-bottom,0px) + .75rem)}
+#settingsPop{max-height:calc(100dvh - var(--hud-h) - env(safe-area-inset-top,0px) - 1.5rem);overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media(hover:none){
+  .btn:hover:not(:disabled),.nav-btn:hover:not(:disabled),.mood-btn:hover,.m-card:hover{transform:none}
+}
+@media(pointer:coarse){
+  .btn,.btn.sm,.dock-btn,.lpill,.rpip,.nav-btn,.cue-nav,.mood-btn{min-height:44px}
+  .cue-nav,.rpip{min-width:44px}
+  .field{font-size:16px!important;min-height:44px}
+}
+@media(max-width:940px) and (min-width:769px){
+  .meta-chips,.lpill{display:none}
+  .rpip{min-width:2rem;padding:.15rem .42rem}
+  .ribbon{gap:.24rem}
+  .nav-btn{padding:.32rem .68rem;font-size:.82rem}
+}
+@media(max-width:768px){
+  .sd{
+    padding-left:max(.7rem,env(safe-area-inset-left,0px));
+    padding-right:max(.7rem,env(safe-area-inset-right,0px));
+    padding-bottom:calc(4.6rem + env(safe-area-inset-bottom,0px));
+  }
+  #cueText{
+    font-size:.76rem;line-height:1.28;text-align:left;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .cue-nav{min-width:44px;min-height:44px;padding:.3rem .6rem}
+  #settingsPop{
+    position:fixed;
+    top:calc(var(--hud-h) + env(safe-area-inset-top,0px) + .35rem);
+    right:max(.6rem,env(safe-area-inset-right,0px));
+    left:max(.6rem,env(safe-area-inset-left,0px));
+    width:auto;max-width:420px;margin-left:auto;
+  }
+  .chat-bub{max-width:96%}
+  .lb-img{height:min(42dvh,22rem)}
+}
+@media(max-width:600px){
+  .ccq-row,.ticket-slot{flex-direction:column;align-items:stretch}
+  .ccq-row>div:first-child,.ticket-slot>div:first-child{min-width:0!important}
+  .d-choices{flex-wrap:nowrap}
+  .d-choices .btn{flex:1 1 0;min-width:0;padding:.42rem .28rem;font-size:.84rem;gap:.2rem}
+  .mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{padding:.95rem}
+  .wrapbtns .btn{max-width:100%}
+  .exam-grid{grid-template-columns:1fr}
+}
+@media(max-height:500px) and (orientation:landscape){
+  :root{--hud-h:3.3rem;--cue-h:3rem}
+  .sd{padding-top:.6rem;padding-bottom:3.8rem}
+  #cueText{-webkit-line-clamp:1}
+  .has-hero>.ph{height:8rem}
+  .d-media{height:6.5rem}
+  .lb-img{height:58dvh}
+}
+</style>
+</head>
+<body>
+
+<header id="hud">
+  <div class="brand-wrap">
+    <div class="logo" aria-hidden="true"><span>BAA</span></div>
+    <div class="brand-txt">
+      <b>Brown American Academy</b>
+      <small id="hdrSub">Lesson 2D · Who, Where &amp; When</small>
+    </div>
+  </div>
+
+  <div class="ribbon-wrap">
+    <nav class="ribbon" id="ribbon" aria-label="Lesson stages"></nav>
+    <div class="meta-chips">
+      <span class="mchip">Wins: <strong id="winCount">0 / 7</strong></span>
+      <span class="mchip" id="clock">00:00</span>
+      <span class="mchip" id="slideNum">1 / 7</span>
+    </div>
+  </div>
+
+  <div class="hbtns">
+    <button type="button" class="lpill" id="pillLearner" onclick="toggleSettingsPop()"><span class="dot"></span><span id="pillTxt">Student · A1</span></button>
+    <button type="button" class="nav-btn ghost" id="backBtn" onclick="go(-1)" aria-label="Previous slide">◀ Back</button>
+    <button type="button" class="nav-btn" id="nextBtn" onclick="go(1)" aria-label="Next slide">Next ▶</button>
+    <button type="button" class="dock-btn" id="gearBtn" onclick="toggleSettingsPop()" aria-expanded="false" aria-controls="settingsPop">⚙️ Tools</button>
+
+    <div class="pop" id="settingsPop" hidden role="region" aria-label="Lesson Settings">
+      <div class="prow">
+        <strong style="font-size:.83rem">Student Name</strong>
+        <input type="text" class="field" id="nameIn" style="width:9.5rem;min-height:38px;padding:.22rem .55rem;font-size:16px" maxlength="18" value="Student" oninput="setLearnerName(this.value)" aria-label="Student name">
+      </div>
+      <div class="prow">
+        <strong style="font-size:.83rem">Voice &amp; Display</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="slowBtn" onclick="toggleSlow()">🐢 Slow: On</button>
+          <button type="button" class="dock-btn" id="sfxBtn" onclick="toggleSfx()">🔔 Chimes: On</button>
+          <button type="button" class="dock-btn" id="themeBtn" onclick="toggleEvening()">🌙 Evening</button>
+          <button type="button" class="dock-btn" id="calmBtn" onclick="toggleCalm()">🌿 Motion</button>
+        </div>
+      </div>
+      <div class="prow">
+        <strong style="font-size:.83rem">Helpers &amp; CELTA Panel</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="cueHideBtn" onclick="toggleCueHide()">🎨 Cues: On</button>
+          <button type="button" class="dock-btn" id="esBtn" onclick="toggleEs()">🇲🇽 Español: On</button>
+          <button type="button" class="dock-btn" onclick="toggleTutorPanel();toggleSettingsPop()">👨‍🏫 Teacher</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="bar"></div>
+<main id="deck"></main>
+
+<footer id="cue" aria-live="polite">
+  <button type="button" class="nav-btn ghost cue-nav" id="mBackBtn" onclick="go(-1)" aria-label="Previous slide">◀</button>
+  <span class="cue-pill" id="mSlideNum">1/7</span>
+  <span id="cueText"></span>
+  <button type="button" class="nav-btn cue-nav" id="mNextBtn" onclick="go(1)" aria-label="Next slide">▶</button>
+</footer>
+
+<aside id="tp" hidden aria-label="CELTA Teacher Console"></aside>
+<div id="ov" hidden><div class="ovbox" id="ovbox" tabindex="-1" role="dialog" aria-modal="true"></div></div>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo View">
+  <div class="lb-in">
+    <div class="lb-img">
+      <span style="font-size:4.5rem" aria-hidden="true">📷</span>
+      <img id="lbImg" alt="">
+      <span id="lbCredit"></span>
+    </div>
+    <div class="lb-txt">
+      <h2 id="lbTerm"></h2>
+      <div id="lbSyl" style="font-family:'JetBrains Mono',monospace;color:#99F6E4;font-weight:700"></div>
+      <div id="lbDef" style="font-size:1.05rem;line-height:1.45"></div>
+      <div class="wrapbtns">
+        <button type="button" class="btn sm rust" onclick="closeLb()">✕ Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= CONFIG & HARDCODED PEXELS KEYS ================= */
+const PEXELS_KEYS = [
+  "aRt9wdxpc76Ermz7SgTz6Elm6okhs12NLX2lIYptDtGbkv9S1y37Zxag",
+  "g3VqTyF72Ubuvp7Thl4tAemP85JH0fsl6A96Q7rmi1NKiv42YUjS7QVw"
+];
+const TEACHER = "Teacher";
+const DELIVER_DEFAULT = "Send a 20-second voice note to your teacher";
+const STORE = "baa_restart_l2d_celta_v2";
+const STAGE_END_MIN = [7, 17, 25, 33, 41, 52, 60];
+const PEXELS_TIMEOUT = 8000;
+const PEXELS_TTL = 7 * 24 * 60 * 60 * 1000;
+const STATE_TTL = 12 * 60 * 60 * 1000;
+const TOTAL_WINS = 7;
+
+const ZONES = [
+  { n:"1. Warm Welcome",      short:"1", slide:0, celta:"Lead-In (0–7m)" },
+  { n:"2. 3 Core Words",      short:"2", slide:1, celta:"Clarification: MFP + CCQs (7–17m)" },
+  { n:"3. Sound & Pattern",   short:"3", slide:2, celta:"Drilling & Form Focus (17–25m)" },
+  { n:"4. Photo Match",       short:"4", slide:3, celta:"Controlled Practice A (25–33m)" },
+  { n:"5. Short Listening",   short:"5", slide:4, celta:"Controlled Practice B (33–41m)" },
+  { n:"6. Speak Together",    short:"6", slide:5, celta:"Semi-Controlled -> Freer (41–52m)" },
+  { n:"7. Review & Mission",  short:"7", slide:6, celta:"DEC, Check & Wrap-Up (52–60m)" }
+];
+
+/* ================= TARGET LANGUAGE: ONLY 3 CORE WORDS ================= */
+const WH_META = {
+  Who: {
+    id:"who", word:"Who", icon:"👤", cls:"wh-who", card:"t-who",
+    tag:"Person", es:"¿Quién?", syl:'"hoo" (silent w)',
+    spelling:'<span class="m-hl">WH</span>O → "Hoo?"',
+    hook:'A PERSON — like an owl asking "Hoo?"',
+    q:"Who is she?", a:"She is my sister.",
+    say:"Who is she? She is my sister."
+  },
+  Where: {
+    id:"where", word:"Where", icon:"📍", cls:"wh-where", card:"t-where",
+    tag:"Place", es:"¿Dónde?", syl:'"wair" (like air)',
+    spelling:'W-<span class="m-hl">HERE</span>',
+    hook:'A PLACE — the word HERE is inside W-HERE!',
+    q:"Where is the cafe?", a:"It is downtown.",
+    say:"Where is the cafe? It is downtown."
+  },
+  When: {
+    id:"when", word:"When", icon:"🗓️", cls:"wh-when", card:"t-when",
+    tag:"Time / Day", es:"¿Cuándo?", syl:'"wen" (short e)',
+    spelling:'WHE<span class="m-hl">N</span> → Noon / Night',
+    hook:'A TIME or DAY — ends in N like Noon, Night, and cuáNdo!',
+    q:"When is dinner?", a:"It is at 6:00 PM.",
+    say:"When is dinner? It is at six P M."
+  }
+};
+const WH_CORE = ["Who","Where","When"];
+
+function whBadge(word, withTag){
+  const m = WH_META[word]; if(!m) return esc(word);
+  return `<span class="wh-badge ${m.cls}"><span class="cue-icon" aria-hidden="true">${m.icon}</span>${esc(m.word)}${withTag ? " · " + esc(m.tag) : ""}</span>`;
+}
+function legendStrip(){
+  return `<div class="legend-strip"><span style="font-size:.76rem;font-weight:800;color:var(--muted);text-transform:uppercase">Our 3 Words Today:</span>${WH_CORE.map(w => whBadge(w, true)).join("")}</div>`;
+}
+
+/* ================= STAGE 1: LOW-ANXIETY LEAD-IN ================= */
+const MOODS = [
+  { id:"calm",    emoji:"🌿", label:"Calm",           say:"I am calm today!" },
+  { id:"happy",   emoji:"😊", label:"Happy",          say:"I am happy today!" },
+  { id:"tired",   emoji:"☕", label:"A little tired", say:"I am a little tired today, and that is okay!" },
+  { id:"ready",   emoji:"✨", label:"Ready!",         say:"I am ready for a great class today!" }
+];
+
+const WARM_TAPS = [
+  { id:"w0", prompt:'"I ___ {P}."', opts:["am","is"], ok:"am", full:"I am {P}!", say:"I am {P}!" },
+  { id:"w1", prompt:'"Today ___ clear and calm."', opts:["am","is"], ok:"is", full:"Today is clear and calm.", say:"Today is clear and calm." }
+];
+
+/* ================= STAGE 2: CELTA CCQs (CONCEPT CHECKING QUESTIONS) ================= */
+const CCQS = [
+  { id:"c0", q:'1. "My mom" — Is that a PERSON or a PLACE?', opts:["Person (WHO)","Place (WHERE)"], ok:0,
+    fb:'Yes! My mom is a person → WHO is she?' },
+  { id:"c1", q:'2. Can we ask: "WHO is the coffee shop?"', opts:["Yes","No"], ok:1,
+    fb:'Good catch! A coffee shop is a place, not a person → WHERE is the coffee shop?' },
+  { id:"c2", q:'3. "On Sunday at 5:00 PM" — Is that WHERE or WHEN?', opts:["Where (Place)","When (Time)"], ok:1,
+    fb:'Yes! Sunday at 5:00 PM is a day and time → WHEN is it?' },
+  { id:"c3", q:'4. Which word hides the word "HERE" inside it?', opts:["Where","When"], ok:0,
+    fb:'Exactly! W-HERE hides HERE → always for a PLACE!' }
+];
+
+/* ================= STAGE 3: PRONUNCIATION DRILL & 3-BLOCK BUILDER ================= */
+const PRON_DRILLS = [
+  { id:"pd0", wh:"Who",   line:"WHO is she? ↘  She is Laura.",      tip:"Silent 'w' — say gentle 'hoo'! Voice goes DOWN at the end.", say:"Who is she? She is Laura." },
+  { id:"pd1", wh:"Where", line:"WHERE is the cafe? ↘  It is here.", tip:"Say 'wair' (like air). Voice goes DOWN at the end.",        say:"Where is the cafe? It is here." },
+  { id:"pd2", wh:"When",  line:"WHEN is dinner? ↘  It is at six.",  tip:"Crisp 'wen'. Always keep 'It is' in the answer!",           say:"When is dinner? It is at six." }
+];
+
+const BUILDER_TOPICS = {
+  Who: [
+    { id:"she",     noun:"she",          aSubj:"She", ans:"my sister Laura." },
+    { id:"he",      noun:"he",           aSubj:"He",  ans:"my teacher." },
+    { id:"host",    noun:"the host",     aSubj:"She", ans:"my aunt Clara." }
+  ],
+  Where: [
+    { id:"cafe",    noun:"the cafe",     aSubj:"It",  ans:"downtown." },
+    { id:"bakery",  noun:"the bakery",   aSubj:"It",  ans:"near the park." },
+    { id:"mom",     noun:"your mom",     aSubj:"She", ans:"at home." }
+  ],
+  When: [
+    { id:"dinner",  noun:"dinner",       aSubj:"It",  ans:"at 6:00 PM." },
+    { id:"class",   noun:"English class",aSubj:"It",  ans:"on Wednesday." },
+    { id:"coffee",  noun:"coffee time",  aSubj:"It",  ans:"on Saturday morning." }
+  ]
+};
+
+/* ================= STAGE 4: CONTROLLED PRACTICE A (6 PHOTO MATCH CARDS) ================= */
+const PHOTO_DRILLS = [
+  { id:"p0", ok:"Who",   emoji:"👩", ans:"My sister Laura",         q:"Who is she?",         full:"Who is she? She is my sister Laura.",
+    query:"smiling woman portrait warm coffee shop", alt:["friendly woman smiling"] },
+  { id:"p1", ok:"Where", emoji:"☕", ans:"At Café Sol downtown",    q:"Where is the cafe?",  full:"Where is the cafe? It is at Cafe Sol downtown.",
+    query:"cozy neighborhood coffee shop tables", alt:["warm cafe interior"] },
+  { id:"p2", ok:"When",  emoji:"🗓️", ans:"On Saturday at 5:00 PM",  q:"When is the coffee?", full:"When is the coffee? It is on Saturday at five P M.",
+    query:"minimalist calendar desk coffee pen", alt:["planner notebook desk"] },
+  { id:"p3", ok:"Where", emoji:"🏡", ans:"At home in the kitchen",  q:"Where is your mom?",  full:"Where is your mom? She is at home in the kitchen.",
+    query:"warm cozy home kitchen morning light", alt:["sunlit cozy living room"] },
+  { id:"p4", ok:"Who",   emoji:"👨‍🏫", ans:"My teacher",           q:"Who is he?",          full:"Who is he? He is my teacher.",
+    query:"friendly man smiling video call desk", alt:["smiling man laptop coffee"] },
+  { id:"p5", ok:"When",  emoji:"🌅", ans:"Tomorrow morning at 9:00",q:"When is class?",      full:"When is class? It is tomorrow morning at nine.",
+    query:"morning coffee cup sunlight window", alt:["sunrise morning tea cup"] }
+];
+
+/* ================= STAGE 5: CONTROLLED PRACTICE B (SHORT 4-LINE A1 LISTENING) ================= */
+const SHORT_CHAT = [
+  { who:"frn", tag:"Sofia", line:"Hi {P}! Coffee this weekend?", say:"Hi {P}! Coffee this weekend?", pitch:0.92 },
+  { who:"stu", tag:"{P}",   line:"Yes! Where is the cafe, and when is it?", say:"Yes! Where is the cafe, and when is it?", pitch:1.06 },
+  { who:"frn", tag:"Sofia", line:"It is at Bakery Luna downtown. It is on Saturday at 4:00 PM.", say:"It is at Bakery Luna downtown. It is on Saturday at four P M.", pitch:0.92 },
+  { who:"stu", tag:"{P}",   line:"Nice! Who is with us? — My sister Elena!", say:"Nice! Who is with us? My sister Elena!", pitch:1.06 }
+];
+
+const LISTEN_DETAILS = [
+  { id:"ld0", clue:"My sister Elena",       ok:"Who",   q:"Who is with us?",       say:"Who is with us? She is my sister Elena." },
+  { id:"ld1", clue:"At Bakery Luna downtown",ok:"Where", q:"Where is the cafe?",    say:"Where is the cafe? It is at Bakery Luna downtown." },
+  { id:"ld2", clue:"On Saturday at 4:00 PM", ok:"When",  q:"When is coffee time?",  say:"When is coffee time? It is on Saturday at four P M." }
+];
+
+/* ================= STAGE 6: SEMI-CONTROLLED -> FREER SPEAKING ================= */
+const INFO_GAP = [
+  { id:"ig0", wh:"Who",   cue:"Person (With Teacher)",  hint:"Who is with you?",        reveal:"My brother Carlos!" },
+  { id:"ig1", wh:"Where", cue:"Place (Coffee Shop)",  hint:"Where is the coffee?",    reveal:"At a quiet mountain cafe." },
+  { id:"ig2", wh:"When",  cue:"Day & Time",           hint:"When is it?",             reveal:"On Sunday at 3:00 PM." }
+];
+
+const SWAP_STARTERS = [
+  { q:"1. Who is a special person in your week?", starter:"She is ___ / He is ___" },
+  { q:"2. Where is your favorite place to relax?", starter:"It is at ___ (home / a cafe / the park)." },
+  { q:"3. When is your favorite time of day?",     starter:"It is in the ___ (morning / afternoon / evening)." }
+];
+
+/* ================= STAGE 7: GENTLE 3-ITEM MASTERY CHECK (ZERO COLOR CUES) ================= */
+const FINAL_CHECK = [
+  { id:"f0", wh:"Who",   label:"Person",
+    q:'"___ is he?" — "He is my brother Carlos."',
+    opts:["Who","Where","When"], ok:0,
+    why:'Carlos is a person → WHO ("hoo")!' },
+  { id:"f1", wh:"Where", label:"Place",
+    q:'"___ is Bakery Luna?" — "It is downtown."',
+    opts:["Who","Where","When"], ok:1,
+    why:'Downtown is a place → W-HERE!' },
+  { id:"f2", wh:"When",  label:"Time",
+    q:'"___ is dinner?" — "It is on Sunday at 6:00 PM."',
+    opts:["Who","Where","When"], ok:2,
+    why:'Sunday at 6:00 PM is a day & time → WHE-N (Noon/Night)!' }
+];
+
+const CANDOS = [
+  "I know WHO (person), WHERE (place), and WHEN (time)",
+  "I can ask: Who is...? / Where is...? / When is...?",
+  "I remember to answer with He is / She is / It is"
+];
+
+/* ================= STATE ================= */
+function freshState(){
+  return {
+    slide:0, name:"Student",
+    slow:true, sfx:true, calm:false, evening:false, es:true, hideCues:false,
+    wins:{},
+    mood:"", warmPick:{},
+    ccqPick:{},
+    bWh:"Who", bTopic:0,
+    photoPick:{},
+    chatShown:false, tScript:false, gist:"", listenPick:{},
+    rpTab:"ask", rpShowHints:true, rpTeacherPeek:false, rpDone:{},
+    miniQ:"",
+    stars:["",""], upgrades:[{bad:"",fixed:"",done:false},{bad:"",fixed:"",done:false}],
+    chkPick:{}, chkDone:false,
+    rate:0, candos:[],
+    deliverTo:DELIVER_DEFAULT, hwCopied:false, hwFail:false,
+    tTab:"celta", notes:{stars:[],ups:[]}, clkAcc:0, clkT0:Date.now()
+  };
+}
+
+function loadState(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORE) || "null");
+    if(!raw || !raw._t || (Date.now() - raw._t) > STATE_TTL) return null;
+    const base = freshState();
+    for(const k in base){
+      if(raw[k] !== undefined && typeof raw[k] === typeof base[k] && Array.isArray(raw[k]) === Array.isArray(base[k])){
+        if(k === "notes" && (!raw[k] || !Array.isArray(raw[k].stars) || !Array.isArray(raw[k].ups))) continue;
+        base[k] = raw[k];
+      }
+    }
+    return base;
+  }catch(e){ return null; }
+}
+function save(){ try{ S._t = Date.now(); localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+
+let S = loadState() || freshState();
+
+function markWin(key){
+  if(!key || S.wins[key]) return false;
+  S.wins[key] = 1;
+  return true;
+}
+function winCount(){ return Math.min(TOTAL_WINS, Object.keys(S.wins).length); }
+
+const pName = () => (S.name || "").trim() || "Student";
+const subP = s => String(s == null ? "" : s).replace(/\{P\}/g, pName());
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmtT = sec => { const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };
+
+/* ================= GENTLE CHIMES & GOOGLE-MEET-SAFE TTS ================= */
+let audioCtx = null;
+function chime(kind){
+  if(!S.sfx) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    if(!audioCtx) audioCtx = new AC(); if(audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const seq = kind==="done" ? [440, 554.37, 659.25] : (kind==="err" ? [329.63, 293.66] : [440, 523.25]);
+    seq.forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, now + i*0.09);
+      g.gain.setValueAtTime(0.001, now + i*0.09);
+      g.gain.exponentialRampToValueAtTime(0.05, now + i*0.09 + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i*0.09 + 0.25);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + i*0.09); o.stop(now + i*0.09 + 0.27);
+    });
+  }catch(e){}
+}
+
+const audioOK = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+let voices = [], actSpk = "", spkTm = null, spkDeb = null, seqIdx = -1, seqTm = null;
+function loadV(){ if(audioOK){ try{ voices = window.speechSynthesis.getVoices() || []; }catch(e){ voices = []; } } }
+if(audioOK){ loadV(); try{ window.speechSynthesis.addEventListener("voiceschanged", loadV); }catch(e){ window.speechSynthesis.onvoiceschanged = loadV; } }
+function pickV(){
+  const pref = /Samantha|Ava|Allison|Aria|Jenny|Google US English/i;
+  const en = voices.filter(v => (v.lang||"").toLowerCase().indexOf("en") === 0);
+  return en.filter(v => pref.test(v.name))[0] || en[0] || null;
+}
+function clrSpk(){ actSpk = ""; clearTimeout(spkTm); document.querySelectorAll(".is-spk").forEach(e => e.classList.remove("is-spk")); }
+function mkSpk(id, ms){
+  clrSpk(); if(!id) return; actSpk = id;
+  document.querySelectorAll(`[data-spkid="${id}"]`).forEach(e => e.classList.add("is-spk"));
+  spkTm = setTimeout(clrSpk, ms || 4800);
+}
+function stopSeq(){ clearTimeout(seqTm); seqIdx = -1; const b = document.getElementById("playAllBtn"); if(b) b.textContent = "🔊 Listen to Short Chat"; }
+function speak(txt, id, cb, pitch){
+  if(!txt) return;
+  if(!audioOK){ showToast("Audio unavailable here — your teacher will read aloud!"); if(cb) cb(); return; }
+  const ss = window.speechSynthesis; if(!voices.length) loadV();
+  const u = new SpeechSynthesisUtterance(subP(txt));
+  u.lang = "en-US"; const v = pickV(); if(v) u.voice = v;
+  u.rate = S.slow ? 0.74 : 0.90; u.pitch = pitch || 1;
+  mkSpk(id, Math.max(2200, txt.length * (S.slow ? 120 : 88)));
+  let done = false; const fin = () => { if(done) return; done = true; clrSpk(); if(cb) cb(); };
+  u.onend = fin;
+  u.onerror = ev => { fin(); if(ev && ev.error && ev.error !== "interrupted" && ev.error !== "canceled") showToast("Check Google Meet 'Share tab audio' if sound is quiet."); };
+  clearTimeout(spkDeb); try{ if(ss.paused) ss.resume(); }catch(e){}
+  if(ss.speaking || ss.pending){ ss.cancel(); spkDeb = setTimeout(()=>{ try{ ss.speak(u); }catch(e){ fin(); } }, 75); }
+  else { try{ ss.speak(u); }catch(e){ fin(); } }
+}
+function playChatNext(){
+  if(seqIdx < 0 || seqIdx >= SHORT_CHAT.length || S.slide !== 4){ stopSeq(); return; }
+  const c = SHORT_CHAT[seqIdx], b = document.getElementById("playAllBtn");
+  if(b) b.textContent = `⏹️ Stop (${seqIdx+1}/${SHORT_CHAT.length})`;
+  speak(c.say, "chat_" + seqIdx, () => {
+    if(seqIdx < 0 || S.slide !== 4) return;
+    seqIdx++; seqTm = setTimeout(playChatNext, 420);
+  }, c.pitch);
+}
+const wave = () => '<span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+/* ================= PEXELS DUAL-KEY PHOTO LOADER ================= */
+const photoCache = {}, inflight = {};
+let pxKeyIdx = 0;
+
+function xmlEsc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c])); }
+function makeEditorialPoster(label){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" viewBox="0 0 360 220"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3EFE9"/><stop offset="1" stop-color="#E7DFD6"/></linearGradient></defs><rect width="360" height="220" fill="url(#g)"/><circle cx="180" cy="96" r="36" fill="none" stroke="#C2410C" stroke-width="2.5"/><circle cx="180" cy="96" r="26" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 4"/><text x="180" y="102" fill="#0F766E" font-family="Georgia,serif" font-weight="700" font-size="16" text-anchor="middle">BAA</text><text x="180" y="176" fill="#44403C" font-family="sans-serif" font-weight="800" font-size="12" text-anchor="middle">${xmlEsc(String(label).toUpperCase())}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+async function pexelsFetch(q){
+  const url = "https://api.pexels.com/v1/search?query=" + encodeURIComponent(q) + "&per_page=4&orientation=landscape&locale=en-US";
+  for(let attempt=0; attempt<2; attempt++){
+    const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = setTimeout(() => { if(ctl) ctl.abort(); }, PEXELS_TIMEOUT);
+    try{
+      const res = await fetch(url, { headers: { Authorization: PEXELS_KEYS[pxKeyIdx % PEXELS_KEYS.length] }, signal: ctl ? ctl.signal : undefined });
+      clearTimeout(timer);
+      if(res.status === 429 && attempt === 0){ pxKeyIdx++; continue; }
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      return Array.isArray(data.photos) ? data.photos : [];
+    }catch(e){
+      clearTimeout(timer);
+      if(attempt === 1) throw e;
+      await sleep(350);
+    }
+  }
+  return [];
+}
+
+async function resolvePhoto(primaryQuery, altQueries=[]){
+  const key = "pexels_baa_r2d:" + primaryQuery;
+  if(photoCache[key]) return photoCache[key];
+  try{
+    const saved = JSON.parse(localStorage.getItem(key) || "null");
+    if(saved && saved._t && (Date.now() - saved._t) < PEXELS_TTL && Array.isArray(saved.c) && saved.c.length){
+      photoCache[key] = saved.c; return saved.c;
+    }
+  }catch(e){}
+  if(inflight[key]) return inflight[key];
+  inflight[key] = (async () => {
+    const list = [primaryQuery, ...altQueries].filter((q,i,a) => q && a.indexOf(q) === i);
+    for(const q of list){
+      try{
+        const photos = await pexelsFetch(q);
+        const cands = [];
+        photos.slice(0,3).forEach(p => {
+          const s = p.src || {};
+          [s.medium, s.large, s.landscape].filter(Boolean).forEach(src => {
+            cands.push({ src, photographer: p.photographer || "Pexels", photographerUrl: p.photographer_url || "https://www.pexels.com" });
+          });
+        });
+        if(cands.length){
+          photoCache[key] = cands;
+          try{ localStorage.setItem(key, JSON.stringify({ _t: Date.now(), c: cands })); }catch(e){}
+          return cands;
+        }
+      }catch(e){ return null; }
+    }
+    return null;
+  })();
+  const out = await inflight[key];
+  delete inflight[key];
+  return out;
+}
+
+function loadHeroPhoto(idx){
+  const s = SLIDES[idx];
+  const img = document.getElementById("hero-img-" + idx);
+  const cap = document.getElementById("hero-cap-" + idx);
+  if(!s || !s.query || !img) return;
+  if(!img.getAttribute("src")) img.src = makeEditorialPoster(s.tag || "Lesson 2D");
+  resolvePhoto(s.query, s.alt || []).then(cands => {
+    if(!cands){ if(cap) cap.textContent = "Brown American Academy · Lesson 2D"; return; }
+    let k = 0;
+    img.onload = () => { const p = cands[k]; if(cap) cap.innerHTML = `Photo: <a href="${esc(p.photographerUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.photographer)}</a> · Pexels`; };
+    img.onerror = () => { k++; if(k < cands.length) img.src = cands[k].src; else img.src = makeEditorialPoster(s.tag); };
+    img.referrerPolicy = "no-referrer";
+    img.src = cands[0].src;
+  });
+}
+
+function loadDrillPhotos(){
+  PHOTO_DRILLS.forEach((item, idx) => {
+    setTimeout(() => {
+      const img = document.getElementById("pd-img-" + item.id);
+      const cap = document.getElementById("pd-cap-" + item.id);
+      if(!img) return;
+      resolvePhoto(item.query, item.alt || []).then(cands => {
+        if(!cands) return;
+        let k = 0;
+        img.onload = () => {
+          img.classList.add("ok");
+          if(cap){ const p = cands[k]; cap.innerHTML = `📷 <a href="${esc(p.photographerUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.photographer)}</a> · Pexels`; }
+        };
+        img.onerror = () => { k++; if(k < cands.length) img.src = cands[k].src; };
+        img.referrerPolicy = "no-referrer";
+        img.src = cands[0].src;
+      });
+    }, idx * 140);
+  });
+}
+
+/* ================= BUILDER HELPER ================= */
+function getBuilderPair(){
+  const wh = WH_CORE.includes(S.bWh) ? S.bWh : "Who";
+  const list = BUILDER_TOPICS[wh] || BUILDER_TOPICS.Who;
+  const item = list[S.bTopic % list.length] || list[0];
+  const qSay = `${wh} is ${item.noun}?`;
+  const aSay = `${item.aSubj} is ${item.ans}`;
+  return { wh, list, item, qSay, aSay, bothSay: `${qSay} ${aSay}` };
+}
+
+/* ================= 7 CALM CELTA SLIDES ================= */
+const SLIDES = [
+  /* 0: Stage 1 — Lead-In (0–7m) */
+  {
+    z:0, tag:"STEP 1 · WELCOME", query:"warm coffee mug morning sunlight window cozy", alt:["cozy tea cup sunlight","warm cafe morning"],
+    cue:"Step 1: Relax and say hello! Tap how you feel today, then try 2 quick warm-ups below.",
+    render(){
+      const moodObj = MOODS.find(m => m.id === S.mood);
+      return `
+        <div class="card tint-rust">
+          <div class="k">BROWN AMERICAN ACADEMY · LESSON 2D · FOCUSED A1 STEP <span class="pill pill-teal">Google Meet · 1-on-1</span> <span class="pill pill-sage">Slow &amp; Calm</span></div>
+          <h1>Welcome Back, ${esc(pName())}!</h1>
+          <p class="sub">Today is focused and calm. We will practice <b>3 core words</b>: <b>WHO</b>, <b>WHERE</b>, and <b>WHEN</b>.</p>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm teal" data-spkid="hi_btn" onclick="speakHi()">🔊 Say Hello ${wave()}</button>
+            <button type="button" class="btn sm amber" data-spkid="rep_btn" onclick="speakRep()">🎧 "Slowly, please!" ${wave()}</button>
+            <button type="button" class="btn sm ${S.es?"teal":""}" onclick="toggleEs()">🇲🇽 Español: ${S.es?"On":"Off"}</button>
+          </div>
+        </div>
+
+        <div class="card tint-teal">
+          <h2>1. How are you today?</h2>
+          <p class="sub">Tap one card and say it aloud with ${esc(TEACHER)}.</p>
+          <div class="mood-grid">
+            ${MOODS.map(m => `
+              <button type="button" class="mood-btn ${S.mood===m.id?"on":""}" data-spkid="mood_${m.id}" onclick="pickMood('${m.id}')">
+                <span class="mood-emoji" aria-hidden="true">${m.emoji}</span>
+                <strong>${esc(m.label)}</strong>
+                <span style="font-size:.82rem;color:var(--teal);font-weight:700">"I am ${esc(m.label.toLowerCase())}."</span>
+              </button>`).join("")}
+          </div>
+          ${moodObj ? `<div class="speak-prompt" style="margin-top:.75rem">🗣️ Say aloud: <b>"${esc(moodObj.say)}"</b></div>` : ""}
+        </div>
+
+        <div class="card">
+          <h3>2. Two Quick Warm-Up Taps (No Typing!)</h3>
+          <div class="row" style="margin-top:.55rem">
+            ${WARM_TAPS.map((w, wi) => {
+              const picked = S.warmPick[w.id];
+              const ok = picked === w.ok;
+              return `
+                <div class="box" style="margin-top:0;display:flex;flex-direction:column;gap:.5rem">
+                  <div style="font-size:1.05rem;font-weight:800">${esc(subP(w.prompt))}</div>
+                  <div class="wrapbtns" style="margin-top:0">
+                    ${w.opts.map(o => {
+                      const cls = picked === o ? (o === w.ok ? "hit" : "miss") : "";
+                      return `<button type="button" class="btn sm ${cls}" ${ok?"disabled":""} onclick="pickWarm('${w.id}','${o}')">${o}</button>`;
+                    }).join("")}
+                    ${ok ? `<button type="button" class="btn sm teal" data-spkid="wt_${wi}" onclick="speakWarm(${wi})">🔊 Hear ${wave()}</button>` : ""}
+                  </div>
+                  ${ok ? `<div class="fb ok" style="margin-top:0">✓ ${esc(subP(w.full))}</div>` : ""}
+                </div>`;
+            }).join("")}
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 1: Stage 2 — Language Clarification: MFP + CCQs (7–17m) */
+  {
+    z:1, tag:"STEP 2 · 3 WORDS", query:"notebook wooden table warm coffee cup sunlit", alt:["clean notebook pen tea","calm study table"],
+    cue:"Step 2: Meet our 3 words (WHO, WHERE, WHEN). Listen to each card, then answer the 4 quick Yes/No checks!",
+    render(){
+      const ccqDone = CCQS.filter(c => S.ccqPick[c.id] === c.ok).length;
+      return `
+        <div class="card tint-amber">
+          <div class="k">STEP 2 · MEET OUR 3 WORDS <span class="pill pill-sage">Only 3 Words Today!</span></div>
+          <h2>WHO · WHERE · WHEN</h2>
+          <p class="sub">Tap the sound button on each card and repeat with ${esc(TEACHER)}.</p>
+          <div class="mfp-grid">
+            ${WH_CORE.map(word => {
+              const m = WH_META[word];
+              return `
+                <div class="m-card ${m.card}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+                    <span class="m-word">${m.spelling}</span>
+                    ${whBadge(word, true)}
+                  </div>
+                  <div><span class="syl">Say: ${esc(m.syl)}</span></div>
+                  <div class="m-hook">💡 ${esc(m.hook)}</div>
+                  ${S.es ? `<div class="es-note" lang="es">Español: ${esc(m.es)}</div>` : ""}
+                  <div class="m-qa">
+                    <div><b>Q:</b> ${esc(m.q)}</div>
+                    <div style="color:var(--teal);margin-top:.15rem"><b>A:</b> ${esc(m.a)}</div>
+                  </div>
+                  <button type="button" class="btn sm teal" data-spkid="mfp_${m.id}" onclick="speakMfp('${word}')">🔊 Listen &amp; Repeat ${wave()}</button>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem">
+            <h3>Quick Concept Check (${ccqDone} / 4)</h3>
+            <span class="pill pill-teal">Tap the right answer</span>
+          </div>
+          <div class="stack">
+            ${CCQS.map(c => {
+              const picked = S.ccqPick[c.id];
+              const ok = picked === c.ok;
+              return `
+                <div class="ccq-row ${ok?"solved":""}">
+                  <div style="flex:1;min-width:13rem">
+                    <div style="font-weight:800;font-size:.98rem">${esc(c.q)}</div>
+                    ${ok ? `<div style="font-size:.86rem;color:var(--sage);font-weight:700;margin-top:.2rem">✓ ${esc(c.fb)}</div>` : ""}
+                  </div>
+                  <div class="wrapbtns" style="margin-top:0">
+                    ${c.opts.map((o, oi) => {
+                      const cls = picked === oi ? (oi === c.ok ? "hit" : "miss") : "";
+                      return `<button type="button" class="btn sm ${cls}" ${ok?"disabled":""} onclick="pickCcq('${c.id}',${oi})">${esc(o)}</button>`;
+                    }).join("")}
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 2: Stage 3 — Pronunciation & Form Studio (17–25m) */
+  {
+    z:2, tag:"STEP 3 · PATTERN", query:"cozy coffee cup notebook pen warm light", alt:["clean desk coffee","warm cafe study"],
+    cue:"Step 3: Practice the sound and ONE clear pattern: [Who / Where / When] + IS + ...? Always keep He / She / It in the answer!",
+    render(){
+      const bp = getBuilderPair();
+      const m = WH_META[bp.wh];
+      return `
+        <div class="card tint-teal">
+          <div class="k">STEP 3 · LISTEN &amp; REPEAT <span class="pill pill-rust">Voice Goes Down ↘</span></div>
+          <h2>1. Say It Together (3 Natural Rhythms)</h2>
+          <p class="sub">Tap each button, listen once, and repeat calmly aloud.</p>
+          <div class="row" style="margin-top:.65rem">
+            ${PRON_DRILLS.map((d, di) => `
+              <div class="box" style="margin-top:0;display:flex;flex-direction:column;gap:.5rem">
+                <div>${whBadge(d.wh, true)}</div>
+                <div style="font-weight:800;font-size:1rem">${esc(d.line)}</div>
+                <div style="font-size:.84rem;color:var(--muted);font-weight:600">${esc(d.tip)}</div>
+                <button type="button" class="btn sm amber" style="margin-top:auto" data-spkid="pd_${di}" onclick="speakPron(${di})">🔊 Listen &amp; Repeat ${wave()}</button>
+              </div>`).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. One Clear Pattern: Word + IS + Subject?</h2>
+          <p class="sub">Put <b>is</b> right after the question word. Tap below to build and hear examples!</p>
+          ${S.es ? `<div class="es-note" lang="es">💡 Tip en español: En inglés, la respuesta siempre lleva sujeto: "<b>It is</b> downtown" (nunca solo "Is downtown").</div>` : ""}
+
+          <div style="margin-top:.75rem;font-size:.8rem;font-weight:800;color:var(--rust);text-transform:uppercase">Pick 1 Question Word:</div>
+          <div class="wrapbtns">${WH_CORE.map(w => {
+            const wm = WH_META[w];
+            return `<button type="button" class="btn sm ${S.bWh===w?"rust":""}" onclick="setBuilder('wh','${w}')"><span class="cue-icon" aria-hidden="true">${wm.icon}</span>${w}</button>`;
+          }).join("")}</div>
+
+          <div style="margin-top:.7rem;font-size:.8rem;font-weight:800;color:var(--teal);text-transform:uppercase">Pick a Topic:</div>
+          <div class="wrapbtns">${bp.list.map((it, idx) =>
+            `<button type="button" class="btn sm ${S.bTopic===idx?"teal":""}" onclick="setBuilder('topic',${idx})">${esc(it.noun)}</button>`
+          ).join("")}</div>
+
+          <div class="mirror-grid">
+            <div class="mirror-panel qside">
+              <div style="font-size:.75rem;font-weight:800;text-transform:uppercase;color:var(--rust)">Question (${esc(m.tag)})</div>
+              <div class="tok-row">
+                <span class="wh-badge ${m.cls}" style="font-size:1rem;padding:.36rem .72rem"><span class="cue-icon" aria-hidden="true">${m.icon}</span>${esc(bp.wh)}</span>
+                <span class="tok be">is</span>
+                <span class="tok subj">${esc(bp.item.noun)}?</span>
+                <span class="tok mel">↘</span>
+              </div>
+              <div><button type="button" class="btn sm rust" data-spkid="bq_btn" onclick="speakBuilder('q')">🔊 Hear Question ${wave()}</button></div>
+            </div>
+            <div class="mirror-bridge" aria-hidden="true">→</div>
+            <div class="mirror-panel aside">
+              <div style="font-size:.75rem;font-weight:800;text-transform:uppercase;color:var(--teal)">Full Answer (Keep ${esc(bp.item.aSubj)}!)</div>
+              <div class="tok-row">
+                <span class="tok subj">${esc(bp.item.aSubj)}</span>
+                <span class="tok be">is</span>
+                <span class="tok ans">${esc(bp.item.ans)}</span>
+              </div>
+              <div><button type="button" class="btn sm teal" data-spkid="ba_btn" onclick="speakBuilder('a')">🔊 Hear Answer ${wave()}</button></div>
+            </div>
+          </div>
+
+          <div class="wrapbtns" style="margin-top:.85rem">
+            <button type="button" class="btn rust" data-spkid="bb_btn" onclick="speakBuilder('both')">🔊 Hear Question + Answer ${wave()}</button>
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 3: Stage 4 — Controlled Practice A: Photo Meaning Match (25–33m) */
+  {
+    z:3, tag:"STEP 4 · PHOTO MATCH", query:"friendly neighborhood cafe tables morning light", alt:["warm coffee shop interior","cozy bakery window"],
+    cue:"Step 4: Look at each photo and answer. Tap WHO, WHERE, or WHEN! Repeat the full question aloud after each match.",
+    render(){
+      const solvedN = PHOTO_DRILLS.filter(d => S.photoPick[d.id] === d.ok).length;
+      return `
+        <div class="card tint-amber">
+          <div class="k">STEP 4 · PHOTO PRACTICE (${solvedN} / 6) <span class="pill pill-teal">Tap Only · Zero Stress</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h2>Match Each Photo to WHO, WHERE, or WHEN</h2>
+            <button type="button" class="btn sm ${S.hideCues?"rust":"teal"}" onclick="toggleCueHide()">${S.hideCues?"👁️ Show Color Cues":"🙈 Try Without Colors"}</button>
+          </div>
+          <div style="margin-top:.65rem">${legendStrip()}</div>
+        </div>
+
+        <div class="drill-grid">
+          ${PHOTO_DRILLS.map((d, di) => {
+            const picked = S.photoPick[d.id];
+            const ok = picked === d.ok;
+            return `
+              <div class="d-card ${ok?"solved":""}">
+                <div class="d-media">
+                  <span class="d-emoji" aria-hidden="true">${d.emoji}</span>
+                  <img id="pd-img-${d.id}" alt="${esc(d.ans)}" decoding="async">
+                  <span class="d-cap" id="pd-cap-${d.id}"></span>
+                </div>
+                <div class="d-body">
+                  <div style="font-size:.74rem;font-weight:800;text-transform:uppercase;color:var(--muted)">Answer:</div>
+                  <div class="d-ans">"${esc(d.ans)}"</div>
+                  ${ok ? `
+                    <div style="font-size:.9rem;font-weight:800;color:var(--sage)">✓ ${whBadge(d.ok, false)} — ${esc(d.q)}</div>
+                    <div><button type="button" class="btn sm teal" data-spkid="pdq_${di}" onclick="speakPhoto(${di})">🔊 Hear &amp; Repeat ${wave()}</button></div>`
+                  : `
+                    <div class="d-choices">${WH_CORE.map(w => {
+                      const wm = WH_META[w];
+                      const miss = picked === w && w !== d.ok;
+                      return `<button type="button" class="btn sm ${miss?"miss":""}" style="flex:1;min-width:5rem" onclick="pickPhoto('${d.id}','${w}')"><span class="cue-icon" aria-hidden="true">${wm.icon}</span>${w}</button>`;
+                    }).join("")}</div>
+                    ${picked && !ok ? `<div class="fb bad" style="margin-top:0;font-size:.82rem">Try again! Person = WHO · Place = W-HERE · Time = WHE-N.</div>` : ""}`}
+                </div>
+              </div>`;
+          }).join("")}
+        </div>`;
+    }
+  },
+
+  /* 4: Stage 5 — Controlled Practice B: Short Listening (33–41m) */
+  {
+    z:4, tag:"STEP 5 · LISTENING", query:"bakery coffee pastries warm afternoon table", alt:["friends coffee shop cozy","warm bakery cafe"],
+    cue:"Step 5: Listen to a very short 4-line coffee chat. First answer the Big Picture question, then match the 3 details!",
+    render(){
+      const solvedN = LISTEN_DETAILS.filter(d => S.listenPick[d.id] === d.ok).length;
+      return `
+        <div class="card tint-teal">
+          <div class="k">STEP 5 · SHORT COFFEE CHAT <span class="pill pill-sage">Only 4 Short Lines</span></div>
+          <h2>Sofia &amp; ${esc(pName())}: Weekend Coffee</h2>
+          <p class="sub">Listen once or twice. You can show the text anytime you want!</p>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm rust" id="playAllBtn" onclick="togglePlayAll()">${seqIdx>=0?"⏹️ Stop ("+(seqIdx+1)+"/"+SHORT_CHAT.length+")":"🔊 Listen to Short Chat"}</button>
+            <button type="button" class="btn sm teal" onclick="S.chatShown=!S.chatShown;renderSlide(4)">${S.chatShown?"🙈 Hide Text":"👁️ Show Text"}</button>
+            <button type="button" class="btn sm ${S.tScript?"amber":""}" onclick="S.tScript=!S.tScript;renderSlide(4)">👨‍🏫 Teacher Script</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="card">
+            <h3>1. Listen First</h3>
+            ${!S.chatShown ? `
+              <div class="box" style="border:1.5px dashed var(--teal-b)">
+                Press <b>🔊 Listen to Short Chat</b> (or listen to ${esc(TEACHER)} read slowly). Listen for a <b>person</b>, a <b>place</b>, and a <b>time</b>!
+              </div>
+              ${S.tScript ? `<div class="box" style="font-size:.88rem"><b style="color:var(--rust)">Teacher Read-Aloud Script:</b>${SHORT_CHAT.map(c => `<div style="margin-top:.28rem"><b>${esc(subP(c.tag))}:</b> ${esc(subP(c.line))}</div>`).join("")}</div>` : ""}`
+            : `<div class="chat-wrap">${SHORT_CHAT.map((c, ci) => `
+                <div class="chat-bub ${c.who} ${actSpk==="chat_"+ci?"is-spk":""}" data-spkid="chat_${ci}" role="button" tabindex="0" onclick="speakChatLine(${ci})">
+                  <div style="flex:1;min-width:0">
+                    <div class="chat-who">${esc(subP(c.tag))}</div>
+                    <div style="font-size:.98rem;font-weight:600">${esc(subP(c.line))}</div>
+                  </div>
+                  ${wave()}
+                </div>`).join("")}</div>`}
+
+            <div class="box" style="margin-top:.8rem;border-color:var(--amber-b)">
+              <b>Big Picture Check:</b> What are Sofia and ${esc(pName())} planning?
+              <div class="wrapbtns">
+                <button type="button" class="btn sm ${S.gist==="ok"?"hit":""}" onclick="pickGist('ok')">☕ Coffee on Saturday</button>
+                <button type="button" class="btn sm ${S.gist==="bad"?"miss":""}" onclick="pickGist('bad')">✈️ A trip to the airport</button>
+              </div>
+              <div class="fb ${S.gist==="ok"?"ok":(S.gist==="bad"?"bad":"")}">${S.gist==="ok"?"✓ Yes! Coffee at Bakery Luna on Saturday!":(S.gist==="bad"?"Listen one more time — do you hear 'coffee' and 'Saturday'?":"")}</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Match the 3 Details (${solvedN} / 3)</h3>
+            <p class="sub" style="font-size:.9rem">Tap WHO, WHERE, or WHEN for each answer from the chat.</p>
+            <div class="stack">
+              ${LISTEN_DETAILS.map((d, di) => {
+                const picked = S.listenPick[d.id];
+                const ok = picked === d.ok;
+                return `
+                  <div class="ccq-row ${ok?"solved":""}">
+                    <div style="flex:1;min-width:11rem">
+                      <div style="font-weight:800;font-size:1rem">"${esc(d.clue)}"</div>
+                      ${ok ? `<div style="font-size:.86rem;color:var(--sage);font-weight:700;margin-top:.18rem">✓ ${whBadge(d.ok, false)} ${esc(d.q)} <button type="button" class="btn sm" style="min-height:44px;padding:.2rem .65rem;font-size:.82rem;margin-left:.25rem" data-spkid="ld_${di}" onclick="speakListenDet(${di})">🔊 ${wave()}</button></div>` : ""}
+                    </div>
+                    <div class="wrapbtns" style="margin-top:0;gap:.35rem">
+                      ${WH_CORE.map(w => {
+                        const wm = WH_META[w];
+                        const cls = picked === w ? (w === d.ok ? "hit" : "miss") : "";
+                        return `<button type="button" class="btn sm ${cls}" ${ok?"disabled":""} onclick="pickListenDet('${d.id}','${w}')"><span class="cue-icon" aria-hidden="true">${wm.icon}</span>${w}</button>`;
+                      }).join("")}
+                    </div>
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 5: Stage 6 — Semi-Controlled -> Freer Speaking (41–52m) */
+  {
+    z:5, tag:"STEP 6 · SPEAK", query:"mountain cafe warm coffee cozy lights afternoon", alt:["friends talking coffee shop","cozy cafe warm cups"],
+    cue:"Step 6: Real speaking time! Ask Teacher David 3 questions to uncover his weekend plan, then swap roles!",
+    render(){
+      const doneN = INFO_GAP.filter(x => !!S.rpDone[x.id]).length;
+      return `
+        <div class="card tint-rust">
+          <div class="k">STEP 6 · SPEAK TOGETHER ON GOOGLE MEET <span class="pill pill-sage">Real Conversation</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h2>Ask &amp; Answer Live (${esc(pName())} ↔ ${esc(TEACHER)})</h2>
+            <button type="button" class="btn sm ${S.rpShowHints?"teal":"amber"}" onclick="S.rpShowHints=!S.rpShowHints;renderSlide(5)">${S.rpShowHints?"💡 Hints: On":"🙈 Hints: Off"}</button>
+          </div>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm ${S.rpTab==="ask"?"rust":""}" onclick="S.rpTab='ask';renderSlide(5)">Part A: ${esc(pName())} Asks 3 Questions (${doneN}/3)</button>
+            <button type="button" class="btn sm ${S.rpTab==="swap"?"teal":""}" onclick="S.rpTab='swap';renderSlide(5)">Part B: Swap Roles (${esc(pName())} Answers!)</button>
+          </div>
+        </div>
+
+        ${S.rpTab === "ask" ? `
+          <div class="row">
+            <div class="ticket">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem">
+                <div>
+                  <div style="font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--rust)">Teacher's Sunday Coffee Plan · ${doneN} / 3</div>
+                  <h3>Ask ${esc(TEACHER)} 3 Questions!</h3>
+                </div>
+                <button type="button" class="btn sm" onclick="S.rpDone={};renderSlide(5)">Reset</button>
+              </div>
+              ${INFO_GAP.map(sl => {
+                const on = !!S.rpDone[sl.id];
+                return `
+                  <div class="ticket-slot ${on?"stamped":""}">
+                    <div style="flex:1;min-width:12rem">
+                      <div style="font-size:.76rem;font-weight:800;color:var(--muted);text-transform:uppercase">${esc(sl.cue)}</div>
+                      ${on
+                        ? `<div style="font-weight:800;color:var(--sage);font-size:1rem">✓ ${whBadge(sl.wh, false)} ${esc(sl.reveal)}</div>`
+                        : `<div style="font-weight:700;color:var(--ink2);font-size:.95rem;margin-top:.18rem">
+                             ${S.rpShowHints ? `${whBadge(sl.wh, false)} Starter: <b>"${esc(sl.hint)}"</b>` : `Ask about the <b>${esc(sl.cue)}</b>!`}
+                           </div>`}
+                    </div>
+                    <button type="button" class="btn sm ${on?"hit":"teal"}" onclick="toggleRpSlot('${sl.id}')">${on?"✓ Unlocked":"Unlock"}</button>
+                  </div>`;
+              }).join("")}
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:.4rem">
+                <h3>👨‍🏫 ${esc(TEACHER)}'s Secret Card</h3>
+                <button type="button" class="btn sm ${S.rpTeacherPeek?"amber":""}" onclick="S.rpTeacherPeek=!S.rpTeacherPeek;renderSlide(5)">${S.rpTeacherPeek?"🙈 Hide":"👁️ Peek"}</button>
+              </div>
+              ${S.rpTeacherPeek
+                ? `<div class="stack">${INFO_GAP.map(sl => `<div class="box" style="margin-top:0">${whBadge(sl.wh, true)}: <b>${esc(sl.reveal)}</b></div>`).join("")}</div>`
+                : `<div class="box">Keep this hidden while ${esc(pName())} asks her 3 questions! Give her 4–5 calm seconds to speak, praise her effort, then click <b>Unlock</b>.</div>`}
+              <div class="speak-prompt" style="margin-top:.8rem">🌟 Want an extra challenge? Tap <b>Hints: On</b> at the top to hide the starter sentences and ask from memory!</div>
+            </div>
+          </div>`
+        : `
+          <div class="card tint-amber">
+            <h3>Part B: Your Turn to Answer!</h3>
+            <p class="sub">${esc(TEACHER)} asks you 3 questions about your real week. Use the starters to keep <b>He is / She is / It is</b>!</p>
+            <div class="stack">
+              ${SWAP_STARTERS.map(st => `
+                <div class="box" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+                  <div style="font-weight:800;font-size:1rem">${esc(st.q)}</div>
+                  <span class="pill pill-teal" style="font-size:.86rem">${esc(st.starter)}</span>
+                </div>`).join("")}
+            </div>
+            <div class="box" style="margin-top:.85rem;border-color:var(--sage-b)">
+              <label style="display:block;font-weight:800;font-size:.9rem;color:var(--sage)">Optional — Write 1 Question for ${esc(TEACHER)} (Who / Where / When):</label>
+              <div style="display:flex;gap:.45rem;margin-top:.4rem;flex-wrap:wrap">
+                <input type="text" class="field" style="flex:1;min-width:12rem" value="${esc(S.miniQ)}" placeholder="e.g., Where is your favorite coffee shop?" oninput="S.miniQ=this.value;if(this.value.trim().length>=8){markWin('w_speak');updateHUD();}save()">
+                ${S.miniQ.trim() ? `<button type="button" class="btn sm teal" data-spkid="mq_say" onclick="speakMiniQ()">🔊 Hear ${wave()}</button>` : ""}
+              </div>
+            </div>
+          </div>`}`;
+    }
+  },
+
+  /* 6: Stage 7 — DEC, Gentle 3-Item Check & Micro-Homework (52–60m) */
+  {
+    z:6, tag:"STEP 7 · WRAP-UP", query:"calm tea notebook sunlight desk morning", alt:["minimalist journal warm light","morning tea notebook"],
+    cue:"Step 7: Celebrate your 2 Stars, complete the quick 3-item check (no colors!), and copy your 2-minute voice mission!",
+    render(){
+      const pickedN = Object.keys(S.chkPick).length;
+      const score = FINAL_CHECK.filter(q => S.chkPick[q.id] === q.ok).length;
+      return `
+        <div class="card tint-sage">
+          <div class="k">STEP 7 · CELEBRATE &amp; POLISH <span class="pill pill-sage">Great Job Today!</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h2>2 Stars &amp; 2 Gentle Upgrades</h2>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm teal" onclick="fillFromNotes()">📋 Use Teacher Notes</button>
+              <button type="button" class="btn sm" onclick="loadSampleDec()">✨ Sample</button>
+            </div>
+          </div>
+          <div class="row" style="margin-top:.65rem">
+            <div class="box" style="margin-top:0;border-color:var(--sage-b)">
+              <b style="color:var(--sage)">★ 2 Stars (What You Did Great!)</b>
+              ${S.stars.map((st, i) => `
+                <div style="display:flex;gap:.35rem;margin-top:.45rem">
+                  <input type="text" class="field" value="${esc(st)}" placeholder="Great sentence #${i+1}..." oninput="S.stars[${i}]=this.value;save()">
+                  <button type="button" class="btn sm teal" data-spkid="st_${i}" onclick="speakStar(${i})">🔊 ${wave()}</button>
+                </div>`).join("")}
+            </div>
+            <div class="box" style="margin-top:0;border-color:var(--amber-b)">
+              <b style="color:var(--amber)">⬆️ 2 Gentle Upgrades (Polish Together)</b>
+              ${S.upgrades.map((u, i) => `
+                <div style="margin-top:.45rem;padding:.48rem;border-radius:10px;background:var(--surface);border:1px solid ${u.done?"var(--sage)":"var(--line)"}">
+                  <input type="text" class="field" style="min-height:38px;padding:.32rem .6rem" value="${esc(u.bad)}" placeholder="First try..." oninput="S.upgrades[${i}].bad=this.value;save()">
+                  <div style="display:flex;gap:.35rem;margin-top:.32rem">
+                    <input type="text" class="field ${u.done?"ok":""}" style="min-height:38px;padding:.32rem .6rem" value="${esc(u.fixed)}" placeholder="Clean English..." oninput="S.upgrades[${i}].fixed=this.value;save()">
+                    <button type="button" class="btn sm ${u.done?"hit":"rust"}" onclick="toggleUpg(${i})">${u.done?"✓":"Fix"}</button>
+                    ${u.fixed.trim() ? `<button type="button" class="btn sm teal" data-spkid="up_${i}" onclick="speakUpg(${i})">🔊 ${wave()}</button>` : ""}
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.45rem">
+            <h3>Quick 3-Item Check (No Colors!)</h3>
+            <span class="pill pill-teal">${S.chkDone ? `Score: ${score} / 3` : `${pickedN} / 3 picked`}</span>
+          </div>
+          <p class="sub" style="font-size:.9rem">Let's see how clear WHO, WHERE, and WHEN feel now without any color hints!</p>
+          <div class="exam-grid">
+            ${FINAL_CHECK.map((q, idx) => `
+              <div class="exam-item">
+                <div style="font-size:.78rem;color:var(--teal);font-weight:800">Check ${idx+1} of 3</div>
+                <div style="font-weight:700;font-size:.98rem">${esc(q.q)}</div>
+                <div class="stack" style="margin-top:.15rem">
+                  ${q.opts.map((o, oi) => {
+                    const pick = S.chkPick[q.id] === oi;
+                    const cls = S.chkDone ? (oi===q.ok ? "hit" : (pick ? "miss" : "")) : (pick ? "amber" : "");
+                    return `<button type="button" class="btn sm ${cls}" style="justify-content:flex-start" ${S.chkDone?"disabled":""} onclick="pickCheck('${q.id}',${oi})">${esc(o)}</button>`;
+                  }).join("")}
+                </div>
+                ${S.chkDone ? `<div class="exam-fb" style="color:${S.chkPick[q.id]===q.ok?"var(--sage)":"var(--rose)"}">${S.chkPick[q.id]===q.ok?"✓ ":"💡 "}${esc(q.why)}</div>` : ""}
+              </div>`).join("")}
+          </div>
+          <div class="wrapbtns">
+            <button type="button" class="btn rust" ${(!S.chkDone && pickedN===3)?"":"disabled"} onclick="gradeCheck()">✓ Check My 3 Answers</button>
+            <button type="button" class="btn" onclick="resetCheck()">🔄 Try Again</button>
+          </div>
+        </div>
+
+        <div class="card tint-teal">
+          <h3>How Clear Did Today Feel?</h3>
+          <div class="wrapbtns">
+            ${[1,2,3,4,5].map(n => `<button type="button" class="btn sm ${S.rate===n?"rust":""}" onclick="S.rate=${n};chime('good');renderSlide(6)">${n} ${n===1?"— Needs Review":n===3?"— Getting Clear":n===5?"— Very Clear":""}</button>`).join("")}
+          </div>
+          <div style="font-size:.86rem;font-weight:800;color:var(--sage);margin-top:.75rem">Today I Can (Tap what feels good!):</div>
+          <div class="wrapbtns">
+            ${CANDOS.map((c, ci) => {
+              const on = S.candos.includes(ci);
+              return `<button type="button" class="btn sm ${on?"hit":""}" onclick="toggleCan(${ci})">${on?"✓ ":""}${esc(c)}</button>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="card tint-rust">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+            <h3>📱 2-Minute Voice Homework</h3>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm rust" onclick="copyMission()">${S.hwCopied?"✓ Copied!":"📋 Copy Homework"}</button>
+              ${navigator.share ? `<button type="button" class="btn sm teal" onclick="shareMission()">📤 Share</button>` : ""}
+              <button type="button" class="btn sm" onclick="openSummary()">🖨️ Certificate</button>
+            </div>
+          </div>
+          <div class="box" style="line-height:1.7">
+            <b>Goal:</b> ${esc(S.deliverTo)}<br><br>
+            Record <b>3 short questions</b> for ${esc(TEACHER)} (one for each word!):<br>
+            1. 👤 <b>Who is ...?</b> (e.g., <i>Who is your favorite singer?</i>)<br>
+            2. 📍 <b>Where is ...?</b> (e.g., <i>Where is your favorite cafe?</i>)<br>
+            3. 🗓️ <b>When is ...?</b> (e.g., <i>When is your next day off?</i>)<br><br>
+            <i>Next class preview: Next time, we will build on WHO, WHERE, and WHEN by adding WHAT and HOW!</i>
+          </div>
+          ${S.hwFail ? `<div class="box" style="user-select:text;white-space:pre-line;font-size:.86rem">${esc(missionTxt())}</div>` : ""}
+        </div>`;
+    }
+  }
+];
+
+/* ================= DECK ENGINE ================= */
+const deck = document.getElementById("deck");
+const slideEls = SLIDES.map((s, i) => {
+  const sec = document.createElement("section");
+  sec.className = "sd";
+  sec.id = "slide-" + i;
+  deck.appendChild(sec);
+  return sec;
+});
+
+function renderSlide(idx){
+  idx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  if(idx !== 4) stopSeq();
+  S.slide = idx;
+  const s = SLIDES[idx];
+  const el = slideEls[idx];
+  el.innerHTML = `<div class="body">${s.render()}</div>`;
+  const first = el.querySelector(".body > .card");
+  if(s.tag && first){
+    first.classList.add("has-hero");
+    const fig = document.createElement("figure");
+    fig.className = "ph";
+    fig.innerHTML = `<div class="img-card" onclick="openHeroLightbox(${idx})" role="button" tabindex="0" aria-label="Enlarge photo"><span class="badge-tag">${esc(s.tag)}</span><img id="hero-img-${idx}" alt="${esc(s.tag)}" decoding="async"></div><figcaption id="hero-cap-${idx}">Loading photo...</figcaption>`;
+    first.appendChild(fig);
+  }
+  slideEls.forEach((sl, i) => sl.classList.toggle("on", i === idx));
+  document.getElementById("cueText").textContent = subP(s.cue);
+  updateHUD();
+  loadHeroPhoto(idx);
+  if(idx === 3) loadDrillPhotos();
+  save();
+}
+
+function go(dir){
+  if(!document.getElementById("ov").hidden || !document.getElementById("lb").hidden) return;
+  const next = Math.max(0, Math.min(SLIDES.length - 1, S.slide + dir));
+  if(next !== S.slide){
+    if(audioOK) try{ window.speechSynthesis.cancel(); }catch(e){}
+    clrSpk();
+    renderSlide(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+/* ================= INTERACTIVE HANDLERS ================= */
+window.speakHi = function(){ speak(`Hello ${pName()}! Welcome back. Today is focused and calm. Three core words: Who, Where, and When.`, "hi_btn"); };
+window.speakRep = function(){ speak("Slowly, please! Can you repeat that?", "rep_btn"); };
+
+window.pickMood = function(id){
+  S.mood = id;
+  const m = MOODS.find(x => x.id === id);
+  markWin("w_leadin");
+  chime("good");
+  if(m) speak(m.say, "mood_" + id);
+  renderSlide(0);
+};
+window.pickWarm = function(id, opt){
+  S.warmPick[id] = opt;
+  const w = WARM_TAPS.find(x => x.id === id);
+  const ok = w && w.ok === opt;
+  chime(ok ? "good" : "err");
+  if(WARM_TAPS.every(x => S.warmPick[x.id] === x.ok)) markWin("w_leadin");
+  renderSlide(0);
+};
+window.speakWarm = function(wi){ const w = WARM_TAPS[wi]; if(w) speak(w.say, "wt_" + wi); };
+
+window.speakMfp = function(word){ const m = WH_META[word]; if(m) speak(m.say, "mfp_" + m.id); };
+window.pickCcq = function(id, oi){
+  S.ccqPick[id] = oi;
+  const c = CCQS.find(x => x.id === id);
+  const ok = c && c.ok === oi;
+  chime(ok ? "good" : "err");
+  if(CCQS.every(x => S.ccqPick[x.id] === x.ok)){ markWin("w_mfp"); chime("done"); }
+  renderSlide(1);
+};
+
+window.speakPron = function(di){ const d = PRON_DRILLS[di]; if(d){ markWin("w_form"); speak(d.say, "pd_" + di); updateHUD(); save(); } };
+window.setBuilder = function(k, val){
+  if(k === "wh"){ S.bWh = val; S.bTopic = 0; }
+  else S.bTopic = Number(val);
+  markWin("w_form");
+  renderSlide(2);
+};
+window.speakBuilder = function(part){
+  const bp = getBuilderPair();
+  markWin("w_form");
+  if(part === "q") speak(bp.qSay, "bq_btn");
+  else if(part === "a") speak(bp.aSay, "ba_btn");
+  else speak(bp.bothSay, "bb_btn");
+  updateHUD(); save();
+};
+
+window.pickPhoto = function(id, w){
+  S.photoPick[id] = w;
+  const d = PHOTO_DRILLS.find(x => x.id === id);
+  const ok = d && d.ok === w;
+  chime(ok ? "good" : "err");
+  if(PHOTO_DRILLS.every(x => S.photoPick[x.id] === x.ok)){ markWin("w_photo"); chime("done"); }
+  renderSlide(3);
+};
+window.speakPhoto = function(di){ const d = PHOTO_DRILLS[di]; if(d) speak(d.full, "pdq_" + di); };
+
+window.togglePlayAll = function(){
+  if(seqIdx >= 0){ stopSeq(); if(audioOK) try{ window.speechSynthesis.cancel(); }catch(e){} clrSpk(); }
+  else { seqIdx = 0; playChatNext(); }
+};
+window.speakChatLine = function(ci){ const c = SHORT_CHAT[ci]; if(!c) return; stopSeq(); speak(c.say, "chat_" + ci, null, c.pitch); };
+window.pickGist = function(ans){ S.gist = ans; chime(ans==="ok" ? "good" : "err"); renderSlide(4); };
+window.pickListenDet = function(id, w){
+  S.listenPick[id] = w;
+  const d = LISTEN_DETAILS.find(x => x.id === id);
+  const ok = d && d.ok === w;
+  chime(ok ? "good" : "err");
+  if(LISTEN_DETAILS.every(x => S.listenPick[x.id] === x.ok)){ markWin("w_listen"); chime("done"); }
+  renderSlide(4);
+};
+window.speakListenDet = function(di){ const d = LISTEN_DETAILS[di]; if(d) speak(d.say, "ld_" + di); };
+
+window.toggleRpSlot = function(sid){
+  S.rpDone[sid] = !S.rpDone[sid];
+  if(S.rpDone[sid]) chime("good");
+  if(INFO_GAP.every(x => !!S.rpDone[x.id])){ markWin("w_speak"); chime("done"); }
+  renderSlide(5);
+};
+window.speakMiniQ = function(){ if(S.miniQ.trim()) speak(S.miniQ, "mq_say"); };
+
+/* Stage 7 Handlers */
+window.fillFromNotes = function(){
+  S.stars[0] = S.notes.stars[0] || ""; S.stars[1] = S.notes.stars[1] || "";
+  for(let i=0;i<2;i++) S.upgrades[i] = { bad: S.notes.ups[i] || "", fixed:"", done:false };
+  renderSlide(6);
+};
+window.loadSampleDec = function(){
+  S.stars = ["Where is the cafe? It is downtown!", "Who is she? She is my sister!"];
+  S.upgrades = [
+    { bad:"Where the cafe is?", fixed:"Where is the cafe?", done:false },
+    { bad:"Is on Saturday at 4:00.", fixed:"It is on Saturday at 4:00.", done:false }
+  ];
+  renderSlide(6);
+};
+window.speakStar = function(i){ if(S.stars[i]) speak(S.stars[i], "st_" + i); };
+window.speakUpg = function(i){ if(S.upgrades[i] && S.upgrades[i].fixed) speak(S.upgrades[i].fixed, "up_" + i); };
+window.toggleUpg = function(i){
+  if(!S.upgrades[i].done && !S.upgrades[i].fixed.trim()){ showToast("Type the clean sentence first!"); return; }
+  S.upgrades[i].done = !S.upgrades[i].done;
+  if(S.upgrades[i].done) chime("good");
+  renderSlide(6);
+};
+
+window.pickCheck = function(qid, oi){ if(S.chkDone) return; S.chkPick[qid] = oi; renderSlide(6); };
+window.gradeCheck = function(){
+  if(Object.keys(S.chkPick).length < FINAL_CHECK.length){ showToast("Pick all 3 answers first!"); return; }
+  S.chkDone = true;
+  const score = FINAL_CHECK.filter(q => S.chkPick[q.id] === q.ok).length;
+  if(score >= 2) markWin("w_check");
+  chime(score === 3 ? "done" : "good");
+  renderSlide(6);
+};
+window.resetCheck = function(){ S.chkPick = {}; S.chkDone = false; renderSlide(6); };
+window.toggleCan = function(ci){
+  const i = S.candos.indexOf(ci);
+  if(i >= 0) S.candos.splice(i, 1); else S.candos.push(ci);
+  chime("good"); renderSlide(6);
+};
+
+function missionTxt(){
+  return `Brown American Academy — Lesson 2D Homework (${pName()}):\n${S.deliverTo}\n\nSend 1 short voice note (20 seconds) with 3 questions:\n1. Who is ...? (Person)\n2. Where is ...? (Place — W-HERE)\n3. When is ...? (Time — WHE-N)\n\nGreat work today! Next class: we add WHAT and HOW.`;
+}
+window.copyMission = function(){
+  const txt = missionTxt();
+  const done = ok => { S.hwCopied = ok; S.hwFail = !ok; if(ok){ chime("done"); showToast("Homework copied!"); } renderSlide(6); };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(()=>done(true), ()=>done(false));
+  else {
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    let ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+    ta.remove(); done(ok);
+  }
+};
+window.shareMission = function(){ if(navigator.share) navigator.share({ title:"BAA Lesson 2D Homework", text:missionTxt() }).catch(()=>{}); };
+
+window.openSummary = function(){
+  const dt = new Date().toLocaleDateString("en-US", { year:"numeric", month:"long", day:"numeric" });
+  const score = FINAL_CHECK.filter(q => S.chkPick[q.id] === q.ok).length;
+  document.getElementById("ovbox").innerHTML = `
+    <div class="cert">
+      <h2>Brown American Academy · Lesson 2D Certificate</h2>
+      <p style="font-size:1.1rem;margin:.4rem 0 .85rem">Awarded to <b>${esc(pName())}</b> for mastering 3 Core Question Words!</p>
+      <div style="line-height:1.8;font-size:.98rem">
+        &bull; <b>Words Practiced:</b> WHO (Person · "hoo"), WHERE (Place · W-HERE), WHEN (Time · WHE-N)<br>
+        &bull; <b>Sentence Pattern:</b> <i>Who / Where / When + is + ...?</i> → <i>He / She / It is ...</i><br>
+        &bull; <b>Class Progress:</b> ${winCount()} / ${TOTAL_WINS} Steps Completed &middot; Final Check: ${S.chkDone ? (score + " / 3") : "In Progress"}
+      </div>
+      <p style="margin-top:1rem;font-size:.9rem;color:#57534E">Completed on ${esc(dt)} &middot; ${esc(TEACHER)} (Google Meet 1-on-1)</p>
+      <div class="no-print wrapbtns" style="margin-top:1rem">
+        <button type="button" class="btn sm teal" onclick="window.print()">🖨️ Print</button>
+        <button type="button" class="btn sm rust" onclick="closeOv()">Close</button>
+      </div>
+    </div>`;
+  document.getElementById("ov").hidden = false;
+};
+window.closeOv = function(){ document.getElementById("ov").hidden = true; };
+document.getElementById("ov").addEventListener("click", e => { if(e.target.id === "ov") closeOv(); });
+
+/* ================= CELTA TEACHER CONSOLE & EXPORT ================= */
+function buildProgressJson(){
+  const score = FINAL_CHECK.filter(q => S.chkPick[q.id] === q.ok).length;
+  return {
+    lesson: "BAA-Lesson-2D-CELTA-A1",
+    target_language: ["Who is...?", "Where is...?", "When is...?", "He/She/It is..."],
+    exported_at: new Date().toISOString(),
+    elapsed_sec: Math.floor(clkElapsedMs() / 1000),
+    wins_completed: winCount(),
+    wins_total: TOTAL_WINS,
+    ccqs_correct: CCQS.filter(c => S.ccqPick[c.id] === c.ok).length,
+    photo_match_correct: PHOTO_DRILLS.filter(d => S.photoPick[d.id] === d.ok).length,
+    listening_details_correct: LISTEN_DETAILS.filter(d => S.listenPick[d.id] === d.ok).length,
+    roleplay_slots_done: INFO_GAP.filter(x => !!S.rpDone[x.id]).length,
+    final_3_check_score: S.chkDone ? score : null,
+    clarity_rating_1_to_5: S.rate,
+    candos_checked: S.candos.length,
+    ready_for_what_and_how_next_class: S.chkDone && score >= 2 && S.rate >= 3
+  };
+}
+window.exportProgress = function(){
+  const blob = new Blob([JSON.stringify(buildProgressJson(), null, 2)], { type:"application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "baa_lesson_2d_celta_progress.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+  chime("done");
+  showToast("Progress JSON exported!");
+};
+
+let clkInterval = null;
+function clkElapsedMs(){ return S.clkAcc + (S.clkT0 ? (Date.now() - S.clkT0) : 0); }
+function clkSummary(){
+  const e = clkElapsedMs(), z = SLIDES[S.slide].z, tg = STAGE_END_MIN[z] || 60, diff = Math.round((tg*60000 - e)/1000);
+  return `<b>${fmtT(e/1000)}</b> · ${ZONES[z].celta} · ` +
+    (diff >= 0 ? `<span class="t-ahead">Ahead ${fmtT(diff)}</span>` : `<span class="t-behind">Behind ${fmtT(-diff)}</span>`);
+}
+function renderTutorPanel(){
+  const tp = document.getElementById("tp"); if(!tp || tp.hidden) return;
+  const run = !!S.clkT0, tb = S.tTab || "celta";
+  tp.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>CELTA Teacher Console (60m)</h3>
+      <button type="button" class="btn sm" onclick="toggleTutorPanel()">Close</button>
+    </div>
+    <div class="wrapbtns" style="margin-top:.5rem">
+      <button type="button" class="btn sm ${tb==="celta"?"rust":""}" onclick="S.tTab='celta';renderTutorPanel()">📘 CELTA Plan</button>
+      <button type="button" class="btn sm ${tb==="clock"?"rust":""}" onclick="S.tTab='clock';renderTutorPanel()">⏱️ Clock</button>
+      <button type="button" class="btn sm ${tb==="notes"?"rust":""}" onclick="S.tTab='notes';renderTutorPanel()">★ DEC</button>
+    </div>
+    ${tb === "celta" ? `
+      <div class="box" style="margin-top:.65rem;font-size:.82rem;line-height:1.52">
+        <b>Main Aim (CEFR Pre-A1/A1):</b> By the end of this lesson, ${esc(pName())} will recognize, pronounce, and produce <i>Who is...? / Where is...? / When is...?</i> + <i>He/She/It is...</i> in a guided coffee-plan conversation.<br><br>
+        <b>ICQs (Keep Instructions Short!):</b><br>
+        • "How many words today? Six or three?" (<i>Three!</i>)<br>
+        • "Do you need to type, or just tap?" (<i>Just tap!</i>)<br>
+        • "Are you asking Teacher or answering first?" (<i>Asking!</i>)<br><br>
+        <b>Anticipated L1 Problems &amp; Solutions:</b><br>
+        1. <i>Pronouncing 'w' in Who ("w-hoo")</i> → Model gentle owl "hoo"; choral drill 3x.<br>
+        2. <i>Word order ("Where the cafe is?")</i> → Point to the teal <b>IS</b> block right after the Wh- word.<br>
+        3. <i>Dropping subject ("Is downtown")</i> → Praise meaning first, then gesture two fingers for <b>It + is</b>.<br>
+        4. <i>Affective filter / fatigue</i> → Hold 4–5s smiling wait time; never introduce <i>What/Why/How/do/does</i> today.
+      </div>
+      <div class="wrapbtns" style="margin-top:.6rem">
+        <button type="button" class="btn sm teal" onclick="exportProgress()">⬇️ Export Progress JSON</button>
+      </div>`
+    : tb === "clock" ? `
+      <div class="box" style="margin-top:.65rem">
+        <div id="tClkLine" style="font-size:.86rem;margin-bottom:.5rem">${clkSummary()}</div>
+        <div class="wrapbtns" style="margin-top:.35rem">
+          <button type="button" class="btn sm teal" onclick="tToggleClk()">${run?"⏸️ Pause":"▶ Start"}</button>
+          <button type="button" class="btn sm" onclick="S.clkAcc=0;S.clkT0=0;save();renderTutorPanel()">Reset Clock</button>
+          <button type="button" class="btn sm miss" onclick="resetAll()">Reset Lesson</button>
+        </div>
+      </div>
+      <div class="box" style="border-color:var(--amber-b);background:var(--amber-s);margin-top:.65rem;font-size:.82rem;line-height:1.5">
+        <b>CELTA Pacing &amp; Cut Order:</b><br>
+        • 0–7m Lead-In (keep warm &amp; brisk)<br>
+        • 7–17m MFP + 4 CCQs (do not rush CCQs)<br>
+        • 17–25m Choral Drills + 3 Builder combos<br>
+        • 25–33m Photo Match (do 4 of 6 if tight)<br>
+        • 33–41m Short Listening + 3 Details<br>
+        • 41–52m Speaking Part A + Part B (skip Optional mini-note if tight)<br>
+        • 52–60m <b>NEVER CUT:</b> 2 Stars, 3-Item Check &amp; Homework!
+      </div>`
+    : `
+      <div class="box" style="margin-top:.65rem">
+        <label style="font-size:.78rem;font-weight:800">Homework Delivery:</label>
+        <input type="text" class="field" value="${esc(S.deliverTo)}" oninput="S.deliverTo=this.value;save()" style="min-height:38px;margin:.25rem 0 .55rem">
+        <label style="font-size:.78rem;font-weight:800">Capture Live Star or Gentle Upgrade:</label>
+        <input type="text" class="field" id="tNoteIn" placeholder="Type live sentence..." style="min-height:38px;margin:.25rem 0">
+        <div class="wrapbtns" style="margin-top:.35rem">
+          <button type="button" class="btn sm teal" onclick="tAddNote('star')">★ Add Star</button>
+          <button type="button" class="btn sm rust" onclick="tAddNote('up')">⬆ Add Upgrade</button>
+        </div>
+        ${S.notes.stars.map((n, i) => `<div class="tnr"><span>★ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:40px;min-width:40px;padding:4px 10px" onclick="S.notes.stars.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+        ${S.notes.ups.map((n, i) => `<div class="tnr"><span>⬆ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:40px;min-width:40px;padding:4px 10px" onclick="S.notes.ups.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+      </div>`}`;
+}
+window.toggleTutorPanel = function(){
+  const tp = document.getElementById("tp"); tp.hidden = !tp.hidden;
+  if(!tp.hidden){ renderTutorPanel(); if(!clkInterval) clkInterval = setInterval(()=>{ const el = document.getElementById("tClkLine"); if(el) el.innerHTML = clkSummary(); }, 1000); }
+  else if(clkInterval){ clearInterval(clkInterval); clkInterval = null; }
+};
+window.tToggleClk = function(){ if(S.clkT0){ S.clkAcc += (Date.now()-S.clkT0); S.clkT0 = 0; } else S.clkT0 = Date.now(); save(); renderTutorPanel(); };
+window.tAddNote = function(kind){
+  const el = document.getElementById("tNoteIn"); if(!el || !el.value.trim()) return;
+  const arr = kind==="star" ? S.notes.stars : S.notes.ups;
+  if(arr.length >= 10) arr.shift();
+  arr.push(el.value.trim()); el.value = ""; save(); renderTutorPanel();
+};
+window.resetAll = function(){ if(!confirm(`Reset all Lesson 2D progress for ${pName()}?`)) return; localStorage.removeItem(STORE); location.reload(); };
+
+/* ================= LIGHTBOX, SETTINGS & HUD ================= */
+window.openHeroLightbox = function(idx){
+  const s = SLIDES[idx], img = document.getElementById("hero-img-" + idx), cap = document.getElementById("hero-cap-" + idx);
+  document.getElementById("lbTerm").textContent = s.tag || "Lesson 2D";
+  document.getElementById("lbSyl").textContent = `Step ${idx + 1} of ${SLIDES.length}`;
+  document.getElementById("lbDef").textContent = subP(s.cue);
+  const lbImg = document.getElementById("lbImg");
+  if(img && img.src && !img.src.startsWith("data:")){ lbImg.src = img.src; lbImg.hidden = false; }
+  else { lbImg.removeAttribute("src"); lbImg.hidden = true; }
+  document.getElementById("lbCredit").innerHTML = cap ? cap.innerHTML : "";
+  document.getElementById("lb").hidden = false;
+};
+window.closeLb = function(){ document.getElementById("lb").hidden = true; };
+document.getElementById("lb").addEventListener("click", e => { if(e.target.id === "lb") closeLb(); });
+
+window.toggleSettingsPop = function(){
+  const p = document.getElementById("settingsPop"), b = document.getElementById("gearBtn");
+  p.hidden = !p.hidden; b.setAttribute("aria-expanded", p.hidden ? "false" : "true");
+};
+window.setLearnerName = function(val){ S.name = val.slice(0,18); updateHUD(); save(); };
+window.toggleSlow = function(){ S.slow = !S.slow; updateHUD(); save(); };
+window.toggleSfx = function(){ S.sfx = !S.sfx; if(S.sfx) chime("good"); updateHUD(); save(); };
+window.toggleEvening = function(){ S.evening = !S.evening; document.body.classList.toggle("evening", S.evening); updateHUD(); save(); };
+window.toggleCalm = function(){ S.calm = !S.calm; document.body.classList.toggle("calm", S.calm); updateHUD(); save(); };
+window.toggleEs = function(){ S.es = !S.es; renderSlide(S.slide); };
+window.toggleCueHide = function(){
+  S.hideCues = !S.hideCues;
+  document.body.classList.toggle("no-cues", S.hideCues);
+  chime("good");
+  renderSlide(S.slide);
+};
+
+function updateHUD(){
+  document.getElementById("winCount").textContent = `${winCount()} / ${TOTAL_WINS}`;
+  document.getElementById("slideNum").textContent = `${S.slide+1} / ${SLIDES.length}`;
+  document.getElementById("mSlideNum").textContent = `${S.slide+1}/${SLIDES.length}`;
+  document.getElementById("bar").style.width = ((S.slide+1)/SLIDES.length*100) + "%";
+  document.getElementById("hdrSub").textContent = `Lesson 2D · ${ZONES[SLIDES[S.slide].z].n}`;
+  document.getElementById("pillTxt").textContent = `${pName()} · A1`;
+  const sb = document.getElementById("slowBtn"); sb.textContent = `🐢 Slow: ${S.slow?"On":"Off"}`; sb.classList.toggle("on", S.slow);
+  const xb = document.getElementById("sfxBtn"); xb.textContent = `🔔 Chimes: ${S.sfx?"On":"Off"}`; xb.classList.toggle("on", S.sfx);
+  const tb = document.getElementById("themeBtn"); tb.textContent = S.evening ? "☀️ Morning" : "🌙 Evening"; tb.classList.toggle("on", S.evening);
+  const cb = document.getElementById("calmBtn"); cb.textContent = S.calm ? "🌿 Calm" : "🌿 Motion"; cb.classList.toggle("on", S.calm);
+  const eb = document.getElementById("esBtn"); eb.textContent = `🇲🇽 Español: ${S.es?"On":"Off"}`; eb.classList.toggle("on", S.es);
+  const hb = document.getElementById("cueHideBtn"); hb.textContent = `🎨 Cues: ${S.hideCues?"Hidden":"On"}`; hb.classList.toggle("on", S.hideCues);
+
+  const atStart = S.slide === 0, atEnd = S.slide === SLIDES.length - 1;
+  ["backBtn","mBackBtn"].forEach(id => document.getElementById(id).disabled = atStart);
+  ["nextBtn","mNextBtn"].forEach(id => document.getElementById(id).disabled = atEnd);
+  const curZ = SLIDES[S.slide].z;
+  document.getElementById("ribbon").innerHTML = ZONES.map((zn, i) =>
+    `<button type="button" class="rpip ${i<curZ?"done":(i===curZ?"on":"")}" onclick="renderSlide(${zn.slide})" title="${esc(zn.n)}">${zn.short}</button>`
+  ).join("");
+}
+
+let toastTm = null;
+function showToast(msg){
+  const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTm); toastTm = setTimeout(() => { t.hidden = true; }, 3200);
+}
+
+document.addEventListener("focusin", e => { if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) document.body.classList.add("typing"); });
+document.addEventListener("focusout", () => setTimeout(() => { if(!(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) document.body.classList.remove("typing"); }, 60));
+document.addEventListener("click", e => {
+  const pop = document.getElementById("settingsPop");
+  if(!pop.hidden && !e.target.closest("#settingsPop") && !e.target.closest("#gearBtn") && !e.target.closest("#pillLearner")){
+    pop.hidden = true; document.getElementById("gearBtn").setAttribute("aria-expanded", "false");
+  }
+});
+window.addEventListener("keydown", e => {
+  if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if(!document.getElementById("lb").hidden){ if(e.key === "Escape") closeLb(); return; }
+  if(e.key === "Escape"){ closeOv(); const p = document.getElementById("settingsPop"); if(!p.hidden) toggleSettingsPop(); return; }
+  if(e.key === "ArrowRight" || e.key === "PageDown") go(1);
+  if(e.key === "ArrowLeft" || e.key === "PageUp") go(-1);
+});
+
+window.S = S;
+window.save = save;
+window.pName = pName;
+window.renderSlide = renderSlide;
+window.renderTutorPanel = renderTutorPanel;
+window.go = go;
+window.speak = speak;
+window.stopSeq = stopSeq;
+window.chime = chime;
+
+document.body.classList.toggle("calm", S.calm);
+document.body.classList.toggle("evening", S.evening);
+document.body.classList.toggle("no-cues", S.hideCues);
+document.getElementById("nameIn").value = S.name;
+renderSlide(S.slide);
+
+setInterval(() => {
+  document.getElementById("clock").textContent = fmtT(clkElapsedMs() / 1000);
+}, 1000);
+setInterval(save, 15000);
+window.addEventListener("beforeunload", save);
+
+})();
+</script>
+</body>
+</html>
