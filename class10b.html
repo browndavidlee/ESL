@@ -1,0 +1,2144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050816">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fbbf24'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='25' font-weight='800' fill='%23050816' text-anchor='middle'%3EC10%3C/text%3E%3C/svg%3E">
+<title>Class 10: Midnight Mystery Escape — Who Took the Golden Compass?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.pexels.com">
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#050816;--night2:#0b1229;--night3:#162244;
+  --text:#f8fafc;--muted:#a3b1c6;--ink:#060a17;
+  --gold:#f59e0b;--gold2:#fbbf24;--am:#a855f7;--am2:#c084fc;
+  --em:#10b981;--em2:#34d399;--sky:#38bdf8;--sky2:#7dd3fc;--rose:#fb7185;--teal:#2dd4bf;
+  --glass:rgba(11,18,41,.90);--glass-b:rgba(251,191,36,.44);
+  --shadow:0 14px 36px rgba(0,0,0,.64);
+  --hud:4.35rem;--cue:3.7rem;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{font-size:clamp(15px,1.16vw,18.5px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;color:var(--text);overflow-x:hidden;overscroll-behavior-y:contain;
+  background:
+    radial-gradient(ellipse 74% 52% at 10% 0%,rgba(251,191,36,.17),transparent 70%),
+    radial-gradient(ellipse 68% 48% at 92% 8%,rgba(168,85,247,.22),transparent 70%),
+    radial-gradient(ellipse 72% 45% at 50% 100%,rgba(56,189,248,.16),transparent 75%),
+    linear-gradient(180deg,#050816 0%,#0b1229 52%,#050816 100%) fixed;
+}
+button{font:inherit;color:inherit;cursor:pointer;user-select:none;-webkit-user-select:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:.45rem}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;color:#fff;letter-spacing:.01em}
+
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+body.calm #fx,body.typing #cue,.hide-es .gl{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#fx{display:none}}
+
+/* ===== HUD & FOOTER ===== */
+#hud,#cue{position:fixed;left:0;right:0;z-index:35;display:flex;align-items:center}
+#hud{
+  top:0;height:var(--hud);justify-content:space-between;gap:.45rem;padding:0 .9rem;
+  padding-top:env(safe-area-inset-top,0px);
+  background:linear-gradient(180deg,rgba(5,8,22,.98),rgba(11,18,41,.95));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:3px solid var(--gold2);box-shadow:0 6px 22px rgba(0,0,0,.65);
+}
+.brand-wrap,.hud-r{display:flex;align-items:center;gap:.4rem;flex-shrink:0;position:relative}
+.logo{width:2.2rem;height:2.2rem;border-radius:.58rem;border:2px solid var(--gold2);background:linear-gradient(135deg,#1e1b4b,#4c1d95);display:grid;place-items:center;font:800 .72rem Fredoka,sans-serif;color:var(--gold2);flex-shrink:0}
+#hud .brand{font:800 1rem/1.05 "Barlow Condensed",Fredoka,sans-serif;white-space:nowrap}
+#hud .brand small{display:block;font-size:.66rem;letter-spacing:.08em;color:var(--gold2);font-weight:800}
+
+.board{
+  display:flex;align-items:center;gap:.65rem;padding:.22rem .78rem;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  border:1.5px solid rgba(251,191,36,.46);border-radius:.7rem;
+}
+.board .cell{text-align:center;line-height:1.05;flex-shrink:0}
+.board .lab{font:.56rem/1 "Barlow Condensed",sans-serif;letter-spacing:.11em;color:var(--gold2);font-weight:800}
+.board .val{font:800 1.16rem/1.05 "Barlow Condensed",Fredoka,sans-serif;color:#fde68a;font-variant-numeric:tabular-nums}
+.zn{font:700 .76rem/1.1 Fredoka,sans-serif;color:#bae6fd;max-width:12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pips{display:flex;gap:.18rem;margin-top:.12rem;justify-content:center}
+.pip{min-width:1.4rem;height:1.05rem;padding:0 .26rem;border-radius:.28rem;background:#1e1b4b;border:1px solid #4338ca;font:800 .64rem/1 "Barlow Condensed",sans-serif;color:#e2e8f0;display:grid;place-items:center}
+.pip.done{background:#047857;border-color:var(--em2);color:#fff}
+.pip.on{background:var(--gold2);border-color:#fff;color:var(--ink);box-shadow:0 0 8px rgba(251,191,36,.8)}
+
+.lpill{display:inline-flex;align-items:center;gap:.28rem;padding:.2rem .58rem;border-radius:999px;font:900 .75rem/1 Nunito,sans-serif;border:1.5px solid rgba(255,255,255,.28);background:rgba(22,34,68,.92);min-height:36px}
+.lpill.a{border-color:var(--am2);color:#f3e8ff}.lpill.b{border-color:var(--sky);color:#e0f2fe}
+.pdot{width:.48rem;height:.48rem;border-radius:50%}.pdot.a{background:var(--am2)}.pdot.b{background:var(--sky)}
+.nav-btn{background:linear-gradient(180deg,#fbbf24,#d97706);color:var(--ink);border:2px solid #fff;border-radius:.58rem;padding:.26rem .68rem;font-weight:900;font-size:.84rem;min-height:38px;box-shadow:0 3px 0 #78350f}
+.nav-btn:disabled{opacity:.36;cursor:not-allowed}
+.dock-btn{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.28);color:#e2e8f0;padding:.24rem .58rem;border-radius:.55rem;font-weight:800;font-size:.78rem;min-height:36px;white-space:nowrap}
+.dock-btn.on{background:var(--gold2);color:var(--ink);border-color:#fff}
+
+.pop{
+  position:absolute;top:calc(100% + .45rem);right:0;width:min(92vw,21.5rem);
+  background:rgba(5,8,22,.98);backdrop-filter:blur(16px);
+  border:2px solid var(--gold2);border-radius:.95rem;padding:.75rem;box-shadow:var(--shadow);z-index:55;
+  display:flex;flex-direction:column;gap:.48rem;
+}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:.4rem;background:rgba(255,255,255,.06);padding:.44rem .55rem;border-radius:.6rem;flex-wrap:wrap}
+.sgrp{display:flex;gap:.2rem}.sgrp button{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);color:#e2e8f0;padding:.18rem .46rem;border-radius:.4rem;font-size:.74rem;font-weight:900;min-height:30px}
+.sgrp button.on{background:var(--gold2);border-color:#fff;color:var(--ink)}
+
+#bar{position:fixed;top:var(--hud);left:0;height:4px;z-index:34;background:linear-gradient(90deg,var(--gold2),var(--am2),var(--sky),var(--em2));transition:width .3s}
+#cue{
+  bottom:0;min-height:var(--cue);padding:.32rem .9rem calc(.32rem + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(0deg,rgba(5,8,22,.99),rgba(11,18,41,.96));
+  border-top:3px solid var(--gold2);justify-content:space-between;gap:.5rem;font-size:.86rem;font-weight:800;color:#fde68a;
+}
+#cueText{flex:1;text-align:center;line-height:1.25}
+.cue-nav,.cue-pill{display:none}
+.cue-pill{font:800 .78rem/1 "JetBrains Mono",monospace;background:rgba(251,191,36,.2);border:1px solid var(--gold2);border-radius:.4rem;padding:.18rem .42rem;color:#fde68a}
+
+/* ===== DECK & CARDS ===== */
+#deck{width:100%;min-height:100vh}
+.sd{display:none;min-height:calc(100vh - var(--hud) - var(--cue));padding:calc(var(--hud) + .9rem) 1.15rem calc(var(--cue) + 1.4rem)}
+.sd.on{display:block;animation:fadeIn .22s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.body{position:relative;max-width:72rem;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:.82rem;font-size:1rem;line-height:1.48}
+
+.has-hero{padding-right:17rem!important;min-height:10.2rem}
+.has-hero>.ph{position:absolute;top:.8rem;right:.85rem;width:15.2rem;height:min(calc(100% - 1.6rem),11rem);border-radius:.85rem;overflow:hidden;border:2px solid var(--glass-b);background:#0f172a;cursor:zoom-in;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .badge-tag{position:absolute;top:.4rem;left:.4rem;background:rgba(5,8,22,.9);border:1px solid rgba(251,191,36,.65);color:var(--gold2);font:800 .7rem/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;padding:.18rem .46rem;border-radius:.34rem}
+.ph .cap{position:absolute;left:0;right:0;bottom:0;padding:.18rem .4rem;background:linear-gradient(transparent,rgba(5,8,22,.94));font-size:.58rem;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .cap a{color:var(--sky2)}
+
+.card{
+  position:relative;background:linear-gradient(135deg,var(--c1,rgba(255,255,255,.06)),rgba(11,18,41,.90));
+  border:1.5px solid var(--c2,rgba(255,255,255,.16));border-radius:1rem;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.13);padding:1rem 1.18rem;
+}
+.amethyst{--c1:rgba(168,85,247,.22);--c2:rgba(192,132,252,.52)}
+.emerald{--c1:rgba(16,185,129,.20);--c2:rgba(52,211,153,.50)}
+.blue{--c1:rgba(56,189,248,.18);--c2:rgba(125,211,252,.50)}
+.gold{--c1:rgba(251,191,36,.20);--c2:rgba(251,191,36,.55)}
+.rose{--c1:rgba(251,113,133,.18);--c2:rgba(253,164,175,.50)}
+.teal{--c1:rgba(45,212,191,.18);--c2:rgba(94,234,212,.50)}
+
+.k{font-size:.74rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:.38rem;margin-bottom:.25rem;flex-wrap:wrap}
+.kdot{width:.5rem;height:.5rem;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold2)}
+.pill{display:inline-flex;align-items:center;gap:.24rem;font-size:.73rem;font-weight:900;padding:.16rem .55rem;border-radius:999px;border:1.5px solid transparent}
+.p-em,.cal-mastery{background:rgba(16,185,129,.22);border-color:var(--em2);color:#a7f3d0}
+.p-gold,.cal-gap,.assist-pill{background:rgba(245,158,11,.22);border-color:var(--gold2);color:#fde68a}
+.p-am,.sp-a{background:rgba(168,85,247,.24);border-color:var(--am2);color:#f3e8ff}
+.p-sky,.sp-b,.cal-under{background:rgba(56,189,248,.24);border-color:var(--sky);color:#e0f2fe}
+.p-rose,.cal-illusion{background:rgba(251,113,133,.24);border-color:var(--rose);color:#fecdd3}
+.p-teal{background:rgba(45,212,191,.22);border-color:var(--teal);color:#ccfbf1}
+
+h1{font-size:clamp(1.42rem,2.5vw,2.04rem);line-height:1.12}
+h2{font-size:clamp(1.18rem,1.95vw,1.56rem);line-height:1.18}
+h3{font-size:clamp(.98rem,1.4vw,1.16rem);line-height:1.22}
+.mu{color:var(--muted)}.c{text-align:center}.fs8{font-size:.88rem}.mt1{margin-top:.45rem}
+.row{display:flex;gap:.75rem;align-items:stretch}.row>*{flex:1;min-width:0}
+.fsb{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.45rem}
+.box{background:rgba(0,0,0,.38);padding:.65rem .85rem;border-radius:.68rem;margin-top:.45rem;font-size:.94rem}
+.stack{display:flex;flex-direction:column;gap:.48rem;margin-top:.5rem}
+.wrapbtns{display:flex;gap:.45rem;margin-top:.5rem;flex-wrap:wrap;align-items:center}
+.fb{margin-top:.45rem;font-weight:800;min-height:1.15em;font-size:.92rem}.fb.ok{color:var(--em2)}.fb.bad{color:var(--rose)}
+.gl{font-style:italic;color:#fde68a;font-size:.86em;font-weight:700}
+.stt-prompt{border:2px dashed var(--em2);background:rgba(16,185,129,.12);border-radius:.78rem;padding:.58rem .85rem;font-size:.92rem;color:#d1fae5;font-weight:800}
+.hl-verb{color:#fde68a;font-weight:900;text-decoration:underline;text-decoration-color:var(--gold2);text-underline-offset:3px}
+.hl-cut{color:#fda4af;font-weight:900;text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px}
+
+/* ===== BUTTONS & AUDIO WAVE ===== */
+.btn{
+  background:var(--b1,linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06)));
+  color:var(--bt,#fff);border:2px solid var(--bc,rgba(255,255,255,.45));
+  border-radius:.75rem;padding:.46rem .88rem;font-weight:800;font-size:.92rem;min-height:44px;
+  display:inline-flex;align-items:center;gap:.38rem;box-shadow:0 3px 0 rgba(0,0,0,.45);
+  transition:transform .12s,box-shadow .12s;text-align:left;
+}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+.btn:disabled{opacity:.52;cursor:not-allowed}
+.btn.sm{min-height:38px;padding:.3rem .66rem;font-size:.84rem;border-radius:.6rem}
+.btn.gold{--b1:linear-gradient(180deg,#fde68a,#fbbf24);--bc:#fff;--bt:var(--ink)}
+.btn.amethyst{--b1:linear-gradient(180deg,#e9d5ff,#c084fc);--bc:#fff;--bt:#3b0764}
+.btn.emerald,.btn.hit{--b1:linear-gradient(180deg,#6ee7b7,#10b981)!important;--bc:#fff!important;--bt:var(--ink)!important}
+.btn.blue{--b1:linear-gradient(180deg,#7dd3fc,#0ea5e9);--bc:#fff;--bt:var(--ink)}
+.btn.rose,.btn.miss{--b1:linear-gradient(180deg,#fecdd3,#fb7185)!important;--bc:#fff!important;--bt:#4c0519!important}
+.op{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.55rem}.op .btn{flex:1;min-width:11rem;justify-content:center;text-align:center}
+
+.wave{display:none;align-items:flex-end;gap:2px;height:.9em;margin-left:.15rem}
+.is-spk .wave{display:inline-flex}
+.wave i{width:3px;border-radius:2px;background:currentColor;animation:wv .58s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.14s}.wave i:nth-child(3){animation-delay:.28s}
+@keyframes wv{0%,100%{height:26%}50%{height:96%}}
+.is-spk{box-shadow:0 0 0 3px rgba(251,191,36,.75)!important}
+
+.spell-input,.ta{
+  width:100%;font-size:16px;font-weight:700;padding:.52rem .75rem;border-radius:.65rem;
+  border:2px solid rgba(251,191,36,.5);background:#040712;color:#fff;outline:none;
+}
+.spell-input:focus,.ta:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(56,189,248,.25)}
+.ta{min-height:4.8rem;resize:vertical;line-height:1.48;font-family:Nunito,sans-serif}
+
+/* ===== CLASS 10 MYSTERY COMPONENTS ===== */
+.warm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr));gap:.65rem;margin-top:.5rem}
+.warm-card{background:rgba(5,8,22,.68);border:2px solid rgba(255,255,255,.2);border-radius:.85rem;padding:.78rem;display:flex;flex-direction:column;gap:.45rem}
+.warm-card.ok{border-color:var(--em2);background:rgba(16,185,129,.12)}
+
+.art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.7rem;margin-top:.5rem}
+.art-card{padding:0;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,border-color .15s}
+.art-card:hover{transform:translateY(-2px);border-color:var(--gold2)}
+.art-card.opened{border-color:var(--em2);box-shadow:0 0 0 2px rgba(52,211,153,.38),var(--shadow)}
+.art-photo{position:relative;height:7.6rem;background:linear-gradient(135deg,#1e1b4b,#0b1229);display:grid;place-items:center;overflow:hidden}
+.art-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.art-photo img.ok{opacity:1}
+.art-stamp{position:absolute;top:.42rem;left:.42rem;background:rgba(5,8,22,.9);border:1.5px solid var(--gold2);color:var(--gold2);font:800 .68rem/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;padding:.2rem .48rem;border-radius:.36rem;z-index:2}
+.art-body{padding:.75rem .88rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.art-credit{position:absolute;right:.35rem;bottom:.25rem;font-size:.56rem;background:rgba(5,8,22,.82);padding:.05rem .32rem;border-radius:.25rem;z-index:2;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.timeline-wrap{background:rgba(5,8,22,.78);border:2px solid rgba(56,189,248,.48);border-radius:.9rem;padding:.75rem .85rem;margin-top:.4rem}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:.55rem;margin-top:.55rem}
+.form-cell{background:rgba(5,8,22,.75);border:1.5px solid rgba(251,191,36,.38);border-radius:.75rem;padding:.6rem .75rem;font-size:.9rem}
+.form-cell strong{color:var(--gold2);display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.2rem}
+
+.vault-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.65rem;margin-top:.45rem}
+.vault-lock{background:rgba(5,8,22,.7);border:2px solid rgba(192,132,252,.42);border-radius:.88rem;padding:.8rem;display:flex;flex-direction:column;gap:.45rem}
+.vault-lock.unlocked{border-color:var(--em2);background:rgba(16,185,129,.12)}
+
+/* ===== TAP-TO-BUILD WORKSHOP (EXTRA PRACTICE!) ===== */
+.tile-stage{background:rgba(5,8,22,.78);border:2px solid var(--sky);border-radius:.95rem;padding:1rem;display:flex;flex-direction:column;gap:.72rem}
+.tile-slot{
+  min-height:4.2rem;border:2.5px dashed rgba(251,191,36,.58);border-radius:.8rem;
+  background:rgba(11,18,41,.75);padding:.6rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;
+}
+.tile-slot.ok{border-color:var(--em2);border-style:solid;background:rgba(16,185,129,.14)}
+.tile-slot.bad{border-color:var(--rose);background:rgba(251,113,133,.12)}
+.tile-bank{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:.3rem 0}
+.word-tile{
+  background:linear-gradient(180deg,#1e293b,#0f172a);border:2px solid var(--sky);color:#fff;
+  border-radius:.68rem;padding:.46rem .95rem;font:800 1.02rem/1 Nunito,sans-serif;min-height:44px;
+  box-shadow:0 3px 0 rgba(0,0,0,.55);transition:transform .1s,border-color .15s;
+}
+.word-tile:hover{transform:translateY(-2px);border-color:var(--gold2)}
+.word-tile.placed{background:linear-gradient(180deg,#fde68a,#f59e0b);border-color:#fff;color:var(--ink)}
+.word-tile.used{opacity:.26;pointer-events:none}
+
+/* ===== SECURITY CAMERA (FREEZE-FRAME WITNESS) ===== */
+.cam-stage{position:relative;border-radius:1rem;overflow:hidden;border:3px solid var(--gold2);background:#040712;box-shadow:0 0 28px rgba(251,191,36,.18)}
+.cam-view{position:relative;height:14.2rem;background:linear-gradient(135deg,#1e1b4b,#050816);display:grid;place-items:center;overflow:hidden}
+.cam-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.cam-view img.ok{opacity:.82}
+.cam-hud{position:absolute;inset:0;padding:.75rem;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(5,8,22,.78),transparent 42%,rgba(5,8,22,.94));z-index:2}
+.cam-rec{display:inline-flex;align-items:center;gap:.38rem;background:rgba(5,8,22,.88);border:1.5px solid var(--rose);color:#fff;padding:.24rem .62rem;border-radius:.45rem;font:800 .78rem/1 "JetBrains Mono",monospace}
+.cam-dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--rose);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.28}}
+
+.radar-box{background:radial-gradient(circle at center,rgba(168,85,247,.22),rgba(5,8,22,.95) 70%);border:2px solid var(--am2);border-radius:1rem;padding:1.1rem;text-align:center}
+.radar-btn{width:6.6rem;height:6.6rem;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b);color:var(--ink);font:800 .98rem/1.1 Fredoka,sans-serif;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;box-shadow:0 0 26px rgba(251,191,36,.45);margin:.5rem auto}
+
+.bank-bar{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:.45rem}
+.bank-card{background:rgba(5,8,22,.75);border:2px solid var(--am2);border-radius:.85rem;padding:.58rem .85rem;display:flex;align-items:center;justify-content:space-between}
+.bank-card.b{border-color:var(--sky)}
+.coin-val{font:800 1.45rem/1 "Barlow Condensed",sans-serif;color:var(--gold2)}
+.exhibit-box{background:#040712;border:2px solid var(--gold2);border-radius:.95rem;padding:1rem 1.15rem;margin-top:.55rem;text-align:center}
+.exhibit-quote{font:700 clamp(1.1rem,2vw,1.42rem)/1.36 Fredoka,sans-serif;color:#fff;margin:.45rem 0}
+
+.ring{width:5.1rem;height:5.1rem;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.ring span{font:800 1.28rem/1 "Barlow Condensed",sans-serif;background:#050816;width:3.85rem;height:3.85rem;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.24)}
+.shield-box{background:repeating-linear-gradient(135deg,#0f172a,#0f172a 14px,#1e1b4b 14px,#1e1b4b 28px);border:2px dashed var(--gold2);border-radius:.85rem;padding:1.1rem .8rem;text-align:center;color:var(--gold2);font-weight:900}
+
+.rep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.7rem;margin-top:.5rem}
+.rep-card{background:rgba(5,8,22,.74);border:2px solid rgba(255,255,255,.2);border-radius:.9rem;padding:.8rem;display:flex;flex-direction:column;gap:.4rem}
+.gbadge{padding:.18rem .56rem;border-radius:999px;font-size:.76rem;font-weight:900;border:1.5px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:var(--muted)}
+.gbadge.on{background:rgba(16,185,129,.25);border-color:var(--em2);color:#a7f3d0}
+
+.buzz-btn{
+  background:radial-gradient(circle at 35% 30%,#fda4af,#e11d48 70%,#881337);
+  color:#fff;border:3px solid #fff;border-radius:999px;padding:.52rem 1.28rem;
+  font:800 .98rem/1 Fredoka,sans-serif;box-shadow:0 5px 0 #4c0519,0 0 20px rgba(225,29,72,.5);
+  min-height:46px;display:inline-flex;align-items:center;gap:.38rem;
+}
+.buzz-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #4c0519}
+.rev-card{background:rgba(5,8,22,.7);border:2px solid rgba(255,255,255,.2);border-radius:.9rem;padding:.85rem;display:flex;flex-direction:column;gap:.45rem}
+.rev-card.caught{border-color:var(--em2);background:rgba(16,185,129,.12)}
+
+/* ===== OVERLAYS, LIGHTBOX, CONSOLE ===== */
+#ov,#lb{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}
+#ov{z-index:80;background:rgba(5,8,22,.9);backdrop-filter:blur(8px)}
+#lb{z-index:65;background:rgba(5,8,22,.96)}
+.ovbox{max-width:44rem;width:100%;max-height:90vh;overflow-y:auto;background:#fff;color:var(--ink);border-radius:1.1rem;padding:1.25rem;border:4px solid var(--gold2)}
+.cert{background:radial-gradient(circle at top right,#fef3c7,#fff 55%,#ede9fe);border:6px double #6d28d9;border-radius:1rem;padding:1.1rem;text-align:center}
+.cert h2{color:#5b21b6}.cert *{color:var(--ink)}
+.seal{margin:.8rem auto 0;width:6.8rem;height:6.8rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 65%,#b45309);border:4px solid #78350f;display:grid;place-items:center;font:800 .72rem/1.1 Fredoka,sans-serif;color:#060a17!important;transform:rotate(-6deg)}
+.lb-in{display:grid;grid-template-columns:1.15fr 1fr;gap:1.2rem;width:min(100%,80rem);align-items:center}
+.lb-img{position:relative;height:min(58vh,30rem);border-radius:1rem;overflow:hidden;border:3px solid var(--gold2);background:#0f172a;display:grid;place-items:center}
+.lb-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#lbCredit{position:absolute;left:.45rem;bottom:.35rem;font-size:.66rem;background:rgba(5,8,22,.84);padding:.08rem .4rem;border-radius:.32rem}
+#lbCredit a{color:var(--sky2)}
+.lb-txt{display:flex;flex-direction:column;gap:.55rem}
+.lb-txt h2{color:var(--gold2);font-size:clamp(1.45rem,2.8vw,2.1rem)}
+
+#tp{position:fixed;top:var(--hud);right:0;bottom:var(--cue);width:27rem;max-width:94vw;background:#fff;color:var(--ink);border-left:4px solid var(--gold2);padding:.95rem;overflow-y:auto;font-size:.86rem;z-index:45;box-shadow:-8px 0 24px rgba(0,0,0,.5)}
+#tp h3{color:var(--ink)}
+.t-badge-ahead{background:#dcfce7;color:#166534;padding:.08rem .45rem;border-radius:999px;font-weight:900;font-size:.74rem}
+.t-badge-behind{background:#fee2e2;color:#991b1b;padding:.08rem .45rem;border-radius:999px;font-weight:900;font-size:.74rem}
+.tnr{display:flex;justify-content:space-between;align-items:center;gap:.35rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:.45rem;padding:.3rem .5rem;font-size:.78rem;margin-top:.25rem;color:#0f172a}
+.t-box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:.6rem;padding:.6rem;margin-top:.55rem;color:#0f172a;font-size:.8rem;line-height:1.48}
+.t-export-box{background:#f0fdf4;border:1.5px solid #10b981;border-radius:.65rem;padding:.7rem;margin-top:.55rem;color:#065f46;font-size:.8rem;line-height:1.45}
+
+#toast{position:fixed;bottom:calc(var(--cue) + .7rem);left:50%;transform:translateX(-50%);z-index:100;background:rgba(5,8,22,.96);color:#fff;border:2.5px solid var(--gold2);border-radius:.85rem;padding:.55rem 1.15rem;font-size:.9rem;font-weight:800;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:99}
+
+@media(max-width:1180px){#hud .brand,.board .cell:nth-child(4){display:none}}
+@media(max-width:920px){
+  .has-hero{padding-right:1.18rem!important}
+  .has-hero>.ph{position:relative;top:auto;right:auto;width:100%;height:10.5rem;margin-top:.65rem}
+  .lb-in{grid-template-columns:1fr}.lb-img{height:28vh}
+}
+@media(max-width:768px){
+  :root{--hud:3.8rem;--cue:3.85rem}
+  #hud{padding:0 .45rem}
+  .board .cell:nth-child(3),.board .cell:nth-child(5),.lpill,#hud .nav-btn{display:none}
+  .cue-nav,.cue-pill{display:inline-flex;align-items:center;justify-content:center}
+  .sd{padding:calc(var(--hud) + .65rem) .6rem calc(var(--cue) + 1.2rem)}
+  .row,.bank-bar{flex-direction:column;grid-template-columns:1fr}
+  .op .btn{min-width:100%}
+  .cam-view{height:16.5rem}
+}
+@media print{body>*:not(#ov){display:none!important}#ov{position:static;background:none}.ovbox{box-shadow:none;border:none}.no-print{display:none!important}}
+</style>
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header id="hud">
+  <div class="brand-wrap">
+    <div class="logo"><span>C10</span></div>
+    <div class="brand">ESL · CLASS 10<small id="hdrSub">STUDENT A &amp; STUDENT B</small></div>
+  </div>
+  <div class="board" role="region" aria-label="Lesson Progress">
+    <div class="cell"><div class="lab">XP</div><div class="val" id="goals">★ 0</div></div>
+    <div class="cell"><div class="lab">SLIDE</div><div class="val" id="slideNum">1 / 10</div></div>
+    <div class="cell"><div class="lab">CLOCK</div><div class="val" id="clock">0:00</div></div>
+    <div class="cell"><div class="lab">COINS</div><div class="val" id="hudCoins">400</div></div>
+    <div class="cell" style="text-align:left">
+      <div class="zn" id="zoneName">1. Warm-Up &amp; Mystery</div>
+      <div class="pips" id="pips"></div>
+    </div>
+  </div>
+  <div class="hud-r">
+    <button type="button" class="lpill a" id="pillA" onclick="toggleSettingsPop()"><span class="pdot a"></span><span id="pillATxt">Student A · L1</span></button>
+    <button type="button" class="lpill b" id="pillB" onclick="toggleSettingsPop()"><span class="pdot b"></span><span id="pillBTxt">Student B · L2</span></button>
+    <button type="button" class="nav-btn" id="backBtn" onclick="go(-1)" aria-label="Previous slide">◀</button>
+    <button type="button" class="nav-btn" id="nextBtn" onclick="go(1)" aria-label="Next slide">▶</button>
+    <button type="button" class="dock-btn" id="gearBtn" onclick="toggleSettingsPop()" aria-expanded="false" aria-controls="settingsPop">⚙️ Tools</button>
+
+    <div class="pop" id="settingsPop" hidden role="region" aria-label="Lesson Settings">
+      <div class="prow">
+        <strong class="fs8" style="color:#f3e8ff" id="popLblA">Student A</strong>
+        <div class="row" style="gap:.3rem;flex:0 0 auto;flex-direction:row">
+          <input type="text" class="spell-input" id="nameAIn" style="width:5.8rem;min-height:34px;padding:.18rem .42rem" maxlength="18" value="Student A" oninput="setLearnerName('a',this.value)" aria-label="Learner A name">
+          <div class="sgrp">
+            <button type="button" id="la1" onclick="setLevel('a',1)">L1</button>
+            <button type="button" id="la2" onclick="setLevel('a',2)">L2</button>
+            <button type="button" id="la3" onclick="setLevel('a',3)">L3</button>
+          </div>
+        </div>
+      </div>
+      <div class="prow">
+        <strong class="fs8" style="color:#e0f2fe" id="popLblB">Student B</strong>
+        <div class="row" style="gap:.3rem;flex:0 0 auto;flex-direction:row">
+          <input type="text" class="spell-input" id="nameBIn" style="width:5.8rem;min-height:34px;padding:.18rem .42rem" maxlength="18" value="Student B" oninput="setLearnerName('b',this.value)" aria-label="Learner B name">
+          <div class="sgrp">
+            <button type="button" id="lb1" onclick="setLevel('b',1)">L1</button>
+            <button type="button" id="lb2" onclick="setLevel('b',2)">L2</button>
+            <button type="button" id="lb3" onclick="setLevel('b',3)">L3</button>
+          </div>
+        </div>
+      </div>
+      <div class="prow">
+        <strong class="fs8">Audio &amp; Motion</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="slowBtn" onclick="toggleSlow()">🐢 Slow: Off</button>
+          <button type="button" class="dock-btn" id="sfxBtn" onclick="toggleSfx()">🔔 SFX: On</button>
+          <button type="button" class="dock-btn" id="calmBtn" onclick="toggleCalm()">🌿 Motion</button>
+        </div>
+      </div>
+      <div class="prow">
+        <strong class="fs8">Support &amp; Teacher</strong>
+        <div class="wrapbtns" style="margin-top:0">
+          <button type="button" class="dock-btn" id="esBtn" onclick="toggleEs()">🌐 Español: Off</button>
+          <button type="button" class="dock-btn" onclick="toggleTutorPanel();toggleSettingsPop()">👨‍🏫 Teacher Console</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="bar"></div>
+<main id="deck"></main>
+
+<footer id="cue" aria-live="polite">
+  <button type="button" class="nav-btn cue-nav" id="mBackBtn" onclick="go(-1)" aria-label="Previous slide">◀</button>
+  <span class="cue-pill" id="mSlideNum">1/10</span>
+  <span id="cueText"></span>
+  <button type="button" class="nav-btn cue-nav" id="mNextBtn" onclick="go(1)" aria-label="Next slide">▶</button>
+</footer>
+
+<aside id="tp" hidden aria-label="Teacher Console"></aside>
+<div id="ov" hidden><div class="ovbox" id="ovbox" tabindex="-1" role="dialog" aria-modal="true"></div></div>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo Spotlight">
+  <div class="lb-in">
+    <div class="lb-img">
+      <span id="lbEmoji" style="font-size:4.5rem">🔦</span>
+      <img id="lbImg" alt="">
+      <span id="lbCredit"></span>
+    </div>
+    <div class="lb-txt">
+      <h2 id="lbTitle"></h2>
+      <p id="lbDesc" style="font-size:1.05rem;line-height:1.45"></p>
+      <div class="box" id="lbExtra" style="color:var(--gold2);font-style:italic"></div>
+      <div class="wrapbtns">
+        <button type="button" class="btn sm gold" onclick="speakLb()">🔊 Listen</button>
+        <button type="button" class="btn sm rose" onclick="closeLb()">✕ Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= PEXELS API & CLASS 10 CONFIG ================= */
+const PEXELS_KEYS = [
+  "aRt9wdxpc76Ermz7SgTz6Elm6okhs12NLX2lIYptDtGbkv9S1y37Zxag",
+  "g3VqTyF72Ubuvp7Thl4tAemP85JH0fsl6A96Q7rmi1NKiv42YUjS7QVw"
+];
+const TEACHER = "Teacher";
+const DELIVER_DEFAULT = "Send to Teacher before Class 11";
+const STORE = "class10b_midnight_mystery_v1";
+const C9_KEYS = ["class9_tokyo_vs_nyc_showdown_v1"];
+const STAGE_END_MIN = [7, 20, 36, 43, 50, 55, 60];
+const PEXELS_TIMEOUT = 8000;
+const PEXELS_TTL = 7 * 86400000;
+const STATE_TTL = 12 * 3600000;
+
+const ZONES = [
+  { n: "1. Warm-Up & Mystery", p: "S1", slide: 0 },
+  { n: "2. Clues & Timeline", p: "S2", slide: 1 },
+  { n: "3. Extra Practice Labs", p: "S3", slide: 3 },
+  { n: "4. Clue Check Coins", p: "S4", slide: 6 },
+  { n: "5. Alibi Interviews", p: "S5", slide: 7 },
+  { n: "6. Solve the Mystery", p: "S6", slide: 8 },
+  { n: "7. Headlines & Mission", p: "S7", slide: 9 }
+];
+
+/* ================= CLASS 10 CONTENT DATA ================= */
+/* Stage 1: Gentle Class 9 Confidence Booster (1 easy win each!) */
+const C9_WARMUP = [
+  {
+    id: "w0", tag: "C9 Replay #1 · Compare",
+    prompt: "Which sentence compares the train and bus cleanly?",
+    opts: ["The train is faster than the bus.", "The train is more faster that the bus."],
+    ok: 0,
+    why: "Nice! Just 'faster than' — one '-er' and THAN with an N!",
+    es: "Solo 'faster than' (sin 'more' y siempre con 'than')."
+  },
+  {
+    id: "w1", tag: "C9 Replay #2 · #1 Winner",
+    prompt: "Pick the clean #1 superlative:",
+    opts: ["This ramen is the most best!", "This ramen is the best!"],
+    ok: 1,
+    why: "Boom! Keep 'THE' and drop 'most' for 'the best'!",
+    es: "Siempre 'the best' (nunca 'most best')."
+  },
+  {
+    id: "w2", tag: "C9 Replay #3 · Free Rule",
+    prompt: "The museum park is 100% FREE. Which rule is true?",
+    opts: ["You don't have to pay to enter!", "You shouldn't enter the park."],
+    ok: 0,
+    why: "Spot on! 'don't have to' = optional / FREE (NOT forbidden!).",
+    es: "'don't have to' = no tienes que (gratis/opcional), NO prohibido."
+  }
+];
+
+/* Stage 2A: 4 Suspect Clue Cards (Short & clear!) */
+const CLUE_CARDS = [
+  {
+    id: "leo", stamp: "CLUE 1 · LOBBY (8:00 PM)", title: "Leo · Security Guard", emoji: "🍵", color: "gold",
+    query: "hot cup tea cozy desk lamp night", alt: ["cup of tea lamp desk", "tea mug evening"],
+    text: "At 8:00 PM, I was drinking hot tea at my desk.",
+    say: "Hi detectives! At 8:00 PM, I was drinking hot tea at my desk in the lobby. I heard a funny meow!",
+    note: "I + was + drinking (1 person = WAS)"
+  },
+  {
+    id: "painters", stamp: "CLUE 2 · UPSTAIRS (8:00 PM)", title: "Maya & Ben · Painters", emoji: "🎨", color: "blue",
+    query: "art painting canvas brushes studio", alt: ["artists painting studio", "colorful canvas paint"],
+    text: "At 8:00 PM, we were painting a big sunset upstairs.",
+    say: "At 8:00 PM, we were painting a big sunset upstairs. Our hands were covered in orange paint!",
+    note: "we + were + painting (2 people = WERE)"
+  },
+  {
+    id: "elena", stamp: "CLUE 3 · COMPASS HALL (8:00 PM)", title: "Elena · Tour Guide", emoji: "🗺️", color: "emerald",
+    query: "museum hallway flashlight night dark", alt: ["dark museum corridor", "flashlight vintage map"],
+    text: "I was checking the map when the lights went out!",
+    say: "I was checking the museum map when the lights suddenly went out! Then something tiny ran past my shoes.",
+    note: "LONG: was checking  ⚡ SHORT: when the lights went out"
+  },
+  {
+    id: "alarm_log", stamp: "CLUE 4 · AUDIO LOG (18s)", title: "Night Desk Voice Note", emoji: "🎙️", color: "amethyst",
+    query: "vintage compass antique map dark wood", alt: ["antique brass compass", "old brass compass desk"],
+    text: "Alert! At 8:00 PM, the Golden Compass vanished from Hall B! Leo was drinking tea, and the painters were working upstairs. Elena was checking the map when the lights went out. We saw paw prints near the bench!",
+    clue: "Blind Listening: Catch WHO was upstairs & WHAT happened when the lights went out!"
+  }
+];
+
+/* Stage 2B: CCQs (Concept Checking Questions) & 4 Single-Bug Locks */
+const CCQ_ITEMS = [
+  { id: "q0", q: "In 'I was checking the map when the lights went out', did Elena START checking the map before 8:00 PM?", opts: ["YES — it was already happening!", "NO — it happened after."], ok: 0, why: "YES! 'was checking' was the long action already in progress!" },
+  { id: "q1", q: "Which action was SHORTER (the sudden interruption)?", opts: ["was checking the map", "the lights went out"], ok: 1, why: "'went out' (Past Simple) cut right across the long background action!" },
+  { id: "q2", q: "Can we say 'They was painting'?", opts: ["Yes, sounds fine", "No — always 'They were painting'!"], ok: 1, why: "Use WERE for you / we / they!" }
+];
+
+const PATTERN_LOCKS = [
+  { id: 0, title: "Lock 1: Singular (1 person)", prompt: "Pick the exact form for Leo:", opts: ["Leo was drinking tea.", "Leo were drinking tea."], ok: 0, rule: "I / he / she / it → WAS + verb-ing!", es: "Con 1 persona (he/she/it/I) usamos WAS." },
+  { id: 1, title: "Lock 2: Plural (2+ people)", prompt: "Pick the exact form for Maya & Ben:", opts: ["They was painting.", "They were painting."], ok: 1, rule: "you / we / they → WERE + verb-ing!", es: "Con 2 o más personas (you/we/they) usamos WERE." },
+  { id: 2, title: "Lock 3: Never Drop WAS/WERE", prompt: "Fix the missing helper word:", opts: ["Elena checking the map.", "Elena was checking the map."], ok: 1, rule: "Always keep WAS or WERE before verb-ing!", es: "Nunca olvides WAS o WERE antes de '-ing'." },
+  { id: 3, title: "Lock 4: The Sudden Cut", prompt: "Add the sudden event after 'when':", opts: ["I was walking when the alarm rang.", "I was walking when the alarm ringing."], ok: 0, rule: "After 'when', use a short Past Simple verb (rang / went out / fell)!", es: "Después de 'when', usa pasado simple corto (rang, went out, fell)." }
+];
+
+/* Stage 3A: EXTRA PRACTICE LAB A — 6 Tap-to-Build Tile Puzzles */
+const TILE_PUZZLES = [
+  { id: "t0", tag: "Positive · was", cue: "Build: Leo + tea (at 8:00 PM)", target: ["Leo", "was", "drinking", "hot", "tea."], order: [2, 0, 4, 1, 3], hint: "Start with 'Leo was...'" },
+  { id: "t1", tag: "Positive · were", cue: "Build: The painters (2 people)", target: ["They", "were", "painting", "a", "sunset."], order: [3, 1, 4, 0, 2], hint: "Start with 'They were...'" },
+  { id: "t2", tag: "Negative · wasn't", cue: "Build: Not sleeping at 8:00!", target: ["She", "wasn't", "sleeping", "at", "eight."], order: [2, 4, 0, 3, 1], hint: "Start with 'She wasn't...'" },
+  { id: "t3", tag: "Interruption · when", cue: "Build: Long action + sudden rain!", target: ["I", "was", "walking", "when", "it", "rained."], order: [4, 2, 0, 5, 3, 1], hint: "Start with 'I was walking...'" },
+  { id: "t4", tag: "Question · Were...?", cue: "Build: Detective question!", target: ["Were", "you", "watching", "the", "door?"], order: [2, 0, 4, 1, 3], hint: "Start with 'Were you...'" },
+  { id: "t5", tag: "C9 Gentle Bonus!", cue: "Build: Quick Class 9 compare!", target: ["The", "cat", "was", "faster", "than", "Leo."], order: [3, 5, 0, 4, 2, 1], hint: "Start with 'The cat was...'" }
+];
+
+/* Stage 3B: Freeze-Frame Witness Cameras (3 Rooms × 2 Prompts = 6 Easy Shots!) */
+const CAM_ROOMS = [
+  {
+    id: "cafe", title: "☕ Museum Café (7:58 PM)", emoji: "☕",
+    query: "cozy coffee shop evening warm lights", alt: ["cafe night warm window", "barista making coffee"],
+    shots: [
+      { id: "a", who: "Student A", label: "Student A's Core Sentence", cue: "he / drink / coffee", model: "At 8:00 PM, he was drinking coffee in the café.", tip: "1 person → was + drinking!" },
+      { id: "b", who: "Student B", label: "Student B's Extension (+ when!)", cue: "waiter / clean ... when / cup / fall", model: "The waiter was cleaning a table when a cup fell on the floor!", tip: "Long 'was cleaning' + short 'fell'!" }
+    ]
+  },
+  {
+    id: "roof", title: "🌙 Rooftop Garden (8:00 PM)", emoji: "🌙",
+    query: "city rooftop terrace string lights night", alt: ["rooftop garden lights night", "night sky telescope city"],
+    shots: [
+      { id: "a", who: "Student A", label: "Student A's Core Sentence", cue: "two friends / look / at the stars", model: "Two friends were looking at the stars on the roof.", tip: "2 friends → WERE + looking!" },
+      { id: "b", who: "Student B", label: "Student B's Extension (negative + when!)", cue: "they / not run ... when / lights / go out", model: "They weren't running upstairs when the lights went out — they were taking photos!", tip: "Use 'weren't' for 2+ people!" }
+    ]
+  },
+  {
+    id: "dino", title: "🦕 Dinosaur Hall (8:02 PM)", emoji: "🦕",
+    query: "natural history museum dinosaur skeleton", alt: ["dinosaur skeleton museum", "museum exhibit hall night"],
+    shots: [
+      { id: "a", who: "Student A", label: "Student A's Core Sentence", cue: "a cat / run / near the bench", model: "A small cat was running near the bench in Dinosaur Hall!", tip: "1 cat → was + running (double n!)" },
+      { id: "b", who: "Student B", label: "Student B's Extension (compare C9 + clue!)", cue: "cat / carry / glowing toy / faster than", model: "The cat was chasing a glowing toy, and it was faster than the guard!", tip: "Awesome blend: Past Continuous + C9 'faster than'!" }
+    ]
+  }
+];
+
+/* Stage 3C: Short 5-Round Sound Check (Weak Forms & Clean -ing) */
+const SOUND_ROUNDS = [
+  { id: "s0", tag: "Soft Weak Form", focus: "was", say: "Leo was drinking tea.", opts: ["Soft /wəz/ (quick & light!)", "Loud heavy 'WAAAZ'"], ok: 0, why: "In normal sentences, 'was' stays quick and soft: 'Leo wəz drinking tea.'" },
+  { id: "s1", tag: "Quick Plural", focus: "were", say: "They were painting upstairs.", opts: ["Short /wər/ (like 'her')", "Long 'WHERE'"], ok: 0, why: "'were' sounds short like 'her' (/wər/) — NOT like the question word 'where'!" },
+  { id: "s2", tag: "Smooth Ending", focus: "-ing", say: "Elena was checking the map.", opts: ["Smooth nose sound /ɪŋ/ (no hard G!)", "Hard pop 'check-in-GUH'"], ok: 0, why: "Keep '-ing' smooth at the back of your mouth — don't add a heavy '-guh'!" },
+  { id: "s3", tag: "Hear the Negative", focus: "wasn't vs. weren't", say: "They weren't sleeping at eight.", opts: ["Stress the negative word clearly!", "Swallow it quietly"], ok: 0, why: "Give negatives (wasn't / weren't) extra stress so detectives hear you clearly!" },
+  { id: "s4", tag: "C9 Quick Spiral", focus: "than vs. that", say: "The cat was faster than Leo.", opts: ["Soft /n/ at the end ('than')", "Sharp /t/ at the end ('that')"], ok: 0, why: "Great memory! Comparative 'than' ALWAYS ends with /n/, never /t/!" }
+];
+
+/* Stage 4: Gentle Single-Bug Clue Check (3 Guilty + 2 Clean!) */
+const CLUE_CHECKS = [
+  {
+    id: "k0", label: "Clue #1 · Lobby Log",
+    quote: "At 8:00 PM, Leo were drinking hot tea.",
+    verdict: "guilty",
+    hint: "Check the helper word after 'Leo' (1 person!).",
+    fix: "At 8:00 PM, Leo was drinking hot tea.",
+    why: "1 single bug! Leo is 1 person → WAS, not 'were'!"
+  },
+  {
+    id: "k1", label: "Clue #2 · Painter Note",
+    quote: "Maya and Ben were painting a sunset upstairs.",
+    verdict: "innocent",
+    hint: "Check 'Maya and Ben' (2 people) + 'were painting'.",
+    fix: "100% CLEAN — CORRECT!",
+    why: "Spotless! 2 people → WERE + verb-ing!"
+  },
+  {
+    id: "k2", label: "Clue #3 · Hallway Note",
+    quote: "Elena checking the map when the lights went out.",
+    verdict: "guilty",
+    hint: "Is there a helper word (was/were) before 'checking'?",
+    fix: "Elena was checking the map when the lights went out.",
+    why: "Missing helper word! Always keep WAS before 'checking'!"
+  },
+  {
+    id: "k3", label: "Clue #4 · Roof Camera",
+    quote: "Two friends were looking at the stars when the alarm rang.",
+    verdict: "innocent",
+    hint: "Check 'were looking' (long) + 'when the alarm rang' (short).",
+    fix: "100% CLEAN — CORRECT!",
+    why: "Textbook mystery sentence! Long background + short interruption!"
+  },
+  {
+    id: "k4", label: "Clue #5 · C9 Speed Check",
+    quote: "The museum cat was more faster than the guard!",
+    verdict: "guilty",
+    hint: "Look closely at the compare phrase before 'than'.",
+    fix: "The museum cat was faster than the guard!",
+    why: "One compare word only! Drop 'more' → 'faster than'!"
+  }
+];
+
+/* Stage 5: Alibi Interview (2 Fun Swap Rounds — Easy Bullet Cards!) */
+const ALIBI_ROUNDS = [
+  {
+    id: 0, title: "Round 1: {P2} is the Suspect · {P1} is Detective!",
+    suspectKey: "b", detKey: "a",
+    detQs: [
+      "What were you doing at 8:00 PM?",
+      "Were you alone, or with a friend?",
+      "What happened when the lights went out?"
+    ],
+    suspectCards: [
+      { k: "7:50 PM", v: "I was eating popcorn in the lounge." },
+      { k: "8:00 PM", v: "I was texting my cousin (I wasn't in Hall B!)." },
+      { k: "When lights went out", v: "I turned on my phone flashlight and heard a meow!" }
+    ],
+    checks: ["Asked 'What were you doing...?'", "Answered with was + -ing", "Used 'when the lights went out'"]
+  },
+  {
+    id: 1, title: "Round 2: {P1} is the Suspect · {P2} is Detective!",
+    suspectKey: "a", detKey: "b",
+    detQs: [
+      "Where were you at 8:00 PM?",
+      "What were you doing there?",
+      "C9 Bonus: Was it quieter than the lobby? What happened when you heard noise?"
+    ],
+    suspectCards: [
+      { k: "7:55 PM", v: "I was walking near the gift shop." },
+      { k: "8:00 PM", v: "I was looking at keychains (quieter than the lobby!)." },
+      { k: "When noise started", v: "I saw a tiny orange cat running past the door!" }
+    ],
+    checks: ["Asked 2+ Detective questions", "Answered with was/were + -ing", "Mentioned the orange cat clue!"]
+  }
+];
+
+/* Stage 6: 3-Box Story Report + Official Culprit Reveal! */
+const STORY_BOXES = [
+  {
+    id: 0, who: "a", label: "BOX 1 · BEFORE 8:00 PM", title: "Background Action",
+    cue: "{P1}: Say where people were at 8:00 PM!",
+    starters: ["At 8:00 PM, Leo was ", "Maya and Ben were ", "I was "]
+  },
+  {
+    id: 1, who: "b", label: "BOX 2 · AT 8:00 PM", title: "The Sudden Moment!",
+    cue: "{P2}: Tell what happened WHEN the lights went out!",
+    starters: ["Elena was checking the map when ", "The alarm rang when ", "When the lights went out, "]
+  },
+  {
+    id: 2, who: "both", label: "BOX 3 · CASE CLOSED", title: "Our Culprit Theory!",
+    cue: "Together: Who took the compass? Add 1 C9 compare word if you can!",
+    starters: ["We think the cat was ", "It wasn't Leo because ", "The cat was faster than "]
+  }
+];
+
+/* Stage 7: 3 Friendly Single-Bug Headlines (Mini Buzz-the-Teacher!) */
+const REV_TRAPS = [
+  {
+    id: "rv0", area: "was + -ing",
+    say: "At 8:00 PM, the guard was drink hot tea.",
+    fix: "At 8:00 PM, the guard was drinking hot tea.",
+    rule: "Don't forget '-ing' after was/were! (was drinking)"
+  },
+  {
+    id: "rv1", area: "was vs. were",
+    say: "They was painting upstairs when the lights went out.",
+    fix: "They were painting upstairs when the lights went out.",
+    rule: "2+ people (they / we / you) ALWAYS use WERE!"
+  },
+  {
+    id: "rv2", area: "C9 Quick Replay",
+    say: "The orange cat was more faster than everyone!",
+    fix: "The orange cat was faster than everyone!",
+    rule: "Drop 'more' before '-er'! Just 'faster than'!"
+  }
+];
+
+const CANDOS = [
+  "Say what I was doing at a past time (I was + -ing)",
+  "Use 'was' for 1 person and 'were' for 2+ people",
+  "Connect a long action + sudden event with 'when'",
+  "Ask a friend 'What were you doing at 8:00 PM?'"
+];
+
+const C11_CHOICES = [
+  { id: "pp_intro", title: "Option A: 'Have You Ever...?' Explorer!", desc: "Gentle start to Present Perfect (fun life experiences — 'Have you ever eaten...?')" },
+  { id: "future_trip", title: "Option B: Dream Weekend Planner!", desc: "Fun storytelling combining Past Continuous + Future plans (going to / will) + C9 favorites!" }
+];
+
+/* Teacher Console: Built-in Zero-Prep Extra Practice Bank! */
+const EXTRA_DRILLS = [
+  { title: "1. Fast WAS / WERE Callout (60 sec)", body: "Say a subject aloud; Student A & Student B shout WAS or WERE!<br>• My cat → <b>WAS</b> &nbsp;• My parents → <b>WERE</b> &nbsp;• My friend and I → <b>WERE</b> &nbsp;• It → <b>WAS</b> &nbsp;• You → <b>WERE</b> &nbsp;• The bus → <b>WAS</b>" },
+  { title: "2. -ING Spelling Check (Visual!)", body: "Quick board check (3 tiny rules):<br>• Most verbs: add <b>-ing</b> (drink→drinking, walk→walking)<br>• Drop silent <b>-e</b>: make→<b>making</b>, take→<b>taking</b><br>• Short CVC: double letter! run→<b>running</b>, sit→<b>sitting</b>" },
+  { title: "3. 'When' Freeze Game (90 sec)", body: "Act or say a long action, Teacher claps (<i>CLAP!</i>) and says the cut!<br>• Student A: <i>'I was sleeping when...'</i> → <i>'...my dog jumped!'</i><br>• Student B: <i>'We were eating when...'</i> → <i>'...the lights went out!'</i>" },
+  { title: "4. Class 9 Confidence Check (If Needed)", body: "Quick 3-sentence warm check:<br>• <i>Ramen is ___ (good) than toast.</i> → <b>better</b><br>• <i>It's ___ (big) museum in the city!</i> → <b>the biggest</b><br>• <i>Entry is free, so you ___ pay.</i> → <b>don't have to</b>" }
+];
+
+/* ================= STATE, CLASS 9 BRIDGE & IDEMPOTENT XP ================= */
+function detectC9Info(){
+  let delayDays = 2, voteA = "", voteB = "", c9City = "";
+  for(const k of C9_KEYS){
+    try{
+      const c = JSON.parse(localStorage.getItem(k) || "null");
+      if(c){
+        if(c._t > 0) delayDays = Math.max(0, Math.round((Date.now() - c._t) / 86400000));
+        if(c.c10VoteA) voteA = String(c.c10VoteA);
+        if(c.c10VoteB) voteB = String(c.c10VoteB);
+        if(c.caseVerdict) c9City = String(c.caseVerdict);
+        break;
+      }
+    }catch(e){}
+  }
+  return { delayDays, voteA, voteB, c9City };
+}
+const C9_INFO = detectC9Info();
+
+function freshState(){
+  return {
+    slide: 0, xp: 0, xpAwarded: {},
+    lvlA: 1, lvlB: 2, nameA: "Student A", nameB: "Student B",
+    slow: false, sfx: true, calm: false, es: false,
+    delayDays: C9_INFO.delayDays,
+    /* S0: Warm-Up */
+    warmPick: {},
+    /* S1: Clue Cards */
+    clueOpen: {}, vmShow: false, vmQ: null,
+    /* S2: Timeline + CCQs + Locks */
+    ccqPick: {}, locks: {},
+    /* S3: Extra Practice Lab A (Tile Puzzles) */
+    tileIdx: 0, tilePlaced: {}, tileStatus: {}, tileHint: {},
+    /* S4: Extra Practice Lab B (Witness Cam) */
+    camRoom: 0, camHide: false, camRev: {}, camStamp: {},
+    /* S5: Sound Check */
+    sndIdx: 0, sndPick: {},
+    /* S6: Single-Bug Clue Check */
+    coinsA: 200, coinsB: 200, checkIdx: 0,
+    checkBetA: null, checkBetB: null, checkVoteA: "", checkVoteB: "",
+    checkHint: {}, checkDone: {}, checkHist: [],
+    /* S7: Alibi Interviews */
+    alibiIdx: 0, alibiHide: false, alibiChk: {},
+    aTimerLeft: 120, aTimerEnd: 0, aTimerRun: false,
+    /* S8: 3-Box Story + Official Reveal */
+    repText: ["", "", ""], repCurtain: false, culpritShown: false,
+    rTimerLeft: 60, rTimerEnd: 0, rTimerRun: false,
+    /* S9: Mini Buzz + Check-Out */
+    revBuzzed: {}, revDone: {}, revCustom: [{ say:"", fix:"", done:false }],
+    stars: ["", ""], rateA: 0, rateB: 0, canA: [], canB: [], c11VoteA: "", c11VoteB: "",
+    deliverTo: DELIVER_DEFAULT, hwCopied: false, hwFail: false,
+    /* Console */
+    tTab: "clock", notes: { stars: [], ups: [] }, clkAcc: 0, clkT0: Date.now()
+  };
+}
+function loadState(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORE) || "null");
+    if(!raw || !raw._t || (Date.now() - raw._t) > STATE_TTL) return null;
+    const b = freshState();
+    for(const k in b){
+      if(raw[k] !== undefined){
+        if(b[k] === null){ if(raw[k] === null || typeof raw[k] === "number" || typeof raw[k] === "string") b[k] = raw[k]; continue; }
+        if(typeof raw[k] === typeof b[k] && Array.isArray(raw[k]) === Array.isArray(b[k])) b[k] = raw[k];
+      }
+    }
+    return b;
+  }catch(e){ return null; }
+}
+function save(){ try{ S._t = Date.now(); localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+
+let S = loadState() || freshState();
+if(S.aTimerRun && S.slide !== 7){ S.aTimerLeft = Math.max(0, Math.ceil((S.aTimerEnd - Date.now())/1000)); S.aTimerRun = false; S.aTimerEnd = 0; }
+if(S.rTimerRun && S.slide !== 8){ S.rTimerLeft = Math.max(0, Math.ceil((S.rTimerEnd - Date.now())/1000)); S.rTimerRun = false; S.rTimerEnd = 0; }
+
+function awardXp(k, pts){ if(!k || !pts || S.xpAwarded[k]) return false; S.xpAwarded[k] = 1; S.xp += pts; return true; }
+const p1 = () => (S.nameA || "").trim() || "Student A";
+const p2 = () => (S.nameB || "").trim() || "Student B";
+const lvl = w => w === "b" ? S.lvlB : S.lvlA;
+const subP = s => String(s == null ? "" : s).replace(/\{P1\}/g, p1()).replace(/\{P2\}/g, p2());
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmtT = sec => { const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };
+const wave = () => '<span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+/* ================= AUDIO SFX, TTS & CONFETTI ================= */
+let audioCtx = null;
+function chime(kind){
+  if(!S.sfx) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    if(!audioCtx) audioCtx = new AC(); if(audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const seq = kind === "done" ? [523.25, 659.25, 783.99, 1046.5]
+      : kind === "coin" ? [880, 1174.66]
+      : kind === "buzz" ? [220, 185]
+      : kind === "err" ? [311.13, 261.63]
+      : [523.25, 659.25];
+    seq.forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = kind === "buzz" ? "sawtooth" : "sine";
+      o.frequency.setValueAtTime(f, now + i * 0.08);
+      g.gain.setValueAtTime(0.001, now + i * 0.08);
+      g.gain.exponentialRampToValueAtTime(kind === "buzz" ? 0.05 : 0.07, now + i * 0.08 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.24);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.26);
+    });
+  }catch(e){}
+}
+
+const audioOK = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+let voices = [], spkTm = null, spkDeb = null;
+function loadV(){ if(audioOK) try{ voices = window.speechSynthesis.getVoices() || []; }catch(e){ voices = []; } }
+if(audioOK){ loadV(); try{ window.speechSynthesis.addEventListener("voiceschanged", loadV); }catch(e){ window.speechSynthesis.onvoiceschanged = loadV; } }
+function pickV(){
+  const en = voices.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+  return en.find(v => /Samantha|Ava|Allison|Aria|Jenny|Google US English/i.test(v.name)) || en[0] || null;
+}
+function clrSpk(){ clearTimeout(spkTm); document.querySelectorAll(".is-spk").forEach(e => e.classList.remove("is-spk")); }
+function mkSpk(id, ms){ clrSpk(); if(!id) return; document.querySelectorAll(`[data-spkid="${id}"]`).forEach(e => e.classList.add("is-spk")); spkTm = setTimeout(clrSpk, ms || 5500); }
+function speak(txt, id, cb){
+  if(!txt) return;
+  if(!audioOK){ showToast("Audio unavailable on this browser — read aloud together!"); if(cb) cb(); return; }
+  const ss = window.speechSynthesis; if(!voices.length) loadV();
+  const u = new SpeechSynthesisUtterance(subP(txt));
+  u.lang = "en-US"; const v = pickV(); if(v) u.voice = v;
+  u.rate = S.slow ? 0.70 : 0.90; u.pitch = 1;
+  mkSpk(id, Math.max(2400, txt.length * (S.slow ? 125 : 88)));
+  let done = false; const fin = () => { if(done) return; done = true; clrSpk(); if(cb) cb(); };
+  u.onend = fin; u.onerror = fin;
+  clearTimeout(spkDeb); try{ if(ss.paused) ss.resume(); }catch(e){}
+  if(ss.speaking || ss.pending){ ss.cancel(); spkDeb = setTimeout(() => { try{ ss.speak(u); }catch(e){ fin(); } }, 75); }
+  else { try{ ss.speak(u); }catch(e){ fin(); } }
+}
+
+const FX = {
+  c: null, x: null, p: [], on: false, last: 0,
+  init(){ this.c = document.getElementById("fx"); this.x = this.c.getContext ? this.c.getContext("2d") : null; this.size(); window.addEventListener("resize", () => this.size()); },
+  size(){ if(!this.x) return; const d = window.devicePixelRatio || 1; this.c.width = window.innerWidth * d; this.c.height = window.innerHeight * d; this.x.setTransform(d, 0, 0, d, 0, 0); },
+  confetti(n = 36){
+    if(!this.x || S.calm || (window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches)) return;
+    const cols = ["#fbbf24", "#c084fc", "#38bdf8", "#34d399", "#fb7185", "#ffffff"];
+    for(let i = 0; i < n; i++) this.p.push({ x: Math.random()*window.innerWidth, y: -15, vx: (Math.random()-.5)*140, vy: 120+Math.random()*170, s: 6+Math.random()*5, c: cols[i%6], life: 2.1+Math.random(), a: Math.random()*6.28 });
+    if(!this.on){ this.on = true; this.last = performance.now(); requestAnimationFrame(t => this.step(t)); }
+  },
+  step(t){
+    const dt = Math.min(0.05, (t - this.last)/1000); this.last = t;
+    this.x.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    this.p = this.p.filter(k => (k.life -= dt) > 0);
+    for(const k of this.p){
+      k.x += k.vx*dt; k.y += k.vy*dt; k.vy += 165*dt; k.a += 4*dt;
+      this.x.save(); this.x.translate(k.x, k.y); this.x.rotate(k.a);
+      this.x.globalAlpha = Math.min(1, k.life); this.x.fillStyle = k.c;
+      this.x.fillRect(-k.s/2, -k.s/2, k.s, k.s*0.65); this.x.restore();
+    }
+    if(this.p.length) requestAnimationFrame(nt => this.step(nt));
+    else this.on = false;
+  }
+};
+
+/* ================= PEXELS PHOTO ENGINE ================= */
+let pexelsKeyIdx = 0;
+const photoMem = new Map(), inflight = {};
+const xmlEsc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;" }[c]));
+const makeSvgPoster = lbl => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#1e1b4b'/><stop offset='0.5' stop-color='#312e81'/><stop offset='1' stop-color='#050816'/></linearGradient></defs><rect width='640' height='360' fill='url(#g)'/><text x='320' y='168' font-family='Arial' font-size='25' font-weight='800' fill='#fbbf24' text-anchor='middle'>${xmlEsc(lbl || "CLASS 10 · Midnight Mystery")}</text><text x='320' y='208' font-family='Arial' font-size='15' fill='#bae6fd' text-anchor='middle'>Student A &amp; Student B · Starlight Museum</text></svg>`);
+
+async function pexelsFetch(q){
+  for(let a = 0; a < PEXELS_KEYS.length; a++){
+    const k = PEXELS_KEYS[(pexelsKeyIdx + a) % PEXELS_KEYS.length];
+    if(!k) continue;
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const tm = setTimeout(() => { if(ctrl) ctrl.abort(); }, PEXELS_TIMEOUT);
+    try{
+      const r = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=3&orientation=landscape&locale=en-US`, {
+        headers: { Authorization: k }, signal: ctrl ? ctrl.signal : undefined
+      });
+      clearTimeout(tm);
+      if(r.status === 401 || r.status === 429){ pexelsKeyIdx = (pexelsKeyIdx + 1) % PEXELS_KEYS.length; continue; }
+      if(!r.ok) return null;
+      const d = await r.json();
+      if(d && Array.isArray(d.photos) && d.photos.length){
+        return d.photos.map(p => ({
+          src: (p.src && (p.src.medium || p.src.large || p.src.landscape)) || "",
+          photographer: p.photographer || "Pexels",
+          photographerUrl: p.photographer_url || "https://www.pexels.com"
+        })).filter(x => x.src);
+      }
+      return null;
+    }catch(e){ clearTimeout(tm); }
+  }
+  return null;
+}
+async function resolvePhoto(pq, alt = []){
+  const key = "px_c10_v1_" + pq.toLowerCase();
+  if(photoMem.has(key)) return photoMem.get(key);
+  try{
+    const c = JSON.parse(localStorage.getItem(key) || "null");
+    if(c && c.t && (Date.now() - c.t) < PEXELS_TTL && Array.isArray(c.cands) && c.cands.length){
+      photoMem.set(key, c.cands); return c.cands;
+    }
+  }catch(e){}
+  if(inflight[key]) return inflight[key];
+  inflight[key] = (async () => {
+    for(const q of [pq, ...alt].filter(Boolean)){
+      const c = await pexelsFetch(q);
+      if(c && c.length){
+        photoMem.set(key, c);
+        try{ localStorage.setItem(key, JSON.stringify({ t: Date.now(), cands: c })); }catch(e){}
+        return c;
+      }
+    }
+    return null;
+  })();
+  const out = await inflight[key];
+  delete inflight[key];
+  return out;
+}
+function hydrateImg(imgEl, query, alt, creditEl, fallbackLabel){
+  if(!imgEl) return;
+  resolvePhoto(query, alt || []).then(cands => {
+    if(!cands || !cands.length){
+      if(fallbackLabel) imgEl.src = makeSvgPoster(fallbackLabel);
+      if(creditEl) creditEl.textContent = "Class 10 · Visual";
+      return;
+    }
+    let k = 0;
+    imgEl.onload = () => {
+      imgEl.classList.add("ok");
+      if(creditEl){
+        const p = cands[k];
+        creditEl.innerHTML = `📷 <a href="${esc(p.photographerUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.photographer)}</a> · Pexels`;
+      }
+    };
+    imgEl.onerror = () => { k++; if(k < cands.length) imgEl.src = cands[k].src; else if(fallbackLabel) imgEl.src = makeSvgPoster(fallbackLabel); };
+    imgEl.referrerPolicy = "no-referrer";
+    imgEl.src = cands[0].src;
+  });
+}
+function loadHeroPhoto(idx){
+  const s = SLIDES[idx], img = document.getElementById("hero-img-" + idx), cap = document.getElementById("hero-cap-" + idx);
+  if(!s || !s.query || !img) return;
+  if(!img.getAttribute("src")) img.src = makeSvgPoster(s.tag || "CLASS 10 · Mystery");
+  hydrateImg(img, s.query, s.alt, cap, s.tag);
+}
+async function hydrateSlidePhotos(idx){
+  const el = slideEls[idx]; if(!el) return;
+  const imgs = [...el.querySelectorAll("img[data-pq]")];
+  let cur = 0;
+  const worker = async () => {
+    while(cur < imgs.length){
+      const img = imgs[cur++];
+      if(img.dataset.loading || img.classList.contains("ok")) continue;
+      img.dataset.loading = "1";
+      const pq = img.dataset.pq;
+      const alt = img.dataset.palt ? img.dataset.palt.split("|") : [];
+      const cr = img.parentElement ? img.parentElement.querySelector(".art-credit") : null;
+      hydrateImg(img, pq, alt, cr, null);
+      await sleep(75);
+    }
+  };
+  await Promise.all([worker(), worker()]);
+}
+
+/* ================= 10 BALANCED, CELTA-SCAFFOLDED SLIDES ================= */
+const SLIDES = [
+  /* 0: Stage 1 — Welcome + Gentle Class 9 Confidence Booster */
+  {
+    z: 0, tag: "STAGE 1 · WARM-UP & MYSTERY", query: "museum hall night warm lighting golden", alt: ["museum interior evening", "antique compass map"],
+    cue: "Stage 1 (0–7 min): Start with 3 easy Class 9 wins to boost confidence, then introduce the Starlight Museum Mystery!",
+    render(){
+      const wins = C9_WARMUP.filter(w => S.warmPick[w.id] === w.ok).length;
+      const c9Tag = C9_INFO.c9City
+        ? `<span class="pill p-teal">C9 Winner: ${esc(C9_INFO.c9City.toUpperCase())}</span>`
+        : "";
+      return `
+        <div class="card gold">
+          <div class="k"><span class="kdot"></span>ENGLISH CLASS · CLASS 10 <span class="pill p-am">Past Continuous (was/were + -ing)</span> <span class="pill sp-a">${esc(p1())} · L${S.lvlA}</span> <span class="pill sp-b">${esc(p2())} · L${S.lvlB}</span> ${c9Tag}</div>
+          <h1>Midnight Mystery Escape — Who Took the Golden Compass?</h1>
+          <p class="fs8 mt1" style="color:#fde68a">Tonight at <b>8:00 PM sharp</b>, the museum lights went out and the <b>Golden Compass</b> vanished! First, let's grab 3 easy Class 9 warm-up wins.</p>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm blue" data-spkid="wlc" onclick="speakWelcome()">🔊 Test Audio ${wave()}</button>
+            <span class="pill p-em">One New Goal Today: was / were + verb-ing</span>
+          </div>
+        </div>
+
+        <div class="card blue">
+          <div class="fsb">
+            <h3>✨ Quick Class 9 Replay (Easy Wins! ${wins}/3)</h3>
+            <span class="mu fs8">Tap &amp; read the clean sentence aloud!</span>
+          </div>
+          <div class="warm-grid">${C9_WARMUP.map(w => {
+            const pk = S.warmPick[w.id], ok = pk === w.ok;
+            return `
+              <div class="warm-card ${ok?"ok":""}">
+                <span class="pill p-gold">${esc(w.tag)}</span>
+                <p style="font-weight:800;font-size:.94rem">${esc(w.prompt)}</p>
+                <div class="stack">${w.opts.map((o, oi) =>
+                  `<button type="button" class="btn sm ${pk===oi?(oi===w.ok?"hit":"miss"):""}" ${ok?"disabled":""} onclick="pickWarm('${w.id}',${oi})">${esc(o)}</button>`
+                ).join("")}</div>
+                ${ok ? `<div class="fb ok fs8">✓ ${esc(w.why)}</div><div class="gl fs8" lang="es">${esc(w.es)}</div>` : (pk !== undefined ? `<div class="fb bad fs8">Almost! Try the other one 😊</div>` : "")}
+              </div>`;
+          }).join("")}</div>
+        </div>
+
+        <div class="card amethyst">
+          <div class="fsb">
+            <div>
+              <h3>🔦 Mystery Kick-Off: 1-Sentence Pair Chat</h3>
+              <p class="fs8 mt1"><b>${esc(p1())}</b>: <i>"Yesterday at 8:00 PM, I was at home..."</i> &nbsp;·&nbsp; <b>${esc(p2())}</b>: <i>"Do you think a thief took the compass, or was it an accident?"</i></p>
+            </div>
+            <button type="button" class="btn sm gold" onclick="go(1)">Open the Clues ▶</button>
+          </div>
+        </div>`;
+    }
+  },
+
+  /* 1: Stage 2A — 4 Simple Freeze-Frame Clues + Short Audio Log */
+  {
+    z: 1, tag: "STAGE 2A · 8:00 PM CLUES", query: "magnifying glass old map desk lamp", alt: ["detective map flashlight", "antique key wooden desk"],
+    cue: "Stage 2 (7–14 min): Tap each clue card! Play Clue 4 (Audio Log) first before showing the text, then share who was where!",
+    render(){
+      const openedN = Object.keys(S.clueOpen).length;
+      return `
+        <div class="card amethyst">
+          <div class="k"><span class="kdot"></span>STAGE 2 · SUSPECT CLUES AT 8:00 PM <span class="pill p-gold">${openedN}/4 Clues Checked</span></div>
+          <h2>Where Was Everyone When the Lights Went Out?</h2>
+          <p class="fs8 mt1">Read each short clue aloud and spot the pattern: <span class="hl-verb">was / were + -ing</span>!</p>
+        </div>
+
+        <div class="art-grid">${CLUE_CARDS.map(c => {
+          const isOpen = !!S.clueOpen[c.id];
+          const isVm = c.id === "alarm_log";
+          return `
+            <article class="card ${c.color} art-card ${isOpen?"opened":""}" onclick="openClue('${c.id}')">
+              <div class="art-photo">
+                <span style="font-size:2.6rem">${c.emoji}</span>
+                <img data-pq="${esc(c.query)}" data-palt="${esc(c.alt.join("|"))}" alt="${esc(c.title)}" decoding="async">
+                <span class="art-stamp">${esc(c.stamp)}</span>
+                <span class="art-credit"></span>
+              </div>
+              <div class="art-body">
+                <h3>${esc(c.title)}</h3>
+                ${isVm ? `
+                  <div class="wrapbtns" style="margin-top:.2rem" onclick="event.stopPropagation()">
+                    <button type="button" class="btn sm gold" data-spkid="vm_play" onclick="playAlarmLog()">🔊 Play Audio ${wave()}</button>
+                    <button type="button" class="btn sm" onclick="toggleVmText()">${S.vmShow ? "🙈 Hide Text" : "📜 Show Text"}</button>
+                  </div>
+                  ${S.vmShow ? `<p class="fs8 mt1">"${esc(c.text)}"</p>` : `<p class="fs8 mu mt1">🎧 ${esc(c.clue)}</p>`}`
+                : isOpen ? `
+                  <p style="font-weight:800">"${esc(c.text)}"</p>
+                  <div class="wrapbtns" onclick="event.stopPropagation()">
+                    <button type="button" class="btn sm blue" data-spkid="cl_${c.id}" onclick="speakClue('${c.id}')">🔊 Listen ${wave()}</button>
+                  </div>
+                  <div class="pill p-gold" style="margin-top:auto">${esc(c.note)}</div>`
+                : `<p class="fs8 mu">👆 Tap to read this clue!</p>`}
+              </div>
+            </article>`;
+        }).join("")}</div>
+
+        <div class="card emerald">
+          <div class="fsb">
+            <h3>🎧 Quick Listening Check (From Clue 4!)</h3>
+            <span class="mu fs8">Who saw paw prints near the bench?</span>
+          </div>
+          <div class="wrapbtns">
+            <button type="button" class="btn sm ${S.vmQ==="a"?"hit":""}" onclick="pickVmQ('a')">🐾 The museum alarm log reported paw prints!</button>
+            <button type="button" class="btn sm ${S.vmQ==="b"?"miss":""}" onclick="pickVmQ('b')">🚓 The police caught a robber upstairs.</button>
+          </div>
+          ${S.vmQ === "a" ? `<div class="fb ok">✓ Good ears! Paw prints near the bench... wait a second! 🐾</div>` : (S.vmQ === "b" ? `<div class="fb bad">Listen one more time to Clue 4 (hit Slow mode in Tools if helpful)!</div>` : "")}
+        </div>`;
+    }
+  },
+
+  /* 2: Stage 2B — Visual SVG Timeline + CCQs + 4 Easy Single-Bug Locks */
+  {
+    z: 1, tag: "STAGE 2B · TIMELINE & RULES", query: "glowing clock dark night blue light", alt: ["vintage pocket watch", "antique clock gears"],
+    cue: "Stage 2 (14–20 min): Walk through the visual timeline & answer the 3 quick CCQs aloud before opening the 4 mini locks!",
+    render(){
+      const unlockedN = PATTERN_LOCKS.filter(l => S.locks[l.id] === l.ok).length;
+      return `
+        <div class="card blue">
+          <div class="k"><span class="kdot"></span>CELTA MFP · MEANING, FORM &amp; TIMELINE <span class="pill p-em">${unlockedN}/4 Mini Locks Open</span></div>
+          <h2>Long Background Action + Sudden Interruption!</h2>
+
+          <div class="timeline-wrap">
+            <svg viewBox="0 0 720 155" width="100%" style="display:block;max-height:11.5rem" role="img" aria-label="Past Continuous timeline showing long action was checking interrupted at 8:00 PM when the lights went out">
+              <defs>
+                <linearGradient id="longBar" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                  <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.25"/>
+                </linearGradient>
+              </defs>
+              <!-- Axis -->
+              <line x1="30" y1="108" x2="690" y2="108" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="690,108 678,101 678,115" fill="#94a3b8"/>
+              <text x="45" y="135" fill="#a3b1c6" font-family="Nunito,sans-serif" font-size="14" font-weight="800">7:45 PM</text>
+              <text x="342" y="135" fill="#fbbf24" font-family="Nunito,sans-serif" font-size="15" font-weight="900">8:00 PM</text>
+              <text x="642" y="135" fill="#a3b1c6" font-family="Nunito,sans-serif" font-size="14" font-weight="800">NOW</text>
+              <!-- Long Action -->
+              <rect x="110" y="62" width="380" height="24" rx="12" fill="url(#longBar)" stroke="#7dd3fc" stroke-width="2"/>
+              <text x="300" y="50" text-anchor="middle" fill="#7dd3fc" font-family="Fredoka,sans-serif" font-size="17" font-weight="700">LONG ACTION: "was checking the map"</text>
+              <!-- Short Cut -->
+              <line x1="370" y1="22" x2="370" y2="112" stroke="#fb7185" stroke-width="4" stroke-dasharray="6,4"/>
+              <circle cx="370" cy="74" r="10" fill="#fb7185" stroke="#fff" stroke-width="3"/>
+              <rect x="388" y="10" width="290" height="32" rx="10" fill="rgba(251,113,133,0.22)" stroke="#fb7185" stroke-width="2"/>
+              <text x="533" y="31" text-anchor="middle" fill="#fecdd3" font-family="Fredoka,sans-serif" font-size="15" font-weight="700">⚡ SHORT: "when the lights went out!"</text>
+            </svg>
+            <div class="gl c mt1" lang="es">Estaba revisando el mapa (acción larga en progreso) cuando se fueron las luces (evento corto que interrumpe).</div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-cell"><strong>1 Person (Singular)</strong>I / he / she / it + <b>was</b> + -ing<br><span class="mu fs8">neg: wasn't · Q: Was he...?</span></div>
+            <div class="form-cell"><strong>2+ People (Plural / You)</strong>you / we / they + <b>were</b> + -ing<br><span class="mu fs8">neg: weren't · Q: Were they...?</span></div>
+            <div class="form-cell"><strong>Interruption Pattern</strong><b>was/were + -ing</b><br>+ <span class="hl-cut">when</span> + short past verb<br><span class="mu fs8">(went out, rang, fell, saw)</span></div>
+          </div>
+        </div>
+
+        <div class="card gold">
+          <h3>🤔 Quick Check (CCQs — Answer Together!)</h3>
+          <div class="warm-grid">${CCQ_ITEMS.map(c => {
+            const pk = S.ccqPick[c.id], ok = pk === c.ok;
+            return `
+              <div class="warm-card ${ok?"ok":""}">
+                <p style="font-weight:800;font-size:.9rem">${esc(c.q)}</p>
+                <div class="stack">${c.opts.map((o, oi) =>
+                  `<button type="button" class="btn sm ${pk===oi?(oi===c.ok?"hit":"miss"):""}" ${ok?"disabled":""} onclick="pickCcq('${c.id}',${oi})">${esc(o)}</button>`
+                ).join("")}</div>
+                ${ok ? `<div class="fb ok fs8">✓ ${esc(c.why)}</div>` : ""}
+              </div>`;
+          }).join("")}</div>
+        </div>
+
+        <div class="vault-grid">${PATTERN_LOCKS.map(l => {
+          const pk = S.locks[l.id], ok = pk === l.ok;
+          return `
+            <div class="vault-lock ${ok?"unlocked":""}">
+              <div class="fsb"><h3>${ok?"🔓":"🔒"} ${esc(l.title)}</h3>${ok?`<span class="pill p-em">OPEN</span>`:""}</div>
+              <p class="fs8">${esc(l.prompt)}</p>
+              <div class="stack">${l.opts.map((o, oi) =>
+                `<button type="button" class="btn sm ${pk===oi?(oi===l.ok?"hit":"miss"):""}" ${ok?"disabled":""} onclick="pickLock(${l.id},${oi})">${esc(o)}</button>`
+              ).join("")}</div>
+              ${ok ? `<div class="fb ok fs8">✓ ${esc(l.rule)}</div><div class="gl fs8" lang="es">${esc(l.es)}</div>` : (pk !== undefined ? `<div class="fb bad fs8">Check the table above and try again!</div>` : "")}
+            </div>`;
+        }).join("")}</div>`;
+    }
+  },
+
+  /* 3: Stage 3A — EXTRA PRACTICE LAB A: Tap-to-Build Workshop */
+  {
+    z: 2, tag: "STAGE 3A · TAP-TO-BUILD LAB", query: "wooden letter tiles puzzle desk warm", alt: ["word puzzle tiles desk", "notebook pen warm desk"],
+    cue: "Stage 3 Extra Practice (20–27 min): Zero blank-page stress! Tap the word tiles in order to build clean sentences, then read each one aloud!",
+    render(){
+      const pz = TILE_PUZZLES[S.tileIdx] || TILE_PUZZLES[0];
+      const placed = S.tilePlaced[pz.id] || [];
+      const status = S.tileStatus[pz.id] || "";
+      const doneN = TILE_PUZZLES.filter(p => S.tileStatus[p.id] === "ok").length;
+      const hintOn = !!S.tileHint[pz.id];
+      return `
+        <div class="card gold">
+          <div class="k"><span class="kdot"></span>EXTRA PRACTICE LAB A · TAP-TO-BUILD WORKSHOP <span class="pill p-em">${doneN}/${TILE_PUZZLES.length} Built</span></div>
+          <div class="fsb">
+            <h2>Build 6 Clean Mystery Sentences!</h2>
+            <div class="wrapbtns" style="margin-top:0">
+              ${TILE_PUZZLES.map((p, pi) => `<button type="button" class="btn sm ${S.tileIdx===pi?"amethyst":(S.tileStatus[p.id]==="ok"?"hit":"")}" onclick="setTileIdx(${pi})">#${pi+1}</button>`).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="tile-stage">
+          <div class="fsb">
+            <div>
+              <span class="pill p-sky">${esc(pz.tag)}</span>
+              <h3 class="mt1">${esc(pz.cue)}</h3>
+            </div>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm" onclick="toggleTileHint('${pz.id}')">💡 Hint</button>
+              <button type="button" class="btn sm rose" onclick="resetTile('${pz.id}')">↺ Clear</button>
+            </div>
+          </div>
+
+          ${hintOn ? `<div class="box fs8" style="border:1.5px dashed var(--gold2);color:#fde68a">💡 <b>Hint:</b> ${esc(pz.hint)}</div>` : ""}
+
+          <div class="tile-slot ${status}">
+            ${placed.length ? placed.map((srcIdx, pos) =>
+              `<button type="button" class="word-tile placed" onclick="unpickTile('${pz.id}',${pos})" title="Tap to remove">${esc(pz.target[srcIdx])}</button>`
+            ).join("") : `<span class="mu fs8">👆 Tap the blue word tiles below to build your sentence here!</span>`}
+          </div>
+
+          <div class="tile-bank">${pz.order.map(srcIdx => {
+            const used = placed.includes(srcIdx);
+            return `<button type="button" class="word-tile ${used?"used":""}" onclick="pickTile('${pz.id}',${srcIdx})">${esc(pz.target[srcIdx])}</button>`;
+          }).join("")}</div>
+
+          <div class="op">
+            <button type="button" class="btn emerald" ${placed.length === pz.target.length ? "" : "disabled"} onclick="checkTile('${pz.id}')">✅ Check Sentence!</button>
+            ${status === "ok" ? `<button type="button" class="btn blue" data-spkid="tl_say" onclick="speakTile('${pz.id}')">🔊 Listen &amp; Read Aloud ${wave()}</button>` : ""}
+            ${status === "ok" && S.tileIdx < TILE_PUZZLES.length - 1 ? `<button type="button" class="btn gold" onclick="setTileIdx(${S.tileIdx+1})">Next Puzzle ▶</button>` : ""}
+          </div>
+
+          ${status === "ok" ? `<div class="fb ok c">🎉 PERFECT! "${esc(pz.target.join(" "))}" — Read it together aloud once!</div>` : ""}
+          ${status === "bad" ? `<div class="fb bad c">Close! Tap a yellow word to swap it back, then check: Who + was/were + -ing!</div>` : ""}
+        </div>
+
+        <div class="stt-prompt">🗣️ Turn-Taking: ${esc(p1())} leads puzzles #1, #3, #5 · ${esc(p2())} leads puzzles #2, #4, #6 — read BOTH aloud together!</div>`;
+    }
+  },
+
+  /* 4: Stage 3B — Freeze-Frame Witness Camera (3 Rooms × 2 Easy Prompts) */
+  {
+    z: 2, tag: "STAGE 3B · WITNESS CAMERA", query: "security camera control room glowing screens", alt: ["museum exhibition lights evening", "antique lantern gallery"],
+    cue: "Stage 3 Extra Practice (27–33 min): Say what was happening in all 3 museum rooms! {P1} builds the clean core sentence; {P2} adds 'when...' or a negative!",
+    render(){
+      const rm = CAM_ROOMS[S.camRoom] || CAM_ROOMS[0];
+      const stampedN = Object.keys(S.camStamp).length;
+      return `
+        <div class="card blue">
+          <div class="k"><span class="kdot"></span>EXTRA PRACTICE LAB B · WITNESS CAMERA <span class="pill p-gold">${stampedN}/6 Shots Spoken</span></div>
+          <div class="fsb">
+            <h2>Say What Was Happening at 8:00 PM!</h2>
+            <div class="wrapbtns" style="margin-top:0">
+              ${CAM_ROOMS.map((r, ri) => `<button type="button" class="btn sm ${S.camRoom===ri?"gold":""}" onclick="setCamRoom(${ri})">${r.emoji} Room ${ri+1}</button>`).join("")}
+              <button type="button" class="btn sm ${S.camHide?"rose":"blue"}" onclick="toggleCamHide()">${S.camHide ? "🙈 Memory Mode: ON" : "👁️ Show Models"}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cam-stage">
+          <div class="cam-view">
+            <span style="font-size:4rem">${rm.emoji}</span>
+            <img data-pq="${esc(rm.query)}" data-palt="${esc(rm.alt.join("|"))}" alt="${esc(rm.title)}" decoding="async">
+            <div class="cam-hud">
+              <div class="fsb">
+                <span class="cam-rec"><span class="cam-dot"></span>REC · ${esc(rm.title)}</span>
+                <span class="pill p-gold">FREEZE-FRAME</span>
+              </div>
+              <div class="box" style="background:rgba(5,8,22,.82);font-size:.86rem;color:#bae6fd">
+                👀 Look closely at the clues below! Read your sentence aloud and stamp the clapboard!
+              </div>
+            </div>
+            <span class="art-credit"></span>
+          </div>
+        </div>
+
+        <div class="row">${rm.shots.map((sh, si) => {
+          const k = rm.id + "_" + sh.id;
+          const stamped = !!S.camStamp[k];
+          const hide = S.camHide && !S.camRev[k];
+          const spCls = si === 0 ? "amethyst" : "blue";
+          const nm = si === 0 ? p1() : p2();
+          return `
+            <div class="card ${spCls}">
+              <div class="fsb">
+                <span class="pill ${si===0?"sp-a":"sp-b"}">${esc(nm)}'s Turn · L${si===0?S.lvlA:S.lvlB}</span>
+                ${stamped ? `<span class="pill p-em">Spoken ✓</span>` : ""}
+              </div>
+              <div class="box mt1"><b>Word Clue:</b> <span style="color:#fde68a">${esc(sh.cue)}</span></div>
+              ${hide ? `
+                <div class="box" style="border:1.5px dashed var(--gold2)">
+                  Say it from memory first! Then tap to check:
+                  <div class="wrapbtns"><button type="button" class="btn sm gold" onclick="revealCam('${k}')">👁️ Check Model</button></div>
+                </div>`
+              : `
+                <p class="mt1" style="font-weight:800">"${esc(sh.model)}"</p>
+                <div class="fs8 mu mt1">💡 ${esc(sh.tip)}</div>
+                <div class="wrapbtns">
+                  <button type="button" class="btn sm blue" data-spkid="cs_${k}" onclick="speakCam('${k}')">🔊 Listen ${wave()}</button>
+                  <button type="button" class="btn sm ${stamped?"hit":"emerald"}" onclick="stampCam('${k}')">${stamped?"🎬 Done ✓":"🎬 Said It Aloud!"}</button>
+                </div>`}
+            </div>`;
+        }).join("")}</div>`;
+    }
+  },
+
+  /* 5: Stage 3C — Short 5-Round Sound Check */
+  {
+    z: 2, tag: "STAGE 3C · SOUND CHECK", query: "studio headphones microphone purple neon", alt: ["headphones microphone desk", "vintage microphone studio"],
+    cue: "Stage 3 Pronunciation (33–36 min): Fast, fun 3-minute ear check! Hit PLAY CLIP, echo the natural rhythm, and catch all 5 sound tips!",
+    render(){
+      const it = SOUND_ROUNDS[S.sndIdx] || SOUND_ROUNDS[0];
+      const pk = S.sndPick[it.id], ok = pk === it.ok;
+      const hits = SOUND_ROUNDS.filter(s => S.sndPick[s.id] === s.ok).length;
+      const doneN = Object.keys(S.sndPick).length;
+      return `
+        <div class="card amethyst">
+          <div class="k"><span class="kdot"></span>QUICK SOUND CHECK · 5 ROUNDS <span class="pill p-sky">${hits}/${SOUND_ROUNDS.length} Clean Ears</span></div>
+          <div class="fsb">
+            <h2>Sound Like a Natural Detective!</h2>
+            <div class="wrapbtns" style="margin-top:0">
+              ${SOUND_ROUNDS.map((s, si) => {
+                const st = S.sndPick[s.id];
+                return `<button type="button" class="btn sm ${S.sndIdx===si?"gold":(st===s.ok?"hit":(st!==undefined?"miss":""))}" onclick="S.sndIdx=${si};renderSlide(5)">#${si+1}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="radar-box">
+          <span class="pill p-gold">ROUND ${S.sndIdx+1} OF ${SOUND_ROUNDS.length} · ${esc(it.tag)}</span>
+          <h3 class="mt1" style="font-size:1.3rem">Target Sound: <span style="color:var(--gold2)">${esc(it.focus)}</span></h3>
+          <div>
+            <button type="button" class="radar-btn" data-spkid="snd_p" onclick="playSoundRound(${S.sndIdx})">
+              <span style="font-size:1.7rem">🔊</span><span>PLAY</span>${wave()}
+            </button>
+          </div>
+          <p class="fs8 mu">Listen, repeat together aloud, then choose what you hear!</p>
+          <div class="op" style="max-width:42rem;margin:.7rem auto 0">${it.opts.map((o, oi) =>
+            `<button type="button" class="btn ${pk===oi?(oi===it.ok?"hit":"miss"):""}" ${pk!==undefined?"disabled":""} onclick="pickSoundOpt(${S.sndIdx},${oi})">${esc(o)}</button>`
+          ).join("")}</div>
+          ${pk !== undefined ? `
+            <div class="box mt1" style="max-width:42rem;margin:.7rem auto 0;border:1.5px solid ${ok?"var(--em2)":"var(--rose)"}">
+              <div class="fb ${ok?"ok":"bad"}" style="margin-top:0">${ok?"🎯 GREAT EARS!":"👂 LISTEN AGAIN!"} <i>"${esc(it.say)}"</i></div>
+              <p class="fs8 mt1">${esc(it.why)}</p>
+              <div class="wrapbtns" style="justify-content:center">
+                ${S.sndIdx < SOUND_ROUNDS.length - 1 ? `<button type="button" class="btn sm gold" onclick="nextSound()">Next Sound ▶</button>` : `<button type="button" class="btn sm emerald" onclick="go(1)">Go to Clue Check Coins ▶</button>`}
+              </div>
+            </div>` : ""}
+        </div>
+        ${doneN === SOUND_ROUNDS.length ? `<div class="card emerald c"><b>🎉 SOUND CHECK COMPLETE: ${hits}/${SOUND_ROUNDS.length}!</b> <button type="button" class="btn sm blue" style="margin-left:.6rem" onclick="resetSound()">↺ Play Again</button></div>` : ""}`;
+    }
+  },
+
+  /* 6: Stage 4 — Gentle Single-Bug Clue Check & Coins */
+  {
+    z: 3, tag: "STAGE 4 · CLUE CHECK COINS", query: "gold coins magnifying glass wooden desk", alt: ["detective magnifying glass coins", "wooden desk antique coins"],
+    cue: "Stage 4 (36–43 min): Only ONE bug per guilty clue (and 2 clues are 100% clean!). Place a friendly coin bet and check together!",
+    render(){
+      const c = CLUE_CHECKS[S.checkIdx] || CLUE_CHECKS[0];
+      const done = !!S.checkDone[c.id];
+      const hinted = !!S.checkHint[c.id];
+      const canCheck = !done && S.checkBetA && S.checkBetB && S.checkVoteA && S.checkVoteB;
+      const doneN = Object.keys(S.checkDone).length;
+      const lastRes = S.checkHist.find(h => h.id === c.id);
+      return `
+        <div class="card gold">
+          <div class="k"><span class="kdot"></span>STAGE 4 · SINGLE-BUG CLUE CHECK <span class="pill p-gold">${doneN}/${CLUE_CHECKS.length} Checked</span></div>
+          <div class="fsb">
+            <h2>Bug or Clean? Bet Friendly Detective Coins!</h2>
+            <div class="wrapbtns" style="margin-top:0">
+              ${CLUE_CHECKS.map((cs, ci) => `<button type="button" class="btn sm ${S.checkIdx===ci?"amethyst":(S.checkDone[cs.id]?"hit":"")}" onclick="setCheckCase(${ci})">#${ci+1}</button>`).join("")}
+            </div>
+          </div>
+          <div class="bank-bar">
+            <div class="bank-card"><span class="pill sp-a">${esc(p1())}'s Coins</span><div class="coin-val">🪙 ${S.coinsA}</div></div>
+            <div class="bank-card b"><span class="pill sp-b">${esc(p2())}'s Coins</span><div class="coin-val">🪙 ${S.coinsB}</div></div>
+          </div>
+        </div>
+
+        <div class="exhibit-box">
+          <div class="fsb">
+            <span class="pill p-gold">${esc(c.label)}</span>
+            <span class="pill p-em">3 Have 1 Bug · 2 Are Clean!</span>
+          </div>
+          <div class="exhibit-quote">"${esc(c.quote)}"</div>
+          <p class="fs8 mu">Read the clue aloud! If it has a bug, say the clean sentence before checking.</p>
+          ${hinted ? `<div class="box" style="border:1.5px dashed var(--gold2);color:#fde68a">💡 <b>Hint:</b> ${esc(c.hint)}</div>` : ""}
+        </div>
+
+        <div class="row">
+          <div class="card amethyst">
+            <h3>${esc(p1())}'s Pick</h3>
+            <div class="wrapbtns">${[[25,"🪙 25"],[50,"🪙 50"],[100,"🪙 100"]].map(b =>
+              `<button type="button" class="btn sm ${S.checkBetA===b[0]?"gold":""}" ${done?"disabled":""} onclick="setCheckBet('a',${b[0]})">${b[1]}</button>`
+            ).join("")}</div>
+            <div class="wrapbtns">
+              <button type="button" class="btn sm ${S.checkVoteA==="guilty"?"rose":""}" ${done?"disabled":""} onclick="setCheckVote('a','guilty')">🐛 1 Bug!</button>
+              <button type="button" class="btn sm ${S.checkVoteA==="innocent"?"emerald":""}" ${done?"disabled":""} onclick="setCheckVote('a','innocent')">✅ Clean!</button>
+            </div>
+          </div>
+
+          <div class="card blue">
+            <h3>${esc(p2())}'s Pick</h3>
+            <div class="wrapbtns">${[[25,"🪙 25"],[50,"🪙 50"],[100,"🪙 100"]].map(b =>
+              `<button type="button" class="btn sm ${S.checkBetB===b[0]?"gold":""}" ${done?"disabled":""} onclick="setCheckBet('b',${b[0]})">${b[1]}</button>`
+            ).join("")}</div>
+            <div class="wrapbtns">
+              <button type="button" class="btn sm ${S.checkVoteB==="guilty"?"rose":""}" ${done?"disabled":""} onclick="setCheckVote('b','guilty')">🐛 1 Bug!</button>
+              <button type="button" class="btn sm ${S.checkVoteB==="innocent"?"emerald":""}" ${done?"disabled":""} onclick="setCheckVote('b','innocent')">✅ Clean!</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="op">
+          <button type="button" class="btn gold" ${canCheck?"":"disabled"} onclick="revealCheck()">🔍 Check This Clue!</button>
+          ${!done && !hinted ? `<button type="button" class="btn" onclick="showCheckHint()">💡 Gentle Hint</button>` : ""}
+          ${done && S.checkIdx < CLUE_CHECKS.length - 1 ? `<button type="button" class="btn emerald" onclick="setCheckCase(${S.checkIdx+1})">Next Clue ▶</button>` : ""}
+        </div>
+
+        ${done && lastRes ? `
+          <div class="card ${c.verdict==="innocent"?"emerald":"rose"}">
+            <div class="fsb">
+              <h3>${c.verdict==="innocent"?"✅ 100% CLEAN!":"🐛 1 BUG CAUGHT!"}</h3>
+              <button type="button" class="btn sm blue" data-spkid="ckfix" onclick="speakCheckFix()">🔊 Hear Clean Clue ${wave()}</button>
+            </div>
+            <p class="mt1" style="font-weight:900;color:#fff">"${esc(c.fix)}"</p>
+            <p class="fs8 mt1">${esc(c.why)}</p>
+            <div class="box fs8">
+              ${esc(p1())}: <b>${lastRes.okA?"+"+lastRes.deltaA:"-"+lastRes.deltaA} coins</b> &nbsp;|&nbsp;
+              ${esc(p2())}: <b>${lastRes.okB?"+"+lastRes.deltaB:"-"+lastRes.deltaB} coins</b>
+              <span class="mu"> (Safety floor: always keep at least 100 coins!)</span>
+            </div>
+          </div>` : ""}`;
+    }
+  },
+
+  /* 7: Stage 5 — Alibi Interview (2 Swap Rounds with Easy Cards) */
+  {
+    z: 4, tag: "STAGE 5 · ALIBI INTERVIEWS", query: "two friends talking cafe cozy lights", alt: ["friends chatting cafe evening", "detective notebook flashlight"],
+    cue: "Stage 5 (43–50 min): Fun role-play! Run Round 1, then SWAP roles in Round 2 so both {P1} & {P2} practice asking AND answering!",
+    render(){
+      const rd = ALIBI_ROUNDS[S.alibiIdx] || ALIBI_ROUNDS[0];
+      const rem = aTimerRem(), pct = Math.min(100, (rem / 120) * 100);
+      const detName = rd.detKey === "a" ? p1() : p2();
+      const susName = rd.suspectKey === "a" ? p1() : p2();
+      return `
+        <div class="card amethyst">
+          <div class="k"><span class="kdot"></span>STAGE 5 · ALIBI INTERVIEW ROLE-PLAY <span class="pill p-em">Swap Roles · High STT</span></div>
+          <div class="fsb">
+            <div style="flex:1;min-width:15rem">
+              <h2>${esc(subP(rd.title))}</h2>
+              <div class="wrapbtns">
+                ${ALIBI_ROUNDS.map((r, ri) => `<button type="button" class="btn sm ${S.alibiIdx===ri?"gold":""}" onclick="setAlibiRound(${ri})">Round ${ri+1}</button>`).join("")}
+                <button type="button" class="btn sm emerald" onclick="toggleAlibiTimer()">${S.aTimerRun?"⏸️ Pause":"▶️ Start 2:00"}</button>
+                <button type="button" class="btn sm" onclick="resetAlibiTimer()">↺ Reset</button>
+              </div>
+            </div>
+            <div class="ring" id="aRing" style="background:conic-gradient(var(--sky) ${pct*3.6}deg,rgba(255,255,255,.15) 0)"><span id="aClock">${fmtT(rem)}</span></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="card blue">
+            <span class="pill sp-b">🕵️ DETECTIVE: ${esc(detName)}</span>
+            <h3 class="mt1">Ask These Questions Aloud:</h3>
+            <div class="stack">${rd.detQs.map((q, qi) =>
+              `<div class="box fsb"><span><b>${qi+1}.</b> "${esc(q)}"</span><button type="button" class="btn sm blue" style="min-height:32px;padding:.15rem .5rem" data-spkid="dq_${qi}" onclick="speakDetQ(${qi})">🔊</button></div>`
+            ).join("")}</div>
+          </div>
+
+          <div class="card gold">
+            <div class="fsb">
+              <span class="pill sp-a">🎭 SUSPECT: ${esc(susName)}</span>
+              <button type="button" class="btn sm" onclick="toggleAlibiHide()">${S.alibiHide?"👁️ Show Cards":"🙈 Hide"}</button>
+            </div>
+            <h3 class="mt1">Your Evening Alibi Cards:</h3>
+            ${S.alibiHide ? `<div class="shield-box mt1">🔒 ${esc(susName.toUpperCase())}'S ALIBI<br><span class="fs8" style="color:#e2e8f0">Only ${esc(susName)} peeks!</span></div>` : `
+              <div class="stack">${rd.suspectCards.map(sc =>
+                `<div class="box"><b>${esc(sc.k)}:</b> ${esc(sc.v)}</div>`
+              ).join("")}</div>`}
+          </div>
+        </div>
+
+        <div class="card emerald">
+          <h3>✅ Quick Interview Check (Tap as You Speak!)</h3>
+          <div class="wrapbtns">${rd.checks.map((ch, ci) => {
+            const k = rd.id + "_" + ci, on = !!S.alibiChk[k];
+            return `<button type="button" class="btn sm ${on?"hit":""}" onclick="toggleAlibiChk(${rd.id},${ci})">${on?"✓ ":"○ "}${esc(ch)}</button>`;
+          }).join("")}</div>
+        </div>`;
+    }
+  },
+
+  /* 8: Stage 6 — 3-Box Story Report + Official Culprit Reveal! */
+  {
+    z: 5, tag: "STAGE 6 · SOLVE THE MYSTERY", query: "cute orange cat glowing eyes night", alt: ["orange tabby cat night", "cat peeking box cozy"],
+    cue: "Stage 6 (50–55 min): Tap starter chips to write your 3-box case report (light 2/3 badges!), reveal the official culprit, and retell it in 60 seconds!",
+    render(){
+      const badges = evalRepBadges();
+      const litN = badges.filter(b => b.on).length;
+      const rem = rTimerRem(), pct = Math.min(100, (rem / 60) * 100);
+      return `
+        <div class="card gold">
+          <div class="k"><span class="kdot"></span>STAGE 6 · SOLVE THE MYSTERY! <span class="pill p-em">${litN}/3 Badges Lit</span></div>
+          <div class="fsb">
+            <h2>Write Your 3-Sentence Case Report &amp; Reveal the Culprit!</h2>
+            <button type="button" class="btn sm ${S.repCurtain?"rose":"amethyst"}" onclick="toggleRepCurtain()">${S.repCurtain ? "👁️ Back to Drafts" : "🎬 60s Oral Retell"}</button>
+          </div>
+          <div class="wrapbtns" id="repBadgeRow">${badges.map(b => `<span class="gbadge ${b.on?"on":""}">${b.on?"✓ ":""}${esc(b.label)}</span>`).join("")}</div>
+        </div>
+
+        ${S.repCurtain ? `
+          <div class="card amethyst">
+            <div class="fsb">
+              <div style="flex:1;min-width:15rem">
+                <span class="pill p-gold">🎬 60-SECOND STORY RETELL (NO READING!)</span>
+                <h2 class="mt1">Tell the Mystery in Your Own Words!</h2>
+                <p class="fs8 mt1"><b>${esc(p1())}</b> tells Box 1 (Background) → <b>${esc(p2())}</b> tells Box 2 (When...) → Together share Box 3 (The Culprit!).</p>
+                <div class="wrapbtns">
+                  <button type="button" class="btn sm emerald" onclick="toggleRepTimer()">${S.rTimerRun?"⏸️ Pause":"▶️ Start 60s"}</button>
+                  <button type="button" class="btn sm" onclick="resetRepTimer()">↺ Reset</button>
+                </div>
+              </div>
+              <div class="ring" id="rRing" style="background:conic-gradient(var(--gold2) ${pct*3.6}deg,rgba(255,255,255,.15) 0)"><span id="rClock">${fmtT(rem)}</span></div>
+            </div>
+            <div class="rep-grid mt1">
+              <div class="box c"><div style="font-size:2rem">🍵🎨</div><h3 class="mt1">Before 8:00 PM</h3><div class="fs8 mu">was / were + -ing</div></div>
+              <div class="box c"><div style="font-size:2rem">💡⚡</div><h3 class="mt1">At 8:00 PM</h3><div class="fs8 mu">when the lights went out!</div></div>
+              <div class="box c"><div style="font-size:2rem">🐾🐈</div><h3 class="mt1">Case Closed!</h3><div class="fs8 mu">Who really took it?</div></div>
+            </div>
+          </div>`
+        : `
+          <div class="rep-grid">${STORY_BOXES.map((bx, i) => `
+            <div class="rep-card">
+              <div class="fsb">
+                <span class="pill p-gold">${esc(bx.label)}</span>
+                <span class="pill ${bx.who==="a"?"sp-a":(bx.who==="b"?"sp-b":"p-em")}">${bx.who==="both"?"Together":esc(bx.who==="a"?p1():p2())}</span>
+              </div>
+              <h3>${esc(bx.title)}</h3>
+              <p class="fs8 mu">${esc(subP(bx.cue))}</p>
+              <div class="wrapbtns" style="margin-top:.1rem">${bx.starters.map(st =>
+                `<button type="button" class="btn sm" style="font-size:.76rem;min-height:30px;padding:.15rem .5rem" onclick="insertStarter(${i},'${st.replace(/'/g,"\\'")}')">+ ${esc(st)}</button>`
+              ).join("")}</div>
+              <textarea class="ta" id="repTa${i}" placeholder="Write or tap a starter above..." oninput="updateRepText(${i},this.value)">${esc(S.repText[i])}</textarea>
+            </div>`).join("")}</div>
+
+          <div class="wrapbtns">
+            <button type="button" class="btn emerald" onclick="revealCulprit()">🐾 Reveal the Official Culprit!</button>
+          </div>
+          <div class="fb" id="fb-rep"></div>`}
+
+        ${S.culpritShown ? `
+          <div class="card emerald">
+            <div class="fsb">
+              <div>
+                <h3>🎉 PLOT TWIST: IT WAS "MOCHI" THE MUSEUM CAT!</h3>
+                <p class="mt1">While Leo was drinking tea and Elena was checking the map, Mochi jumped up to chase a glowing laser dot — <b>knocking the Golden Compass right under the bench!</b> The compass is 100% safe!</p>
+              </div>
+              <button type="button" class="btn sm gold" data-spkid="culp_say" onclick="speakCulprit()">🔊 Hear Ending ${wave()}</button>
+            </div>
+          </div>` : ""}`;
+    }
+  },
+
+  /* 9: Stage 7 — Mini Buzz-the-Teacher (3 Single-Bug Headlines) + Check-Out + Mission */
+  {
+    z: 6, tag: "STAGE 7 · HEADLINES & MISSION", query: "celebration gold confetti sparklers night", alt: ["sparklers celebration night", "gold medal trophy dark"],
+    cue: "Stage 7 (55–60 min): Slam BUZZ on the 3 funny headlines, celebrate {P1} & {P2}'s Stars, vote on Class 11, and grab your Certificate!",
+    render(){
+      const doneN = REV_TRAPS.filter(t => !!S.revDone[t.id]).length;
+      return `
+        <div class="card rose">
+          <div class="k"><span class="kdot"></span>STAGE 7 · MINI "BUZZ THE TEACHER!" <span class="pill p-gold">${doneN}/${REV_TRAPS.length} Fixed</span></div>
+          <div class="fsb">
+            <h2>Fix 3 Funny Museum Headlines!</h2>
+            <button type="button" class="btn sm blue" onclick="importNotesToRev()">📋 Pull Teacher Notes</button>
+          </div>
+          <div class="warm-grid">${REV_TRAPS.map((t, i) => {
+            const buz = !!S.revBuzzed[t.id], done = !!S.revDone[t.id];
+            return `
+              <div class="rev-card ${done?"caught":""}">
+                <span class="pill p-sky">#${i+1} · ${esc(t.area)}</span>
+                <div class="wrapbtns" style="margin-top:.1rem">
+                  <button type="button" class="btn sm blue" data-spkid="rv_${i}" onclick="speakRev(${i})">🔊 Hear ${wave()}</button>
+                  ${!buz && !done ? `<button type="button" class="buzz-btn" onclick="slamBuzz('${t.id}')">🚨 BUZZ!</button>` : ""}
+                </div>
+                ${buz || done ? `
+                  <div class="box fs8">
+                    <div style="color:#fecdd3"><b>Headline:</b> "${esc(t.say)}"</div>
+                    ${done ? `<div style="color:var(--em2);margin-top:.3rem"><b>✓ Fixed:</b> "${esc(t.fix)}"</div><div style="color:#fde68a;margin-top:.2rem">💡 ${esc(t.rule)}</div>`
+                      : `<div class="wrapbtns"><button type="button" class="btn sm emerald" onclick="markRevDone('${t.id}')">✓ We Fixed It!</button></div>`}
+                  </div>` : `<p class="fs8 mu">Listen first — hit BUZZ when you spot the bug!</p>`}
+              </div>`;
+          }).join("")}</div>
+
+          ${S.revCustom.some(c => c.say.trim()) ? `
+            <div class="box mt1" style="border:1.5px solid var(--gold2)">
+              <b style="color:var(--gold2)">⬆️ Live Class Note Bonus:</b>
+              ${S.revCustom.map((c, ci) => c.say.trim() ? `
+                <div class="wrapbtns">
+                  <span class="fs8" style="flex:1">"${esc(c.say)}"</span>
+                  <input type="text" class="spell-input" style="flex:1;min-width:10rem" value="${esc(c.fix)}" placeholder="Clean sentence..." oninput="S.revCustom[${ci}].fix=this.value;save()">
+                  <button type="button" class="btn sm ${c.done?"hit":"gold"}" onclick="S.revCustom[${ci}].done=!S.revCustom[${ci}].done;chime('done');renderSlide(9)">${c.done?"✓ Done":"Fix"}</button>
+                </div>` : "").join("")}
+            </div>` : ""}
+        </div>
+
+        <div class="card emerald">
+          <h3>★ Today's 2 Star Sentences</h3>
+          <div class="row mt1">
+            ${[0, 1].map(i => `
+              <div style="display:flex;gap:.35rem">
+                <input type="text" class="spell-input" value="${esc(S.stars[i])}" placeholder="${esc(i===0?p1():p2())}'s best sentence today..." oninput="S.stars[${i}]=this.value;save()">
+                <button type="button" class="btn sm gold" data-spkid="st_${i}" onclick="speakStar(${i})">🔊 ${wave()}</button>
+              </div>`).join("")}
+          </div>
+        </div>
+
+        <div class="row">
+          ${[{ k:"a", nm:p1(), cls:"amethyst", rt:S.rateA, can:S.canA, c11:S.c11VoteA },
+             { k:"b", nm:p2(), cls:"blue", rt:S.rateB, can:S.canB, c11:S.c11VoteB }].map(st => `
+            <div class="card ${st.cls}">
+              <h3>🎓 ${esc(st.nm)} (L${lvl(st.k)}) Check-Out</h3>
+              <div class="wrapbtns"><span class="fs8 mu">Did Class 10 feel good? (1=Hard · 5=Easy!)</span>${[1,2,3,4,5].map(n => `<button type="button" class="btn sm ${st.rt===n?"gold":""}" onclick="setRate('${st.k}',${n})">${n}</button>`).join("")}</div>
+              <div class="wrapbtns">${CANDOS.map((c, ci) => `<button type="button" class="btn sm ${st.can.includes(ci)?"hit":""}" style="font-size:.76rem" onclick="toggleCan('${st.k}',${ci})">${st.can.includes(ci)?"✓ ":""}${esc(c)}</button>`).join("")}</div>
+              <div class="fs8 mt1" style="color:var(--gold2);font-weight:900">🗳️ Vote for Class 11:</div>
+              <div class="stack">${C11_CHOICES.map(op => `<button type="button" class="btn sm ${st.c11===op.id?"gold":""}" onclick="voteC11('${st.k}','${op.id}')"><span><b>${esc(op.title)}</b> — ${esc(op.desc)}</span></button>`).join("")}</div>
+            </div>`).join("")}
+        </div>
+
+        <div class="card blue">
+          <div class="fsb">
+            <h3>📋 Gentle Home Mission (Before Class 11)</h3>
+            <div class="wrapbtns" style="margin-top:0">
+              <button type="button" class="btn sm gold" onclick="copyMission()">${S.hwCopied?"✓ Copied!":"📋 Copy Mission"}</button>
+              ${navigator.share ? `<button type="button" class="btn sm emerald" onclick="shareMission()">📤 Share</button>` : ""}
+              <button type="button" class="btn sm amethyst" onclick="claimCert()">🏆 Class 10 Certificate</button>
+            </div>
+          </div>
+          <div class="box fs8" style="line-height:1.65">
+            <b>Delivery:</b> ${esc(S.deliverTo)}<br><br>
+            <b>✨ ${esc(p1())} (Track A · 3 Short Sentences):</b><br>
+            &bull; Write <b>3 easy sentences</b> about yesterday evening using <b>was / were + -ing</b> (example: <i>At 7:00 PM, I was eating dinner. / My parents were watching TV.</i>).<br>
+            &bull; Bonus: Record a <b>15-sec voice note</b> reading them aloud!<br><br>
+            <b>🎙️ ${esc(p2())} (Track B · Mini Mystery Voice Memo):</b><br>
+            &bull; Record a <b>35-sec voice memo</b> about a funny moment at home this week!<br>
+            &bull; Include: <b>1 was/were + -ing</b> sentence, <b>1 'when'</b> interruption (<i>...when my dog barked!</i>), and <b>1 C9 compare</b> (<i>louder/faster/better than</i>)!
+          </div>
+          ${S.hwFail ? `<div class="box fs8" style="user-select:text;white-space:pre-line">${esc(missionTxt())}</div>` : ""}
+        </div>`;
+    }
+  }
+];
+
+/* ================= BUILD DECK & RENDER ================= */
+const deck = document.getElementById("deck");
+const slideEls = SLIDES.map((s, i) => {
+  const sec = document.createElement("section");
+  sec.className = "sd";
+  sec.id = "s" + i;
+  sec.setAttribute("aria-label", s.tag);
+  deck.appendChild(sec);
+  return sec;
+});
+
+const cueSub = txt => subP(txt).replace(/\{TEACHER\}/g, TEACHER);
+
+function renderSlide(idx){
+  idx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  if(S.slide !== idx){
+    if(S.aTimerRun) stopAlibiTimer();
+    if(S.rTimerRun) stopRepTimer();
+  }
+  S.slide = idx;
+  const s = SLIDES[idx], el = slideEls[idx];
+  el.innerHTML = `<div class="body">${s.render()}</div>`;
+  const first = el.querySelector(".body > .card");
+  if(first && s.query){
+    first.classList.add("has-hero");
+    const fig = document.createElement("figure");
+    fig.className = "ph";
+    fig.onclick = () => openHeroLightbox(idx);
+    fig.innerHTML = `<span class="badge-tag">${esc(s.tag)}</span><img id="hero-img-${idx}" alt="${esc(s.tag)}" decoding="async"><figcaption class="cap" id="hero-cap-${idx}">Loading…</figcaption>`;
+    first.appendChild(fig);
+  }
+  slideEls.forEach((sl, i) => sl.classList.toggle("on", i === idx));
+  document.getElementById("cueText").textContent = cueSub(s.cue);
+  updateHUD();
+  loadHeroPhoto(idx);
+  hydrateSlidePhotos(idx);
+  if(idx === 7 && S.aTimerRun && !aTimerId) aTimerId = setInterval(tickAlibiTimer, 300);
+  if(idx === 8 && S.rTimerRun && !rTimerId) rTimerId = setInterval(tickRepTimer, 300);
+  save();
+}
+
+function go(d){
+  if(!document.getElementById("ov").hidden || !document.getElementById("lb").hidden) return;
+  const n = Math.max(0, Math.min(SLIDES.length - 1, S.slide + d));
+  if(n === S.slide) return;
+  if(audioOK) try{ window.speechSynthesis.cancel(); }catch(e){}
+  clrSpk();
+  renderSlide(n);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ================= INTERACTIVE HANDLERS ================= */
+/* Stage 1 */
+window.speakWelcome = () => speak(`Welcome back to Class 10, ${p1()} and ${p2()}! Tonight is the Midnight Mystery Escape at Starlight Museum. First, let's get three easy Class 9 warm-up wins!`, "wlc");
+window.pickWarm = (id, oi) => {
+  const w = C9_WARMUP.find(x => x.id === id); if(!w || S.warmPick[id] === w.ok) return;
+  S.warmPick[id] = oi;
+  if(oi === w.ok){ awardXp("warm_" + id, 15); chime("done"); if(C9_WARMUP.every(x => S.warmPick[x.id] === x.ok)) FX.confetti(24); }
+  else chime("err");
+  renderSlide(0);
+};
+
+/* Stage 2A */
+window.openClue = id => { S.clueOpen[id] = 1; awardXp("clue_" + id, 12); chime("good"); renderSlide(1); };
+window.speakClue = id => { const c = CLUE_CARDS.find(x => x.id === id); if(c && c.say) speak(c.say, "cl_" + id); };
+window.playAlarmLog = () => { S.clueOpen["alarm_log"] = 1; awardXp("clue_alarm_log", 15); speak(CLUE_CARDS[3].text, "vm_play"); updateHUD(); save(); };
+window.toggleVmText = () => { S.vmShow = !S.vmShow; S.clueOpen["alarm_log"] = 1; renderSlide(1); };
+window.pickVmQ = v => { S.vmQ = v; if(v === "a"){ awardXp("vm_q", 15); chime("done"); } else chime("err"); renderSlide(1); };
+
+/* Stage 2B */
+window.pickCcq = (id, oi) => {
+  const c = CCQ_ITEMS.find(x => x.id === id); if(!c || S.ccqPick[id] === c.ok) return;
+  S.ccqPick[id] = oi;
+  if(oi === c.ok){ awardXp("ccq_" + id, 15); chime("done"); } else chime("err");
+  renderSlide(2);
+};
+window.pickLock = (lid, oi) => {
+  const l = PATTERN_LOCKS.find(x => x.id === lid); if(!l || S.locks[lid] === l.ok) return;
+  S.locks[lid] = oi;
+  if(oi === l.ok){ awardXp("lock_" + lid, 20); chime("done"); if(PATTERN_LOCKS.every(x => S.locks[x.id] === x.ok)) FX.confetti(26); }
+  else chime("err");
+  renderSlide(2);
+};
+
+/* Stage 3A: Tap-to-Build Tiles */
+window.setTileIdx = i => { S.tileIdx = i; renderSlide(3); };
+window.toggleTileHint = id => { S.tileHint[id] = !S.tileHint[id]; renderSlide(3); };
+window.pickTile = (id, srcIdx) => {
+  if(!S.tilePlaced[id]) S.tilePlaced[id] = [];
+  if(S.tilePlaced[id].includes(srcIdx)) return;
+  S.tilePlaced[id].push(srcIdx);
+  S.tileStatus[id] = "";
+  chime("good"); renderSlide(3);
+};
+window.unpickTile = (id, pos) => {
+  if(!S.tilePlaced[id]) return;
+  S.tilePlaced[id].splice(pos, 1);
+  S.tileStatus[id] = "";
+  renderSlide(3);
+};
+window.resetTile = id => { S.tilePlaced[id] = []; S.tileStatus[id] = ""; renderSlide(3); };
+window.checkTile = id => {
+  const pz = TILE_PUZZLES.find(x => x.id === id); if(!pz) return;
+  const pl = S.tilePlaced[id] || [];
+  const built = pl.map(i => pz.target[i]).join(" ");
+  const goal = pz.target.join(" ");
+  if(built === goal){
+    S.tileStatus[id] = "ok";
+    awardXp("tile_" + id, 20);
+    chime("done");
+    if(TILE_PUZZLES.every(x => S.tileStatus[x.id] === "ok")) FX.confetti(34);
+  } else {
+    S.tileStatus[id] = "bad";
+    chime("err");
+  }
+  renderSlide(3);
+};
+window.speakTile = id => { const pz = TILE_PUZZLES.find(x => x.id === id); if(pz) speak(pz.target.join(" "), "tl_say"); };
+
+/* Stage 3B: Witness Camera */
+window.setCamRoom = i => { S.camRoom = i; renderSlide(4); };
+window.toggleCamHide = () => { S.camHide = !S.camHide; renderSlide(4); };
+window.revealCam = k => { S.camRev[k] = 1; chime("good"); renderSlide(4); };
+window.speakCam = k => {
+  const [rid, sid] = k.split("_");
+  const r = CAM_ROOMS.find(x => x.id === rid);
+  const sh = r ? r.shots.find(x => x.id === sid) : null;
+  if(sh) speak(sh.model, "cs_" + k);
+};
+window.stampCam = k => { S.camStamp[k] = 1; awardXp("cam_" + k, 18); chime("done"); renderSlide(4); };
+
+/* Stage 3C: Sound Check */
+window.playSoundRound = i => { if(SOUND_ROUNDS[i]) speak(SOUND_ROUNDS[i].say, "snd_p"); };
+window.pickSoundOpt = (i, oi) => {
+  const it = SOUND_ROUNDS[i]; if(!it || S.sndPick[it.id] !== undefined) return;
+  S.sndPick[it.id] = oi;
+  if(oi === it.ok){ awardXp("snd_" + it.id, 18); chime("done"); } else chime("err");
+  renderSlide(5);
+};
+window.nextSound = () => { S.sndIdx = Math.min(SOUND_ROUNDS.length - 1, S.sndIdx + 1); renderSlide(5); };
+window.resetSound = () => { S.sndIdx = 0; S.sndPick = {}; renderSlide(5); };
+
+/* Stage 4: Single-Bug Clue Check Coins (Floor = 100!) */
+window.setCheckCase = i => {
+  S.checkIdx = i;
+  if(!S.checkDone[CLUE_CHECKS[i].id]){ S.checkBetA = null; S.checkBetB = null; S.checkVoteA = ""; S.checkVoteB = ""; }
+  renderSlide(6);
+};
+window.setCheckBet = (w, amt) => { if(w === "a") S.checkBetA = amt; else S.checkBetB = amt; chime("good"); renderSlide(6); };
+window.setCheckVote = (w, v) => { if(w === "a") S.checkVoteA = v; else S.checkVoteB = v; chime("good"); renderSlide(6); };
+window.showCheckHint = () => { const c = CLUE_CHECKS[S.checkIdx]; if(c){ S.checkHint[c.id] = 1; chime("good"); renderSlide(6); } };
+window.revealCheck = () => {
+  const c = CLUE_CHECKS[S.checkIdx];
+  if(!c || S.checkDone[c.id] || !S.checkBetA || !S.checkBetB || !S.checkVoteA || !S.checkVoteB) return;
+  S.checkDone[c.id] = 1;
+  const okA = S.checkVoteA === c.verdict, okB = S.checkVoteB === c.verdict;
+  S.coinsA = Math.max(100, S.coinsA + (okA ? S.checkBetA : -S.checkBetA));
+  S.coinsB = Math.max(100, S.coinsB + (okB ? S.checkBetB : -S.checkBetB));
+  S.checkHist.push({ id: c.id, okA, okB, deltaA: S.checkBetA, deltaB: S.checkBetB });
+  if(okA || okB) awardXp("chk_" + c.id, 25);
+  if(okA && okB){ chime("coin"); FX.confetti(24); } else chime(okA || okB ? "good" : "err");
+  renderSlide(6);
+};
+window.speakCheckFix = () => { const c = CLUE_CHECKS[S.checkIdx]; if(c) speak(c.verdict === "innocent" ? c.quote : c.fix, "ckfix"); };
+
+/* Stage 5: Alibi Timer */
+let aTimerId = null;
+const aTimerRem = () => S.aTimerRun ? Math.max(0, Math.ceil((S.aTimerEnd - Date.now())/1000)) : S.aTimerLeft;
+function stopAlibiTimer(){ if(S.aTimerRun){ S.aTimerLeft = aTimerRem(); S.aTimerRun = false; S.aTimerEnd = 0; } if(aTimerId){ clearInterval(aTimerId); aTimerId = null; } }
+function tickAlibiTimer(){
+  const r = aTimerRem(), cl = document.getElementById("aClock"), rg = document.getElementById("aRing");
+  if(cl) cl.textContent = fmtT(r);
+  if(rg) rg.style.background = `conic-gradient(var(--sky) ${Math.min(100,(r/120)*100)*3.6}deg,rgba(255,255,255,.15) 0)`;
+  if(r <= 0){ stopAlibiTimer(); chime("done"); showToast("2:00 Round Complete! Ready to swap roles!"); }
+}
+window.toggleAlibiTimer = () => {
+  if(S.aTimerRun) stopAlibiTimer();
+  else { if(S.aTimerLeft <= 0) S.aTimerLeft = 120; S.aTimerRun = true; S.aTimerEnd = Date.now() + S.aTimerLeft*1000; aTimerId = setInterval(tickAlibiTimer, 300); }
+  renderSlide(7);
+};
+window.resetAlibiTimer = () => { stopAlibiTimer(); S.aTimerLeft = 120; renderSlide(7); };
+window.setAlibiRound = i => { S.alibiIdx = i; S.alibiHide = false; resetAlibiTimer(); };
+window.toggleAlibiHide = () => { S.alibiHide = !S.alibiHide; renderSlide(7); };
+window.speakDetQ = qi => { const rd = ALIBI_ROUNDS[S.alibiIdx]; if(rd && rd.detQs[qi]) speak(rd.detQs[qi], "dq_" + qi); };
+window.toggleAlibiChk = (ri, ci) => { const k = ri + "_" + ci; S.alibiChk[k] = !S.alibiChk[k]; if(S.alibiChk[k]){ awardXp("ali_" + k, 15); chime("good"); } renderSlide(7); };
+
+/* Stage 6: 3-Box Report & Culprit Reveal */
+let rTimerId = null;
+const rTimerRem = () => S.rTimerRun ? Math.max(0, Math.ceil((S.rTimerEnd - Date.now())/1000)) : S.rTimerLeft;
+function stopRepTimer(){ if(S.rTimerRun){ S.rTimerLeft = rTimerRem(); S.rTimerRun = false; S.rTimerEnd = 0; } if(rTimerId){ clearInterval(rTimerId); rTimerId = null; } }
+function tickRepTimer(){
+  const r = rTimerRem(), cl = document.getElementById("rClock"), rg = document.getElementById("rRing");
+  if(cl) cl.textContent = fmtT(r);
+  if(rg) rg.style.background = `conic-gradient(var(--gold2) ${Math.min(100,(r/60)*100)*3.6}deg,rgba(255,255,255,.15) 0)`;
+  if(r <= 0){ stopRepTimer(); chime("done"); FX.confetti(30); showToast("60-Second Story Complete! Great job, detectives!"); }
+}
+window.toggleRepTimer = () => {
+  if(S.rTimerRun) stopRepTimer();
+  else { if(S.rTimerLeft <= 0) S.rTimerLeft = 60; S.rTimerRun = true; S.rTimerEnd = Date.now() + S.rTimerLeft*1000; rTimerId = setInterval(tickRepTimer, 300); }
+  renderSlide(8);
+};
+window.resetRepTimer = () => { stopRepTimer(); S.rTimerLeft = 60; renderSlide(8); };
+function evalRepBadges(){
+  const combo = S.repText.join(" ");
+  return [
+    { label: "1. was / were + -ing", on: /\b(was|wasn't|were|weren't)\s+[a-z]+ing\b/i.test(combo) },
+    { label: "2. when + action", on: /\bwhen\s+\w+/i.test(combo) },
+    { label: "3. C9 Bonus (compare / rule)", on: /\b(faster|slower|quieter|louder|bigger|smaller|better|worse|the\s+best|the\s+worst|the\s+most|more\s+[a-z]+|have\s+to|don't\s+have\s+to|than)\b/i.test(combo) }
+  ];
+}
+window.updateRepText = (i, val) => {
+  S.repText[i] = val;
+  const row = document.getElementById("repBadgeRow");
+  if(row){
+    const bs = evalRepBadges();
+    row.innerHTML = bs.map(b => `<span class="gbadge ${b.on?"on":""}">${b.on?"✓ ":""}${esc(b.label)}</span>`).join("");
+  }
+  save();
+};
+window.insertStarter = (i, st) => {
+  const cur = (S.repText[i] || "").trim();
+  S.repText[i] = cur ? cur + " " + st : st;
+  const ta = document.getElementById("repTa" + i);
+  if(ta){ ta.value = S.repText[i]; ta.focus(); }
+  updateRepText(i, S.repText[i]);
+};
+window.toggleRepCurtain = () => { if(S.repCurtain) stopRepTimer(); S.repCurtain = !S.repCurtain; renderSlide(8); };
+window.revealCulprit = () => {
+  const lit = evalRepBadges().filter(b => b.on).length;
+  const fb = document.getElementById("fb-rep");
+  if(lit < 2){ chime("err"); if(fb){ fb.className = "fb bad"; fb.textContent = `${lit}/3 badges lit — include 'was/were + -ing' AND 'when' first!`; } return; }
+  S.culpritShown = true; awardXp("mystery_solved", 60); chime("done"); FX.confetti(48);
+  renderSlide(8);
+};
+window.speakCulprit = () => speak("Plot twist! It was Mochi, the museum cat! While Leo was drinking tea and Elena was checking the map, Mochi jumped up to chase a laser dot and knocked the Golden Compass right under the bench!", "culp_say");
+
+/* Stage 7: Mini Buzz & Check-Out */
+window.speakRev = i => { if(REV_TRAPS[i]) speak(REV_TRAPS[i].say, "rv_" + i); };
+window.slamBuzz = id => { S.revBuzzed[id] = 1; chime("buzz"); renderSlide(9); };
+window.markRevDone = id => {
+  S.revDone[id] = 1; awardXp("rev_" + id, 25); chime("done");
+  if(REV_TRAPS.every(t => !!S.revDone[t.id])) FX.confetti(40);
+  renderSlide(9);
+};
+window.importNotesToRev = () => {
+  if(S.notes.stars.length){ S.stars[0] = S.notes.stars[0] || S.stars[0]; S.stars[1] = S.notes.stars[1] || S.stars[1]; }
+  if(S.notes.ups.length) S.revCustom[0].say = S.notes.ups[0];
+  chime("good"); showToast("Pulled Stars & Live Note from Teacher Console!"); renderSlide(9);
+};
+window.speakStar = i => { if(S.stars[i]) speak(S.stars[i], "st_" + i); };
+window.setRate = (w, n) => { if(w === "a") S.rateA = n; else S.rateB = n; chime("good"); renderSlide(9); };
+window.toggleCan = (w, ci) => { const a = w === "a" ? S.canA : S.canB, i = a.indexOf(ci); if(i >= 0) a.splice(i, 1); else a.push(ci); chime("good"); renderSlide(9); };
+window.voteC11 = (w, opt) => { if(w === "a") S.c11VoteA = opt; else S.c11VoteB = opt; awardXp("c11_" + w, 15); chime("good"); renderSlide(9); };
+
+function missionTxt(){
+  return `Class 10 Gentle Home Mission (${p1()} & ${p2()}):\nDELIVERY: ${S.deliverTo}\n\n1. ${p1()} (Track A · 3 Short Sentences):\n• Write 3 easy sentences about yesterday evening using was / were + -ing (e.g., "At 7:00 PM, I was eating dinner. My parents were watching TV.").\n• Bonus: Send a 15-sec voice note reading them aloud!\n\n2. ${p2()} (Track B · Mini Mystery Voice Memo):\n• Record a 35-sec voice memo about a funny moment at home this week!\n• Include: (1) one was/were + -ing sentence, (2) one "when" interruption ("...when my dog barked!"), and (3) one Class 9 compare word (faster/louder/better than)!`;
+}
+window.copyMission = () => {
+  const txt = missionTxt();
+  const done = ok => { S.hwCopied = ok; S.hwFail = !ok; if(ok){ chime("done"); showToast("Mission copied!"); } renderSlide(9); };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(() => done(true), () => done(false));
+  else {
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    let ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+    ta.remove(); done(ok);
+  }
+};
+window.shareMission = () => { if(navigator.share) navigator.share({ title: "Class 10 Mission", text: missionTxt() }).catch(() => {}); };
+
+window.claimCert = () => {
+  FX.confetti(55);
+  const dt = new Date().toLocaleDateString("en-US", { year:"numeric", month:"long", day:"numeric" });
+  const builtN = TILE_PUZZLES.filter(p => S.tileStatus[p.id] === "ok").length;
+  document.getElementById("ovbox").innerHTML = `
+    <div class="cert">
+      <h2>CLASS 10 DETECTIVE CERTIFICATE</h2>
+      <p style="font-size:1.15rem;margin:.45rem 0">Awarded to <b>${esc(p1())} &amp; ${esc(p2())}</b></p>
+      <div style="text-align:left;line-height:1.68;margin:.7rem 0;font-size:.96rem">
+        &bull; <b>Case Solved:</b> Starlight Museum — The Mystery of Mochi the Cat! 🐾<br>
+        &bull; <b>New Power Unlocked:</b> Past Continuous (<i>was / were + -ing</i>) + Interruption (<i>when</i> + Past Simple)<br>
+        &bull; <b>Extra Practice Lab:</b> ${builtN}/6 Tap-to-Build puzzles &middot; <b>Coins:</b> ${esc(p1())} 🪙 ${S.coinsA} &middot; ${esc(p2())} 🪙 ${S.coinsB} &middot; <b>Total XP:</b> ★ ${S.xp}
+      </div>
+      <p>Earned on ${esc(dt)} &middot; ${esc(TEACHER)}</p>
+      <div class="seal">CLASS 10<br>MYSTERY<br>SOLVED ★</div>
+      <div class="no-print wrapbtns" style="justify-content:center;margin-top:.9rem">
+        <button type="button" class="btn sm amethyst" onclick="window.print()">🖨️ Print</button>
+        <button type="button" class="btn sm rose" onclick="closeOv()">Close</button>
+      </div>
+    </div>`;
+  document.getElementById("ov").hidden = false;
+};
+window.closeOv = () => { document.getElementById("ov").hidden = true; };
+document.getElementById("ov").addEventListener("click", e => { if(e.target.id === "ov") closeOv(); });
+
+/* ================= LIGHTBOX, DERIVED EXPORT & TEACHER CONSOLE ================= */
+let curLbText = "";
+window.openHeroLightbox = idx => {
+  const s = SLIDES[idx], img = document.getElementById("hero-img-" + idx), cap = document.getElementById("hero-cap-" + idx);
+  curLbText = cueSub(s.cue);
+  document.getElementById("lbTitle").textContent = s.tag;
+  document.getElementById("lbDesc").textContent = cueSub(s.cue);
+  document.getElementById("lbExtra").textContent = `Slide ${idx + 1} of ${SLIDES.length} · Midnight Mystery Escape (${p1()} & ${p2()})`;
+  const lbImg = document.getElementById("lbImg");
+  if(img && img.src && !img.src.startsWith("data:")){ lbImg.src = img.src; lbImg.hidden = false; } else { lbImg.removeAttribute("src"); lbImg.hidden = true; }
+  document.getElementById("lbCredit").innerHTML = cap ? cap.innerHTML : "";
+  document.getElementById("lb").hidden = false;
+};
+window.speakLb = () => speak(curLbText, "lb_say");
+window.closeLb = () => { document.getElementById("lb").hidden = true; };
+document.getElementById("lb").addEventListener("click", e => { if(e.target.id === "lb") closeLb(); });
+
+function buildDerivedPayload(){
+  return {
+    schema: "CLASS10-DERIVED-PROGRESS-1",
+    governance: "derived-only · zero raw learner prose or names",
+    exported_at: new Date().toISOString(),
+    class_id: "CLASS-10B",
+    elapsed_sec: Math.floor(clkElapsedMs() / 1000),
+    xp_idempotent: S.xp,
+    learner_levels: { a: S.lvlA, b: S.lvlB },
+    stage1_c9_warmup_hits: C9_WARMUP.filter(w => S.warmPick[w.id] === w.ok).length,
+    stage2_clues_opened: Object.keys(S.clueOpen).length,
+    stage2_ccqs_correct: CCQ_ITEMS.filter(c => S.ccqPick[c.id] === c.ok).length,
+    stage2_locks_open: PATTERN_LOCKS.filter(l => S.locks[l.id] === l.ok).length,
+    stage3_tiles_built: TILE_PUZZLES.filter(p => S.tileStatus[p.id] === "ok").length,
+    stage3_cam_shots_spoken: Object.keys(S.camStamp).length,
+    stage3_sound_hits: SOUND_ROUNDS.filter(s => S.sndPick[s.id] === s.ok).length,
+    stage4_clue_check: {
+      closed: Object.keys(S.checkDone).length,
+      coins_a: S.coinsA, coins_b: S.coinsB,
+      hits_a: S.checkHist.filter(h => h.okA).length,
+      hits_b: S.checkHist.filter(h => h.okB).length
+    },
+    stage5_alibi_checks: Object.values(S.alibiChk).filter(Boolean).length,
+    stage6_badges_lit: evalRepBadges().filter(b => b.on).length,
+    stage6_culprit_revealed: S.culpritShown,
+    stage7_headlines_fixed: REV_TRAPS.filter(t => !!S.revDone[t.id]).length,
+    checkout: {
+      a: { rating: S.rateA, candos: S.canA.length, c11_vote: S.c11VoteA },
+      b: { rating: S.rateB, candos: S.canB.length, c11_vote: S.c11VoteB }
+    }
+  };
+}
+window.exportDerivedJson = () => {
+  const b = new Blob([JSON.stringify(buildDerivedPayload(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "class10b_derived_progress.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+  chime("done"); showToast("Exported Class 10 derived progress JSON.");
+};
+
+/* Settings & Teacher Console */
+window.toggleSettingsPop = () => { const p = document.getElementById("settingsPop"); p.hidden = !p.hidden; document.getElementById("gearBtn").setAttribute("aria-expanded", String(!p.hidden)); };
+window.setLearnerName = (w, v) => { if(w === "a") S.nameA = v.slice(0, 18); else S.nameB = v.slice(0, 18); updateHUD(); renderSlide(S.slide); };
+window.setLevel = (w, n) => { if(w === "a") S.lvlA = n; else S.lvlB = n; chime("good"); renderSlide(S.slide); };
+window.toggleSlow = () => { S.slow = !S.slow; updateHUD(); save(); };
+window.toggleSfx = () => { S.sfx = !S.sfx; if(S.sfx) chime("good"); updateHUD(); save(); };
+window.toggleCalm = () => { S.calm = !S.calm; document.body.classList.toggle("calm", S.calm); updateHUD(); save(); };
+window.toggleEs = () => { S.es = !S.es; document.body.classList.toggle("hide-es", !S.es); updateHUD(); save(); };
+
+let clkInterval = null;
+const clkElapsedMs = () => S.clkAcc + (S.clkT0 ? (Date.now() - S.clkT0) : 0);
+function clkSummary(){
+  const m = Math.floor(clkElapsedMs() / 60000), zn = SLIDES[S.slide].z, tg = STAGE_END_MIN[zn] || 60, df = tg - m;
+  return `Elapsed <b>${fmtT(clkElapsedMs()/1000)}</b> · ${ZONES[zn].p} target <b>${tg}:00</b> (${df >= 0 ? `<span class="t-badge-ahead">+${df}m ahead</span>` : `<span class="t-badge-behind">${-df}m behind</span>`})`;
+}
+function renderTutorPanel(){
+  const tp = document.getElementById("tp"); if(!tp || tp.hidden) return;
+  const tb = S.tTab || "clock", snap = buildDerivedPayload();
+  tp.innerHTML = `
+    <div class="fsb" style="border-bottom:2px solid #cbd5e1;padding-bottom:.4rem">
+      <h3>👨‍🏫 Teacher Console · Class 10</h3>
+      <button type="button" class="btn sm rose" onclick="toggleTutorPanel()">✕</button>
+    </div>
+    <div class="wrapbtns">
+      ${[["clock","⏱️ Pace"],["extra","🧩 Extra"],["notes","★ DEC"],["balance","⚖️ Pair"],["export","📊 JSON"]].map(t =>
+        `<button type="button" class="btn sm ${tb===t[0]?"amethyst":"blue"}" onclick="S.tTab='${t[0]}';renderTutorPanel()">${t[1]}</button>`
+      ).join("")}
+    </div>
+    ${tb === "clock" ? `
+      <div class="t-box">
+        <div id="tClkLine">${clkSummary()}</div>
+        <div class="wrapbtns">
+          <button type="button" class="btn sm emerald" onclick="tToggleClk()">${S.clkT0 ? "⏸️ Pause" : "▶️ Resume"}</button>
+          <button type="button" class="btn sm rose" onclick="resetAll()">↺ Reset Class 10</button>
+        </div>
+      </div>
+      <div style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:.6rem;padding:.6rem;margin-top:.55rem;color:#78350f;font-size:.8rem;line-height:1.45">
+        <b>CELTA Pacing &amp; Cut Order (If Tight):</b><br>
+        1) Slide 4 (Tiles): Do #1, #2, #4, #6 (skip #3 &amp; #5).<br>
+        2) Slide 5 (Cam): Do Rooms 1 &amp; 3 only.<br>
+        3) Slide 7 (Coins): Do Clues #1, #2, #3, #5.<br>
+        <b>NEVER CUT:</b> Timeline + CCQs (Slide 3), 2-way Alibi Swap (Slide 8), Culprit Reveal (Slide 9), and Confidence Rating + C11 Vote (Slide 10)!
+      </div>`
+    : tb === "extra" ? `
+      <div style="background:#eff6ff;border:1.5px solid #3b82f6;border-radius:.6rem;padding:.6rem;margin-top:.55rem;color:#1e3a8a;font-size:.8rem">
+        <b>Zero-Prep Extra Practice Bank</b><br>Use anytime Student A or Student B wants one extra quick win!
+      </div>
+      ${EXTRA_DRILLS.map(d => `<div class="t-box"><b>${esc(d.title)}</b><div class="mt1">${d.body}</div></div>`).join("")}`
+    : tb === "notes" ? `
+      <div class="t-box">
+        <label class="fs8"><b>Delivery Note:</b></label>
+        <input type="text" value="${esc(S.deliverTo)}" oninput="S.deliverTo=this.value;save()" style="width:100%;padding:5px 8px;border:1.5px solid #cbd5e1;border-radius:6px;margin:.2rem 0 .45rem;color:#0f172a;font-size:16px">
+        <label class="fs8"><b>Capture Live Star or Upgrade (pulls into Slide 10!):</b></label>
+        <input type="text" id="tNoteIn" placeholder="Type live sentence from Alibi or Report..." style="width:100%;padding:5px 8px;border:1.5px solid #cbd5e1;border-radius:6px;margin:.2rem 0;color:#0f172a;font-size:16px">
+        <div class="wrapbtns">
+          <button type="button" class="btn sm emerald" onclick="tAddNote('star')">★ Add Star</button>
+          <button type="button" class="btn sm rose" onclick="tAddNote('up')">⬆ Add Upgrade</button>
+        </div>
+        ${S.notes.stars.map((n, i) => `<div class="tnr"><span>★ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:24px;padding:1px 6px;color:#0f172a" onclick="S.notes.stars.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+        ${S.notes.ups.map((n, i) => `<div class="tnr"><span>⬆ ${esc(n)}</span><button type="button" class="btn sm" style="min-height:24px;padding:1px 6px;color:#0f172a" onclick="S.notes.ups.splice(${i},1);save();renderTutorPanel()">×</button></div>`).join("")}
+      </div>`
+    : tb === "balance" ? `
+      <div style="background:#ecfdf5;border:1.5px solid #10b981;border-radius:.6rem;padding:.65rem;margin-top:.55rem;color:#065f46;font-size:.82rem;line-height:1.5">
+        <b>Calibrated for ${esc(p1())} (L1) &amp; ${esc(p2())} (L2):</b><br>
+        &bull; <b>Why softer than Class 9:</b> Only <b>1 new core form</b> (<i>was/were + -ing</i> + light <i>when</i>) instead of 6 structures at once!<br>
+        &bull; <b>${esc(p1())}'s confidence:</b> Tap-to-build tiles + sentence starter chips + core 1-clause Witness Cam frames.<br>
+        &bull; <b>${esc(p2())}'s stretch (zero tutoring burden!):</b> Adds <i>when / negatives / C9 comparisons</i> and Detective follow-up questions.<br>
+        &bull; <b>Tip:</b> Flip <b>🐢 Slow</b> ON for Clue 4 Audio Log if needed!
+      </div>`
+    : `
+      <div class="t-export-box">
+        <b>Derived-Only Progress Export</b><br>
+        Counts only — zero raw student text.<br><br>
+        &bull; <b>C9 Warm-Up:</b> ${snap.stage1_c9_warmup_hits}/3 &middot; <b>CCQs:</b> ${snap.stage2_ccqs_correct}/3<br>
+        &bull; <b>Locks:</b> ${snap.stage2_locks_open}/4 &middot; <b>Tiles Built:</b> ${snap.stage3_tiles_built}/6<br>
+        &bull; <b>Cam Shots:</b> ${snap.stage3_cam_shots_spoken}/6 &middot; <b>Sounds:</b> ${snap.stage3_sound_hits}/5<br>
+        &bull; <b>Clue Checks:</b> ${snap.stage4_clue_check.closed}/5 &middot; <b>Culprit Solved:</b> ${snap.stage6_culprit_revealed?"Yes":"No"}<br>
+        &bull; <b>Feel Ratings (1–5):</b> ${esc(p1())}=${snap.checkout.a.rating||"—"} / ${esc(p2())}=${snap.checkout.b.rating||"—"}<br>
+        <div class="mt1"><button type="button" class="btn sm emerald" onclick="exportDerivedJson()">⬇️ Export Derived JSON</button></div>
+      </div>`}`;
+}
+window.toggleTutorPanel = () => {
+  const tp = document.getElementById("tp"); tp.hidden = !tp.hidden;
+  if(!tp.hidden){ renderTutorPanel(); if(!clkInterval) clkInterval = setInterval(() => { const el = document.getElementById("tClkLine"); if(el) el.innerHTML = clkSummary(); }, 1000); }
+  else if(clkInterval){ clearInterval(clkInterval); clkInterval = null; }
+};
+window.tToggleClk = () => { if(S.clkT0){ S.clkAcc += (Date.now() - S.clkT0); S.clkT0 = 0; } else S.clkT0 = Date.now(); save(); renderTutorPanel(); };
+window.tAddNote = k => {
+  const el = document.getElementById("tNoteIn"); if(!el || !el.value.trim()) return;
+  const a = k === "star" ? S.notes.stars : S.notes.ups;
+  if(a.length >= 10) a.shift();
+  a.push(el.value.trim()); el.value = ""; save(); renderTutorPanel();
+};
+window.resetAll = () => { if(!confirm(`Reset all Class 10 progress for ${p1()} & ${p2()}?`)) return; localStorage.removeItem(STORE); location.reload(); };
+
+/* ================= HUD & GLOBAL EVENTS ================= */
+function updateHUD(){
+  document.getElementById("goals").textContent = "★ " + S.xp;
+  document.getElementById("hudCoins").textContent = S.coinsA + S.coinsB;
+  document.getElementById("slideNum").textContent = `${S.slide + 1} / ${SLIDES.length}`;
+  document.getElementById("mSlideNum").textContent = `${S.slide + 1}/${SLIDES.length}`;
+  document.getElementById("zoneName").textContent = ZONES[SLIDES[S.slide].z].n;
+  document.getElementById("bar").style.width = ((S.slide + 1) / SLIDES.length * 100) + "%";
+  document.getElementById("hdrSub").textContent = `${p1().toUpperCase()} & ${p2().toUpperCase()}`;
+  document.getElementById("pillATxt").textContent = `${p1()} · L${S.lvlA}`;
+  document.getElementById("pillBTxt").textContent = `${p2()} · L${S.lvlB}`;
+  document.getElementById("popLblA").textContent = p1();
+  document.getElementById("popLblB").textContent = p2();
+  [1, 2, 3].forEach(n => {
+    document.getElementById("la" + n).classList.toggle("on", S.lvlA === n);
+    document.getElementById("lb" + n).classList.toggle("on", S.lvlB === n);
+  });
+  const sb = document.getElementById("slowBtn"); sb.textContent = `🐢 Slow: ${S.slow ? "On" : "Off"}`; sb.classList.toggle("on", S.slow);
+  const xb = document.getElementById("sfxBtn"); xb.textContent = `🔔 SFX: ${S.sfx ? "On" : "Off"}`; xb.classList.toggle("on", S.sfx);
+  const cb = document.getElementById("calmBtn"); cb.textContent = S.calm ? "🌿 Calm" : "🌿 Motion"; cb.classList.toggle("on", S.calm);
+  const eb = document.getElementById("esBtn"); eb.textContent = `🌐 Español: ${S.es ? "On" : "Off"}`; eb.classList.toggle("on", S.es);
+
+  ["backBtn", "mBackBtn"].forEach(id => document.getElementById(id).disabled = S.slide === 0);
+  ["nextBtn", "mNextBtn"].forEach(id => document.getElementById(id).disabled = S.slide === SLIDES.length - 1);
+  const curZ = SLIDES[S.slide].z;
+  document.getElementById("pips").innerHTML = ZONES.map((zn, i) =>
+    `<button type="button" class="pip ${i < curZ ? "done" : (i === curZ ? "on" : "")}" onclick="renderSlide(${zn.slide})" title="${esc(zn.n)}">${zn.p}</button>`
+  ).join("");
+}
+
+let toastTm = null;
+function showToast(m){ const t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(toastTm); toastTm = setTimeout(() => { t.hidden = true; }, 3200); }
+
+document.addEventListener("focusin", e => { if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) document.body.classList.add("typing"); });
+document.addEventListener("focusout", () => setTimeout(() => { if(!(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) document.body.classList.remove("typing"); }, 60));
+document.addEventListener("click", e => {
+  const p = document.getElementById("settingsPop");
+  if(!p.hidden && !e.target.closest("#settingsPop") && !e.target.closest("#gearBtn") && !e.target.closest("#pillA") && !e.target.closest("#pillB")){
+    p.hidden = true; document.getElementById("gearBtn").setAttribute("aria-expanded", "false");
+  }
+});
+window.addEventListener("keydown", e => {
+  if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if(!document.getElementById("lb").hidden){ if(e.key === "Escape") closeLb(); return; }
+  if(e.key === "Escape"){ closeOv(); const p = document.getElementById("settingsPop"); if(!p.hidden) toggleSettingsPop(); return; }
+  if(e.key === "ArrowRight" || e.key === "PageDown") go(1);
+  if(e.key === "ArrowLeft" || e.key === "PageUp") go(-1);
+});
+
+/* Expose globals & Boot */
+Object.assign(window, { S, save, go, renderSlide, renderTutorPanel, speak, chime });
+document.body.classList.toggle("calm", S.calm);
+document.body.classList.toggle("hide-es", !S.es);
+document.getElementById("nameAIn").value = S.nameA;
+document.getElementById("nameBIn").value = S.nameB;
+FX.init();
+renderSlide(S.slide);
+
+setInterval(() => { document.getElementById("clock").textContent = fmtT(clkElapsedMs() / 1000); }, 1000);
+setInterval(save, 15000);
+window.addEventListener("beforeunload", save);
+
+})();
+</script>
+</body>
+</html>
